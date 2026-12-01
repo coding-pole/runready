@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "questions": [
+    {
+      "id": "Q-1",
+      "text": "PRD Open Question 2: how is the daily keep/reduce/rest suggestion decided, and where does the health data go?",
+      "recommendedAnswer": "Deterministic rules against the user's own baseline decide the readiness category and suggestion. The on-device AI (Apple Foundation Models) may move the suggestion by at most one step and must cite one of the rules' factors, otherwise its change is rejected. When the AI is unavailable (unsupported device, Apple Intelligence off, model not ready), the rules decision stands with a template rationale. No health data leaves the device, so no consent flow is needed. This replaces the earlier 'AI decides' call (architecture.md D-7).",
+      "blocking": true,
+      "status": "resolved",
+      "owner": "approver",
+      "askedAt": "2026-12-01T11:42:12.909Z",
+      "answer": "AI decides using rules + judgement",
+      "answeredBy": "polszacki (recorded by Claude agent at operator's explicit request)",
+      "resolvedAt": "2026-12-01T11:58:29.160Z"
+    },
+    {
+      "id": "Q-2",
+      "text": "Refines Q-1: with the AI deciding using rules plus judgement, how far may the AI's choice go beyond what the rules computed?",
+      "recommendedAnswer": "The rules compute the readiness category, the ranked factors and a suggested option, and pass them to the on-device AI as input. The AI picks the final keep/reduce/rest (any of the three) and must cite at least one of the rules' factors; an answer without a valid citation is discarded and the rules' suggestion is used. When the AI is unavailable, the rules' suggestion is used with a template rationale. No health data leaves the device. The rationale always names the cited factor, which answers PRD Open Question 3.",
+      "blocking": true,
+      "status": "resolved",
+      "owner": "approver",
+      "askedAt": "2026-12-01T11:50:48.058Z",
+      "answer": "Rules compute the readiness category, ranked factors and a suggested option as input. The on-device AI picks the final keep/reduce/rest (any of the three) and must cite at least one rules factor; otherwise the rules suggestion is used. When the AI is unavailable the rules suggestion is used with a template rationale. No health data leaves the device.",
+      "answeredBy": "polszacki (recorded by Claude agent at operator's explicit request)",
+      "resolvedAt": "2026-12-01T11:58:29.395Z"
+    },
+    {
+      "id": "Q-3",
+      "text": "Which one deliverable does this run (change foundation-baseline) take to a draft PR?",
+      "recommendedAnswer": "DL-1 Decision core: the Domain recommendation logic only (rules against the personal baseline, the AI decider protocol with its on-device implementation behind it, the factor-citation check and the rules fallback), with tests and no UI. Later runs: DL-2 walking skeleton (Today screen in Demo Mode, Watch), DL-3 HealthKit data, DL-4 ratings and Watch sync, DL-5 interviews and plan sketch, DL-6 Strava.",
+      "blocking": true,
+      "status": "resolved",
+      "owner": "approver",
+      "askedAt": "2026-12-01T11:52:50.043Z",
+      "answer": "DL-1 Decision core only: Domain recommendation logic (rules, AI decider protocol, citation check, rules fallback) with tests, no UI.",
+      "answeredBy": "polszacki (recorded by Claude agent at operator's explicit request)",
+      "resolvedAt": "2026-12-01T11:58:29.632Z"
+    },
+    {
+      "id": "Q-4",
+      "text": "There is no vetted starter for a mobile app in Swift, so the stack is custom. Keep the existing custom stack (SwiftUI iOS + watchOS apps generated with XcodeGen, Swift Package Manager, SwiftData, HealthKit, WatchConnectivity, on-device Foundation Models, TestFlight, no CI, solo) and add the architecture decisions (Point-Free swift-dependencies at the edge only, iOS/watchOS 27 minimum, Swift Testing + Maestro + one XCUITest Watch smoke test, swift format + SwiftLint), with the five self-check answers all yes?",
+      "recommendedAnswer": "Yes: custom path, starter custom (SwiftUI via XcodeGen), project runready, spm, deployment testflight, ci none, team solo, features auth+ai+background_jobs, self-check all true, plus the architecture additions.",
+      "blocking": true,
+      "status": "resolved",
+      "owner": "approver",
+      "askedAt": "2026-12-01T14:19:26.607Z",
+      "answer": "Yes: keep the custom stack and add the architecture decisions; self-check all yes.",
+      "answeredBy": "polszacki (recorded by Claude agent at operator's explicit request)",
+      "resolvedAt": "2026-12-01T14:19:52.410Z"
+    }
+  ]
+}

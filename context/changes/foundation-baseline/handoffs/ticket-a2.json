@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "ticket",
+  "attempt": 2,
+  "skill": "cp-ticket",
+  "skillHash": "sha256:d0ac17451d5b8670a3ed4b796e677fdc2ee82fadb749d7cc994b57ec6d549559",
+  "inputs": [
+    {
+      "path": "context/foundation/prd.md",
+      "sha256": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f"
+    },
+    {
+      "path": "discovery/shape-notes.md",
+      "sha256": "sha256:67534b4dfdbec9fe64ec57854b4f2e7744762b15562b7607ce04e60c55a00520"
+    },
+    {
+      "path": "discovery/prd-change.md",
+      "sha256": "sha256:259cd77d94686954ec99fc0afbf61c786821d417def9918cd2dfa13cb0e85ccb"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:379682c78ee3141c4cdbc8dae503ecd2ff217a8bdad5036f8fa4a227a88f2d57"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "requirements/ticket.md",
+      "sha256": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:379682c78ee3141c4cdbc8dae503ecd2ff217a8bdad5036f8fa4a227a88f2d57"
+    }
+  ],
+  "status": "completed",
+  "summary": "Ticket for DL-1, the decision core: a daily readiness category, keep/reduce/rest suggestion and factor-citing rationale, with the on-device AI deciding within PRD v2 and a rules fallback. 11 ACs (AC-1..AC-11), no dependencies, not split, no open questions. Drafted against PRD v2 and ADR-1; the ticket and PRD are approved together.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

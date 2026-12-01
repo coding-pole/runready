@@ -4,7 +4,7 @@
 # A hand-written profile without that key (and with a real repository.id) is a profile.
 template: true
 schema_version: 1
-repository: { id: owner/repo, remote: origin, base_branch: main }
+repository: { id: coding-pole/runready, remote: origin, base_branch: main }
 capabilities:
   bootstrap:     { command: "npm ci", timeout_seconds: 900 }          # optional in M1
   full_check:    { command: "npm run verify", timeout_seconds: 1800 } # required

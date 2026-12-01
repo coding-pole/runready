@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "shape",
+  "attempt": 2,
+  "skill": "cp-shape",
+  "skillHash": "sha256:82eed54211d3a9e838a5dc2151c6239731a5a664c31a65366a6bc6193bd3abbc",
+  "inputs": [
+    {
+      "path": "context/foundation/prd.md",
+      "sha256": "sha256:735dff8e4943ff98364602d443405a3d3f92fe14a7ac946ad95f900a237a69bc"
+    },
+    {
+      "path": "context/foundation/architecture.md",
+      "sha256": "sha256:404c74f8272a23435ba0d31fbb9879125096b6d22e694a31a54ebf4d913a51ea"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:379682c78ee3141c4cdbc8dae503ecd2ff217a8bdad5036f8fa4a227a88f2d57"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "discovery/shape-notes.md",
+      "sha256": "sha256:67534b4dfdbec9fe64ec57854b4f2e7744762b15562b7607ce04e60c55a00520"
+    },
+    {
+      "path": "discovery/adr/ADR-1-ai-decides-with-cited-rules-factors.md",
+      "sha256": "sha256:de12a55d6836ae0e10e8373783eba3b82c3f64ce855c13dc85cd5e71c68648e2"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:379682c78ee3141c4cdbc8dae503ecd2ff217a8bdad5036f8fa4a227a88f2d57"
+    }
+  ],
+  "status": "completed",
+  "summary": "Shape complete against PRD v1. D-1/ADR-1: the on-device AI makes the final keep/reduce/rest call from rules-computed factors and must cite one, with a rules fallback (resolves PRD OQ 2-3). D-2: no health data leaves the device. D-3: this run delivers DL-1, the decision core with tests and no UI; DL-2..DL-6 are later runs. PRD impact: requirement-change.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

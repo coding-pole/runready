@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "workflowVersion": "cp-workflow@1",
+  "title": "Bring the PRD and tech stack under the harness and apply architecture follow-ups",
+  "source": {
+    "kind": "idea",
+    "ref": "Bring the pre-harness PRD and tech stack under the cp harness and apply the architecture Q&A follow-ups",
+    "revision": null
+  },
+  "repository": {
+    "id": "coding-pole/runready",
+    "profileHash": null,
+    "baseBranch": null,
+    "baseSha": null
+  },
+  "stage": "entry",
+  "status": "blocked",
+  "currentStep": "tech-stack-selector",
+  "attempt": {
+    "startedAt": "2026-12-01T14:20:24.524Z",
+    "finishedAt": "2026-12-01T14:20:30.222Z",
+    "step": "tech-stack-selector",
+    "skill": "cp-tech-stack-selector",
+    "mode": null,
+    "details": {
+      "stepKey": "tech-stack-selector",
+      "baseSha": null,
+      "protectedBefore": "sha256:9caf6f4b559163c50a1c85b83ba1039ddd171cf0b754462c66e7285539d843f1",
+      "trackedBefore": "23f13e6a3338cf7ec5ddbe7354157d63bfa1134f\n M .cp/harness/lib/commands/onboard.mjs\n M .cp/repository-profile.yaml\n M AGENTS.md\nsha256:b9b896aec8578e29b03015759029996c7c1f71d15795ec74a45a06856ed4eddc",
+      "scaffoldBefore": [
+        "AGENTS.md"
+      ],
+      "greenfield": true,
+      "techStackBefore": "sha256:fa4386018d5dfc13d0c8beb85d94029e92271e7c4eec4f6a05f0447f5d742990",
+      "prdSha": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f"
+    },
+    "id": "tech-stack-selector-tech-stack-selector-a2",
+    "kind": "skill",
+    "intent": "cp-tech-stack-selector",
+    "number": 2,
+    "handoffRepairs": 0
+  },
+  "budgets": {
+    "checkRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "reviewRepairs": {
+      "used": 0,
+      "max": 1
+    }
+  },
+  "pins": {
+    "requirements": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f",
+    "prd": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f",
+    "roadmap": null,
+    "plan": null,
+    "planReview": null
+  },
+  "worktree": {
+    "path": null,
+    "branch": "cp/foundation-baseline",
+    "lastCheckpoint": null,
+    "verifiedSha": null,
+    "verifiedTree": null
+  },
+  "pr": {
+    "number": null,
+    "headSha": null,
+    "url": null,
+    "finalSha": null
+  },
+  "repair": null,
+  "handoffRevision": 1,
+  "blocker": {
+    "since": "2026-12-01T14:20:30.234Z",
+    "code": "onboarding-required",
+    "detail": "greenfield: context/foundation/tech-stack.md is written (custom); next: bootstrap",
+    "clearedBy": "cp start foundation-baseline bootstrap, then cp gate foundation-baseline bootstrap",
+    "owner": "operator"
+  },
+  "runner": {
+    "version": "0.1.0",
+    "hash": "sha256:c2d516eca38fb2c78bc27a66e9d29c5932c0198afbd83252ab061b8176c6bc0d"
+  },
+  "skillHashes": {
+    "cp-shape": "sha256:82eed54211d3a9e838a5dc2151c6239731a5a664c31a65366a6bc6193bd3abbc",
+    "cp-ticket": "sha256:d0ac17451d5b8670a3ed4b796e677fdc2ee82fadb749d7cc994b57ec6d549559",
+    "cp-prd": "sha256:b4ca9a9afbb82905df07cd33d6828d65345d43791c24dd44925af645a7134a94",
+    "cp-tech-stack-selector": "sha256:aa36a41f825ef5590bdc38ee42c91e1c58b542ea14ee990ec38215ba169be5aa"
+  },
+  "createdAt": "2026-12-01T11:40:07.525Z",
+  "updatedAt": "2026-12-01T14:20:30.234Z"
+}

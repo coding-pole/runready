@@ -1,6 +1,6 @@
 ---
 project: "RunReady"
-version: 1
+version: 2
 status: draft
 created: 2026-11-30
 context_type: greenfield
@@ -13,6 +13,8 @@ timeline_budget:
   mvp_weeks: 1
   hard_deadline: null
   after_hours_only: false
+history:
+  - { version: 2, date: "2026-12-01", change: "foundation-baseline", summary: "The on-device AI makes the daily keep/reduce/rest call from rules-computed factors, must cite one, and falls back to the rules; resolves Open Questions 2 and 3", adrs: ["context/changes/foundation-baseline/discovery/adr/ADR-1-ai-decides-with-cited-rules-factors.md"] }
 ---
 
 # RunReady — Product Requirements
@@ -74,8 +76,8 @@ The insight: (1) the plan adapts daily to recovery (HRV, resting heart rate, sle
 ### Daily recommendation
 - FR-008: User sees a daily readiness assessment as a category (not a precise score), with data completeness and the factors behind it. Priority: must-have
   > Socrates: Counter-argument considered: "a 0–100 score implies precision that doesn't exist." Resolution: revised; readiness is shown as a category plus contributing factors, not a numeric 0–100 score.
-- FR-009: User sees today's planned workout with a suggestion (keep / reduce / rest) and a rationale. Priority: must-have
-  > Socrates: No counter-argument; stands as written.
+- FR-009: User sees today's planned workout with a suggestion (keep / reduce / rest) and a rationale that names at least one factor computed from their data. Priority: must-have
+  > Socrates: Counter-argument considered: "an AI decision can't be explained." Resolution: the AI must cite a computed factor or its answer is discarded (v2).
 
 ### Post-workout feedback
 - FR-010: User is asked for a wellbeing rating after a completed workout is detected from any connected source. Priority: must-have
@@ -98,11 +100,15 @@ The insight: (1) the plan adapts daily to recovery (HRV, resting heart rate, sle
 
 ## Business Logic
 
-Every day the app decides whether to keep, reduce or skip the workout from the weekly plan sketch, based on the user's recovery deviations (HRV, resting heart rate, sleep, training load) from their own personal baseline, their recent wellbeing ratings and their declared availability.
+Every day the app decides whether to keep, reduce or skip today's planned workout, and names the factors behind that call.
+
+It weighs the workout from the weekly plan sketch against the user's recovery deviations (HRV, resting heart rate, sleep, training load) from their own personal baseline, their recent wellbeing ratings and their declared availability.
 
 Inputs (user-facing): recovery signals from connected sources compared with the user's own history; one-tap wellbeing ratings after detected workouts; availability declared in the onboarding/weekly interview or edited mid-week; the weekly plan sketch. Output: a readiness category, a suggestion (keep / reduce / rest) for today's workout, and a rationale naming the factors that drove it. The user meets it every morning on the Today screen (iPhone) and on Apple Watch.
 
-The rule is per-user, against each user's own baseline; the user states it does not change at 100x scale. How the decision is made is an open user decision — see Open Questions 2–3.
+The rule is per-user, against each user's own baseline; the user states it does not change at 100x scale.
+
+Who decides (v2): rules compare the user's signals with their own baseline and produce the readiness category, the factors behind it and a suggested option. The on-device AI then makes the final keep / reduce / rest call from those factors and must name at least one of them in the rationale; an answer that names none is discarded and the rules' suggestion stands. When the AI is unavailable (unsupported device, Apple Intelligence off, model not ready), the rules' suggestion stands with a standard rationale. The decision is made on the device, so no health data leaves it and no consent flow is needed.
 
 ## Access Control
 
@@ -118,7 +124,7 @@ Single user, no RunReady account, no sign-up/sign-in. Data lives on the user's d
 ## Open Questions
 
 1. **Garmin direct access** — direct Garmin integration (FR-007, nice-to-have) requires approval in Garmin's developer program (business application). Approval time is outside the user's control and may exceed the 1-week MVP. MVP fallback: Garmin data via Garmin Connect → Apple Health sync. Owner: user.
-2. **AI decides vs. on-device privacy** — the user decided the daily suggestion is made by AI (overriding the idea pitch, where explicit rules decided and AI only narrated the rationale), while health data must not leave the device without explicit consent. Resolve: does the decision happen without health data leaving the device, or does the user consent to sending (aggregated) data? And what does the user see when AI is unavailable (offline, failure)? Owner: user. By: before tech-stack selection.
-3. **Explainability of an AI-made decision** — FR-009 requires a rationale naming the factors; with AI deciding, how is it guaranteed that the rationale matches what actually drove the decision? Owner: user.
+2. **AI decides vs. on-device privacy** — Resolved in v2: the decision happens on the device and no health data leaves it; when the AI is unavailable the rules' suggestion is used (Business Logic).
+3. **Explainability of an AI-made decision** — Resolved in v2: the AI must name at least one factor that the rules computed, or its answer is discarded (FR-009, Business Logic).
 4. **Strava connection credentials** — connecting Strava requires an app credential issued by Strava; with no RunReady account or off-device storage, how is it kept out of the public repository and protected, consistent with the privacy guardrail? Owner: user. By: tech-stack selection.
 5. **Timeline risk** — the user kept full scope (5 must-have feature areas incl. Strava and the watch app) and committed to a 1-week MVP, against a 3-day budget in the original idea pitch. Acknowledged on 2026-11-30. Owner: user.

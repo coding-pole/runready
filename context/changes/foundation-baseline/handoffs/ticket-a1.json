@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "ticket",
+  "attempt": 1,
+  "skill": "cp-ticket",
+  "skillHash": "sha256:d0ac17451d5b8670a3ed4b796e677fdc2ee82fadb749d7cc994b57ec6d549559",
+  "inputs": [
+    {
+      "path": "context/foundation/prd.md",
+      "sha256": "sha256:735dff8e4943ff98364602d443405a3d3f92fe14a7ac946ad95f900a237a69bc"
+    },
+    {
+      "path": "discovery/shape-notes.md",
+      "sha256": "sha256:67534b4dfdbec9fe64ec57854b4f2e7744762b15562b7607ce04e60c55a00520"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:379682c78ee3141c4cdbc8dae503ecd2ff217a8bdad5036f8fa4a227a88f2d57"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:379682c78ee3141c4cdbc8dae503ecd2ff217a8bdad5036f8fa4a227a88f2d57"
+    }
+  ],
+  "status": "blocked",
+  "summary": "Blocked before drafting: the shape notes require a PRD revision (requirement-change). cp-prd must revise the PRD to v2 and write discovery/prd-change.md; the next cp-ticket attempt drafts the DL-1 decision-core ticket against it.",
+  "blockers": [
+    {
+      "code": "prd-change-required",
+      "detail": "cp-shape recorded PRD Impact: requirement-change (D-1, D-2, ADR-1 resolve PRD Open Questions 2-3 and change FR-009 and Business Logic)"
+    }
+  ],
+  "questions": [],
+  "untrustedInstructions": []
+}

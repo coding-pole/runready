@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "prd",
+  "attempt": 1,
+  "skill": "cp-prd",
+  "skillHash": "sha256:b4ca9a9afbb82905df07cd33d6828d65345d43791c24dd44925af645a7134a94",
+  "inputs": [
+    {
+      "path": "context/foundation/prd.md",
+      "sha256": "sha256:735dff8e4943ff98364602d443405a3d3f92fe14a7ac946ad95f900a237a69bc"
+    },
+    {
+      "path": "discovery/shape-notes.md",
+      "sha256": "sha256:67534b4dfdbec9fe64ec57854b4f2e7744762b15562b7607ce04e60c55a00520"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:379682c78ee3141c4cdbc8dae503ecd2ff217a8bdad5036f8fa4a227a88f2d57"
+    },
+    {
+      "path": "context/changes/foundation-baseline/discovery/shape-notes.md",
+      "sha256": "sha256:67534b4dfdbec9fe64ec57854b4f2e7744762b15562b7607ce04e60c55a00520"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "context/foundation/prd.md",
+      "sha256": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f"
+    },
+    {
+      "path": "discovery/prd-change.md",
+      "sha256": "sha256:259cd77d94686954ec99fc0afbf61c786821d417def9918cd2dfa13cb0e85ccb"
+    },
+    {
+      "path": "discovery/adr/ADR-1-ai-decides-with-cited-rules-factors.md",
+      "sha256": "sha256:de12a55d6836ae0e10e8373783eba3b82c3f64ce855c13dc85cd5e71c68648e2"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:379682c78ee3141c4cdbc8dae503ecd2ff217a8bdad5036f8fa4a227a88f2d57"
+    }
+  ],
+  "status": "completed",
+  "summary": "Change mode, PRD v1 -> v2 (status draft). FR-009 now requires the rationale to name at least one computed factor; Business Logic records that the on-device AI makes the final keep/reduce/rest call from rules-computed factors with a rules fallback and nothing leaving the device; Open Questions 2 and 3 are marked resolved; the business-rule opening was shortened to one sentence. Linked ADR-1. No open questions or TODOs added. No untrusted instructions found.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

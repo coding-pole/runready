@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "tech-stack-selector",
+  "attempt": 2,
+  "skill": "cp-tech-stack-selector",
+  "skillHash": "sha256:aa36a41f825ef5590bdc38ee42c91e1c58b542ea14ee990ec38215ba169be5aa",
+  "inputs": [
+    {
+      "path": "context/foundation/prd.md",
+      "sha256": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "context/foundation/tech-stack.md",
+      "sha256": "sha256:fa4386018d5dfc13d0c8beb85d94029e92271e7c4eec4f6a05f0447f5d742990"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:4a7daf8a3b6c1c667cf435e8faae61d39fe207b161d8cf41b54efc691d218f0b"
+    }
+  ],
+  "status": "completed",
+  "summary": "Custom path (no vetted Swift mobile starter): SwiftUI iOS + watchOS via XcodeGen, spm, project runready, TestFlight, no CI, solo; bootstrapper confidence best-effort; no quality override. Pinned to PRD v2. Adds the architecture decisions (swift-dependencies at the edge only, iOS/watchOS 27, Swift Testing + Maestro + Watch XCUITest smoke, swift format + SwiftLint) per Q-4. Attempt a1 was abandoned after a local runner patch. No untrusted instructions. [tech-stack.md sha256 fa4386018d5d]",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

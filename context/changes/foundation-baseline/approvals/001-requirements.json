@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "seq": 1,
+  "subject": "requirements",
+  "decision": "approved",
+  "approver": "polszacki",
+  "refs": [
+    {
+      "path": "requirements/ticket.md",
+      "sha256": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    },
+    {
+      "path": "context/foundation/prd.md",
+      "sha256": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f"
+    },
+    {
+      "path": "discovery/prd-change.md",
+      "sha256": "sha256:259cd77d94686954ec99fc0afbf61c786821d417def9918cd2dfa13cb0e85ccb"
+    }
+  ],
+  "note": null,
+  "at": "2026-12-01T14:16:36.991Z",
+  "source": "cp approve",
+  "stage": "requirements-approval"
+}

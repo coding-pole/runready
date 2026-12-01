@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "shape",
+  "attempt": 1,
+  "skill": "cp-shape",
+  "skillHash": "sha256:82eed54211d3a9e838a5dc2151c6239731a5a664c31a65366a6bc6193bd3abbc",
+  "inputs": [
+    {
+      "path": "context/foundation/prd.md",
+      "sha256": "sha256:735dff8e4943ff98364602d443405a3d3f92fe14a7ac946ad95f900a237a69bc"
+    },
+    {
+      "path": "context/foundation/architecture.md",
+      "sha256": "sha256:404c74f8272a23435ba0d31fbb9879125096b6d22e694a31a54ebf4d913a51ea"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:a1469a83dc7d7bfc38ff47a2139f9154b74f58094ebed8be564db7fb23d658e2"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "discovery/shape-notes.md",
+      "sha256": "sha256:947b1c9243dcff37245a34a5630b5005ec9ab0a26e8460ee67ea9165efab948e"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:a1469a83dc7d7bfc38ff47a2139f9154b74f58094ebed8be564db7fb23d658e2"
+    }
+  ],
+  "status": "needs-input",
+  "summary": "Shaping against the pinned PRD v1. Phases 1-6 are settled by the PRD and cited. Three blocking questions are open: Q-1 (PRD OQ 2, how the daily suggestion is decided), Q-2 (how far the AI's choice may go, which settles PRD OQ 3) and Q-3 (the deliverable for this run). The operator gave answers in chat, but cp answer refuses agent sessions, so a human must record them before the shape resumes.",
+  "blockers": [],
+  "questions": [
+    "Q-1",
+    "Q-2",
+    "Q-3"
+  ],
+  "untrustedInstructions": []
+}

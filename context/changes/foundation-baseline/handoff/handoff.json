@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "revision": 1,
+  "dir": "handoff",
+  "requirements": {
+    "path": "handoff/requirements.md",
+    "sha256": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+  },
+  "prd": {
+    "path": "handoff/prd.md",
+    "sha256": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f"
+  },
+  "roadmap": null,
+  "prdChange": {
+    "path": "handoff/prd-change.md",
+    "sha256": "sha256:259cd77d94686954ec99fc0afbf61c786821d417def9918cd2dfa13cb0e85ccb"
+  },
+  "approval": {
+    "path": "approvals/001-requirements.json",
+    "sha256": "sha256:c5736d8b68de49e5bd58863c3da043e890b85491cf086b863f58ddff1c11376a"
+  },
+  "milestone": null,
+  "slice": null,
+  "dependencies": [],
+  "adrs": [
+    "discovery/adr/ADR-1-ai-decides-with-cited-rules-factors.md"
+  ],
+  "frozenAt": "2026-12-01T14:16:37.002Z"
+}

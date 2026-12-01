@@ -1,1 +1,10 @@
 .claude/settings.local.json
+# XcodeGen output: regenerate with `xcodegen generate`
+RunReady.xcodeproj/
+# Swift Package Manager / Xcode build output
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+# Secrets
+Config/Secrets.xcconfig

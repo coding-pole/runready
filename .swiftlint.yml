@@ -1,0 +1,34 @@
+included:
+  - Packages/RunReadyKit/Sources
+  - Packages/RunReadyKit/Tests
+  - RunReady
+  - RunReadyWatch
+  - RunReadyTests
+  - RunReadyWatchUITests
+excluded:
+  - Packages/RunReadyKit/.build
+opt_in_rules:
+  - force_unwrapping
+force_try: error
+force_unwrapping: error
+disabled_rules:
+  - trailing_comma # swift-format owns trailing commas
+  - opening_brace  # swift-format owns brace placement
+custom_rules:
+  no_print:
+    name: "No print"
+    regex: "\\bprint\\("
+    message: "Log through the Logging protocol, never print (AGENTS.md)."
+    severity: error
+  no_date_init_in_package:
+    name: "No Date() in RunReadyKit"
+    included: "Packages/RunReadyKit/Sources/.*\\.swift"
+    regex: "\\bDate\\(\\)"
+    message: "Use AppClock, never Date() (architecture D-17)."
+    severity: error
+  domain_imports_foundation_only:
+    name: "Domain imports Foundation only"
+    included: "Packages/RunReadyKit/Sources/Domain/.*\\.swift"
+    regex: "^import (?!Foundation\\b)\\w+"
+    message: "Domain may import Foundation only (architecture D-2)."
+    severity: error

@@ -1,0 +1,87 @@
+name: RunReady
+options:
+  bundleIdPrefix: dev.runready
+  deploymentTarget:
+    iOS: "27.0"
+    watchOS: "27.0"
+  createIntermediateGroups: true
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "6"
+    SWIFT_STRICT_CONCURRENCY: complete
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    GENERATE_INFOPLIST_FILE: YES
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+packages:
+  RunReadyKit:
+    path: Packages/RunReadyKit
+targets:
+  RunReady:
+    type: application
+    platform: iOS
+    sources: [RunReady]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.runready.app
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_CFBundleDisplayName: RunReady
+    dependencies:
+      - package: RunReadyKit
+        product: Domain
+      - package: RunReadyKit
+        product: Data
+      - package: RunReadyKit
+        product: DemoData
+      - target: RunReadyWatch
+  RunReadyWatch:
+    type: application
+    platform: watchOS
+    sources: [RunReadyWatch]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.runready.app.watchkitapp
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        INFOPLIST_KEY_CFBundleDisplayName: RunReady
+        INFOPLIST_KEY_WKCompanionAppBundleIdentifier: dev.runready.app
+        INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp: NO
+    dependencies:
+      - package: RunReadyKit
+        product: Domain
+  RunReadyTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [RunReadyTests]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.runready.app.tests
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    dependencies:
+      - target: RunReady
+  RunReadyWatchUITests:
+    type: bundle.ui-testing
+    platform: watchOS
+    sources: [RunReadyWatchUITests]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.runready.app.watchkitapp.uitests
+        TEST_TARGET_NAME: RunReadyWatch
+    dependencies:
+      - target: RunReadyWatch
+schemes:
+  RunReady:
+    build:
+      targets:
+        RunReady: all
+    test:
+      targets: [RunReadyTests]
+  RunReadyWatch:
+    build:
+      targets:
+        RunReadyWatch: all
+    test:
+      targets: [RunReadyWatchUITests]

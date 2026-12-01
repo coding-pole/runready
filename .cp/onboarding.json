@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "profile_sha256": "sha256:c7def8ad6708e847df63e7fc97171c86460fd89dc2307d208fe99fe4237a7d20",
+  "handoff_sha256": "sha256:3ab7a47481c963e9d2e5c997804d3b883e8370ee8e65a34124e8691e11a549ab",
+  "report_sha256": "sha256:7ae468022a58d13679f668a840f231851cb9c06dfa317eac99ba19441b677766",
+  "run_id": "foundation-baseline",
+  "at": "2026-12-01T14:40:53.096Z",
+  "commands": [
+    {
+      "name": "bootstrap",
+      "command": "xcodegen generate",
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "name": "full_check",
+      "command": "xcrun swift test --package-path Packages/RunReadyKit",
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "name": "lint",
+      "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "name": "build",
+      "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "name": "targeted_test",
+      "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/LocalDayTests.swift",
+      "exitCode": 0,
+      "timedOut": false
+    }
+  ]
+}

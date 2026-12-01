@@ -1,25 +1,20 @@
 # .cp/repository-profile.yaml — Shared Contracts §9. Version-controlled; pinned by hash per run.
-# Run cp-onboard to write the real profile, or write it by hand.
-# `template: true` marks THIS file as the installed template: I1 treats it as "not a profile" (onboarding-required) until cp-onboard replaces it.
-# A hand-written profile without that key (and with a real repository.id) is a profile.
-template: true
+# Written by cp-onboard (change foundation-baseline), replacing the installed template.
+# Swift commands use the Xcode toolchain through xcrun: the swiftly toolchain on PATH fails against the macOS 28 SDK.
 schema_version: 1
 repository: { id: coding-pole/runready, remote: origin, base_branch: main }
 capabilities:
-  bootstrap:     { command: "npm ci", timeout_seconds: 900 }          # optional in M1
-  full_check:    { command: "npm run verify", timeout_seconds: 1800 } # required
-  targeted_test: { command_template: "npx vitest run ${target}" }     # required for cp-tdd
-  build:         { command: "npm run build" }                         # optional
-paths: { source: ["src/**"], tests: ["tests/**"] }
-protected_paths: [".cp/**", ".github/workflows/**", "CODEOWNERS"]
+  bootstrap:     { command: "xcodegen generate", timeout_seconds: 300 }
+  full_check:    { command: "xcrun swift test --package-path Packages/RunReadyKit", timeout_seconds: 1800 }
+  targeted_test: { command_template: "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ ${target}" }
+  lint:          { command: "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests" }
+  build:         { command: "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test" }
+paths:
+  source: ["Packages/RunReadyKit/Sources/**", "Packages/RunReadyKit/Package.swift", "RunReady/**", "RunReadyWatch/**", "project.yml", "Config/**"]
+  tests: ["Packages/RunReadyKit/Tests/**", "RunReadyTests/**", "RunReadyWatchUITests/**", ".maestro/**"]
+protected_paths: [".cp/**", "Config/Secrets.xcconfig"]
 context_commit: { exclude: ["**/*.log", "**/*.png"] }
-ci: { provider: github-actions, required_checks: ["check"] }         # or ci: { provider: none }
+ci: { provider: none }
 publication: { host: github, branch_prefix: "cp/", draft: true, pr_marker: "<!-- cp-run: ${change_id} -->" }
 worktree: { root: "../${repo}-cp-worktrees" }
-qa:                                                                  # required when a plan maps an AC to ui-qa
-  start:   { command: "npm run dev", ready_url: "http://localhost:3000/health", timeout_seconds: 300 }
-  stop:    { command: "npm run dev:stop" }
-  base_url: "http://localhost:3000"
-  browser: { tool: playwright-mcp }                                  # playwright-mcp | claude-in-chrome | agent-browser
-  test_accounts_env: ["QA_USER", "QA_PASSWORD"]                      # test-only credentials, never production
 tracker: { kind: none, read_only: true }

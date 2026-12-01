@@ -1,0 +1,54 @@
+$ xcrun swift test --package-path Packages/RunReadyKit
+# exit 0
+--- stdout
+Test Suite 'All tests' started at 2026-12-01 15:35:41.798.
+Test Suite 'All tests' passed at 2026-12-01 15:35:41.801.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+Test Suite 'All tests' started at 2026-12-01 15:35:42.112.
+Test Suite 'All tests' passed at 2026-12-01 15:35:42.113.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Test localDaysWithSameComponentsAreEqual() started.
+✔ Test localDaysWithSameComponentsAreEqual() passed after 0.001 seconds.
+✔ Test run with 1 test in 0 suites passed after 0.001 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Test dataModuleIsLinked() started.
+✔ Test dataModuleIsLinked() passed after 0.001 seconds.
+✔ Test run with 1 test in 0 suites passed after 0.001 seconds.
+
+--- stderr
+Building for debugging...
+[Computing dependencies]
+[Planning deferred tasks]
+[51 / 108]
+[52 / 109] Domain
+[61 / 146]
+[62 / 146]
+[64 / 146]
+[67 / 146]
+[69 / 146]
+[71 / 146]
+[74 / 146]
+[75 / 146]
+[77 / 146]
+[80 / 146]
+[83 / 146]
+[84 / 146]
+[85 / 146]
+[86 / 146]
+[89 / 146] Domain
+[99 / 148] DemoData
+[103 / 152] DemoData
+[118 / 152] Domain
+[127 / 153] DomainTests-product
+[132 / 154] DomainTests-product
+[133 / 161]
+[139 / 161] DomainTests-product
+[149 / 161] DomainTests-product
+[153 / 161] DomainTests-product
+Build complete! (9,32 sek.)
+

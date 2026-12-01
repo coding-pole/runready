@@ -10,35 +10,32 @@
   },
   "repository": {
     "id": "coding-pole/runready",
-    "profileHash": null,
-    "baseBranch": null,
-    "baseSha": null
+    "profileHash": "sha256:c7def8ad6708e847df63e7fc97171c86460fd89dc2307d208fe99fe4237a7d20",
+    "baseBranch": "main",
+    "baseSha": "6146c22f8039317ed91e683e526394f1b83c55aa"
   },
-  "stage": "entry",
-  "status": "blocked",
-  "currentStep": "tech-stack-selector",
+  "stage": "planning",
+  "status": "active",
+  "currentStep": "onboard",
   "attempt": {
-    "startedAt": "2026-12-01T14:20:24.524Z",
-    "finishedAt": "2026-12-01T14:20:30.222Z",
-    "step": "tech-stack-selector",
-    "skill": "cp-tech-stack-selector",
+    "startedAt": "2026-12-01T14:37:28.616Z",
+    "finishedAt": "2026-12-01T14:39:39.600Z",
+    "step": "onboard",
+    "skill": "cp-onboard",
     "mode": null,
     "details": {
-      "stepKey": "tech-stack-selector",
+      "stepKey": "onboard",
       "baseSha": null,
-      "protectedBefore": "sha256:9caf6f4b559163c50a1c85b83ba1039ddd171cf0b754462c66e7285539d843f1",
-      "trackedBefore": "23f13e6a3338cf7ec5ddbe7354157d63bfa1134f\n M .cp/harness/lib/commands/onboard.mjs\n M .cp/repository-profile.yaml\n M AGENTS.md\nsha256:b9b896aec8578e29b03015759029996c7c1f71d15795ec74a45a06856ed4eddc",
-      "scaffoldBefore": [
-        "AGENTS.md"
-      ],
+      "protectedBefore": "sha256:a992345f1042526d3acf685ad4c60375c3cabbaa9b743a9cdb2fd28d6e9952a0",
+      "trackedBefore": "bc9207f616c73bd34d6e25ad10bc52788e1e4486\n\nsha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scaffoldBefore": null,
       "greenfield": true,
-      "techStackBefore": "sha256:fa4386018d5dfc13d0c8beb85d94029e92271e7c4eec4f6a05f0447f5d742990",
-      "prdSha": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f"
+      "profileBefore": "sha256:89f3b8e0b7d61a8028a872ecf6fbc30d6d6dc726394b2d2ed8f5e01e0a8fa36f"
     },
-    "id": "tech-stack-selector-tech-stack-selector-a2",
+    "id": "onboard-onboard-a1",
     "kind": "skill",
-    "intent": "cp-tech-stack-selector",
-    "number": 2,
+    "intent": "cp-onboard",
+    "number": 1,
     "handoffRepairs": 0
   },
   "budgets": {
@@ -59,7 +56,7 @@
     "planReview": null
   },
   "worktree": {
-    "path": null,
+    "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/foundation-baseline",
     "branch": "cp/foundation-baseline",
     "lastCheckpoint": null,
     "verifiedSha": null,
@@ -73,13 +70,7 @@
   },
   "repair": null,
   "handoffRevision": 1,
-  "blocker": {
-    "since": "2026-12-01T14:20:30.234Z",
-    "code": "onboarding-required",
-    "detail": "greenfield: context/foundation/tech-stack.md is written (custom); next: bootstrap",
-    "clearedBy": "cp start foundation-baseline bootstrap, then cp gate foundation-baseline bootstrap",
-    "owner": "operator"
-  },
+  "blocker": null,
   "runner": {
     "version": "0.1.0",
     "hash": "sha256:c2d516eca38fb2c78bc27a66e9d29c5932c0198afbd83252ab061b8176c6bc0d"
@@ -88,8 +79,10 @@
     "cp-shape": "sha256:82eed54211d3a9e838a5dc2151c6239731a5a664c31a65366a6bc6193bd3abbc",
     "cp-ticket": "sha256:d0ac17451d5b8670a3ed4b796e677fdc2ee82fadb749d7cc994b57ec6d549559",
     "cp-prd": "sha256:b4ca9a9afbb82905df07cd33d6828d65345d43791c24dd44925af645a7134a94",
-    "cp-tech-stack-selector": "sha256:aa36a41f825ef5590bdc38ee42c91e1c58b542ea14ee990ec38215ba169be5aa"
+    "cp-tech-stack-selector": "sha256:aa36a41f825ef5590bdc38ee42c91e1c58b542ea14ee990ec38215ba169be5aa",
+    "cp-bootstrapper": "sha256:ae49aad798758e4dae7821d830b077c737b81473e3c760605ac6ab4011d4b96b",
+    "cp-onboard": "sha256:caeb114918bed0c23eda24ac45b21939327b118b3bcbbba39025b1cc5a82678c"
   },
   "createdAt": "2026-12-01T11:40:07.525Z",
-  "updatedAt": "2026-12-01T14:20:30.234Z"
+  "updatedAt": "2026-12-01T14:40:56.258Z"
 }

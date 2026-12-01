@@ -1,0 +1,18 @@
+$ sh -c 'm=$(basename "$(dirname "$1")"); xcrun swift test --package-path Packages/RunReadyKit --filter "^$m\."' _ Packages/RunReadyKit/Tests/DomainTests/LocalDayTests.swift
+# exit 0
+--- stdout
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Test localDaysWithSameComponentsAreEqual() started.
+✔ Test localDaysWithSameComponentsAreEqual() passed after 0.001 seconds.
+✔ Test run with 1 test in 0 suites passed after 0.001 seconds.
+
+--- stderr
+Building for debugging...
+[Computing dependencies]
+[1 / 5]
+[1 / 4] DataTests-product
+[1 / 4] DemoData
+Build complete! (1,36 sek.)
+

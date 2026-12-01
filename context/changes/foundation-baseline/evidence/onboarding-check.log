@@ -1,0 +1,27 @@
+$ xcrun swift test --package-path Packages/RunReadyKit
+# exit 0
+--- stdout
+Test Suite 'All tests' started at 2026-12-01 15:39:42.023.
+Test Suite 'All tests' passed at 2026-12-01 15:39:42.024.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'All tests' started at 2026-12-01 15:39:42.129.
+Test Suite 'All tests' passed at 2026-12-01 15:39:42.130.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Test localDaysWithSameComponentsAreEqual() started.
+✔ Test localDaysWithSameComponentsAreEqual() passed after 0.001 seconds.
+✔ Test run with 1 test in 0 suites passed after 0.001 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Test dataModuleIsLinked() started.
+✔ Test dataModuleIsLinked() passed after 0.001 seconds.
+✔ Test run with 1 test in 0 suites passed after 0.001 seconds.
+
+--- stderr
+Building for debugging...
+[Using on-disk description]
+Build complete! (0,36 sek.)
+

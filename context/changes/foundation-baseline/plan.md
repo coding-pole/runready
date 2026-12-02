@@ -453,15 +453,15 @@ Skill: implement
 
 #### Automated
 
-- [x] 2.1 Red then green Domain tests for baseline deviation and completeness
-- [x] 2.2 SwiftLint and swift-format lint pass
+- [x] 2.1 Red then green Domain tests for baseline deviation and completeness — 5425d82
+- [x] 2.2 SwiftLint and swift-format lint pass — 5425d82
 
 ### Phase 3: Readiness evaluator core
 
 #### Automated
 
-- [ ] 3.1 Red then green Domain tests for the evaluator core
-- [ ] 3.2 SwiftLint and swift-format lint pass
+- [x] 3.1 Red then green Domain tests for the evaluator core
+- [x] 3.2 SwiftLint and swift-format lint pass
 
 ### Phase 4: Wellbeing and availability in the rules
 

@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "P2",
+  "commitSha": "5425d82c4dd304f79779ac96a51cc7017c450f18",
+  "parentSha": "0d04edced965fab08a1bf80ed70f9f08ecfc4c5a",
+  "planHash": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861",
+  "codeTreeHash": "sha256:ec3d2fe80202a2b8895594f5ae77652f0b4f13a8bfec0860d1dd49e4d664370e",
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Domain/Readiness/CompletenessCheck.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/DailySeries.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/PersonalBaseline.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/SignalDeviation.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/RecoveryFixtures.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Readiness/CompletenessCheck.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Readiness/DailySeries.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Readiness/PersonalBaseline.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Readiness/SignalDeviation.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/RecoveryFixtures.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/P2-a2.json",
+    "sha256": "sha256:53a733f20bad3c1dd20b232b45a2cfa29664757c671b192c7ea6369aa58fb3e3"
+  },
+  "tdd": {
+    "evidence": "evidence/targeted/P2-a2.json",
+    "red": {
+      "run": 1,
+      "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift",
+      "exitCode": 1,
+      "outputHash": "sha256:7c28b3c71f192aa440b5ac66b4a51b091d8057b5fd8c75b61719c4e60f1925fd",
+      "log": "evidence/targeted/P2-a1-tdd-1-red.log",
+      "testFiles": [
+        "Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift"
+      ],
+      "redTree": "538771190224a1ddb2bb48ff03e89584fbb7e172"
+    },
+    "green": {
+      "run": 9,
+      "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift",
+      "exitCode": 0,
+      "outputHash": "sha256:527fa963d4672ab3eddb24c85acbda9bc761ed33d9355a5eba6ce82e0dcf307d",
+      "log": "evidence/targeted/P2-a2-tdd-9-green.log",
+      "testFiles": [
+        "Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift"
+      ]
+    }
+  },
+  "runnerGreen": {
+    "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift",
+    "exitCode": 0,
+    "outputHash": "sha256:ff1ee0712c41fe438b794f76289590c4e0d8a47d0bd8d271b3c83004131453df",
+    "log": "evidence/checkpoints/P2-runner-green.log",
+    "at": "2026-12-02T20:53:37.064Z"
+  },
+  "adopted": false,
+  "at": "2026-12-02T20:53:37.316Z"
+}

@@ -10,36 +10,286 @@
   },
   "repository": {
     "id": "coding-pole/runready",
-    "profileHash": null,
-    "baseBranch": null,
-    "baseSha": null
+    "profileHash": "sha256:c7def8ad6708e847df63e7fc97171c86460fd89dc2307d208fe99fe4237a7d20",
+    "baseBranch": "main",
+    "baseSha": "6146c22f8039317ed91e683e526394f1b83c55aa"
   },
-  "stage": "entry",
-  "status": "blocked",
-  "currentStep": "tech-stack-selector",
+  "stage": "implementing",
+  "status": "active",
+  "currentStep": "P1",
   "attempt": {
-    "startedAt": "2026-12-01T14:20:24.524Z",
-    "finishedAt": "2026-12-01T14:20:30.222Z",
-    "step": "tech-stack-selector",
-    "skill": "cp-tech-stack-selector",
+    "startedAt": "2026-12-02T19:27:14.705Z",
+    "finishedAt": null,
+    "step": "P1",
+    "skill": null,
     "mode": null,
     "details": {
-      "stepKey": "tech-stack-selector",
-      "baseSha": null,
-      "protectedBefore": "sha256:9caf6f4b559163c50a1c85b83ba1039ddd171cf0b754462c66e7285539d843f1",
-      "trackedBefore": "23f13e6a3338cf7ec5ddbe7354157d63bfa1134f\n M .cp/harness/lib/commands/onboard.mjs\n M .cp/repository-profile.yaml\n M AGENTS.md\nsha256:b9b896aec8578e29b03015759029996c7c1f71d15795ec74a45a06856ed4eddc",
-      "scaffoldBefore": [
-        "AGENTS.md"
+      "parent": "6146c22f8039317ed91e683e526394f1b83c55aa",
+      "handoff": {
+        "path": "handoffs/P1-a1.json",
+        "sha256": "sha256:840b72e82c8d573c0e663129ed70723b31f4d5128b06c45a62856f7061da8287"
+      },
+      "changedFiles": [
+        ".swiftlint.yml",
+        "Packages/RunReadyKit/Sources/Domain/LocalDay.swift",
+        "Packages/RunReadyKit/Sources/Domain/Plan/PlannedWorkout.swift",
+        "Packages/RunReadyKit/Sources/Domain/Readiness/Availability.swift",
+        "Packages/RunReadyKit/Sources/Domain/Readiness/DataCompleteness.swift",
+        "Packages/RunReadyKit/Sources/Domain/Readiness/FactorImpact.swift",
+        "Packages/RunReadyKit/Sources/Domain/Readiness/MissingInput.swift",
+        "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessCategory.swift",
+        "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessFactor.swift",
+        "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessOutcome.swift",
+        "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessSignal.swift",
+        "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessThresholds.swift",
+        "Packages/RunReadyKit/Sources/Domain/Readiness/RecoveryHistory.swift",
+        "Packages/RunReadyKit/Sources/Domain/Readiness/RulesAssessment.swift",
+        "Packages/RunReadyKit/Sources/Domain/Readiness/SignalSample.swift",
+        "Packages/RunReadyKit/Sources/Domain/Readiness/WellbeingRating.swift",
+        "Packages/RunReadyKit/Sources/Domain/Recommendation/AIDecision.swift",
+        "Packages/RunReadyKit/Sources/Domain/Recommendation/AIUnavailableReason.swift",
+        "Packages/RunReadyKit/Sources/Domain/Recommendation/DailyRecommendation.swift",
+        "Packages/RunReadyKit/Sources/Domain/Recommendation/DailyRecommendationResult.swift",
+        "Packages/RunReadyKit/Sources/Domain/Recommendation/DeciderOutcome.swift",
+        "Packages/RunReadyKit/Sources/Domain/Recommendation/DecisionSource.swift",
+        "Packages/RunReadyKit/Sources/Domain/Recommendation/Rationale.swift",
+        "Packages/RunReadyKit/Sources/Domain/Recommendation/RecommendationDecider.swift",
+        "Packages/RunReadyKit/Sources/Domain/Recommendation/RecommendationInputs.swift",
+        "Packages/RunReadyKit/Sources/Domain/Recommendation/RulesFallbackReason.swift",
+        "Packages/RunReadyKit/Sources/Domain/Recommendation/Suggestion.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/LocalDayTests.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/SuggestionTests.swift"
       ],
-      "greenfield": true,
-      "techStackBefore": "sha256:fa4386018d5dfc13d0c8beb85d94029e92271e7c4eec4f6a05f0447f5d742990",
-      "prdSha": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f"
+      "scope": [
+        {
+          "path": ".swiftlint.yml",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/LocalDay.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Plan/PlannedWorkout.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Readiness/Availability.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Readiness/DataCompleteness.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Readiness/FactorImpact.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Readiness/MissingInput.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessCategory.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessFactor.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessOutcome.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessSignal.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessThresholds.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Readiness/RecoveryHistory.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Readiness/RulesAssessment.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Readiness/SignalSample.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Readiness/WellbeingRating.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/AIDecision.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/AIUnavailableReason.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/DailyRecommendation.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/DailyRecommendationResult.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/DeciderOutcome.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/DecisionSource.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/Rationale.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/RecommendationDecider.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/RecommendationInputs.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/RulesFallbackReason.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/Suggestion.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Tests/DomainTests/LocalDayTests.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Tests/DomainTests/SuggestionTests.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        }
+      ],
+      "skillAttempt": {
+        "startedAt": "2026-12-02T19:18:11.312Z",
+        "finishedAt": null,
+        "step": "P1",
+        "skill": "cp-tdd",
+        "mode": "initial",
+        "details": {
+          "stepKey": "P1",
+          "parent": "6146c22f8039317ed91e683e526394f1b83c55aa"
+        },
+        "id": "tdd-P1-a1",
+        "kind": "skill",
+        "intent": "cp-tdd P1",
+        "number": 1,
+        "handoffRepairs": 0,
+        "repairBaseline": null
+      },
+      "tdd": {
+        "evidence": "evidence/targeted/P1-a1.json",
+        "red": {
+          "run": 1,
+          "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/LocalDayTests.swift Packages/RunReadyKit/Tests/DomainTests/SuggestionTests.swift",
+          "exitCode": 1,
+          "outputHash": "sha256:0cef8414844a44b0e44dfd73731529b94bc78dc58b70d4e5ef09c2c482f6a671",
+          "log": "evidence/targeted/P1-a1-tdd-1-red.log",
+          "testFiles": [
+            "Packages/RunReadyKit/Tests/DomainTests/LocalDayTests.swift",
+            "Packages/RunReadyKit/Tests/DomainTests/SuggestionTests.swift"
+          ],
+          "redTree": "e7cccd34b1ecbdf04b9ecd1f7232ab692ba18bbe"
+        },
+        "green": {
+          "run": 5,
+          "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/LocalDayTests.swift Packages/RunReadyKit/Tests/DomainTests/SuggestionTests.swift",
+          "exitCode": 0,
+          "outputHash": "sha256:b4f1a1f4001948531675ad5684c057eed68db7377ebd77a2a6705d078a820e22",
+          "log": "evidence/targeted/P1-a1-tdd-5-green.log",
+          "testFiles": [
+            "Packages/RunReadyKit/Tests/DomainTests/LocalDayTests.swift",
+            "Packages/RunReadyKit/Tests/DomainTests/SuggestionTests.swift"
+          ]
+        }
+      },
+      "runnerGreen": {
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/LocalDayTests.swift Packages/RunReadyKit/Tests/DomainTests/SuggestionTests.swift",
+        "exitCode": 0,
+        "outputHash": "sha256:d87da0df359904fad88fe5eed3252c63371032f14ffa28b06fe1664c1347776c",
+        "log": "evidence/checkpoints/P1-runner-green.log",
+        "at": "2026-12-02T19:27:14.677Z"
+      }
     },
-    "id": "tech-stack-selector-tech-stack-selector-a2",
-    "kind": "skill",
-    "intent": "cp-tech-stack-selector",
-    "number": 2,
-    "handoffRepairs": 0
+    "id": "checkpoint-P1-1",
+    "kind": "checkpoint",
+    "intent": "checkpoint commit P1"
   },
   "budgets": {
     "checkRepairs": {
@@ -49,17 +299,21 @@
     "reviewRepairs": {
       "used": 0,
       "max": 1
+    },
+    "qaRepairs": {
+      "used": 0,
+      "max": 2
     }
   },
   "pins": {
     "requirements": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f",
     "prd": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f",
     "roadmap": null,
-    "plan": null,
-    "planReview": null
+    "plan": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861",
+    "planReview": "sha256:c75ccdccb76b06da7fd9715e98bf9c0ab51512784f2e89c91d28316b6831328e"
   },
   "worktree": {
-    "path": null,
+    "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/foundation-baseline",
     "branch": "cp/foundation-baseline",
     "lastCheckpoint": null,
     "verifiedSha": null,
@@ -73,13 +327,7 @@
   },
   "repair": null,
   "handoffRevision": 1,
-  "blocker": {
-    "since": "2026-12-01T14:20:30.234Z",
-    "code": "onboarding-required",
-    "detail": "greenfield: context/foundation/tech-stack.md is written (custom); next: bootstrap",
-    "clearedBy": "cp start foundation-baseline bootstrap, then cp gate foundation-baseline bootstrap",
-    "owner": "operator"
-  },
+  "blocker": null,
   "runner": {
     "version": "0.1.0",
     "hash": "sha256:c2d516eca38fb2c78bc27a66e9d29c5932c0198afbd83252ab061b8176c6bc0d"
@@ -88,8 +336,16 @@
     "cp-shape": "sha256:82eed54211d3a9e838a5dc2151c6239731a5a664c31a65366a6bc6193bd3abbc",
     "cp-ticket": "sha256:d0ac17451d5b8670a3ed4b796e677fdc2ee82fadb749d7cc994b57ec6d549559",
     "cp-prd": "sha256:b4ca9a9afbb82905df07cd33d6828d65345d43791c24dd44925af645a7134a94",
-    "cp-tech-stack-selector": "sha256:aa36a41f825ef5590bdc38ee42c91e1c58b542ea14ee990ec38215ba169be5aa"
+    "cp-tech-stack-selector": "sha256:aa36a41f825ef5590bdc38ee42c91e1c58b542ea14ee990ec38215ba169be5aa",
+    "cp-bootstrapper": "sha256:ae49aad798758e4dae7821d830b077c737b81473e3c760605ac6ab4011d4b96b",
+    "cp-onboard": "sha256:caeb114918bed0c23eda24ac45b21939327b118b3bcbbba39025b1cc5a82678c",
+    "cp-plan": "sha256:5674abe4d3939262e7b963e052142d2432bc75d7ec4e9d04b706c6d14904094e",
+    "cp-plan-review": "sha256:82845390771fa4422e8824c815186a5066d3ce386848c971cf43c131a037c0a6",
+    "cp-tdd": "sha256:528cdd90235e3ee8a3b2a29c85fcaf6f8690e459a425026c137cf27921f93034"
   },
   "createdAt": "2026-12-01T11:40:07.525Z",
-  "updatedAt": "2026-12-01T14:20:30.234Z"
+  "updatedAt": "2026-12-02T19:27:14.705Z",
+  "lightRoute": null,
+  "repairCount": 0,
+  "lastApprovedPlan": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861"
 }

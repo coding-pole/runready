@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "onboard",
+  "attempt": 1,
+  "skill": "cp-onboard",
+  "skillHash": "sha256:caeb114918bed0c23eda24ac45b21939327b118b3bcbbba39025b1cc5a82678c",
+  "inputs": [
+    {
+      "path": "context/foundation/tech-stack.md",
+      "sha256": "sha256:fa4386018d5dfc13d0c8beb85d94029e92271e7c4eec4f6a05f0447f5d742990"
+    }
+  ],
+  "outputs": [
+    {
+      "path": ".cp/repository-profile.yaml",
+      "sha256": "sha256:c7def8ad6708e847df63e7fc97171c86460fd89dc2307d208fe99fe4237a7d20"
+    },
+    {
+      "path": "onboarding/report.md",
+      "sha256": "sha256:7ae468022a58d13679f668a840f231851cb9c06dfa317eac99ba19441b677766"
+    },
+    {
+      "path": "onboarding/commands.json",
+      "sha256": "sha256:d2c265cfb046ba9d13c683a58fd586c0e9be71390b216dabc6d7c0d7dfdc969f"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:e9ac1a986ede44ac1359f26e3c59e790b2de01bd867b77d09d18dbf8b96cb8c1"
+    }
+  ],
+  "status": "completed",
+  "summary": "Greenfield profile replacing the template. full_check: xcrun swift test --package-path Packages/RunReadyKit (verified by the bootstrapper); bootstrap: xcodegen generate; build: xcodebuild RunReady scheme test on iPhone 18 Pro iOS 27.2; lint: swiftlint --strict + swift-format lint --strict; targeted_test runs the package test module containing the target file. All five commands exit 0, no gaps. CI none by design. Swift commands use xcrun because the swiftly toolchain fails on the macOS 28 SDK. No questions asked; no untrusted instructions. [counted: 5 command run(s), 0 failed]",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

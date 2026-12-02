@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "plan-review",
+  "attempt": 2,
+  "skill": "cp-plan-review",
+  "skillHash": "sha256:20ea18d4a17a5218d2645bec427e65b671b6c6fc0e0f2a8dd772974e269e0790",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:3021871d061afa289b7f7c80aee8d8d3aedbad6c6aa624aab4b05a1e27e0b601"
+    },
+    {
+      "path": "plan-brief.md",
+      "sha256": "sha256:e8005338cd664e6e2ca8d54cecc4689b0ea87654d33f3758b646ed12312976c8"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    },
+    {
+      "path": "handoff/prd.md",
+      "sha256": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:e3f916453166c6370a82060567a0ebadfdd8be83e1ceb26e82d327f27ccf7661"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:e9ac1a986ede44ac1359f26e3c59e790b2de01bd867b77d09d18dbf8b96cb8c1"
+    },
+    {
+      "path": "reviews/plan-review-r1.md",
+      "sha256": "sha256:ee6298d03cd85081cb80d9ce92f4083dd45680783cce17372b0d4b4b5e1156a6"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reviews/plan-review-r2.md",
+      "sha256": "sha256:adaae3a00d6a1335d98742aaef3ad1c419e04ef295e46f1a6dfa099ca42aed75"
+    }
+  ],
+  "status": "completed",
+  "summary": "Round 2 review of plan_revision 2: REVISE, 0 critical, 2 warnings, 2 observations; blocking F11, F12. All ten r1 findings resolved (F1-F10); approver decisions A1-A3 are implemented correctly (decider skipped and DecisionPolicy defence on unavailable days with a zero-call P6 test; all-three-signals completeness with today's value per signal; completeness checked before availability, pinned in P4 and P6). New: F11 the no_network_in_decision token contentsOf: matches Array.append(contentsOf:) in Domain, custom rules also match comments, and all lint changes land only in P7 (narrow the regex, exclude comment kinds, move the rules to P1); F12 factor ranking uses an undefined-unit absolute deviation across ms/bpm/hours/ratio and leaves wellbeing/availability deviation and the 'recovery factor' term undefined (normalize to band widths); F13 sleep latest-sample reduction and a missing future-rating test; F14 the task-group timeout waits for a non-cooperative loser and UnavailableReason is not @frozen. Riskiest claims verified: A1 path end to end, the lint regexes against code the plan adds, and FoundationModels 27.2 API shapes (Availability frozen, UnavailableReason not). The watchOS xcodebuild check 7.6 is acceptable; the DecisionTimeout test is not flaky in outcome; no Domain logic sits in an implement step.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "plan",
+  "attempt": 1,
+  "skill": "cp-plan",
+  "skillHash": "sha256:b81f3046e47d90710fe02f971d83ea04a33d7728ee199f8b064320f63e9dc75f",
+  "inputs": [
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    },
+    {
+      "path": "handoff/prd.md",
+      "sha256": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:e3f916453166c6370a82060567a0ebadfdd8be83e1ceb26e82d327f27ccf7661"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:e9ac1a986ede44ac1359f26e3c59e790b2de01bd867b77d09d18dbf8b96cb8c1"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:0ab0bcb05e1575ec201d723d95786ae41a33ca5606f545420d10b1ee7fb19b75"
+    },
+    {
+      "path": "plan-brief.md",
+      "sha256": "sha256:496177b61256f05bf98a3b388d3d4411e54eb1fb8699da273971bcfbdb7e759d"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:e9ac1a986ede44ac1359f26e3c59e790b2de01bd867b77d09d18dbf8b96cb8c1"
+    }
+  ],
+  "status": "completed",
+  "summary": "Plan revision 1 for the DL-1 decision core is ready: 7 steps (P1 implement contracts; P2-P6 tdd for baseline deviation/completeness, evaluator core, wellbeing and availability, decision policy, use case; P7 implement live Foundation Models decider and SwiftLint on-device guards), all inside RunReadyKit with no Package.swift or project.yml change. Decisions follow Q-1/Q-2 (AI picks any option but must cite a rules factor, rules fallback, ADR-1), Q-3 (DL-1 only), Q-4/Q-5 (scaffolded stack). No new ledger questions. Reviewer should check: the conservative AC-3 completeness reading (HRV, resting HR and sleep each need a 14-of-28-day baseline and today's value), the documented synthetic thresholds, the non-throwing decider contract, the policy-composed rationale guaranteeing AC-6, AC-10 verified structurally by a SwiftLint no_network_in_decision rule, the watchOS guard (#if canImport(FoundationModels) && !os(watchOS), since the SDK marks the API unavailable on watchOS), the ban on PrivateCloudComputeLanguageModel, and flat test folders required by the profile's targeted_test template. [AC mapping counted from plan.md: 11/11 mapped; automated 11, ui-qa 0, manual 0]",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

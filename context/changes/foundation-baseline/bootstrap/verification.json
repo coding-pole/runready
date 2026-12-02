@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "techStackSha256": "sha256:fa4386018d5dfc13d0c8beb85d94029e92271e7c4eec4f6a05f0447f5d742990",
+  "starter_id": "custom",
+  "result": "verified",
+  "scaffold": {
+    "command": "bash /private/tmp/claude-501/-Users-polszacki-Developer-CodingPole-RunReady/a8ef15eb-c192-4d16-b935-b6b146ac5b8f/scratchpad/gen-runready.sh {name}",
+    "exitCode": 0,
+    "strategy": "directory-argument",
+    "techStackSha256": "sha256:fa4386018d5dfc13d0c8beb85d94029e92271e7c4eec4f6a05f0447f5d742990",
+    "log": "bootstrap/logs/scaffold.log",
+    "outputHash": "sha256:38b336344da3519bacf3f5113ffad18363c66348b46e41ff51e7121bb2ad25cd",
+    "stage": "/private/var/folders/mf/x6xcvxv54ws2v2cmnf24h2jm0000gn/T/cp-scaffold-MGvqe8",
+    "attempt": "bootstrapper-bootstrapper-a1",
+    "integrated": true,
+    "markers": [
+      {
+        "path": "project.yml",
+        "matched": true
+      },
+      {
+        "path": "Packages/RunReadyKit/Package.swift",
+        "matched": true
+      }
+    ],
+    "moved": 21,
+    "siblings": [],
+    "dropped": 0,
+    "reviewPaths": []
+  },
+  "commands": [
+    {
+      "name": "generate",
+      "command": "xcodegen generate",
+      "exitCode": 0,
+      "outputHash": "sha256:8c3eb376ce9101665420faa4057e8cf2ce9e05053f5cf5567b8d5af76bfeb3cf",
+      "log": "bootstrap/logs/generate.log"
+    },
+    {
+      "name": "package-test",
+      "command": "xcrun swift test --package-path Packages/RunReadyKit",
+      "exitCode": 0,
+      "outputHash": "sha256:7f2810c0ba09b86add2b7f317ab75ad752bead8ca176137ec31a53dfa928afc8",
+      "log": "bootstrap/logs/package-test.log"
+    },
+    {
+      "name": "ios-test",
+      "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+      "exitCode": 0,
+      "outputHash": "sha256:b421c98687aa743a14570beed50ea3d9cd3efe67513ae9d0e0a267f1f756e796",
+      "log": "bootstrap/logs/ios-test.log"
+    },
+    {
+      "name": "watch-build",
+      "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReadyWatch -destination 'platform=watchOS Simulator,name=Apple Watch Series 12 (46mm),OS=27.2' -derivedDataPath .build/DerivedData build-for-testing",
+      "exitCode": 0,
+      "outputHash": "sha256:d6778944e0ee3bfd7db6fa2596a8c189e698dd50292d4480a600a0598323c029",
+      "log": "bootstrap/logs/watch-build.log"
+    },
+    {
+      "name": "swiftlint",
+      "command": "swiftlint --strict --quiet",
+      "exitCode": 0,
+      "outputHash": "sha256:d12bd4b1608c574771e44dd3857ab54fa69a969eec58f6f3286cb1faf9d01842",
+      "log": "bootstrap/logs/swiftlint.log"
+    },
+    {
+      "name": "swift-format",
+      "command": "xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+      "exitCode": 0,
+      "outputHash": "sha256:e9db5bdcdc400d0a8f3a2c4808e3364b66ed98a5688e983b0fb279e9a26c8abf",
+      "log": "bootstrap/logs/swift-format.log"
+    }
+  ]
+}

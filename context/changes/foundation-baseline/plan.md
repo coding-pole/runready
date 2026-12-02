@@ -474,15 +474,15 @@ Skill: implement
 
 #### Automated
 
-- [x] 5.1 Red then green Domain tests for the decision policy
-- [x] 5.2 SwiftLint and swift-format lint pass
+- [x] 5.1 Red then green Domain tests for the decision policy — dc5a8e1
+- [x] 5.2 SwiftLint and swift-format lint pass — dc5a8e1
 
 ### Phase 6: Compute daily recommendation use case
 
 #### Automated
 
-- [ ] 6.1 Red then green Domain tests for the use case
-- [ ] 6.2 SwiftLint and swift-format lint pass
+- [x] 6.1 Red then green Domain tests for the use case
+- [x] 6.2 SwiftLint and swift-format lint pass
 
 ### Phase 7: Live Foundation Models decider and on-device guards
 

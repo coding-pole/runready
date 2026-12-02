@@ -488,11 +488,11 @@ Skill: implement
 
 #### Automated
 
-- [x] 7.1 Full package suite passes
-- [x] 7.2 Data tests pass
-- [x] 7.3 SwiftLint guards pass
-- [x] 7.4 swift-format lint passes
-- [x] 7.6 Data builds for watchOS
+- [x] 7.1 Full package suite passes — 81b4c6a
+- [x] 7.2 Data tests pass — 81b4c6a
+- [x] 7.3 SwiftLint guards pass — 81b4c6a
+- [x] 7.4 swift-format lint passes — 81b4c6a
+- [x] 7.6 Data builds for watchOS — 81b4c6a
 
 #### Manual
 

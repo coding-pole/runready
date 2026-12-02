@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "P7",
+  "commitSha": "81b4c6adcda652fbcc10a3266d89f5d4ca462d92",
+  "parentSha": "ff2d1e318141ddbbf3e74c3f68442546d7a29a37",
+  "planHash": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861",
+  "codeTreeHash": "sha256:2a6c5c71c0fc17ae34acd3a84d86edc38fd2efdfa022e2330a33972ba99be5c7",
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Data/Decision/AIDecisionOutput.swift",
+    "Packages/RunReadyKit/Sources/Data/Decision/DecisionPromptBuilder.swift",
+    "Packages/RunReadyKit/Sources/Data/Decision/DecisionTimeout.swift",
+    "Packages/RunReadyKit/Sources/Data/Decision/FoundationModelsMapping.swift",
+    "Packages/RunReadyKit/Sources/Data/Decision/LiveFoundationModelsDecider.swift",
+    "Packages/RunReadyKit/Tests/DataTests/DecisionPromptBuilderTests.swift",
+    "Packages/RunReadyKit/Tests/DataTests/DecisionTimeoutTests.swift",
+    "Packages/RunReadyKit/Tests/DataTests/FoundationModelsMappingTests.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Decision/AIDecisionOutput.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Decision/DecisionPromptBuilder.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Decision/DecisionTimeout.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Decision/FoundationModelsMapping.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Decision/LiveFoundationModelsDecider.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DataTests/DecisionPromptBuilderTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DataTests/DecisionTimeoutTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DataTests/FoundationModelsMappingTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/P7-a1.json",
+    "sha256": "sha256:8fee5010686b43fdcc925bc4987bf52220ddb1e5d8e628d5870068bf6c91a73c"
+  },
+  "adopted": false,
+  "at": "2026-12-02T21:17:14.940Z"
+}

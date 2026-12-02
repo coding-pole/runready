@@ -14,102 +14,23 @@
     "baseBranch": "main",
     "baseSha": "6146c22f8039317ed91e683e526394f1b83c55aa"
   },
-  "stage": "implementing",
+  "stage": "verifying",
   "status": "active",
-  "currentStep": "P7",
+  "currentStep": null,
   "attempt": {
-    "startedAt": "2026-12-02T21:17:14.730Z",
+    "startedAt": "2026-12-02T21:17:24.435Z",
     "finishedAt": null,
-    "step": "P7",
+    "step": null,
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "ff2d1e318141ddbbf3e74c3f68442546d7a29a37",
-      "handoff": {
-        "path": "handoffs/P7-a1.json",
-        "sha256": "sha256:8fee5010686b43fdcc925bc4987bf52220ddb1e5d8e628d5870068bf6c91a73c"
-      },
-      "changedFiles": [
-        "Packages/RunReadyKit/Sources/Data/Decision/AIDecisionOutput.swift",
-        "Packages/RunReadyKit/Sources/Data/Decision/DecisionPromptBuilder.swift",
-        "Packages/RunReadyKit/Sources/Data/Decision/DecisionTimeout.swift",
-        "Packages/RunReadyKit/Sources/Data/Decision/FoundationModelsMapping.swift",
-        "Packages/RunReadyKit/Sources/Data/Decision/LiveFoundationModelsDecider.swift",
-        "Packages/RunReadyKit/Tests/DataTests/DecisionPromptBuilderTests.swift",
-        "Packages/RunReadyKit/Tests/DataTests/DecisionTimeoutTests.swift",
-        "Packages/RunReadyKit/Tests/DataTests/FoundationModelsMappingTests.swift"
-      ],
-      "scope": [
-        {
-          "path": "Packages/RunReadyKit/Sources/Data/Decision/AIDecisionOutput.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/Data/Decision/DecisionPromptBuilder.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/Data/Decision/DecisionTimeout.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/Data/Decision/FoundationModelsMapping.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/Data/Decision/LiveFoundationModelsDecider.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Tests/DataTests/DecisionPromptBuilderTests.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Tests/DataTests/DecisionTimeoutTests.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Tests/DataTests/FoundationModelsMappingTests.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        }
-      ],
-      "skillAttempt": {
-        "startedAt": "2026-12-02T21:13:10.370Z",
-        "finishedAt": null,
-        "step": "P7",
-        "skill": "cp-implement",
-        "mode": "initial",
-        "details": {
-          "stepKey": "P7",
-          "parent": "ff2d1e318141ddbbf3e74c3f68442546d7a29a37"
-        },
-        "id": "implement-P7-a1",
-        "kind": "skill",
-        "intent": "cp-implement P7",
-        "number": 1,
-        "handoffRepairs": 0,
-        "repairBaseline": null
-      }
+      "parent": "81b4c6adcda652fbcc10a3266d89f5d4ca462d92",
+      "tree": "sha256:2a6c5c71c0fc17ae34acd3a84d86edc38fd2efdfa022e2330a33972ba99be5c7",
+      "reason": "local check record"
     },
-    "id": "checkpoint-P7-1",
-    "kind": "checkpoint",
-    "intent": "checkpoint commit P7"
+    "id": "context-verify-81b4c6a",
+    "kind": "context-commit",
+    "intent": "context-only commit with the local check record"
   },
   "budgets": {
     "checkRepairs": {
@@ -135,9 +56,9 @@
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/foundation-baseline",
     "branch": "cp/foundation-baseline",
-    "lastCheckpoint": "ff2d1e318141ddbbf3e74c3f68442546d7a29a37",
-    "verifiedSha": null,
-    "verifiedTree": null
+    "lastCheckpoint": "81b4c6adcda652fbcc10a3266d89f5d4ca462d92",
+    "verifiedSha": "81b4c6adcda652fbcc10a3266d89f5d4ca462d92",
+    "verifiedTree": "sha256:2a6c5c71c0fc17ae34acd3a84d86edc38fd2efdfa022e2330a33972ba99be5c7"
   },
   "pr": {
     "number": null,
@@ -165,7 +86,7 @@
     "cp-implement": "sha256:d9af5a5a5ca01b1741d210a04230f4e2d3cedf021a903aaf3c90a42c1049f3a8"
   },
   "createdAt": "2026-12-01T11:40:07.525Z",
-  "updatedAt": "2026-12-02T21:17:14.730Z",
+  "updatedAt": "2026-12-02T21:17:24.435Z",
   "lightRoute": null,
   "repairCount": 0,
   "lastApprovedPlan": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861"

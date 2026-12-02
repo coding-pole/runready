@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "P2",
+  "attempt": 2,
+  "mode": "resume",
+  "parentSha": "0d04edced965fab08a1bf80ed70f9f08ecfc4c5a",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-02T20:51:15.039Z",
+      "worktreeTree": "9caff340a7623c11754728fac36faf00380d40c5",
+      "log": "evidence/targeted/P2-a2-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "2.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter ^DomainTests\\.",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 2542,
+          "result": "passed"
+        },
+        {
+          "row": "2.2",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests",
+          "source": "agent",
+          "exitCode": 1,
+          "timedOut": false,
+          "durationMs": 860,
+          "result": "failed"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "at": "2026-12-02T20:51:30.520Z",
+      "worktreeTree": "9caff340a7623c11754728fac36faf00380d40c5",
+      "log": "evidence/targeted/P2-a2-r2.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "2.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter ^DomainTests\\.",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 2621,
+          "result": "passed"
+        },
+        {
+          "row": "2.2",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests",
+          "source": "agent",
+          "exitCode": 1,
+          "timedOut": false,
+          "durationMs": 229,
+          "result": "failed"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "at": "2026-12-02T20:51:52.510Z",
+      "worktreeTree": "d5dd8eb234232a142311d7a7595a646bee826964",
+      "log": "evidence/targeted/P2-a2-r3.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "2.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter ^DomainTests\\.",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 2661,
+          "result": "passed"
+        },
+        {
+          "row": "2.2",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 221,
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "at": "2026-12-02T20:52:58.920Z",
+      "worktreeTree": "d5dd8eb234232a142311d7a7595a646bee826964",
+      "log": "evidence/targeted/P2-a2-r4.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "2.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter ^DomainTests\\.",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 2710,
+          "result": "passed"
+        },
+        {
+          "row": "2.2",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 255,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "planHash": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861",
+  "tdd": {
+    "runs": [
+      {
+        "run": 1,
+        "kind": "red",
+        "at": "2026-12-02T19:28:59.622Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift"
+        ],
+        "exitCode": 1,
+        "timedOut": false,
+        "durationMs": 3965,
+        "valid": true,
+        "log": "evidence/targeted/P2-a1-tdd-1-red.log",
+        "outputHash": "sha256:7c28b3c71f192aa440b5ac66b4a51b091d8057b5fd8c75b61719c4e60f1925fd",
+        "worktreeTree": "538771190224a1ddb2bb48ff03e89584fbb7e172",
+        "redTree": "538771190224a1ddb2bb48ff03e89584fbb7e172",
+        "nonTestChanges": [],
+        "createdByRun": [],
+        "carriedFrom": "a1"
+      },
+      {
+        "run": 2,
+        "kind": "red",
+        "at": "2026-12-02T19:29:43.296Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift"
+        ],
+        "exitCode": 1,
+        "timedOut": false,
+        "durationMs": 2716,
+        "valid": true,
+        "log": "evidence/targeted/P2-a1-tdd-2-red.log",
+        "outputHash": "sha256:b67b775008bfb3e9a9e8bdba16617d48da0d5e33b5f1d1902c5787bf4db2be24",
+        "worktreeTree": "877af15fd6e88e356116653dad1bbfc2ff124ff4",
+        "redTree": "877af15fd6e88e356116653dad1bbfc2ff124ff4",
+        "nonTestChanges": [],
+        "createdByRun": [],
+        "carriedFrom": "a1"
+      },
+      {
+        "run": 3,
+        "kind": "red",
+        "at": "2026-12-02T20:49:39.434Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift"
+        ],
+        "exitCode": 1,
+        "timedOut": false,
+        "durationMs": 3755,
+        "valid": true,
+        "log": "evidence/targeted/P2-a2-tdd-3-red.log",
+        "outputHash": "sha256:f586c0eddfef0794853bc754fe8eb568d361d98014097b03c4b6641198933546",
+        "worktreeTree": "5830a2dbc365911d73421f1021a4d531881fd506",
+        "redTree": "5830a2dbc365911d73421f1021a4d531881fd506",
+        "nonTestChanges": [],
+        "createdByRun": []
+      },
+      {
+        "run": 4,
+        "kind": "green",
+        "at": "2026-12-02T20:50:45.137Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift"
+        ],
+        "exitCode": 1,
+        "timedOut": false,
+        "durationMs": 5293,
+        "valid": false,
+        "log": "evidence/targeted/P2-a2-tdd-4-green.log",
+        "outputHash": "sha256:51f91b8bf54762207547c6ffb100c75b5ea9aa773a8fdc3e90a1330ff259d2b0",
+        "worktreeTree": "1803aa6039a3458215e22c14803ffd9e548d3eaa",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Domain/Readiness/CompletenessCheck.swift",
+          "Packages/RunReadyKit/Sources/Domain/Readiness/DailySeries.swift",
+          "Packages/RunReadyKit/Sources/Domain/Readiness/PersonalBaseline.swift",
+          "Packages/RunReadyKit/Sources/Domain/Readiness/SignalDeviation.swift"
+        ],
+        "createdByRun": []
+      },
+      {
+        "run": 5,
+        "kind": "green",
+        "at": "2026-12-02T20:51:02.290Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 3529,
+        "valid": true,
+        "log": "evidence/targeted/P2-a2-tdd-5-green.log",
+        "outputHash": "sha256:d5496f7423f097ed274aee0e2a857c8dbec9a773e7a24c531bad3f3656921c9a",
+        "worktreeTree": "9caff340a7623c11754728fac36faf00380d40c5",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Domain/Readiness/CompletenessCheck.swift",
+          "Packages/RunReadyKit/Sources/Domain/Readiness/DailySeries.swift",
+          "Packages/RunReadyKit/Sources/Domain/Readiness/PersonalBaseline.swift",
+          "Packages/RunReadyKit/Sources/Domain/Readiness/SignalDeviation.swift"
+        ],
+        "createdByRun": []
+      },
+      {
+        "run": 6,
+        "kind": "green",
+        "at": "2026-12-02T20:51:27.180Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 2573,
+        "valid": true,
+        "log": "evidence/targeted/P2-a2-tdd-6-green.log",
+        "outputHash": "sha256:15a9263000ffb508c84598e0aefd1c3125550e06d03a7775d637614e6cbd9b3a",
+        "worktreeTree": "9caff340a7623c11754728fac36faf00380d40c5",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Domain/Readiness/CompletenessCheck.swift",
+          "Packages/RunReadyKit/Sources/Domain/Readiness/DailySeries.swift",
+          "Packages/RunReadyKit/Sources/Domain/Readiness/PersonalBaseline.swift",
+          "Packages/RunReadyKit/Sources/Domain/Readiness/SignalDeviation.swift"
+        ],
+        "createdByRun": []
+      },
+      {
+        "run": 7,
+        "kind": "green",
+        "at": "2026-12-02T20:51:49.160Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 3990,
+        "valid": true,
+        "log": "evidence/targeted/P2-a2-tdd-7-green.log",
+        "outputHash": "sha256:752e9f50bf8d3ee3864088d3334ef16a06dc629c422aa65a927a843829dcf98d",
+        "worktreeTree": "d5dd8eb234232a142311d7a7595a646bee826964",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Domain/Readiness/CompletenessCheck.swift",
+          "Packages/RunReadyKit/Sources/Domain/Readiness/DailySeries.swift",
+          "Packages/RunReadyKit/Sources/Domain/Readiness/PersonalBaseline.swift",
+          "Packages/RunReadyKit/Sources/Domain/Readiness/SignalDeviation.swift"
+        ],
+        "createdByRun": []
+      },
+      {
+        "run": 8,
+        "kind": "red",
+        "at": "2026-12-02T20:52:39.590Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift"
+        ],
+        "exitCode": 1,
+        "timedOut": false,
+        "durationMs": 3672,
+        "valid": true,
+        "log": "evidence/targeted/P2-a2-tdd-8-red.log",
+        "outputHash": "sha256:60b4a564d237c6a1cfbac3514092002494b5224fe3fb607d44537e80b692de92",
+        "worktreeTree": "c081676ca8f436de83c39f2780fa090b6da12a1c",
+        "redTree": "c081676ca8f436de83c39f2780fa090b6da12a1c",
+        "nonTestChanges": [],
+        "createdByRun": []
+      },
+      {
+        "run": 9,
+        "kind": "green",
+        "at": "2026-12-02T20:52:51.779Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 4616,
+        "valid": true,
+        "log": "evidence/targeted/P2-a2-tdd-9-green.log",
+        "outputHash": "sha256:527fa963d4672ab3eddb24c85acbda9bc761ed33d9355a5eba6ce82e0dcf307d",
+        "worktreeTree": "d5dd8eb234232a142311d7a7595a646bee826964",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Domain/Readiness/CompletenessCheck.swift",
+          "Packages/RunReadyKit/Sources/Domain/Readiness/DailySeries.swift",
+          "Packages/RunReadyKit/Sources/Domain/Readiness/PersonalBaseline.swift",
+          "Packages/RunReadyKit/Sources/Domain/Readiness/SignalDeviation.swift"
+        ],
+        "createdByRun": []
+      }
+    ]
+  }
+}

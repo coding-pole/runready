@@ -61,6 +61,23 @@
       "answer": "yes",
       "answeredBy": "polszacki (recorded by Claude agent at operator's explicit request)",
       "resolvedAt": "2026-12-01T14:35:22.701Z"
+    },
+    {
+      "id": "Q-6",
+      "text": "For PersonalBaseline in Packages/RunReadyKit/Sources/Domain/Readiness/PersonalBaseline.swift, should standard deviation use the population divisor n or sample divisor n−1 for available daily baseline values? This changes the normal band and normalized deviation for non-constant baselines; Technical Assumptions in context/changes/foundation-baseline/plan.md:100 specifies standard deviation without choosing a convention.",
+      "recommendedAnswer": "Use population standard deviation (divide by n), treating the observed 28-day baseline window as the full set used for this recommendation; this gives a deterministic band directly from the available personal history.",
+      "blocking": true,
+      "status": "resolved",
+      "owner": "approver",
+      "askedAt": "2026-12-02T19:30:12.094Z",
+      "answer": "Use the sample standard deviation (divide by n−1) for the personal baseline.",
+      "answeredBy": "Przemek",
+      "resolvedAt": "2026-12-02T20:48:29.153Z",
+      "relay": {
+        "via": "agent",
+        "key": "4fd868f7917fcae4",
+        "kind": "question"
+      }
     }
   ]
 }

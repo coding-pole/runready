@@ -446,15 +446,15 @@ Skill: implement
 
 #### Automated
 
-- [x] 1.1 Domain tests pass with the new contracts
-- [x] 1.2 SwiftLint and swift-format lint pass
+- [x] 1.1 Domain tests pass with the new contracts — 0d04edc
+- [x] 1.2 SwiftLint and swift-format lint pass — 0d04edc
 
 ### Phase 2: Baseline deviation and data completeness
 
 #### Automated
 
-- [ ] 2.1 Red then green Domain tests for baseline deviation and completeness
-- [ ] 2.2 SwiftLint and swift-format lint pass
+- [x] 2.1 Red then green Domain tests for baseline deviation and completeness
+- [x] 2.2 SwiftLint and swift-format lint pass
 
 ### Phase 3: Readiness evaluator core
 

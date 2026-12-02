@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "P1",
+  "commitSha": "0d04edced965fab08a1bf80ed70f9f08ecfc4c5a",
+  "parentSha": "6146c22f8039317ed91e683e526394f1b83c55aa",
+  "planHash": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861",
+  "codeTreeHash": "sha256:d5745882722060e5ea9817aa286c18f53201ccdf1225a4992585ec99a092ea24",
+  "changedFiles": [
+    ".swiftlint.yml",
+    "Packages/RunReadyKit/Sources/Domain/LocalDay.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/PlannedWorkout.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/Availability.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/DataCompleteness.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/FactorImpact.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/MissingInput.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessCategory.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessFactor.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessOutcome.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessSignal.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessThresholds.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/RecoveryHistory.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/RulesAssessment.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/SignalSample.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/WellbeingRating.swift",
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/AIDecision.swift",
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/AIUnavailableReason.swift",
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/DailyRecommendation.swift",
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/DailyRecommendationResult.swift",
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/DeciderOutcome.swift",
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/DecisionSource.swift",
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/Rationale.swift",
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/RecommendationDecider.swift",
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/RecommendationInputs.swift",
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/RulesFallbackReason.swift",
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/Suggestion.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/LocalDayTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/SuggestionTests.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": ".swiftlint.yml",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/LocalDay.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Plan/PlannedWorkout.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Readiness/Availability.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Readiness/DataCompleteness.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Readiness/FactorImpact.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Readiness/MissingInput.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessCategory.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessFactor.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessOutcome.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessSignal.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessThresholds.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Readiness/RecoveryHistory.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Readiness/RulesAssessment.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Readiness/SignalSample.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Readiness/WellbeingRating.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/AIDecision.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/AIUnavailableReason.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/DailyRecommendation.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/DailyRecommendationResult.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/DeciderOutcome.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/DecisionSource.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/Rationale.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/RecommendationDecider.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/RecommendationInputs.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/RulesFallbackReason.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/Suggestion.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/LocalDayTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/SuggestionTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/P1-a1.json",
+    "sha256": "sha256:840b72e82c8d573c0e663129ed70723b31f4d5128b06c45a62856f7061da8287"
+  },
+  "tdd": {
+    "evidence": "evidence/targeted/P1-a1.json",
+    "red": {
+      "run": 1,
+      "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/LocalDayTests.swift Packages/RunReadyKit/Tests/DomainTests/SuggestionTests.swift",
+      "exitCode": 1,
+      "outputHash": "sha256:0cef8414844a44b0e44dfd73731529b94bc78dc58b70d4e5ef09c2c482f6a671",
+      "log": "evidence/targeted/P1-a1-tdd-1-red.log",
+      "testFiles": [
+        "Packages/RunReadyKit/Tests/DomainTests/LocalDayTests.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/SuggestionTests.swift"
+      ],
+      "redTree": "e7cccd34b1ecbdf04b9ecd1f7232ab692ba18bbe"
+    },
+    "green": {
+      "run": 5,
+      "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/LocalDayTests.swift Packages/RunReadyKit/Tests/DomainTests/SuggestionTests.swift",
+      "exitCode": 0,
+      "outputHash": "sha256:b4f1a1f4001948531675ad5684c057eed68db7377ebd77a2a6705d078a820e22",
+      "log": "evidence/targeted/P1-a1-tdd-5-green.log",
+      "testFiles": [
+        "Packages/RunReadyKit/Tests/DomainTests/LocalDayTests.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/SuggestionTests.swift"
+      ]
+    }
+  },
+  "runnerGreen": {
+    "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/LocalDayTests.swift Packages/RunReadyKit/Tests/DomainTests/SuggestionTests.swift",
+    "exitCode": 0,
+    "outputHash": "sha256:d87da0df359904fad88fe5eed3252c63371032f14ffa28b06fe1664c1347776c",
+    "log": "evidence/checkpoints/P1-runner-green.log",
+    "at": "2026-12-02T19:27:14.677Z"
+  },
+  "adopted": false,
+  "at": "2026-12-02T19:27:14.923Z"
+}

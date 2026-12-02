@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "P2",
+  "attempt": 1,
+  "skill": "cp-tdd",
+  "skillHash": "sha256:528cdd90235e3ee8a3b2a29c85fcaf6f8690e459a425026c137cf27921f93034",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:3c1f6de582c3194d9898f083d56b766a3f0dc9973df7e27bec99c5116017fca7"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "evidence/targeted/P2-a1.json",
+      "sha256": "sha256:78f3c5f44c0920a7c289201cf444b2c0136e55bc56631aef283eddf9044ee835"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:3c1f6de582c3194d9898f083d56b766a3f0dc9973df7e27bec99c5116017fca7"
+    }
+  ],
+  "status": "blocked",
+  "summary": "P2 is blocked on the baseline standard-deviation convention: formatted Domain tests were recorded red because the planned baseline, deviation and completeness APIs are missing, but no production code was implemented. The question asks whether to use population divisor n or sample divisor n−1; no automated checks were run and the manual work remains pending.",
+  "blockers": [
+    {
+      "code": "question-open",
+      "detail": "standard deviation divisor for PersonalBaseline is unspecified; waiting for Q-6"
+    }
+  ],
+  "questions": [
+    "Q-6"
+  ],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/RecoveryFixtures.swift"
+  ],
+  "targetedChecksReportedByAgent": []
+}

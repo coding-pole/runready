@@ -1,0 +1,33 @@
+import Domain
+import Testing
+
+@testable import Data
+
+@Test func decisionPromptIncludesAssessmentFactorsAndSuggestion() {
+    let assessment = RulesAssessment(
+        day: LocalDay(year: 2026, month: 12, day: 1),
+        category: .moderate,
+        factors: [
+            ReadinessFactor(signal: .hrv, impact: .negative, deviation: 1.4, isStrong: false),
+            ReadinessFactor(signal: .sleep, impact: .neutral, deviation: 0.2, isStrong: false),
+        ],
+        suggested: .reduce,
+        isAvailableDay: true
+    )
+    let workout = PlannedWorkout(
+        kind: "easy run",
+        plannedMinutes: 35,
+        day: LocalDay(year: 2026, month: 12, day: 1)
+    )
+
+    let prompt = DecisionPromptBuilder.prompt(for: assessment, workout: workout)
+
+    #expect(prompt.contains("hrv"))
+    #expect(prompt.contains("sleep"))
+    #expect(prompt.contains("reduce"))
+    #expect(prompt.contains("easy run"))
+}
+
+@Test func citableKeysMatchAllReadinessSignals() {
+    #expect(DecisionPromptBuilder.citableKeys == ReadinessSignal.allCases.map(\.rawValue))
+}

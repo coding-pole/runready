@@ -16,107 +16,100 @@
   },
   "stage": "implementing",
   "status": "active",
-  "currentStep": "P6",
+  "currentStep": "P7",
   "attempt": {
-    "startedAt": "2026-12-02T21:13:09.841Z",
+    "startedAt": "2026-12-02T21:17:14.730Z",
     "finishedAt": null,
-    "step": "P6",
+    "step": "P7",
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "dc5a8e1008008727bf4610d943f7e4284b206678",
+      "parent": "ff2d1e318141ddbbf3e74c3f68442546d7a29a37",
       "handoff": {
-        "path": "handoffs/P6-a1.json",
-        "sha256": "sha256:41cf598e7c056747722699dbb35049426732452b56d470c541997af1f2a692d8"
+        "path": "handoffs/P7-a1.json",
+        "sha256": "sha256:8fee5010686b43fdcc925bc4987bf52220ddb1e5d8e628d5870068bf6c91a73c"
       },
       "changedFiles": [
-        "Packages/RunReadyKit/Sources/Domain/Recommendation/ComputeDailyRecommendation.swift",
-        "Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift",
-        "Packages/RunReadyKit/Tests/DomainTests/FakeRecommendationDecider.swift",
-        "Packages/RunReadyKit/Tests/DomainTests/TestClock.swift"
+        "Packages/RunReadyKit/Sources/Data/Decision/AIDecisionOutput.swift",
+        "Packages/RunReadyKit/Sources/Data/Decision/DecisionPromptBuilder.swift",
+        "Packages/RunReadyKit/Sources/Data/Decision/DecisionTimeout.swift",
+        "Packages/RunReadyKit/Sources/Data/Decision/FoundationModelsMapping.swift",
+        "Packages/RunReadyKit/Sources/Data/Decision/LiveFoundationModelsDecider.swift",
+        "Packages/RunReadyKit/Tests/DataTests/DecisionPromptBuilderTests.swift",
+        "Packages/RunReadyKit/Tests/DataTests/DecisionTimeoutTests.swift",
+        "Packages/RunReadyKit/Tests/DataTests/FoundationModelsMappingTests.swift"
       ],
       "scope": [
         {
-          "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/ComputeDailyRecommendation.swift",
+          "path": "Packages/RunReadyKit/Sources/Data/Decision/AIDecisionOutput.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift",
+          "path": "Packages/RunReadyKit/Sources/Data/Decision/DecisionPromptBuilder.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Tests/DomainTests/FakeRecommendationDecider.swift",
+          "path": "Packages/RunReadyKit/Sources/Data/Decision/DecisionTimeout.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Tests/DomainTests/TestClock.swift",
+          "path": "Packages/RunReadyKit/Sources/Data/Decision/FoundationModelsMapping.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Data/Decision/LiveFoundationModelsDecider.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Tests/DataTests/DecisionPromptBuilderTests.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Tests/DataTests/DecisionTimeoutTests.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Tests/DataTests/FoundationModelsMappingTests.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         }
       ],
       "skillAttempt": {
-        "startedAt": "2026-12-02T21:08:11.501Z",
+        "startedAt": "2026-12-02T21:13:10.370Z",
         "finishedAt": null,
-        "step": "P6",
-        "skill": "cp-tdd",
+        "step": "P7",
+        "skill": "cp-implement",
         "mode": "initial",
         "details": {
-          "stepKey": "P6",
-          "parent": "dc5a8e1008008727bf4610d943f7e4284b206678"
+          "stepKey": "P7",
+          "parent": "ff2d1e318141ddbbf3e74c3f68442546d7a29a37"
         },
-        "id": "tdd-P6-a1",
+        "id": "implement-P7-a1",
         "kind": "skill",
-        "intent": "cp-tdd P6",
+        "intent": "cp-implement P7",
         "number": 1,
         "handoffRepairs": 0,
         "repairBaseline": null
-      },
-      "tdd": {
-        "evidence": "evidence/targeted/P6-a1.json",
-        "red": {
-          "run": 1,
-          "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift Packages/RunReadyKit/Tests/DomainTests/FakeRecommendationDecider.swift Packages/RunReadyKit/Tests/DomainTests/TestClock.swift",
-          "exitCode": 1,
-          "outputHash": "sha256:8e89173b1783779e972714402b3dcb9a53613105707d15dbc66e8ef9049a7391",
-          "log": "evidence/targeted/P6-a1-tdd-1-red.log",
-          "testFiles": [
-            "Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift",
-            "Packages/RunReadyKit/Tests/DomainTests/FakeRecommendationDecider.swift",
-            "Packages/RunReadyKit/Tests/DomainTests/TestClock.swift"
-          ],
-          "redTree": "53d738c74d9c054db87344c04f2f8cf48928116f"
-        },
-        "green": {
-          "run": 5,
-          "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift Packages/RunReadyKit/Tests/DomainTests/FakeRecommendationDecider.swift Packages/RunReadyKit/Tests/DomainTests/TestClock.swift",
-          "exitCode": 0,
-          "outputHash": "sha256:a4a061b3f8c03bdde0ecac48e5e43096407e9ea1707a1cc1a0be6af611a1de33",
-          "log": "evidence/targeted/P6-a1-tdd-5-green.log",
-          "testFiles": [
-            "Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift",
-            "Packages/RunReadyKit/Tests/DomainTests/FakeRecommendationDecider.swift",
-            "Packages/RunReadyKit/Tests/DomainTests/TestClock.swift"
-          ]
-        }
-      },
-      "runnerGreen": {
-        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift Packages/RunReadyKit/Tests/DomainTests/FakeRecommendationDecider.swift Packages/RunReadyKit/Tests/DomainTests/TestClock.swift",
-        "exitCode": 0,
-        "outputHash": "sha256:fe47181caee834fa2482d833ace9061e5332f3f9227a8338761ec5087375377c",
-        "log": "evidence/checkpoints/P6-runner-green.log",
-        "at": "2026-12-02T21:13:09.806Z"
       }
     },
-    "id": "checkpoint-P6-1",
+    "id": "checkpoint-P7-1",
     "kind": "checkpoint",
-    "intent": "checkpoint commit P6"
+    "intent": "checkpoint commit P7"
   },
   "budgets": {
     "checkRepairs": {
@@ -142,7 +135,7 @@
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/foundation-baseline",
     "branch": "cp/foundation-baseline",
-    "lastCheckpoint": "dc5a8e1008008727bf4610d943f7e4284b206678",
+    "lastCheckpoint": "ff2d1e318141ddbbf3e74c3f68442546d7a29a37",
     "verifiedSha": null,
     "verifiedTree": null
   },
@@ -168,10 +161,11 @@
     "cp-onboard": "sha256:caeb114918bed0c23eda24ac45b21939327b118b3bcbbba39025b1cc5a82678c",
     "cp-plan": "sha256:5674abe4d3939262e7b963e052142d2432bc75d7ec4e9d04b706c6d14904094e",
     "cp-plan-review": "sha256:82845390771fa4422e8824c815186a5066d3ce386848c971cf43c131a037c0a6",
-    "cp-tdd": "sha256:528cdd90235e3ee8a3b2a29c85fcaf6f8690e459a425026c137cf27921f93034"
+    "cp-tdd": "sha256:528cdd90235e3ee8a3b2a29c85fcaf6f8690e459a425026c137cf27921f93034",
+    "cp-implement": "sha256:d9af5a5a5ca01b1741d210a04230f4e2d3cedf021a903aaf3c90a42c1049f3a8"
   },
   "createdAt": "2026-12-01T11:40:07.525Z",
-  "updatedAt": "2026-12-02T21:13:09.841Z",
+  "updatedAt": "2026-12-02T21:17:14.730Z",
   "lightRoute": null,
   "repairCount": 0,
   "lastApprovedPlan": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861"

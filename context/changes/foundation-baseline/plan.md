@@ -481,18 +481,18 @@ Skill: implement
 
 #### Automated
 
-- [x] 6.1 Red then green Domain tests for the use case
-- [x] 6.2 SwiftLint and swift-format lint pass
+- [x] 6.1 Red then green Domain tests for the use case — ff2d1e3
+- [x] 6.2 SwiftLint and swift-format lint pass — ff2d1e3
 
 ### Phase 7: Live Foundation Models decider and on-device guards
 
 #### Automated
 
-- [ ] 7.1 Full package suite passes
-- [ ] 7.2 Data tests pass
-- [ ] 7.3 SwiftLint guards pass
-- [ ] 7.4 swift-format lint passes
-- [ ] 7.6 Data builds for watchOS
+- [x] 7.1 Full package suite passes
+- [x] 7.2 Data tests pass
+- [x] 7.3 SwiftLint guards pass
+- [x] 7.4 swift-format lint passes
+- [x] 7.6 Data builds for watchOS
 
 #### Manual
 

@@ -10,7 +10,7 @@ import {
 import { toplevel, isPrimaryCheckout, commonDir } from "./git.mjs";
 import { setFrontmatterScalars } from "./markdown.mjs";
 
-export const RUNNER_VERSION = "0.1.0";
+export const RUNNER_VERSION = "0.2.0";
 const HARNESS_DIR = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 let runnerHashCache = null;
@@ -206,6 +206,14 @@ export class RunCtx {
   }
 }
 
+export function newRepairBudgets() {
+  return {
+    checkRepairs: { used: 0, max: 2 },
+    reviewRepairs: { used: 0, max: 2 },
+    qaRepairs: { used: 0, max: 2 },
+  };
+}
+
 export function newRunObject({ id, title, source, repoId }) {
   const at = nowIso();
   return {
@@ -214,12 +222,15 @@ export function newRunObject({ id, title, source, repoId }) {
     workflowVersion: "cp-workflow@1",
     title,
     source,
+    lightRoute: null,
     repository: { id: repoId, profileHash: null, baseBranch: null, baseSha: null },
     stage: "new",
     status: "active",
     currentStep: null,
     attempt: null,
-    budgets: { checkRepairs: { used: 0, max: 2 }, reviewRepairs: { used: 0, max: 1 } },
+    budgets: newRepairBudgets(),
+    repairCount: 0,
+    lastApprovedPlan: null,
     pins: { requirements: null, prd: null, roadmap: null, plan: null, planReview: null },
     worktree: { path: null, branch: `cp/${id}`, lastCheckpoint: null, verifiedSha: null, verifiedTree: null },
     pr: { number: null, headSha: null, url: null, finalSha: null },

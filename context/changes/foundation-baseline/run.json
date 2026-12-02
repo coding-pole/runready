@@ -14,28 +14,22 @@
     "baseBranch": "main",
     "baseSha": "6146c22f8039317ed91e683e526394f1b83c55aa"
   },
-  "stage": "planning",
-  "status": "active",
-  "currentStep": "onboard",
+  "stage": "plan-approval",
+  "status": "waiting",
+  "currentStep": "plan-review",
   "attempt": {
-    "startedAt": "2026-12-01T14:37:28.616Z",
-    "finishedAt": "2026-12-01T14:39:39.600Z",
-    "step": "onboard",
-    "skill": "cp-onboard",
+    "startedAt": "2026-12-01T17:22:35.473Z",
+    "finishedAt": "2026-12-01T17:26:18.925Z",
+    "step": "plan-review",
+    "skill": "cp-plan-review",
     "mode": null,
     "details": {
-      "stepKey": "onboard",
-      "baseSha": null,
-      "protectedBefore": "sha256:a992345f1042526d3acf685ad4c60375c3cabbaa9b743a9cdb2fd28d6e9952a0",
-      "trackedBefore": "bc9207f616c73bd34d6e25ad10bc52788e1e4486\n\nsha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "scaffoldBefore": null,
-      "greenfield": true,
-      "profileBefore": "sha256:89f3b8e0b7d61a8028a872ecf6fbc30d6d6dc726394b2d2ed8f5e01e0a8fa36f"
+      "stepKey": "plan-review"
     },
-    "id": "onboard-onboard-a1",
+    "id": "plan-review-plan-review-a2",
     "kind": "skill",
-    "intent": "cp-onboard",
-    "number": 1,
+    "intent": "cp-plan-review",
+    "number": 2,
     "handoffRepairs": 0
   },
   "budgets": {
@@ -46,14 +40,18 @@
     "reviewRepairs": {
       "used": 0,
       "max": 1
+    },
+    "qaRepairs": {
+      "used": 0,
+      "max": 2
     }
   },
   "pins": {
     "requirements": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f",
     "prd": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f",
     "roadmap": null,
-    "plan": null,
-    "planReview": null
+    "plan": "sha256:3021871d061afa289b7f7c80aee8d8d3aedbad6c6aa624aab4b05a1e27e0b601",
+    "planReview": "sha256:adaae3a00d6a1335d98742aaef3ad1c419e04ef295e46f1a6dfa099ca42aed75"
   },
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/foundation-baseline",
@@ -70,7 +68,13 @@
   },
   "repair": null,
   "handoffRevision": 1,
-  "blocker": null,
+  "blocker": {
+    "since": "2026-12-01T17:26:18.944Z",
+    "code": "approval-pending",
+    "detail": "the reviewed plan awaits a human approver",
+    "clearedBy": "blocking findings F11, F12: cp approve foundation-baseline plan --reject --approver \"<name>\" and revise",
+    "owner": "approver"
+  },
   "runner": {
     "version": "0.1.0",
     "hash": "sha256:c2d516eca38fb2c78bc27a66e9d29c5932c0198afbd83252ab061b8176c6bc0d"
@@ -81,8 +85,13 @@
     "cp-prd": "sha256:b4ca9a9afbb82905df07cd33d6828d65345d43791c24dd44925af645a7134a94",
     "cp-tech-stack-selector": "sha256:aa36a41f825ef5590bdc38ee42c91e1c58b542ea14ee990ec38215ba169be5aa",
     "cp-bootstrapper": "sha256:ae49aad798758e4dae7821d830b077c737b81473e3c760605ac6ab4011d4b96b",
-    "cp-onboard": "sha256:caeb114918bed0c23eda24ac45b21939327b118b3bcbbba39025b1cc5a82678c"
+    "cp-onboard": "sha256:caeb114918bed0c23eda24ac45b21939327b118b3bcbbba39025b1cc5a82678c",
+    "cp-plan": "sha256:b81f3046e47d90710fe02f971d83ea04a33d7728ee199f8b064320f63e9dc75f",
+    "cp-plan-review": "sha256:20ea18d4a17a5218d2645bec427e65b671b6c6fc0e0f2a8dd772974e269e0790"
   },
   "createdAt": "2026-12-01T11:40:07.525Z",
-  "updatedAt": "2026-12-01T14:40:56.258Z"
+  "updatedAt": "2026-12-01T17:26:18.944Z",
+  "lightRoute": null,
+  "repairCount": 0,
+  "lastApprovedPlan": null
 }

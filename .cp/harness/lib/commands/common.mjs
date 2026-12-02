@@ -178,10 +178,10 @@ export function acceptanceRows(ctx) {
 
 /**
  * Route a failure to a repair, consuming the matching budget, or block on exhaustion.
- * kind: "check" (local check, CI) or "review" (blocking finding, QA fail).
+ * kind: "check" (local check or CI), "review" (blocking finding), or "qa" (automated or manual QA failure).
  */
 export function routeRepair(ctx, kind, reason, evidence = []) {
-  const counter = kind === "check" ? "checkRepairs" : "reviewRepairs";
+  const counter = `${kind}Repairs`;
   const b = ctx.run.budgets[counter];
   if (b.used >= b.max) {
     ctx.block("budget-exhausted", `${counter} exhausted (${b.used}/${b.max}): ${reason}`,
@@ -190,8 +190,8 @@ export function routeRepair(ctx, kind, reason, evidence = []) {
     return result("repair", "block", { code: "budget-exhausted", reasons: [reason], next: ctx.run.blocker.clearedBy, evidence });
   }
   b.used += 1;
-  ctx.event("BUDGET_CONSUMED", { counter, used: b.used, max: b.max, reason });
-  const n = ctx.run.budgets.checkRepairs.used + ctx.run.budgets.reviewRepairs.used;
+  const n = ++ctx.run.repairCount;
+  ctx.event("BUDGET_CONSUMED", { counter, used: b.used, max: b.max, reason, step: `R${n}` });
   ctx.run.repair = { kind, n, step: `R${n}`, mode: kind === "check" ? "fix-check" : "fix-review", reason, evidence };
   ctx.setState({ stage: "implementing", status: "active", currentStep: `R${n}` }, `${kind} repair ${n}`);
   return result("repair", "return", {
@@ -209,19 +209,6 @@ export function implReviews(ctx) {
     const text = readText(join(d, f));
     return { file: `reviews/${f}`, ...parseReview(text, "impl") };
   });
-}
-
-/** Approvals and answers never come from an agent session (§1, decision 16). A speed bump, not a security boundary. */
-export function assertNotAgent(cmd) {
-  if (process.env.CP_AGENT_SESSION === "1") throw reject("agent-session", `${cmd} must be run by a human, not from an agent session (§1)`);
-}
-
-/** Approvals come from a human terminal (§1): not an agent session, and an interactive TTY. */
-export function assertHuman(cmd) {
-  assertNotAgent(cmd);
-  if (!process.stdin.isTTY && process.env.CP_APPROVAL_NONINTERACTIVE !== "1") {
-    throw reject("not-interactive", `${cmd} records a human decision and needs an interactive terminal (set CP_APPROVAL_NONINTERACTIVE=1 only for scripted human use)`);
-  }
 }
 
 export function resolveWorktreeRoot(ctx, profile) {

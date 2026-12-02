@@ -9,8 +9,9 @@ import { parseRoadmap, resolveSlice, sliceDependencies, roadmapChangedBeyondStat
 import { validateTicket, validateLedger, validateProfileText, validatePrdText, validatePrdChangeText } from "../validators.mjs";
 import { validate } from "../schema.mjs";
 import * as G from "../git.mjs";
-import { entryOnboardingBlock, lastBaseline } from "./onboard.mjs";
-import { result, loadProfile, PROFILE_PATH, resolveWorktreeRoot, revisionOf, assertNotAgent } from "./common.mjs";
+import { entryOnboardingBlock, greenfieldState, lastBaseline } from "./onboard.mjs";
+import { onLightRoute, fallBackToFull, lightTicketFallback, prepareLightRequirements } from "./light.mjs";
+import { result, loadProfile, PROFILE_PATH, resolveWorktreeRoot, revisionOf } from "./common.mjs";
 
 /** Route revision marker: cp-shape and cp-ticket refuse a vendored runner older than this. */
 export const SHAPE_ROUTE_REV = 5;
@@ -326,6 +327,7 @@ export function ticketCtx(ctx) {
   const r = roadmapForTicket(ctx);
   return {
     changeId: ctx.id,
+    light: onLightRoute(ctx),
     prdHash: ctx.run.pins.prd,
     roadmapHash: r ? r.hash : null,
     exists: (p) => existsSync(join(ctx.root, p)) || existsSync(join(ctx.dir, p)),
@@ -339,6 +341,20 @@ export function routeTicket(ctx, handoff) {
   if (lerr.length) {
     ctx.block("ledger-invalid", `discovery/questions.json invalid: ${lerr.join("; ")}`);
     return result("ticket", "block", { code: "ledger-invalid", reasons: lerr });
+  }
+  if (onLightRoute(ctx)) {
+    const tp = join(ctx.dir, "requirements", "ticket.md");
+    const text = existsSync(tp) ? readText(tp) : "";
+    const v = validateTicket(text, ticketCtx(ctx));
+    if (handoff.status === "completed" && v.errors.length) {
+      return result("D4", "return", { code: "ticket-invalid", reasons: v.errors, next: `cp start ${ctx.id} ticket` });
+    }
+    const fallback = lightTicketFallback(ctx, v.frontmatter || {}, handoff);
+    if (fallback) return fallBackToFull(ctx, fallback);
+    if (!handoff.outputs.some((o) => o.path === "requirements/ticket.md" && o.sha256 === fileHash(tp))) {
+      return result("D4", "return", { code: "ticket-invalid", reasons: ["a completed ticket handoff must cite requirements/ticket.md"], next: `cp start ${ctx.id} ticket` });
+    }
+    return prepareLightRequirements(ctx, text, fileHash(tp), v.frontmatter.dependencies);
   }
   // A gap cp-ticket cannot close goes back to cp-shape. The gap is an open blocking ledger
   // question (the gate checked that the handoff lists one), and the run is active so cp-shape can ask it.
@@ -462,7 +478,7 @@ export const PRD_BLOCKERS = ["shaping-required", "docs-missing", "prd-revision-m
 export const ROADMAP_OUTPUT = /^(context\/foundation\/roadmap\.md|discovery\/questions\.json)$/;
 export const ROADMAP_BLOCKERS = ["prd-revision-mismatch", "roadmap-invalid", "slice-undefined"];
 
-/** Handoff rules for discovery skills beyond validateHandoff. Returned errors use the one repair pass. */
+/** Handoff rules for discovery skills beyond validateHandoff. Returned errors use the normal handoff repair flow. */
 export function discoveryHandoffErrors(ctx, step, h) {
   const errs = [];
   const open = ctx.ledger().questions.filter((q) => q.status === "open" && q.blocking).map((q) => q.id);
@@ -742,8 +758,6 @@ export function routePrd(ctx, h) {
 
 export function cmdAnswer(ctx, qid, opts) {
   if (!qid || !opts.answer || !opts.by) throw new CpError("usage", "usage", 'cp answer <change-id> <Q-n> --answer "…" --by "<name>"');
-  // Decision 16: answers are human records. No TTY requirement here, so `!cp answer` still works where the variable is unset.
-  assertNotAgent("cp answer");
   if (CONTROL_CHARS.test(String(opts.by))) throw reject("bad-answerer", "--by must be one plain line without control or format characters (line breaks, NEL, VT, FF, zero-width): it names who answered and is stored in the ledger");
   const open = ctx.openAttempt("skill");
   if (open?.skill === "cp-research") throw reject("research-attempt-open", `${open.id} is open: the ledger may only grow during a research attempt; finish or abandon the research attempt first (cp gate ${ctx.id} research, or cp resume ${ctx.id} --abandon), then cp answer`);
@@ -751,11 +765,12 @@ export function cmdAnswer(ctx, qid, opts) {
   const q = l.questions.find((x) => x.id === qid);
   if (!q) throw reject("no-question", `${qid} is not in the ledger`);
   if (q.status !== "open") throw reject("not-open", `${qid} is ${q.status}`);
-  Object.assign(q, { answer: opts.answer, answeredBy: opts.by, resolvedAt: nowIso(), status: "resolved" });
+  const relay = opts._relay || null;
+  Object.assign(q, { answer: opts.answer, answeredBy: opts.by, resolvedAt: nowIso(), status: "resolved", ...(relay ? { relay } : {}) });
   const errs = validateLedger(l);
   if (errs.length) throw reject("ledger-invalid", errs.join("; "));
   ctx.saveLedger(l);
-  ctx.event("ANSWER_RECORDED", { question: qid, answeredBy: opts.by });
+  ctx.event("ANSWER_RECORDED", { question: qid, answeredBy: opts.by, ...(relay ? { relay } : {}) });
   const waiting = ctx.run.status === "waiting" && ctx.run.blocker?.code === "question-open";
   const blocking = firstOpen(l.questions, true);
   if (waiting && !blocking) ctx.setState({ status: "active" }, "blocking questions answered");
@@ -952,6 +967,7 @@ export function gateEntry(ctx) {
     ctx.block("retire-required", `the run came back through discovery after implementation started (worktree ${ctx.run.worktree.path}${ctx.run.pr.number ? `, PR #${ctx.run.pr.number}` : ""}); the old worktree and branch must be retired before a new one is created`, `cp retire ${ctx.id} --reason "<why>", then cp gate ${ctx.id} entry`);
     return result("entry", "block", { code: "retire-required", next: ctx.run.blocker.clearedBy });
   }
+  if (onLightRoute(ctx) && greenfieldState(ctx).active) return fallBackToFull(ctx, "greenfield onboarding requires a PRD and the full route");
   const v = loadProfile(ctx, { requirePinned: false });
   // onboarding-required has a route: cp-onboard (existing repository), the greenfield route, or re-onboarding after profile drift.
   const ob = entryOnboardingBlock(ctx, v);
@@ -972,8 +988,10 @@ export function gateEntry(ctx) {
       if (!existsSync(join(ctx.dir, ref.path)) || fileHash(join(ctx.dir, ref.path)) !== ref.sha256) hErr.push(`${ref.path} does not match its frozen hash`);
     }
     if (hj.requirements.sha256 !== ctx.run.pins.requirements) hErr.push("frozen requirements do not match the run pin");
+    if (onLightRoute(ctx) ? hj.approval !== null || hj.prd !== null : !hj.approval || !hj.prd) hErr.push("the requirements handoff does not match the entry route");
   }
   if (hErr.length) {
+    if (onLightRoute(ctx)) return fallBackToFull(ctx, hErr.join("; "));
     ctx.setState({ stage: "requirements-approval" }, "handoff invalid");
     ctx.wait("handoff-invalid", hErr.join("; "), `cp approve ${ctx.id} requirements --approver "<name>"`, "approver");
     return result("entry", "return", { code: "handoff-invalid", reasons: hErr });

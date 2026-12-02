@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "plan",
+  "attempt": 2,
+  "skill": "cp-plan",
+  "skillHash": "sha256:b81f3046e47d90710fe02f971d83ea04a33d7728ee199f8b064320f63e9dc75f",
+  "inputs": [
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    },
+    {
+      "path": "handoff/prd.md",
+      "sha256": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:e3f916453166c6370a82060567a0ebadfdd8be83e1ceb26e82d327f27ccf7661"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:e9ac1a986ede44ac1359f26e3c59e790b2de01bd867b77d09d18dbf8b96cb8c1"
+    },
+    {
+      "path": "reviews/plan-review-r1.md",
+      "sha256": "sha256:ee6298d03cd85081cb80d9ce92f4083dd45680783cce17372b0d4b4b5e1156a6"
+    },
+    {
+      "path": "plan-history/plan-r1.md",
+      "sha256": "sha256:0ab0bcb05e1575ec201d723d95786ae41a33ca5606f545420d10b1ee7fb19b75"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:3021871d061afa289b7f7c80aee8d8d3aedbad6c6aa624aab4b05a1e27e0b601"
+    },
+    {
+      "path": "plan-brief.md",
+      "sha256": "sha256:e8005338cd664e6e2ca8d54cecc4689b0ea87654d33f3758b646ed12312976c8"
+    },
+    {
+      "path": "plan-history/plan-r1.md",
+      "sha256": "sha256:0ab0bcb05e1575ec201d723d95786ae41a33ca5606f545420d10b1ee7fb19b75"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:e9ac1a986ede44ac1359f26e3c59e790b2de01bd867b77d09d18dbf8b96cb8c1"
+    }
+  ],
+  "status": "completed",
+  "summary": "Plan revision 2 for the DL-1 decision core is ready and addresses plan-review-r1 F1-F10 plus the approver's rejection note (approvals/002-plan.json): 7 steps (P1-P6 tdd: contracts with LocalDay/Suggestion helpers test-first, baseline deviation and completeness, evaluator core, wellbeing and availability, decision policy, use case; P7 implement: live Foundation Models decider with timeout, on-device and test lint guards, watchOS build of Data), all inside RunReadyKit with no Package.swift or project.yml change. Approver decisions recorded as A1 (availability is a hard rule: decider skipped on unavailable days, rules rest with RulesFallbackReason.notAnAvailableDay, AC-5 mapped to P4 and P6, P6 test with a fake keep and zero decider calls), A2 (all three recovery signals need a 14-of-28-day baseline and today's value, defined per signal; partial-data category deferred to DL-2) and A3 (data completeness wins over an unavailable day, pinned in P4). Earlier decisions follow Q-1/Q-2/ADR-1, Q-3, Q-4/Q-5; no new ledger questions. Reviewer should check: the one-value-per-day reduction (latest recordedAt, sum for load) and wellbeing tie rules, the ranking total order, the top-two-factor rules rationale, the widened lint regexes (network list, ambient time in Sources and Tests, model-call ban in tests), the FoundationModels guards per file and the guide syntax, the 10 s task-group timeout, the new xcodebuild watchOS check (not a profile command, probed on a scratch copy), and the six documented deviations from architecture.md D-7 (architecture.md update proposed as a follow-up). [AC mapping counted from plan.md: 11/11 mapped; automated 11, ui-qa 0, manual 0]",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

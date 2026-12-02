@@ -12,7 +12,7 @@ import { syncRoadmapDone } from "./sequencing.mjs";
 import { retiredHeads } from "./retire.mjs";
 import {
   result, loadProfile, worktreePath, codeTree, contextCommit, onlyContextSince, planSteps, routeRepair,
-  uiQaAcs, acceptanceRows, implReviews, assertHuman, resolveWorktreeRoot, committedFiles,
+  uiQaAcs, acceptanceRows, implReviews, resolveWorktreeRoot, committedFiles,
 } from "./common.mjs";
 
 // ---------------------------------------------------------------- I6 verify
@@ -438,7 +438,7 @@ export async function routeQa(ctx, h) {
   ctx.event("QA_RECORDED", { report: out.path, sha256: fileHash(join(ctx.dir, out.path)), headSha: report.headSha, result: report.result, tree, plan: ctx.run.pins.plan });
   if (report.result === "fail") {
     const failed = report.criteria.filter((c) => c.result === "fail").map((c) => c.ac);
-    return routeRepair(ctx, "review", `QA failed for ${failed.join(", ")}`, [out.path]);
+    return routeRepair(ctx, "qa", `QA failed for ${failed.join(", ")}`, [out.path]);
   }
   if (report.result === "incomplete") {
     const missing = report.criteria.filter((c) => c.result !== "pass").map((c) => c.ac);
@@ -592,7 +592,6 @@ export async function cmdQaEnv(ctx, action) {
 // ---------------------------------------------------------------- manual QA
 
 export function cmdQaManual(ctx, opts) {
-  assertHuman("cp qa --manual");
   if (ctx.run.stage !== "pr-checks") throw reject("out-of-order", `manual QA is recorded in stage pr-checks, run is in ${ctx.run.stage}`);
   const ac = opts.ac, res = opts.result, by = opts.by;
   if (!ac || !["pass", "fail"].includes(res) || !by || by === true) throw new CpError("usage", "usage", 'cp qa <change-id> --manual --ac AC-n --result pass|fail --by "<name>" [--note …]');
@@ -602,10 +601,11 @@ export function cmdQaManual(ctx, opts) {
   const tree = codeTree(ctx, head);
   const rel = `evidence/qa-manual-${sha7(head)}.json`;
   const rec = existsSync(ctx.abs(rel)) ? readJson(ctx.abs(rel)) : { schemaVersion: 1, changeId: ctx.id, headSha: head, codeTreeHash: tree, entries: [] };
-  rec.entries.push({ ac, result: res, by: String(by), note: opts.note ? String(opts.note) : null, at: nowIso() });
+  const relay = opts._relay || null;
+  rec.entries.push({ ac, result: res, by: String(by), note: opts.note ? String(opts.note) : null, at: nowIso(), ...(relay ? { relay } : {}) });
   ctx.writeJson(rel, rec, "evidence-qa-manual");
-  ctx.event("QA_RECORDED", { manual: true, ac, result: res, by: String(by), tree, plan: ctx.run.pins.plan });
-  if (res === "fail") return routeRepair(ctx, "review", `manual QA failed for ${ac}`, [rel]);
+  ctx.event("QA_RECORDED", { manual: true, ac, result: res, by: String(by), tree, plan: ctx.run.pins.plan, ...(relay ? { relay } : {}) });
+  if (res === "fail") return routeRepair(ctx, "qa", `manual QA failed for ${ac}`, [rel]);
   return result("I8", "pass", { evidence: [{ path: rel }], next: `cp ready ${ctx.id}` });
 }
 

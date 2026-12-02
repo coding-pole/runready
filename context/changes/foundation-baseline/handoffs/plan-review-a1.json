@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "plan-review",
+  "attempt": 1,
+  "skill": "cp-plan-review",
+  "skillHash": "sha256:20ea18d4a17a5218d2645bec427e65b671b6c6fc0e0f2a8dd772974e269e0790",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:0ab0bcb05e1575ec201d723d95786ae41a33ca5606f545420d10b1ee7fb19b75"
+    },
+    {
+      "path": "plan-brief.md",
+      "sha256": "sha256:496177b61256f05bf98a3b388d3d4411e54eb1fb8699da273971bcfbdb7e759d"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    },
+    {
+      "path": "handoff/prd.md",
+      "sha256": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:e3f916453166c6370a82060567a0ebadfdd8be83e1ceb26e82d327f27ccf7661"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:e9ac1a986ede44ac1359f26e3c59e790b2de01bd867b77d09d18dbf8b96cb8c1"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reviews/plan-review-r1.md",
+      "sha256": "sha256:ee6298d03cd85081cb80d9ce92f4083dd45680783cce17372b0d4b4b5e1156a6"
+    }
+  ],
+  "status": "completed",
+  "summary": "Plan revision 1 review r1: REVISE, 1 critical / 5 warnings / 4 observations; blocking F1-F6. F1 (critical): an available AI can override the rules' rest on an unavailable day, so AC-5 can fail in production while fake-based tests pass. Warnings: F2, the AC-3 all-three-signals completeness reading is a product choice needing a recorded human decision; F3, the AC-3 vs AC-5 tie (unavailable day plus incomplete data) is undecided; F4, P1 adds Domain logic as implement against the AGENTS.md test-first rule; F5, the no_real_model_in_tests rule bans the SystemLanguageModel type name that P7 mapping tests need; F6, the all-neutral rules rationale names no factor (AC-7, FR-009). Riskiest claim verified: @Generable with @Guide(.element(.anyOf), .minimumCount) builds and tests under xcrun swift test on macOS (scratchpad probe); the watchOS guard shape is correct; targeted_test flat-folder constraint holds. Mechanical checks all pass (M6 skipped, M11 advisory new files).",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

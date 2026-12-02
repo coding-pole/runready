@@ -467,15 +467,15 @@ Skill: implement
 
 #### Automated
 
-- [x] 4.1 Red then green Domain tests for wellbeing and availability
-- [x] 4.2 SwiftLint and swift-format lint pass
+- [x] 4.1 Red then green Domain tests for wellbeing and availability — 37365a3
+- [x] 4.2 SwiftLint and swift-format lint pass — 37365a3
 
 ### Phase 5: Decision policy and template rationale
 
 #### Automated
 
-- [ ] 5.1 Red then green Domain tests for the decision policy
-- [ ] 5.2 SwiftLint and swift-format lint pass
+- [x] 5.1 Red then green Domain tests for the decision policy
+- [x] 5.2 SwiftLint and swift-format lint pass
 
 ### Phase 6: Compute daily recommendation use case
 

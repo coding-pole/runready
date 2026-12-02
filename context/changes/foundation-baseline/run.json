@@ -16,89 +16,89 @@
   },
   "stage": "implementing",
   "status": "active",
-  "currentStep": "P3",
+  "currentStep": "P4",
   "attempt": {
-    "startedAt": "2026-12-02T20:58:34.105Z",
+    "startedAt": "2026-12-02T21:04:37.638Z",
     "finishedAt": null,
-    "step": "P3",
+    "step": "P4",
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "5425d82c4dd304f79779ac96a51cc7017c450f18",
+      "parent": "21c569fec0729f62aa50aac8506f35418650a561",
       "handoff": {
-        "path": "handoffs/P3-a1.json",
-        "sha256": "sha256:e4eb26dc10d12a1a2a66827cf38522d5259d0d51fcf90ae844d2ea0ff8bb357a"
+        "path": "handoffs/P4-a2.json",
+        "sha256": "sha256:02a6464f507951fadafdc44ff73ce0707271b8afeccfe210543e0072a0a4329a"
       },
       "changedFiles": [
         "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessEvaluator.swift",
-        "Packages/RunReadyKit/Tests/DomainTests/ReadinessEvaluatorTests.swift"
+        "Packages/RunReadyKit/Tests/DomainTests/WellbeingAvailabilityTests.swift"
       ],
       "scope": [
         {
           "path": "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessEvaluator.swift",
-          "status": "A",
+          "status": "M",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Tests/DomainTests/ReadinessEvaluatorTests.swift",
+          "path": "Packages/RunReadyKit/Tests/DomainTests/WellbeingAvailabilityTests.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         }
       ],
       "skillAttempt": {
-        "startedAt": "2026-12-02T20:53:37.588Z",
+        "startedAt": "2026-12-02T21:02:28.030Z",
         "finishedAt": null,
-        "step": "P3",
+        "step": "P4",
         "skill": "cp-tdd",
-        "mode": "initial",
+        "mode": "resume",
         "details": {
-          "stepKey": "P3",
-          "parent": "5425d82c4dd304f79779ac96a51cc7017c450f18"
+          "stepKey": "P4",
+          "parent": "21c569fec0729f62aa50aac8506f35418650a561"
         },
-        "id": "tdd-P3-a1",
+        "id": "tdd-P4-a2",
         "kind": "skill",
-        "intent": "cp-tdd P3",
-        "number": 1,
+        "intent": "cp-tdd P4",
+        "number": 2,
         "handoffRepairs": 0,
         "repairBaseline": null
       },
       "tdd": {
-        "evidence": "evidence/targeted/P3-a1.json",
+        "evidence": "evidence/targeted/P4-a2.json",
         "red": {
           "run": 1,
-          "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/ReadinessEvaluatorTests.swift",
+          "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/WellbeingAvailabilityTests.swift",
           "exitCode": 1,
-          "outputHash": "sha256:4259c7f64a785e29c4f7529cb27a51c579bf64b39f3e6dc95f1bd51babdddb06",
-          "log": "evidence/targeted/P3-a1-tdd-1-red.log",
+          "outputHash": "sha256:2bcfd8aa559a0179a2dcb0b9aa70c8c4a80bbded1c120cc0a4cbd3f1ed75965f",
+          "log": "evidence/targeted/P4-a1-tdd-1-red.log",
           "testFiles": [
-            "Packages/RunReadyKit/Tests/DomainTests/ReadinessEvaluatorTests.swift"
+            "Packages/RunReadyKit/Tests/DomainTests/WellbeingAvailabilityTests.swift"
           ],
-          "redTree": "bbe8f7d85e24076985871134ace47c7a39c4aa0a"
+          "redTree": "926d3c11b7a3c0e6f322deed64d4a9dbc877c761"
         },
         "green": {
           "run": 5,
-          "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/ReadinessEvaluatorTests.swift",
+          "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/WellbeingAvailabilityTests.swift",
           "exitCode": 0,
-          "outputHash": "sha256:11c46c31df3eb0c05f5c6bf9be000a88c30e65f06333c5769ee4ea71de2cefe7",
-          "log": "evidence/targeted/P3-a1-tdd-5-green.log",
+          "outputHash": "sha256:4ac7860a3ef360508a8eba10134875884b1b0a90539fb163a7104e2d97b53466",
+          "log": "evidence/targeted/P4-a2-tdd-5-green.log",
           "testFiles": [
-            "Packages/RunReadyKit/Tests/DomainTests/ReadinessEvaluatorTests.swift"
+            "Packages/RunReadyKit/Tests/DomainTests/WellbeingAvailabilityTests.swift"
           ]
         }
       },
       "runnerGreen": {
-        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/ReadinessEvaluatorTests.swift",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/WellbeingAvailabilityTests.swift",
         "exitCode": 0,
-        "outputHash": "sha256:1bca4ae01e1c708b29e71f1e771a345040c6dedbd20d8555beb18d5701024529",
-        "log": "evidence/checkpoints/P3-runner-green.log",
-        "at": "2026-12-02T20:58:34.067Z"
+        "outputHash": "sha256:9585d7611bc587d8023a2514f70691ec128302d61702ccb680d6049b6a0e3bf3",
+        "log": "evidence/checkpoints/P4-runner-green.log",
+        "at": "2026-12-02T21:04:37.603Z"
       }
     },
-    "id": "checkpoint-P3-1",
+    "id": "checkpoint-P4-2",
     "kind": "checkpoint",
-    "intent": "checkpoint commit P3"
+    "intent": "checkpoint commit P4"
   },
   "budgets": {
     "checkRepairs": {
@@ -124,7 +124,7 @@
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/foundation-baseline",
     "branch": "cp/foundation-baseline",
-    "lastCheckpoint": "5425d82c4dd304f79779ac96a51cc7017c450f18",
+    "lastCheckpoint": "21c569fec0729f62aa50aac8506f35418650a561",
     "verifiedSha": null,
     "verifiedTree": null
   },
@@ -153,7 +153,7 @@
     "cp-tdd": "sha256:528cdd90235e3ee8a3b2a29c85fcaf6f8690e459a425026c137cf27921f93034"
   },
   "createdAt": "2026-12-01T11:40:07.525Z",
-  "updatedAt": "2026-12-02T20:58:34.105Z",
+  "updatedAt": "2026-12-02T21:04:37.638Z",
   "lightRoute": null,
   "repairCount": 0,
   "lastApprovedPlan": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861"

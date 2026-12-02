@@ -460,15 +460,15 @@ Skill: implement
 
 #### Automated
 
-- [x] 3.1 Red then green Domain tests for the evaluator core
-- [x] 3.2 SwiftLint and swift-format lint pass
+- [x] 3.1 Red then green Domain tests for the evaluator core — 21c569f
+- [x] 3.2 SwiftLint and swift-format lint pass — 21c569f
 
 ### Phase 4: Wellbeing and availability in the rules
 
 #### Automated
 
-- [ ] 4.1 Red then green Domain tests for wellbeing and availability
-- [ ] 4.2 SwiftLint and swift-format lint pass
+- [x] 4.1 Red then green Domain tests for wellbeing and availability
+- [x] 4.2 SwiftLint and swift-format lint pass
 
 ### Phase 5: Decision policy and template rationale
 

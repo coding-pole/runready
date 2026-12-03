@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "repository": "coding-pole/runready",
+  "remote": "origin",
+  "branch": "cp/foundation-baseline",
+  "base": "main",
+  "prNumber": 1,
+  "prUrl": "https://github.com/coding-pole/runready/pull/1",
+  "headSha": "416726ecd003b4491b47f98c4e845c3e8a45ccf7",
+  "verifiedSha": "81b4c6adcda652fbcc10a3266d89f5d4ca462d92",
+  "codeTreeHash": "sha256:2a6c5c71c0fc17ae34acd3a84d86edc38fd2efdfa022e2330a33972ba99be5c7",
+  "adopted": false,
+  "at": "2026-12-03T08:14:26.745Z"
+}

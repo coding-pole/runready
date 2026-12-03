@@ -14,23 +14,44 @@
     "baseBranch": "main",
     "baseSha": "6146c22f8039317ed91e683e526394f1b83c55aa"
   },
-  "stage": "verifying",
+  "stage": "implementing",
   "status": "active",
-  "currentStep": null,
+  "currentStep": "R1",
   "attempt": {
-    "startedAt": "2026-12-02T21:17:24.435Z",
+    "startedAt": "2026-12-03T08:20:34.462Z",
     "finishedAt": null,
-    "step": null,
+    "step": "R1",
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "81b4c6adcda652fbcc10a3266d89f5d4ca462d92",
-      "tree": "sha256:2a6c5c71c0fc17ae34acd3a84d86edc38fd2efdfa022e2330a33972ba99be5c7",
-      "reason": "local check record"
+      "parent": "416726ecd003b4491b47f98c4e845c3e8a45ccf7",
+      "handoff": {
+        "path": "handoffs/R1-a1.json",
+        "sha256": "sha256:e5178aedc0bd4eb081f11fd2442486f1cea0cb6ccc8bfc6abc30822b41759339"
+      },
+      "changedFiles": [],
+      "scope": [],
+      "skillAttempt": {
+        "startedAt": "2026-12-03T08:18:48.309Z",
+        "finishedAt": null,
+        "step": "R1",
+        "skill": "cp-implement",
+        "mode": "fix-review",
+        "details": {
+          "stepKey": "R1",
+          "parent": "416726ecd003b4491b47f98c4e845c3e8a45ccf7"
+        },
+        "id": "implement-R1-a1",
+        "kind": "skill",
+        "intent": "cp-implement R1",
+        "number": 1,
+        "handoffRepairs": 0,
+        "repairBaseline": null
+      }
     },
-    "id": "context-verify-81b4c6a",
-    "kind": "context-commit",
-    "intent": "context-only commit with the local check record"
+    "id": "checkpoint-R1-1",
+    "kind": "checkpoint",
+    "intent": "checkpoint commit R1"
   },
   "budgets": {
     "checkRepairs": {
@@ -38,7 +59,7 @@
       "max": 2
     },
     "reviewRepairs": {
-      "used": 0,
+      "used": 1,
       "max": 1
     },
     "qaRepairs": {
@@ -61,12 +82,21 @@
     "verifiedTree": "sha256:2a6c5c71c0fc17ae34acd3a84d86edc38fd2efdfa022e2330a33972ba99be5c7"
   },
   "pr": {
-    "number": null,
-    "headSha": null,
-    "url": null,
+    "number": 1,
+    "headSha": "416726ecd003b4491b47f98c4e845c3e8a45ccf7",
+    "url": "https://github.com/coding-pole/runready/pull/1",
     "finalSha": null
   },
-  "repair": null,
+  "repair": {
+    "kind": "review",
+    "n": 1,
+    "step": "R1",
+    "mode": "fix-review",
+    "reason": "blocking review findings F1",
+    "evidence": [
+      "reviews/impl-review-416726e.md"
+    ]
+  },
   "handoffRevision": 1,
   "blocker": null,
   "runner": {
@@ -83,11 +113,12 @@
     "cp-plan": "sha256:5674abe4d3939262e7b963e052142d2432bc75d7ec4e9d04b706c6d14904094e",
     "cp-plan-review": "sha256:82845390771fa4422e8824c815186a5066d3ce386848c971cf43c131a037c0a6",
     "cp-tdd": "sha256:528cdd90235e3ee8a3b2a29c85fcaf6f8690e459a425026c137cf27921f93034",
-    "cp-implement": "sha256:d9af5a5a5ca01b1741d210a04230f4e2d3cedf021a903aaf3c90a42c1049f3a8"
+    "cp-implement": "sha256:d9af5a5a5ca01b1741d210a04230f4e2d3cedf021a903aaf3c90a42c1049f3a8",
+    "cp-impl-review": "sha256:1783e3486e03658cb9fdeb17c6922408bdd8d4d673b4b68bb1c8b5af5de59722"
   },
   "createdAt": "2026-12-01T11:40:07.525Z",
-  "updatedAt": "2026-12-02T21:17:24.435Z",
+  "updatedAt": "2026-12-03T08:20:34.462Z",
   "lightRoute": null,
-  "repairCount": 0,
+  "repairCount": 1,
   "lastApprovedPlan": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861"
 }

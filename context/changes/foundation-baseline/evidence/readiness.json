@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "reviewedHead": "efd04640014a4eb0556f804b17b6b2228cfce634",
+  "codeTreeHash": "sha256:8c2694fc49f0dcd6778cf44d5ac9abee0e53ae1aebaf6f8e845ae219f80c5a75",
+  "budgets": {
+    "checkRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "reviewRepairs": {
+      "used": 2,
+      "max": 2
+    },
+    "qaRepairs": {
+      "used": 0,
+      "max": 2
+    }
+  },
+  "at": "2026-12-03T08:43:28.278Z"
+}

@@ -267,3 +267,29 @@
 {"type":"CHECK_FINISHED","at":"2026-12-03T08:38:11.772Z","changeId":"foundation-baseline","candidate":"e7061f2c1476786209a77bf756661efbea2fbd17","exitCode":0,"result":"passed","evidence":"evidence/local-check-e7061f2.json"}
 {"type":"ATTEMPT_FINISHED","at":"2026-12-03T08:38:11.778Z","changeId":"foundation-baseline","attempt":"verify-e7061f2-3","outcome":"passed"}
 {"type":"ATTEMPT_STARTED","at":"2026-12-03T08:38:11.789Z","changeId":"foundation-baseline","attempt":"context-verify-e7061f2","kind":"context-commit","intent":"context-only commit with the local check record"}
+{"type":"COMMIT_INTENDED","at":"2026-12-03T08:38:11.920Z","changeId":"foundation-baseline","kind":"context","parent":"e7061f2c1476786209a77bf756661efbea2fbd17","reason":"local check record"}
+{"type":"COMMIT_COMPLETED","at":"2026-12-03T08:38:11.996Z","changeId":"foundation-baseline","kind":"context","sha":"efd04640014a4eb0556f804b17b6b2228cfce634","parent":"e7061f2c1476786209a77bf756661efbea2fbd17"}
+{"type":"ATTEMPT_FINISHED","at":"2026-12-03T08:38:12.006Z","changeId":"foundation-baseline","attempt":"context-verify-e7061f2","outcome":"committed efd0464"}
+{"type":"STATE_CHANGED","at":"2026-12-03T08:38:12.007Z","changeId":"foundation-baseline","from":{"stage":"verifying","status":"active"},"to":{"stage":"publishing","status":"active"},"why":"local check exit 0","blocker":null}
+{"type":"ATTEMPT_STARTED","at":"2026-12-03T08:38:12.399Z","changeId":"foundation-baseline","attempt":"push-efd0464","kind":"push","intent":"push cp/foundation-baseline at efd0464"}
+{"type":"PUSH_INTENDED","at":"2026-12-03T08:38:12.399Z","changeId":"foundation-baseline","attempt":"push-efd0464","candidate":"efd04640014a4eb0556f804b17b6b2228cfce634","branch":"cp/foundation-baseline","remote":"origin"}
+{"type":"PUSH_COMPLETED","at":"2026-12-03T08:38:16.960Z","changeId":"foundation-baseline","branch":"cp/foundation-baseline","sha":"efd04640014a4eb0556f804b17b6b2228cfce634"}
+{"type":"ATTEMPT_FINISHED","at":"2026-12-03T08:38:16.967Z","changeId":"foundation-baseline","attempt":"push-efd0464","outcome":"pushed"}
+{"type":"ATTEMPT_STARTED","at":"2026-12-03T08:38:16.973Z","changeId":"foundation-baseline","attempt":"pr-efd0464","kind":"pr","intent":"update PR #1"}
+{"type":"PR_UPDATE_INTENDED","at":"2026-12-03T08:38:16.973Z","changeId":"foundation-baseline","attempt":"pr-efd0464","branch":"cp/foundation-baseline","base":"main","head":"efd04640014a4eb0556f804b17b6b2228cfce634"}
+{"type":"PR_UPDATE_INTENDED","at":"2026-12-03T08:38:17.788Z","changeId":"foundation-baseline","number":1}
+{"type":"PR_UPDATED","at":"2026-12-03T08:38:19.618Z","changeId":"foundation-baseline","number":1,"headSha":"efd04640014a4eb0556f804b17b6b2228cfce634"}
+{"type":"ATTEMPT_FINISHED","at":"2026-12-03T08:38:19.641Z","changeId":"foundation-baseline","attempt":"pr-efd0464","outcome":"PR #1"}
+{"type":"STATE_CHANGED","at":"2026-12-03T08:38:19.641Z","changeId":"foundation-baseline","from":{"stage":"publishing","status":"active"},"to":{"stage":"pr-checks","status":"active"},"why":"head = verified candidate","blocker":null}
+{"type":"STATE_CHANGED","at":"2026-12-03T08:38:19.659Z","changeId":"foundation-baseline","from":{"stage":"pr-checks","status":"active"},"to":{"stage":"pr-checks","status":"waiting"},"why":"ci-pending","blocker":{"since":"2026-12-03T08:38:19.659Z","code":"ci-pending","detail":"CI pending on efd0464","clearedBy":"cp ci foundation-baseline","owner":"ci"}}
+{"type":"ATTEMPT_STARTED","at":"2026-12-03T08:38:19.938Z","changeId":"foundation-baseline","attempt":"ci-efd0464-1796287099929","kind":"ci","intent":"query CI for efd0464"}
+{"type":"CI_QUERY_INTENDED","at":"2026-12-03T08:38:19.938Z","changeId":"foundation-baseline","attempt":"ci-efd0464-1796287099929","head":"efd04640014a4eb0556f804b17b6b2228cfce634"}
+{"type":"CI_RECORDED","at":"2026-12-03T08:38:19.943Z","changeId":"foundation-baseline","head":"efd04640014a4eb0556f804b17b6b2228cfce634","result":"passed","missing":[],"ignoredForOtherHeads":0}
+{"type":"ATTEMPT_FINISHED","at":"2026-12-03T08:38:19.948Z","changeId":"foundation-baseline","attempt":"ci-efd0464-1796287099929","outcome":"passed"}
+{"type":"STATE_CHANGED","at":"2026-12-03T08:38:19.949Z","changeId":"foundation-baseline","from":{"stage":"pr-checks","status":"waiting"},"to":{"stage":"pr-checks","status":"active"},"why":"CI passed","blocker":null}
+{"type":"ATTEMPT_STARTED","at":"2026-12-03T08:38:22.329Z","changeId":"foundation-baseline","attempt":"impl-review-impl-review-a3","kind":"skill","intent":"cp-impl-review"}
+{"type":"HANDOFF_VALIDATED","at":"2026-12-03T08:43:24.383Z","changeId":"foundation-baseline","attempt":"impl-review-impl-review-a3","file":"handoffs/impl-review-a3.json","sha256":"sha256:36a699a0679f6e034be0af79a9f6d1f9fe51933a350c45649acc77a05fb67dad","status":"completed"}
+{"type":"UNTRUSTED_INSTRUCTION_LOGGED","at":"2026-12-03T08:43:24.385Z","changeId":"foundation-baseline","attempt":"impl-review-impl-review-a3","source":"AGENTS.md:139","text":"Implementation happens only in the run worktree and only inside the plan's allowed scope. Do not stage, commit or push. The runner makes checkpoint commits and publishes the draft PR."}
+{"type":"ATTEMPT_FINISHED","at":"2026-12-03T08:43:24.488Z","changeId":"foundation-baseline","attempt":"impl-review-impl-review-a3","outcome":"completed"}
+{"type":"GUARD_RESULT","at":"2026-12-03T08:43:24.489Z","changeId":"foundation-baseline","gate":"I8-review","result":"pass","report":"reviews/impl-review-efd0464.md","sha256":"sha256:c92e82503b9690b2efd8cf55e9833f2bb016fcab776a7dd884d04f3815b3bc1e","tree":"sha256:8c2694fc49f0dcd6778cf44d5ac9abee0e53ae1aebaf6f8e845ae219f80c5a75","plan":"sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861","blocking":[]}
+{"type":"ATTEMPT_STARTED","at":"2026-12-03T08:43:28.290Z","changeId":"foundation-baseline","attempt":"context-ready-efd0464","kind":"context-commit","intent":"final context-only commit"}

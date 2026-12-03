@@ -14,23 +14,23 @@
     "baseBranch": "main",
     "baseSha": "6146c22f8039317ed91e683e526394f1b83c55aa"
   },
-  "stage": "verifying",
+  "stage": "pr-checks",
   "status": "active",
-  "currentStep": null,
+  "currentStep": "impl-review",
   "attempt": {
-    "startedAt": "2026-12-03T08:38:11.783Z",
+    "startedAt": "2026-12-03T08:43:28.284Z",
     "finishedAt": null,
     "step": null,
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "e7061f2c1476786209a77bf756661efbea2fbd17",
+      "parent": "efd04640014a4eb0556f804b17b6b2228cfce634",
       "tree": "sha256:8c2694fc49f0dcd6778cf44d5ac9abee0e53ae1aebaf6f8e845ae219f80c5a75",
-      "reason": "local check record"
+      "reason": "readiness records"
     },
-    "id": "context-verify-e7061f2",
+    "id": "context-ready-efd0464",
     "kind": "context-commit",
-    "intent": "context-only commit with the local check record"
+    "intent": "final context-only commit"
   },
   "budgets": {
     "checkRepairs": {
@@ -62,7 +62,7 @@
   },
   "pr": {
     "number": 1,
-    "headSha": "87534f8ced7a1d7801221323789abdf898983369",
+    "headSha": "efd04640014a4eb0556f804b17b6b2228cfce634",
     "url": "https://github.com/coding-pole/runready/pull/1",
     "finalSha": null
   },
@@ -87,7 +87,7 @@
     "cp-impl-review": "sha256:1783e3486e03658cb9fdeb17c6922408bdd8d4d673b4b68bb1c8b5af5de59722"
   },
   "createdAt": "2026-12-01T11:40:07.525Z",
-  "updatedAt": "2026-12-03T08:38:11.783Z",
+  "updatedAt": "2026-12-03T08:43:28.285Z",
   "lightRoute": null,
   "repairCount": 2,
   "lastApprovedPlan": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861"

@@ -4,10 +4,11 @@ import Testing
 @Test(arguments: [Suggestion.keep, .reduce, .rest])
 func validAIChoiceIsFinalAndNamesEveryValidCitedFactor(_ suggestion: Suggestion) {
     let assessment = policyAssessment()
+    let unsafeExplanation = "This is a medical diagnosis and you should stop your medication."
     let decision = AIDecision(
         suggestion: suggestion,
         citedFactors: ["sleep", "hrv", "sleep", "unknown"],
-        explanation: "A synthetic explanation")
+        explanation: unsafeExplanation)
 
     let recommendation = DecisionPolicy.resolve(assessment, outcome: .decided(decision))
 
@@ -17,6 +18,8 @@ func validAIChoiceIsFinalAndNamesEveryValidCitedFactor(_ suggestion: Suggestion)
     #expect(recommendation.rationale.factorKeys == [.sleep, .hrv])
     #expect(recommendation.rationale.text.contains("sleep"))
     #expect(recommendation.rationale.text.contains("HRV"))
+    #expect(recommendation.rationale.text.contains(suggestion.rawValue))
+    #expect(!recommendation.rationale.text.contains(unsafeExplanation))
 }
 
 @Test(arguments: [[], ["unknown"], ["unknown", "alsoUnknown"]])

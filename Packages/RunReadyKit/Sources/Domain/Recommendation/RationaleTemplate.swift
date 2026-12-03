@@ -15,11 +15,20 @@ public enum RationaleTemplate {
         return Rationale(text: unavailablePrefix + explanation, factorKeys: factorKeys)
     }
 
-    public static func ai(explanation: String, citedFactors: [ReadinessSignal]) -> Rationale {
+    public static func ai(suggestion: Suggestion, citedFactors: [ReadinessSignal]) -> Rationale {
         let names = citedFactors.map(\.displayName)
         let citations = joined(names)
+        let recommendation: String
+        switch suggestion {
+        case .keep:
+            recommendation = "keep today's planned training"
+        case .reduce:
+            recommendation = "reduce today's planned training"
+        case .rest:
+            recommendation = "rest today"
+        }
         return Rationale(
-            text: "\(explanation) This decision cites \(citations).",
+            text: "The recommendation is to \(recommendation), based on these cited factors: \(citations).",
             factorKeys: citedFactors)
     }
 

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "R2",
+  "attempt": 1,
+  "mode": "fix-review",
+  "parentSha": "87534f8ced7a1d7801221323789abdf898983369",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-03T08:37:35.512Z",
+      "worktreeTree": "d5d0dd435a9211b34f7a576998c2a2a885a7dca9",
+      "log": "evidence/targeted/R2-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": null,
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DomainTests\\.'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 2388,
+          "result": "passed"
+        },
+        {
+          "row": null,
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 1999,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": []
+}

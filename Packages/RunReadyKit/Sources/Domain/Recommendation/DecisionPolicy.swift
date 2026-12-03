@@ -28,7 +28,7 @@ public enum DecisionPolicy {
                 category: assessment.category,
                 suggestion: decision.suggestion,
                 rationale: RationaleTemplate.ai(
-                    explanation: decision.explanation, citedFactors: citedSignals),
+                    suggestion: decision.suggestion, citedFactors: citedSignals),
                 factors: assessment.factors,
                 decidedBy: .ai,
                 citedFactors: citedSignals)

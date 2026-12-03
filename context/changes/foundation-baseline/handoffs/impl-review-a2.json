@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "impl-review",
+  "attempt": 2,
+  "skill": "cp-impl-review",
+  "skillHash": "sha256:1783e3486e03658cb9fdeb17c6922408bdd8d4d673b4b68bb1c8b5af5de59722",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    },
+    {
+      "path": "handoff/prd.md",
+      "sha256": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:e3f916453166c6370a82060567a0ebadfdd8be83e1ceb26e82d327f27ccf7661"
+    },
+    {
+      "path": "evidence/publication.json",
+      "sha256": "sha256:308f664c4aea59603ada4014c9237db623655e0c0e19ee6bb52322269c35dd06"
+    },
+    {
+      "path": "evidence/local-check-6294907.json",
+      "sha256": "sha256:2f1f7e39061755c7a510e857f1ed707334f8128a9e92676b35f81c0e0dc8a513"
+    },
+    {
+      "path": "evidence/ci-87534f8.json",
+      "sha256": "sha256:984d9fafb8b23598d632cd85284eb577dee0d1aba4da1e74604db682241dc077"
+    },
+    {
+      "path": "evidence/checkpoints/P1.json",
+      "sha256": "sha256:873ef3cb3a2546a245d2bed57c557d90b4b6ee78479609bda9a974bfa9972eae"
+    },
+    {
+      "path": "evidence/checkpoints/P2.json",
+      "sha256": "sha256:6d1e3f1280e6620e4780040698b0b7826ae03dabdaf6c55d227f12e1927902c6"
+    },
+    {
+      "path": "evidence/checkpoints/P3.json",
+      "sha256": "sha256:75acbae06b8fca934397bafd41103efbfdffc0ceb96c14e78553de98cd9ce939"
+    },
+    {
+      "path": "evidence/checkpoints/P4.json",
+      "sha256": "sha256:92282f120ec15d9493af13eee4cfb8924140bd74fcaff78c87d1f0f0ed67d341"
+    },
+    {
+      "path": "evidence/checkpoints/P5.json",
+      "sha256": "sha256:3437bc9cb2efd8c5e6c00c5ab429df1806d63a4f726c03709895e71de1a57486"
+    },
+    {
+      "path": "evidence/checkpoints/P6.json",
+      "sha256": "sha256:24baeb21e6bd944344a9cd19e252d32b95c17b7407c06642b9431fc2757b8009"
+    },
+    {
+      "path": "evidence/checkpoints/P7.json",
+      "sha256": "sha256:c2db5b8809a2e370a82bea2627486e1687a808e39c5ae226750e630ac194bd62"
+    },
+    {
+      "path": "evidence/targeted/P1-a1.json",
+      "sha256": "sha256:bfcaca8117ad64384ab3a04b76a338b0898461f678bf1e1efb7685c482cf38f2"
+    },
+    {
+      "path": "evidence/targeted/P2-a1.json",
+      "sha256": "sha256:78f3c5f44c0920a7c289201cf444b2c0136e55bc56631aef283eddf9044ee835"
+    },
+    {
+      "path": "evidence/targeted/P2-a2.json",
+      "sha256": "sha256:93adf006059b84bd880a14da9aefd743f54b63a2cb8c857902b76d4a41a4b44c"
+    },
+    {
+      "path": "evidence/targeted/P3-a1.json",
+      "sha256": "sha256:f1ba8256b7d432fde458fcec91fa0060ac4ed0e60eda742080a949cd8a7f0ab6"
+    },
+    {
+      "path": "evidence/targeted/P4-a1.json",
+      "sha256": "sha256:77b8c09c178b6b96a4f9298ea471af8f48283ce67c0dc50993d32addf5a45e8b"
+    },
+    {
+      "path": "evidence/targeted/P4-a2.json",
+      "sha256": "sha256:3cda412a71142b17543b523296f1a271f1acfe03a11a7d124323b0761dc1da03"
+    },
+    {
+      "path": "evidence/targeted/P5-a1.json",
+      "sha256": "sha256:00cc865c1077e7d8aa6de61cfb30939451a308fd8ca413fa018b48fa03aa9fa0"
+    },
+    {
+      "path": "evidence/targeted/P6-a1.json",
+      "sha256": "sha256:eb54aacba5568b8367e89909ec917be2da1ef968387355b0110c5040d3b73968"
+    },
+    {
+      "path": "evidence/targeted/P7-a1.json",
+      "sha256": "sha256:754233a04a7b4011d62a8ea8bf020b0464ded80c632d5d3e8e91876cdd4bc50a"
+    },
+    {
+      "path": "evidence/targeted/R1-a1.json",
+      "sha256": "sha256:81f182ef2fcd80362557f31d5158f73024481275171831b81943817fded4027d"
+    },
+    {
+      "path": "reviews/impl-review-416726e.md",
+      "sha256": "sha256:c6214fa27ccf5d452c1473e7e2d9df853e27fdb97fda13c97eabccf1d6f7821a"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:94b7943eaf9872c761c9a910202979809e66d2a7890bfc0d39faca457aec364d"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reviews/impl-review-87534f8.md",
+      "sha256": "sha256:b409058430619d8ee60ac364b2c8e644d87d35f871d0a6724d6c33ff84efc98b"
+    }
+  ],
+  "status": "completed",
+  "summary": "NEEDS ATTENTION: 0 critical, 1 warning, 0 observations; blocking F2. Spec axis clean and standards axis clean; the riskiest verified issue is that unrestricted model explanation text reaches the final rationale despite the PRD no-medical-advice guardrail. No lesson candidate. Prior finding F1 resolved (1 resolved, 0 persist, 0 accepted/dismissed).",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

@@ -14,67 +14,23 @@
     "baseBranch": "main",
     "baseSha": "6146c22f8039317ed91e683e526394f1b83c55aa"
   },
-  "stage": "implementing",
+  "stage": "verifying",
   "status": "active",
-  "currentStep": "R2",
+  "currentStep": null,
   "attempt": {
-    "startedAt": "2026-12-03T08:38:06.259Z",
+    "startedAt": "2026-12-03T08:38:11.783Z",
     "finishedAt": null,
-    "step": "R2",
+    "step": null,
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "87534f8ced7a1d7801221323789abdf898983369",
-      "handoff": {
-        "path": "handoffs/R2-a1.json",
-        "sha256": "sha256:fa65d129a177108600b0094436173e1bd5a1a55d6c7905e39478fcceae562c22"
-      },
-      "changedFiles": [
-        "Packages/RunReadyKit/Sources/Domain/Recommendation/DecisionPolicy.swift",
-        "Packages/RunReadyKit/Sources/Domain/Recommendation/RationaleTemplate.swift",
-        "Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift"
-      ],
-      "scope": [
-        {
-          "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/DecisionPolicy.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/RationaleTemplate.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        }
-      ],
-      "skillAttempt": {
-        "startedAt": "2026-12-03T08:35:27.628Z",
-        "finishedAt": null,
-        "step": "R2",
-        "skill": "cp-implement",
-        "mode": "fix-review",
-        "details": {
-          "stepKey": "R2",
-          "parent": "87534f8ced7a1d7801221323789abdf898983369"
-        },
-        "id": "implement-R2-a1",
-        "kind": "skill",
-        "intent": "cp-implement R2",
-        "number": 1,
-        "handoffRepairs": 0,
-        "repairBaseline": null
-      }
+      "parent": "e7061f2c1476786209a77bf756661efbea2fbd17",
+      "tree": "sha256:8c2694fc49f0dcd6778cf44d5ac9abee0e53ae1aebaf6f8e845ae219f80c5a75",
+      "reason": "local check record"
     },
-    "id": "checkpoint-R2-1",
-    "kind": "checkpoint",
-    "intent": "checkpoint commit R2"
+    "id": "context-verify-e7061f2",
+    "kind": "context-commit",
+    "intent": "context-only commit with the local check record"
   },
   "budgets": {
     "checkRepairs": {
@@ -100,9 +56,9 @@
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/foundation-baseline",
     "branch": "cp/foundation-baseline",
-    "lastCheckpoint": "62949075f8a38ccc5b102692b47c0afadac25f6f",
-    "verifiedSha": "62949075f8a38ccc5b102692b47c0afadac25f6f",
-    "verifiedTree": "sha256:2a6c5c71c0fc17ae34acd3a84d86edc38fd2efdfa022e2330a33972ba99be5c7"
+    "lastCheckpoint": "e7061f2c1476786209a77bf756661efbea2fbd17",
+    "verifiedSha": "e7061f2c1476786209a77bf756661efbea2fbd17",
+    "verifiedTree": "sha256:8c2694fc49f0dcd6778cf44d5ac9abee0e53ae1aebaf6f8e845ae219f80c5a75"
   },
   "pr": {
     "number": 1,
@@ -110,16 +66,7 @@
     "url": "https://github.com/coding-pole/runready/pull/1",
     "finalSha": null
   },
-  "repair": {
-    "kind": "review",
-    "n": 2,
-    "step": "R2",
-    "mode": "fix-review",
-    "reason": "blocking review findings F2",
-    "evidence": [
-      "reviews/impl-review-87534f8.md"
-    ]
-  },
+  "repair": null,
   "handoffRevision": 1,
   "blocker": null,
   "runner": {
@@ -140,7 +87,7 @@
     "cp-impl-review": "sha256:1783e3486e03658cb9fdeb17c6922408bdd8d4d673b4b68bb1c8b5af5de59722"
   },
   "createdAt": "2026-12-01T11:40:07.525Z",
-  "updatedAt": "2026-12-03T08:38:06.259Z",
+  "updatedAt": "2026-12-03T08:38:11.783Z",
   "lightRoute": null,
   "repairCount": 2,
   "lastApprovedPlan": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861"

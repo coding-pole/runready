@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "R6",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:098117f28188fead87cecd62d879a7ec44b31a1cfb7e9612be0d2bf93483424f",
+  "mode": "fix-feedback",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:c8bf5ee91c39c7d327ec08a8c4e4300ea17ee9a47575509ed33e6d3800ca62da"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    },
+    {
+      "path": "feedback/rev-4.json",
+      "sha256": "sha256:51fce3242a8c53d0f03f1ce6effb620523617a93d930d4bddd79803a205794af"
+    },
+    {
+      "path": "amendments/A2.json",
+      "sha256": "sha256:1f19f2003fe9d9850a8fdbbf034a9418dc8ff9eb84b3a6691c0d15b2afa48b87"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:17b0c6fdbfc2683c9dbac9e2851980b0c8448e6edbf4fc52b5bc353826d38582"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:c8bf5ee91c39c7d327ec08a8c4e4300ea17ee9a47575509ed33e6d3800ca62da"
+    },
+    {
+      "path": "evidence/targeted/R6-a1.json",
+      "sha256": "sha256:64293541dfe835f93999a4ca4dc7a7958809c4e8e7d528233674faa01c158f74"
+    }
+  ],
+  "status": "completed",
+  "summary": "R6 (fix-feedback) implements amendment A2 for FB4.1-FB4.3. FB3.1: every Data/Decision file and FoundationModelsMappingTests use '#if canImport(FoundationModels)' only; the A2 iPhone-only check passes. FB3.2: AIDecisionOutput.citedFactors is [AIFactor] (@Generable, CaseIterable) with @Guide(.minimumCount(1)); FoundationModelsMapping.signal(for:) maps each case; Domain AIDecision.citedFactors is [ReadinessSignal]; DecisionPolicy keeps only de-duplicated computed factors; tests use typed citations, with non-computed factors replacing unknown keys, plus a test that every ReadinessSignal has exactly one AIFactor. FB3.3: withDecisionTimeout(_:clock:operation:) async throws races the operation against a sleep on the injected clock and throws DecisionTimeoutError.timedOut; LiveFoundationModelsDecider takes init(timeout:clock:) (ContinuousClock default) and catches the timeout in its own branch, mapped to .failed; DecisionTimeoutTests use a ManualClock test double (operation wins, deadline wins with cancellation flag, model error is not a timeout). Deliberate break on DecisionTimeout.swift (deadline throws CancellationError) turned deadlineThrowsTimedOutAndCancelsTheOperation red. Checks: iPhone-only grep, swiftlint --strict, full suite all pass; swift-format lint --strict passes. ADAPT: withDecisionTimeout takes 'any Clock<Duration>' and opens it in a private helper because the decider stores the clock as an existential. Manual row 7.5 is left for humans.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Data/Decision/AIDecisionOutput.swift",
+    "Packages/RunReadyKit/Sources/Data/Decision/DecisionTimeout.swift",
+    "Packages/RunReadyKit/Sources/Data/Decision/DecisionTimeoutError.swift",
+    "Packages/RunReadyKit/Sources/Data/Decision/FoundationModelsMapping.swift",
+    "Packages/RunReadyKit/Sources/Data/Decision/LiveFoundationModelsDecider.swift",
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/AIDecision.swift",
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/DecisionPolicy.swift",
+    "Packages/RunReadyKit/Tests/DataTests/DecisionTimeoutTests.swift",
+    "Packages/RunReadyKit/Tests/DataTests/FoundationModelsMappingTests.swift",
+    "Packages/RunReadyKit/Tests/DataTests/ManualClock.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift"
+  ],
+  "feedbackOutcomes": [
+    {
+      "item": "FB4.1",
+      "outcome": "fixed",
+      "detail": "Data/Decision and FoundationModelsMappingTests guards are canImport(FoundationModels) only; no os(watchOS) remains in Data"
+    },
+    {
+      "item": "FB4.2",
+      "outcome": "fixed",
+      "detail": "AIFactor @Generable enum in AIDecisionOutput; FoundationModelsMapping.signal(for:); AIDecision.citedFactors [ReadinessSignal]; DecisionPolicy filters computed factors; tests updated"
+    },
+    {
+      "item": "FB4.3",
+      "outcome": "fixed",
+      "detail": "DecisionTimeout throws DecisionTimeoutError.timedOut on an injected clock; LiveFoundationModelsDecider init(timeout:clock:) with a separate timeout catch; ManualClock-based DecisionTimeoutTests"
+    }
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": null,
+      "target": "sh -c '! grep -rn \"os(watchOS)\" Packages/RunReadyKit/Sources/Data && ! grep -A12 \"^  RunReadyWatch:\" project.yml | grep -q \"product: Data\"'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/R6-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": null,
+      "target": "swiftlint --strict --quiet",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/R6-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": null,
+      "target": "xcrun swift test --package-path Packages/RunReadyKit",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/R6-a1-r2.log"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "P5",
+  "attempt": 1,
+  "skill": "cp-tdd",
+  "skillHash": "sha256:528cdd90235e3ee8a3b2a29c85fcaf6f8690e459a425026c137cf27921f93034",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:94b7943eaf9872c761c9a910202979809e66d2a7890bfc0d39faca457aec364d"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861"
+    },
+    {
+      "path": "evidence/targeted/P5-a1.json",
+      "sha256": "sha256:00cc865c1077e7d8aa6de61cfb30939451a308fd8ca413fa018b48fa03aa9fa0"
+    }
+  ],
+  "status": "completed",
+  "summary": "P5 policy and rationale tests first failed because RationaleTemplate was missing, then passed after implementation; rows 5.1 and 5.2 passed, evidencing AC-6, AC-7 and AC-9. No plan adaptations or manual rows.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [
+    {
+      "source": "AGENTS.md:139",
+      "text": "Implementation happens only in the run worktree and only inside the plan\\x27s allowed scope. Don\\x27t stage, commit or push. The runner makes checkpoint commits and publishes the draft PR."
+    }
+  ],
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/DecisionPolicy.swift",
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/RationaleTemplate.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/RationaleTemplateTests.swift"
+  ],
+  "tdd": {
+    "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift Packages/RunReadyKit/Tests/DomainTests/RationaleTemplateTests.swift",
+    "testFiles": [
+      "Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift",
+      "Packages/RunReadyKit/Tests/DomainTests/RationaleTemplateTests.swift"
+    ],
+    "evidence": "evidence/targeted/P5-a1.json",
+    "red": {
+      "run": 1,
+      "exitCode": 1,
+      "outputHash": "sha256:040ae01a42ce1929eab0deac7550a1b6ceec32b69271cc23387b680283804eb3",
+      "log": "evidence/targeted/P5-a1-tdd-1-red.log"
+    },
+    "green": {
+      "run": 2,
+      "exitCode": 0,
+      "outputHash": "sha256:f517f59c100c664e781722d3a75a156a377aaccf38b333ae0d5e5f90e42de1a6",
+      "log": "evidence/targeted/P5-a1-tdd-2-green.log"
+    }
+  },
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "5.1",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit --filter ^DomainTests\\.",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P5-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "5.2",
+      "target": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P5-a1-r1.log"
+    }
+  ]
+}

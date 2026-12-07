@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "revision": 4,
+  "initiatedBy": "human",
+  "source": "amendment",
+  "amendment": "A2",
+  "reason": "amendment A2 approved: FB3.1, FB3.2, FB3.3 can now be fixed",
+  "items": [
+    {
+      "id": "FB4.1",
+      "title": "Keep watchOS out of the Data target instead of guarding with !os(watchOS)",
+      "detail": "Reviewer (PR #1, AIDecisionOutput.swift:1): \"Can we solve this with another approach? What about using separate target for watch os app? WatchOS app will have very little common functionality.\" The Watch app links only Domain (project.yml), so Data is never built for watchOS by the app. Proposal: give the Watch its own small package target for what it shares with the phone (sync DTOs / WatchConnectivity), keep Data iPhone-only, and drop the `&& !os(watchOS)` guards from Data files. This touches architecture D-1/D-9 and the architecture.md rule that Data builds for watchOS via #if guards; if it contradicts the approved plan, defer it for an amendment.\nAmends FB3.1 (A2): the plan now allows this fix; see amendments/A2.json.",
+      "location": "Packages/RunReadyKit/Sources/Data/Decision/AIDecisionOutput.swift:1",
+      "status": "verified",
+      "from": "FB3.1",
+      "amendedBy": "A2",
+      "step": "R6",
+      "commit": "3b8b3214916c3262acf44bda64258ad86cedc2e9",
+      "outcomeDetail": "Data/Decision and FoundationModelsMappingTests guards are canImport(FoundationModels) only; no os(watchOS) remains in Data",
+      "verifiedTree": "sha256:8387f99425d33242f39aa322474315c49d3a00b141a45df76d1f0cec8d9c6856",
+      "report": "reviews/impl-review-94677ac.md"
+    },
+    {
+      "id": "FB4.2",
+      "title": "Strongly type the AI's cited factors",
+      "detail": "Reviewer (PR #1, AIDecisionOutput.swift:15): \"Could this be strongly typed? Analyze this\". citedFactors is [String] constrained by @Guide(.anyOf(citableKeys)) and re-parsed into ReadinessSignal in DecisionPolicy. Analyze and, where the SDK allows, use a @Generable enum of citable factors in Data and [ReadinessSignal] in Domain's AIDecision, keeping DecisionPolicy's check that cited factors are among the evaluated ones (ADR-1). Also assess whether AIDecision/AIDecisionOutput.explanation is still needed now that the rationale comes from the safe template (FB1.5/FB2.2).\nAmends FB3.2 (A2): the plan now allows this fix; see amendments/A2.json.",
+      "location": "Packages/RunReadyKit/Sources/Data/Decision/AIDecisionOutput.swift:15",
+      "status": "verified",
+      "from": "FB3.2",
+      "amendedBy": "A2",
+      "step": "R6",
+      "commit": "3b8b3214916c3262acf44bda64258ad86cedc2e9",
+      "outcomeDetail": "AIFactor @Generable enum in AIDecisionOutput; FoundationModelsMapping.signal(for:); AIDecision.citedFactors [ReadinessSignal]; DecisionPolicy filters computed factors; tests updated",
+      "verifiedTree": "sha256:8387f99425d33242f39aa322474315c49d3a00b141a45df76d1f0cec8d9c6856",
+      "report": "reviews/impl-review-94677ac.md"
+    },
+    {
+      "id": "FB4.3",
+      "title": "Make the decision timeout a typed outcome with an injected clock",
+      "detail": "Reviewer (PR #1, DecisionTimeout.swift:19): \"What's this sleep doing?\" The Task.sleep child is the deadline arm of a race (first child to finish wins, the other is cancelled). Decision (Przemek, options B + C): (B) make withDecisionTimeout `async throws` on a withThrowingTaskGroup whose deadline child throws `DecisionTimeoutError.timedOut`, so a timeout is distinguishable from a model failure; LiveFoundationModelsDecider catches it, logs the timeout and falls back to the rules decision as today. (C) inject the clock (`some Clock<Duration>`, defaulting to ContinuousClock in the live path) and sleep on it, so DecisionTimeoutTests use a test clock instead of real wall-clock sleeps. Keep a test for 'operation wins' and 'deadline wins'.\nAmends FB3.3 (A2): the plan now allows this fix; see amendments/A2.json.",
+      "location": "Packages/RunReadyKit/Sources/Data/Decision/DecisionTimeout.swift:19",
+      "status": "verified",
+      "from": "FB3.3",
+      "amendedBy": "A2",
+      "step": "R6",
+      "commit": "3b8b3214916c3262acf44bda64258ad86cedc2e9",
+      "outcomeDetail": "DecisionTimeout throws DecisionTimeoutError.timedOut on an injected clock; LiveFoundationModelsDecider init(timeout:clock:) with a separate timeout catch; ManualClock-based DecisionTimeoutTests",
+      "verifiedTree": "sha256:8387f99425d33242f39aa322474315c49d3a00b141a45df76d1f0cec8d9c6856",
+      "report": "reviews/impl-review-94677ac.md"
+    }
+  ],
+  "prNumber": 1,
+  "prHead": "ecba91f7f5d38eeffb934b63c47adb935fca1a96",
+  "codeTree": null,
+  "planHash": "sha256:c8bf5ee91c39c7d327ec08a8c4e4300ea17ee9a47575509ed33e6d3800ca62da",
+  "withdrewReadiness": false,
+  "at": "2026-12-07T15:25:30.976Z",
+  "repairStep": "R6"
+}

@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "P7",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:d9af5a5a5ca01b1741d210a04230f4e2d3cedf021a903aaf3c90a42c1049f3a8",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:94b7943eaf9872c761c9a910202979809e66d2a7890bfc0d39faca457aec364d"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861"
+    },
+    {
+      "path": "evidence/targeted/P7-a1.json",
+      "sha256": "sha256:754233a04a7b4011d62a8ea8bf020b0464ded80c632d5d3e8e91876cdd4bc50a"
+    }
+  ],
+  "status": "completed",
+  "summary": "Implemented the guarded live Foundation Models decider, guided generated output, prompt builder, cooperative timeout, availability/output mappings, and synthetic Data tests. Automated rows 7.1, 7.2, 7.3, 7.4, and 7.6 passed, evidencing AC-8, AC-10, and AC-11; manual row 7.5 remains for reviewer confirmation of on-device-only behavior. No adaptations or scope extensions.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Data/Decision/AIDecisionOutput.swift",
+    "Packages/RunReadyKit/Sources/Data/Decision/DecisionPromptBuilder.swift",
+    "Packages/RunReadyKit/Sources/Data/Decision/DecisionTimeout.swift",
+    "Packages/RunReadyKit/Sources/Data/Decision/FoundationModelsMapping.swift",
+    "Packages/RunReadyKit/Sources/Data/Decision/LiveFoundationModelsDecider.swift",
+    "Packages/RunReadyKit/Tests/DataTests/DecisionPromptBuilderTests.swift",
+    "Packages/RunReadyKit/Tests/DataTests/DecisionTimeoutTests.swift",
+    "Packages/RunReadyKit/Tests/DataTests/FoundationModelsMappingTests.swift"
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "7.1",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P7-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "7.2",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit --filter \"^DataTests\\.\"",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P7-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "7.3",
+      "target": "swiftlint --strict --quiet",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P7-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "7.4",
+      "target": "xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P7-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "7.6",
+      "target": "sh -c 'cd Packages/RunReadyKit && xcodebuild -scheme Data -destination \"generic/platform=watchOS\" -derivedDataPath .build/DerivedData-watchos build'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P7-a1-r1.log"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "P2",
+  "attempt": 1,
+  "mode": "initial",
+  "parentSha": "0d04edced965fab08a1bf80ed70f9f08ecfc4c5a",
+  "rounds": [],
+  "planHash": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861",
+  "tdd": {
+    "runs": [
+      {
+        "run": 1,
+        "kind": "red",
+        "at": "2026-12-02T19:28:59.622Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift"
+        ],
+        "exitCode": 1,
+        "timedOut": false,
+        "durationMs": 3965,
+        "valid": true,
+        "log": "evidence/targeted/P2-a1-tdd-1-red.log",
+        "outputHash": "sha256:7c28b3c71f192aa440b5ac66b4a51b091d8057b5fd8c75b61719c4e60f1925fd",
+        "worktreeTree": "538771190224a1ddb2bb48ff03e89584fbb7e172",
+        "redTree": "538771190224a1ddb2bb48ff03e89584fbb7e172",
+        "nonTestChanges": [],
+        "createdByRun": []
+      },
+      {
+        "run": 2,
+        "kind": "red",
+        "at": "2026-12-02T19:29:43.296Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift"
+        ],
+        "exitCode": 1,
+        "timedOut": false,
+        "durationMs": 2716,
+        "valid": true,
+        "log": "evidence/targeted/P2-a1-tdd-2-red.log",
+        "outputHash": "sha256:b67b775008bfb3e9a9e8bdba16617d48da0d5e33b5f1d1902c5787bf4db2be24",
+        "worktreeTree": "877af15fd6e88e356116653dad1bbfc2ff124ff4",
+        "redTree": "877af15fd6e88e356116653dad1bbfc2ff124ff4",
+        "nonTestChanges": [],
+        "createdByRun": []
+      }
+    ]
+  }
+}

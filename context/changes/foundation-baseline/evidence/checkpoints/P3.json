@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "P3",
+  "commitSha": "21c569fec0729f62aa50aac8506f35418650a561",
+  "parentSha": "5425d82c4dd304f79779ac96a51cc7017c450f18",
+  "planHash": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861",
+  "codeTreeHash": "sha256:c1157805c8b9acd091206ec263c2aa6ef3c76ce4ae62d44ce71fa71aa4957de5",
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessEvaluator.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/ReadinessEvaluatorTests.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessEvaluator.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/ReadinessEvaluatorTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/P3-a1.json",
+    "sha256": "sha256:e4eb26dc10d12a1a2a66827cf38522d5259d0d51fcf90ae844d2ea0ff8bb357a"
+  },
+  "tdd": {
+    "evidence": "evidence/targeted/P3-a1.json",
+    "red": {
+      "run": 1,
+      "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/ReadinessEvaluatorTests.swift",
+      "exitCode": 1,
+      "outputHash": "sha256:4259c7f64a785e29c4f7529cb27a51c579bf64b39f3e6dc95f1bd51babdddb06",
+      "log": "evidence/targeted/P3-a1-tdd-1-red.log",
+      "testFiles": [
+        "Packages/RunReadyKit/Tests/DomainTests/ReadinessEvaluatorTests.swift"
+      ],
+      "redTree": "bbe8f7d85e24076985871134ace47c7a39c4aa0a"
+    },
+    "green": {
+      "run": 5,
+      "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/ReadinessEvaluatorTests.swift",
+      "exitCode": 0,
+      "outputHash": "sha256:11c46c31df3eb0c05f5c6bf9be000a88c30e65f06333c5769ee4ea71de2cefe7",
+      "log": "evidence/targeted/P3-a1-tdd-5-green.log",
+      "testFiles": [
+        "Packages/RunReadyKit/Tests/DomainTests/ReadinessEvaluatorTests.swift"
+      ]
+    }
+  },
+  "runnerGreen": {
+    "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/ReadinessEvaluatorTests.swift",
+    "exitCode": 0,
+    "outputHash": "sha256:1bca4ae01e1c708b29e71f1e771a345040c6dedbd20d8555beb18d5701024529",
+    "log": "evidence/checkpoints/P3-runner-green.log",
+    "at": "2026-12-02T20:58:34.067Z"
+  },
+  "adopted": false,
+  "at": "2026-12-02T20:58:34.319Z",
+  "requirementsHash": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f",
+  "phaseHash": "sha256:35d6d17d8d67c0e9de0d8537531750573a0df23af9989f4175fdea16b6487767",
+  "recovered": {
+    "requirementsHash": "events.jsonl line 36 (FROZEN handoff); agrees with amendments/A1.base-plan.md requirements_sha256",
+    "phaseHash": "amendments/A1.base-plan.md",
+    "approval": "approvals/006-amendment.json",
+    "at": "2026-12-07T13:48:40.176Z"
+  },
+  "carried": [
+    {
+      "planHash": "sha256:9461212dd1b94cbd8486fa6ec47f30ac326291a53f007108afd03a2b23052ecf",
+      "approval": "approvals/006-amendment.json",
+      "requirementsHash": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    },
+    {
+      "planHash": "sha256:c8bf5ee91c39c7d327ec08a8c4e4300ea17ee9a47575509ed33e6d3800ca62da",
+      "approval": "approvals/007-amendment.json",
+      "requirementsHash": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    }
+  ]
+}

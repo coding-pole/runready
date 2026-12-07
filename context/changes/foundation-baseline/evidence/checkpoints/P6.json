@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "P6",
+  "commitSha": "ff2d1e318141ddbbf3e74c3f68442546d7a29a37",
+  "parentSha": "dc5a8e1008008727bf4610d943f7e4284b206678",
+  "planHash": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861",
+  "codeTreeHash": "sha256:278b075e16a9ed1fafb07beffe8e286a12a7c0459a62be6fa7782ab89d3ea429",
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/ComputeDailyRecommendation.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/FakeRecommendationDecider.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/TestClock.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/ComputeDailyRecommendation.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/FakeRecommendationDecider.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/TestClock.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/P6-a1.json",
+    "sha256": "sha256:41cf598e7c056747722699dbb35049426732452b56d470c541997af1f2a692d8"
+  },
+  "tdd": {
+    "evidence": "evidence/targeted/P6-a1.json",
+    "red": {
+      "run": 1,
+      "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift Packages/RunReadyKit/Tests/DomainTests/FakeRecommendationDecider.swift Packages/RunReadyKit/Tests/DomainTests/TestClock.swift",
+      "exitCode": 1,
+      "outputHash": "sha256:8e89173b1783779e972714402b3dcb9a53613105707d15dbc66e8ef9049a7391",
+      "log": "evidence/targeted/P6-a1-tdd-1-red.log",
+      "testFiles": [
+        "Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/FakeRecommendationDecider.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/TestClock.swift"
+      ],
+      "redTree": "53d738c74d9c054db87344c04f2f8cf48928116f"
+    },
+    "green": {
+      "run": 5,
+      "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift Packages/RunReadyKit/Tests/DomainTests/FakeRecommendationDecider.swift Packages/RunReadyKit/Tests/DomainTests/TestClock.swift",
+      "exitCode": 0,
+      "outputHash": "sha256:a4a061b3f8c03bdde0ecac48e5e43096407e9ea1707a1cc1a0be6af611a1de33",
+      "log": "evidence/targeted/P6-a1-tdd-5-green.log",
+      "testFiles": [
+        "Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/FakeRecommendationDecider.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/TestClock.swift"
+      ]
+    }
+  },
+  "runnerGreen": {
+    "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift Packages/RunReadyKit/Tests/DomainTests/FakeRecommendationDecider.swift Packages/RunReadyKit/Tests/DomainTests/TestClock.swift",
+    "exitCode": 0,
+    "outputHash": "sha256:fe47181caee834fa2482d833ace9061e5332f3f9227a8338761ec5087375377c",
+    "log": "evidence/checkpoints/P6-runner-green.log",
+    "at": "2026-12-02T21:13:09.806Z"
+  },
+  "adopted": false,
+  "at": "2026-12-02T21:13:10.046Z",
+  "requirementsHash": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f",
+  "phaseHash": "sha256:902065b28f7e8f34d50a0dab9fb992c1795e7df92c51ac6258544548a17f303e",
+  "recovered": {
+    "requirementsHash": "events.jsonl line 36 (FROZEN handoff); agrees with amendments/A1.base-plan.md requirements_sha256",
+    "phaseHash": "amendments/A1.base-plan.md",
+    "approval": "approvals/006-amendment.json",
+    "at": "2026-12-07T13:48:40.219Z"
+  },
+  "carried": [
+    {
+      "planHash": "sha256:9461212dd1b94cbd8486fa6ec47f30ac326291a53f007108afd03a2b23052ecf",
+      "approval": "approvals/006-amendment.json",
+      "requirementsHash": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    },
+    {
+      "planHash": "sha256:c8bf5ee91c39c7d327ec08a8c4e4300ea17ee9a47575509ed33e6d3800ca62da",
+      "approval": "approvals/007-amendment.json",
+      "requirementsHash": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    }
+  ]
+}

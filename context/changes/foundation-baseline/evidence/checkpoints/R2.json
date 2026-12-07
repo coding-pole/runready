@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "R2",
+  "commitSha": "e7061f2c1476786209a77bf756661efbea2fbd17",
+  "parentSha": "87534f8ced7a1d7801221323789abdf898983369",
+  "planHash": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861",
+  "codeTreeHash": "sha256:8c2694fc49f0dcd6778cf44d5ac9abee0e53ae1aebaf6f8e845ae219f80c5a75",
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/DecisionPolicy.swift",
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/RationaleTemplate.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/DecisionPolicy.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/RationaleTemplate.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/R2-a1.json",
+    "sha256": "sha256:fa65d129a177108600b0094436173e1bd5a1a55d6c7905e39478fcceae562c22"
+  },
+  "adopted": false,
+  "at": "2026-12-03T08:38:06.467Z"
+}

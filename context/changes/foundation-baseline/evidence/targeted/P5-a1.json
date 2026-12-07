@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "P5",
+  "attempt": 1,
+  "mode": "initial",
+  "parentSha": "37365a33e6cebf2713a012ecee1c19640820d1db",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-02T21:07:21.024Z",
+      "worktreeTree": "aa0b9a438707de35b09d967ef176b8ca5719894e",
+      "log": "evidence/targeted/P5-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "5.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter ^DomainTests\\.",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 2828,
+          "result": "passed"
+        },
+        {
+          "row": "5.2",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 252,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "planHash": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861",
+  "tdd": {
+    "runs": [
+      {
+        "run": 1,
+        "kind": "red",
+        "at": "2026-12-02T21:06:10.994Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift Packages/RunReadyKit/Tests/DomainTests/RationaleTemplateTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/RationaleTemplateTests.swift"
+        ],
+        "exitCode": 1,
+        "timedOut": false,
+        "durationMs": 4002,
+        "valid": true,
+        "log": "evidence/targeted/P5-a1-tdd-1-red.log",
+        "outputHash": "sha256:040ae01a42ce1929eab0deac7550a1b6ceec32b69271cc23387b680283804eb3",
+        "worktreeTree": "8cb87b3efb9d7b12a877b14c1836a42bb68321b1",
+        "redTree": "8cb87b3efb9d7b12a877b14c1836a42bb68321b1",
+        "nonTestChanges": [],
+        "createdByRun": []
+      },
+      {
+        "run": 2,
+        "kind": "green",
+        "at": "2026-12-02T21:07:11.184Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift Packages/RunReadyKit/Tests/DomainTests/RationaleTemplateTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/RationaleTemplateTests.swift"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 5089,
+        "valid": true,
+        "log": "evidence/targeted/P5-a1-tdd-2-green.log",
+        "outputHash": "sha256:f517f59c100c664e781722d3a75a156a377aaccf38b333ae0d5e5f90e42de1a6",
+        "worktreeTree": "aa0b9a438707de35b09d967ef176b8ca5719894e",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Domain/Recommendation/DecisionPolicy.swift",
+          "Packages/RunReadyKit/Sources/Domain/Recommendation/RationaleTemplate.swift"
+        ],
+        "createdByRun": []
+      }
+    ]
+  }
+}

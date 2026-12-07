@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "seq": 3,
+  "subject": "plan",
+  "decision": "rejected",
+  "approver": "Przemek",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:3021871d061afa289b7f7c80aee8d8d3aedbad6c6aa624aab4b05a1e27e0b601"
+    },
+    {
+      "path": "reviews/plan-review-r2.md",
+      "sha256": "sha256:adaae3a00d6a1335d98742aaef3ad1c419e04ef295e46f1a6dfa099ca42aed75"
+    }
+  ],
+  "note": "Apply the reviewer's fixes for all four r2 findings. F11: narrow the network token to URL-loading initializers (e.g. Data/String/NSData/NSString/NSArray/NSDictionary/XMLParser( contentsOf:), add excluded_match_kinds [comment, doccomment] to the three custom rules (not the import Network rule), and move the .swiftlint.yml changes into P1 so P2-P6 lint enforces them; keep 7.3 as AC-10/AC-11 evidence. F12: define normalized deviation ((today - mean)/bandHalfWidth for HRV, resting HR, sleep; (ratio - 1.0)/(1.3 - 1.0) for training load; wellbeing (3 - rating)/1; availability 0, ranked first by rule); training load counts as a recovery factor in the category rule; wellbeing shifts one step afterwards; the availability override sets rest without changing the category; add a P3 cross-unit ranking test. F13: reduce sleep by summing the wake day's samples (like load) and add a P4 test for a rating dated tomorrow. F14: state the timeout relies on cooperative cancellation (or release the caller via an unstructured Task plus continuation), test the fast case with a one-hour timeout and assert cancellation with a flag, and map @unknown default to .modelNotReady.",
+  "at": "2026-12-02T18:33:42.355Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "543125eb257408a5",
+    "kind": "plan"
+  }
+}

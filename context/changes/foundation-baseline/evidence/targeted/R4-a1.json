@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "R4",
+  "attempt": 1,
+  "mode": "fix-feedback",
+  "parentSha": "eabfb94b1d6b30f9729e6d497e0863f48a53c01e",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-07T14:59:20.623Z",
+      "worktreeTree": "5e947d096f0c1d39f3804feb177476543ccd25b4",
+      "log": "evidence/targeted/R4-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": null,
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "profile full_check",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 4233,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": [
+    {
+      "at": "2026-12-07T14:59:12.269Z",
+      "file": "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessEvaluator.swift",
+      "test": "xcrun swift test --package-path Packages/RunReadyKit --filter 'DomainTests.shortTrainingHistoryIsNeutralAndCannotDriveRest'",
+      "brokeFile": true,
+      "exitCode": 1,
+      "wentRed": true,
+      "restored": true
+    }
+  ]
+}

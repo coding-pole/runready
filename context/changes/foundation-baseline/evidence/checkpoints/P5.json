@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "P5",
+  "commitSha": "dc5a8e1008008727bf4610d943f7e4284b206678",
+  "parentSha": "37365a33e6cebf2713a012ecee1c19640820d1db",
+  "planHash": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861",
+  "codeTreeHash": "sha256:50957dc94545359533f001336c8ba586eb795ed53d69654ac8ad1738c3018274",
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/DecisionPolicy.swift",
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/RationaleTemplate.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/RationaleTemplateTests.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/DecisionPolicy.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/RationaleTemplate.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/RationaleTemplateTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/P5-a1.json",
+    "sha256": "sha256:1935e6e24902530434e777b5ed2c6fd687b1991b3d8f9360f8a3dff623b5e74a"
+  },
+  "tdd": {
+    "evidence": "evidence/targeted/P5-a1.json",
+    "red": {
+      "run": 1,
+      "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift Packages/RunReadyKit/Tests/DomainTests/RationaleTemplateTests.swift",
+      "exitCode": 1,
+      "outputHash": "sha256:040ae01a42ce1929eab0deac7550a1b6ceec32b69271cc23387b680283804eb3",
+      "log": "evidence/targeted/P5-a1-tdd-1-red.log",
+      "testFiles": [
+        "Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/RationaleTemplateTests.swift"
+      ],
+      "redTree": "8cb87b3efb9d7b12a877b14c1836a42bb68321b1"
+    },
+    "green": {
+      "run": 2,
+      "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift Packages/RunReadyKit/Tests/DomainTests/RationaleTemplateTests.swift",
+      "exitCode": 0,
+      "outputHash": "sha256:f517f59c100c664e781722d3a75a156a377aaccf38b333ae0d5e5f90e42de1a6",
+      "log": "evidence/targeted/P5-a1-tdd-2-green.log",
+      "testFiles": [
+        "Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/RationaleTemplateTests.swift"
+      ]
+    }
+  },
+  "runnerGreen": {
+    "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift Packages/RunReadyKit/Tests/DomainTests/RationaleTemplateTests.swift",
+    "exitCode": 0,
+    "outputHash": "sha256:9c62b5a76ffdb7a3f27ff35f543b75462b56afcfad5a9da166936d47e0be704a",
+    "log": "evidence/checkpoints/P5-runner-green.log",
+    "at": "2026-12-02T21:08:10.998Z"
+  },
+  "adopted": false,
+  "at": "2026-12-02T21:08:11.233Z",
+  "requirementsHash": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f",
+  "phaseHash": "sha256:37fd1a45d141394637c6e1990dbc089d96d80fbfbb45861f309d8267b140d7a6",
+  "recovered": {
+    "requirementsHash": "events.jsonl line 36 (FROZEN handoff); agrees with amendments/A1.base-plan.md requirements_sha256",
+    "phaseHash": "amendments/A1.base-plan.md",
+    "approval": "approvals/006-amendment.json",
+    "at": "2026-12-07T13:48:40.204Z"
+  },
+  "carried": [
+    {
+      "planHash": "sha256:9461212dd1b94cbd8486fa6ec47f30ac326291a53f007108afd03a2b23052ecf",
+      "approval": "approvals/006-amendment.json",
+      "requirementsHash": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    },
+    {
+      "planHash": "sha256:c8bf5ee91c39c7d327ec08a8c4e4300ea17ee9a47575509ed33e6d3800ca62da",
+      "approval": "approvals/007-amendment.json",
+      "requirementsHash": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    }
+  ]
+}

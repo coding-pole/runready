@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "P4",
+  "attempt": 1,
+  "mode": "initial",
+  "parentSha": "21c569fec0729f62aa50aac8506f35418650a561",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-02T21:00:48.519Z",
+      "worktreeTree": "7e954c4a27d3214b8088e409637db189acc90218",
+      "log": "evidence/targeted/P4-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "4.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DomainTests\\.'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 2610,
+          "result": "passed"
+        },
+        {
+          "row": "4.2",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests",
+          "source": "agent",
+          "exitCode": 2,
+          "timedOut": false,
+          "durationMs": 219,
+          "result": "failed"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "at": "2026-12-02T21:01:21.690Z",
+      "worktreeTree": "4b46b79a7eb8c0c11844e4eb78ceb0d75dac705d",
+      "log": "evidence/targeted/P4-a1-r2.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "4.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DomainTests\\.'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 2435,
+          "result": "passed"
+        },
+        {
+          "row": "4.2",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests",
+          "source": "agent",
+          "exitCode": 2,
+          "timedOut": false,
+          "durationMs": 158,
+          "result": "failed"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "at": "2026-12-02T21:01:51.092Z",
+      "worktreeTree": "9f6a65db911f54cf54f3d60a207958df001c0207",
+      "log": "evidence/targeted/P4-a1-r3.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "4.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DomainTests\\.'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 2381,
+          "result": "passed"
+        },
+        {
+          "row": "4.2",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests",
+          "source": "agent",
+          "exitCode": 2,
+          "timedOut": false,
+          "durationMs": 153,
+          "result": "failed"
+        }
+      ]
+    }
+  ],
+  "planHash": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861",
+  "tdd": {
+    "runs": [
+      {
+        "run": 1,
+        "kind": "red",
+        "at": "2026-12-02T21:00:00.130Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/WellbeingAvailabilityTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/WellbeingAvailabilityTests.swift"
+        ],
+        "exitCode": 1,
+        "timedOut": false,
+        "durationMs": 4802,
+        "valid": true,
+        "log": "evidence/targeted/P4-a1-tdd-1-red.log",
+        "outputHash": "sha256:2bcfd8aa559a0179a2dcb0b9aa70c8c4a80bbded1c120cc0a4cbd3f1ed75965f",
+        "worktreeTree": "926d3c11b7a3c0e6f322deed64d4a9dbc877c761",
+        "redTree": "926d3c11b7a3c0e6f322deed64d4a9dbc877c761",
+        "nonTestChanges": [],
+        "createdByRun": []
+      },
+      {
+        "run": 2,
+        "kind": "green",
+        "at": "2026-12-02T21:00:36.952Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/WellbeingAvailabilityTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/WellbeingAvailabilityTests.swift"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 5070,
+        "valid": true,
+        "log": "evidence/targeted/P4-a1-tdd-2-green.log",
+        "outputHash": "sha256:b3fa48c82d33fc718663cc25e6cbed0f81a2e1f08e3f21cfbb77c9b9fc7f297d",
+        "worktreeTree": "7e954c4a27d3214b8088e409637db189acc90218",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessEvaluator.swift"
+        ],
+        "createdByRun": []
+      },
+      {
+        "run": 3,
+        "kind": "green",
+        "at": "2026-12-02T21:01:14.594Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/WellbeingAvailabilityTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/WellbeingAvailabilityTests.swift"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 4502,
+        "valid": true,
+        "log": "evidence/targeted/P4-a1-tdd-3-green.log",
+        "outputHash": "sha256:de57cd82b9e47610693ff5d61a79f109c2a3e1c7ea29b5aef7136d9e2267ab6d",
+        "worktreeTree": "4b46b79a7eb8c0c11844e4eb78ceb0d75dac705d",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessEvaluator.swift"
+        ],
+        "createdByRun": []
+      },
+      {
+        "run": 4,
+        "kind": "green",
+        "at": "2026-12-02T21:01:44.248Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/WellbeingAvailabilityTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/WellbeingAvailabilityTests.swift"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 4579,
+        "valid": true,
+        "log": "evidence/targeted/P4-a1-tdd-4-green.log",
+        "outputHash": "sha256:f7cf96096cd52c47318f7164210d671ebb3e1bbdd8ba19510f32b28bb27aab99",
+        "worktreeTree": "9f6a65db911f54cf54f3d60a207958df001c0207",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessEvaluator.swift"
+        ],
+        "createdByRun": []
+      }
+    ]
+  }
+}

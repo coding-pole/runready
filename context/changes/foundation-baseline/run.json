@@ -14,23 +14,23 @@
     "baseBranch": "main",
     "baseSha": "6146c22f8039317ed91e683e526394f1b83c55aa"
   },
-  "stage": "plan-approval",
-  "status": "waiting",
-  "currentStep": "plan-review",
+  "stage": "pr-checks",
+  "status": "active",
+  "currentStep": "impl-review",
   "attempt": {
-    "startedAt": "2026-12-01T17:22:35.473Z",
-    "finishedAt": "2026-12-01T17:26:18.925Z",
-    "step": "plan-review",
-    "skill": "cp-plan-review",
+    "startedAt": "2026-12-07T15:32:33.084Z",
+    "finishedAt": null,
+    "step": null,
+    "skill": null,
     "mode": null,
     "details": {
-      "stepKey": "plan-review"
+      "parent": "94677ac94e5b7de6ea6341151b2f1fb79fb4a135",
+      "tree": "sha256:8387f99425d33242f39aa322474315c49d3a00b141a45df76d1f0cec8d9c6856",
+      "reason": "readiness records"
     },
-    "id": "plan-review-plan-review-a2",
-    "kind": "skill",
-    "intent": "cp-plan-review",
-    "number": 2,
-    "handoffRepairs": 0
+    "id": "context-ready-94677ac",
+    "kind": "context-commit",
+    "intent": "final context-only commit"
   },
   "budgets": {
     "checkRepairs": {
@@ -39,42 +39,40 @@
     },
     "reviewRepairs": {
       "used": 0,
-      "max": 1
+      "max": 2
     },
     "qaRepairs": {
       "used": 0,
       "max": 2
+    },
+    "repairTotal": {
+      "used": 0,
+      "max": 8
     }
   },
   "pins": {
     "requirements": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f",
     "prd": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f",
     "roadmap": null,
-    "plan": "sha256:3021871d061afa289b7f7c80aee8d8d3aedbad6c6aa624aab4b05a1e27e0b601",
-    "planReview": "sha256:adaae3a00d6a1335d98742aaef3ad1c419e04ef295e46f1a6dfa099ca42aed75"
+    "plan": "sha256:c8bf5ee91c39c7d327ec08a8c4e4300ea17ee9a47575509ed33e6d3800ca62da",
+    "planReview": null
   },
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/foundation-baseline",
     "branch": "cp/foundation-baseline",
-    "lastCheckpoint": null,
-    "verifiedSha": null,
-    "verifiedTree": null
+    "lastCheckpoint": "3b8b3214916c3262acf44bda64258ad86cedc2e9",
+    "verifiedSha": "3b8b3214916c3262acf44bda64258ad86cedc2e9",
+    "verifiedTree": "sha256:8387f99425d33242f39aa322474315c49d3a00b141a45df76d1f0cec8d9c6856"
   },
   "pr": {
-    "number": null,
-    "headSha": null,
-    "url": null,
+    "number": 1,
+    "headSha": "94677ac94e5b7de6ea6341151b2f1fb79fb4a135",
+    "url": "https://github.com/coding-pole/runready/pull/1",
     "finalSha": null
   },
   "repair": null,
   "handoffRevision": 1,
-  "blocker": {
-    "since": "2026-12-01T17:26:18.944Z",
-    "code": "approval-pending",
-    "detail": "the reviewed plan awaits a human approver",
-    "clearedBy": "blocking findings F11, F12: cp approve foundation-baseline plan --reject --approver \"<name>\" and revise",
-    "owner": "approver"
-  },
+  "blocker": null,
   "runner": {
     "version": "0.1.0",
     "hash": "sha256:c2d516eca38fb2c78bc27a66e9d29c5932c0198afbd83252ab061b8176c6bc0d"
@@ -86,12 +84,16 @@
     "cp-tech-stack-selector": "sha256:aa36a41f825ef5590bdc38ee42c91e1c58b542ea14ee990ec38215ba169be5aa",
     "cp-bootstrapper": "sha256:ae49aad798758e4dae7821d830b077c737b81473e3c760605ac6ab4011d4b96b",
     "cp-onboard": "sha256:caeb114918bed0c23eda24ac45b21939327b118b3bcbbba39025b1cc5a82678c",
-    "cp-plan": "sha256:b81f3046e47d90710fe02f971d83ea04a33d7728ee199f8b064320f63e9dc75f",
-    "cp-plan-review": "sha256:20ea18d4a17a5218d2645bec427e65b671b6c6fc0e0f2a8dd772974e269e0790"
+    "cp-plan": "sha256:2234ca3acf1383f50f0313bf69dc9d06e48d9a1f99e65c6ba914fb04e34103ae",
+    "cp-plan-review": "sha256:82845390771fa4422e8824c815186a5066d3ce386848c971cf43c131a037c0a6",
+    "cp-tdd": "sha256:528cdd90235e3ee8a3b2a29c85fcaf6f8690e459a425026c137cf27921f93034",
+    "cp-implement": "sha256:098117f28188fead87cecd62d879a7ec44b31a1cfb7e9612be0d2bf93483424f",
+    "cp-impl-review": "sha256:64c93d8ffeb8d0e12fcda20c87c8136ba99913976da0e06e14ca802664b535d6"
   },
   "createdAt": "2026-12-01T11:40:07.525Z",
-  "updatedAt": "2026-12-01T17:26:18.944Z",
+  "updatedAt": "2026-12-07T15:32:33.084Z",
   "lightRoute": null,
-  "repairCount": 0,
-  "lastApprovedPlan": null
+  "repairCount": 6,
+  "lastApprovedPlan": "sha256:c8bf5ee91c39c7d327ec08a8c4e4300ea17ee9a47575509ed33e6d3800ca62da",
+  "amendment": null
 }

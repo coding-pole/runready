@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "runner": "cp",
+  "changeId": "foundation-baseline",
+  "capability": "repository.full_check",
+  "commitSha": "81b4c6adcda652fbcc10a3266d89f5d4ca462d92",
+  "codeTreeHash": "sha256:2a6c5c71c0fc17ae34acd3a84d86edc38fd2efdfa022e2330a33972ba99be5c7",
+  "profileHash": "sha256:c7def8ad6708e847df63e7fc97171c86460fd89dc2307d208fe99fe4237a7d20",
+  "resolvedCommand": "xcrun swift test --package-path Packages/RunReadyKit",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-02T21:17:18.109Z",
+  "finishedAt": "2026-12-02T21:17:24.401Z",
+  "logArtifact": "evidence/local-check-81b4c6a.log",
+  "result": "passed",
+  "category": null
+}

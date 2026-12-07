@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "seq": 4,
+  "subject": "plan",
+  "decision": "approved",
+  "approver": "Przemek",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861"
+    },
+    {
+      "path": "reviews/plan-review-r3.md",
+      "sha256": "sha256:c75ccdccb76b06da7fd9715e98bf9c0ab51512784f2e89c91d28316b6831328e"
+    }
+  ],
+  "note": null,
+  "at": "2026-12-02T19:01:04.152Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "2906b5a16b4c3e2d",
+    "kind": "plan"
+  }
+}

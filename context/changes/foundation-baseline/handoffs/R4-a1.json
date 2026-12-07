@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "R4",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:098117f28188fead87cecd62d879a7ec44b31a1cfb7e9612be0d2bf93483424f",
+  "mode": "fix-feedback",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:9461212dd1b94cbd8486fa6ec47f30ac326291a53f007108afd03a2b23052ecf"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    },
+    {
+      "path": "feedback/rev-2.json",
+      "sha256": "sha256:e255e17bd7a0fb732f4d25c9ae6fee06d3f388f06918cd9f5d1823115639e952"
+    },
+    {
+      "path": "amendments/A1.json",
+      "sha256": "sha256:04cf4448d14423bf475720a2c28e4ee3fde964963b6d2566eef3cd681cc96bea"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:cc6d6afc0e06236186ae40ba783c0a9ea9a107c4a95499d58ac06e986fadc375"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:9461212dd1b94cbd8486fa6ec47f30ac326291a53f007108afd03a2b23052ecf"
+    },
+    {
+      "path": "evidence/targeted/R4-a1.json",
+      "sha256": "sha256:37bf5b11271bfc1a5a9fe7b87cca0239c52d1ea4a2366b8c74562d2a58dc6d85"
+    }
+  ],
+  "status": "completed",
+  "summary": "R4 (fix-feedback) restores the amended training-load history guard (A1-FB1.4): ReadinessEvaluator keeps training load neutral (ratio 1, deviation 0) until the earliest finite training-load day on or before today is at least 27 days before today; after that, zero-load days count as before. Tests: parameterized short histories (7/20/26 days) stay neutral and cannot drive rest; an earliest workout exactly 27 days old enables evaluation (strong negative spike); future-dated and NaN samples do not satisfy the guard. Deliberate break on ReadinessEvaluator.swift (guard bypassed) turned shortTrainingHistoryIsNeutralAndCannotDriveRest red. FB2.2 needs no code change: DecisionPolicy already composes the AI rationale with the deterministic template since R2, which is what amended F6 states. full_check passed (round 1); swiftlint --strict and swift-format lint --strict pass.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessEvaluator.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/ReadinessEvaluatorTests.swift"
+  ],
+  "feedbackOutcomes": [
+    {
+      "item": "FB2.1",
+      "outcome": "fixed",
+      "cites": "27 days before today; tests in ReadinessEvaluatorTests cover short history, the 27-day boundary, NaN and future samples",
+      "detail": "ReadinessEvaluator.trainingLoadFactor returns neutral ratio 1 until the earliest training-load day is >"
+    },
+    {
+      "item": "FB2.2",
+      "outcome": "fixed",
+      "detail": "No code change needed: DecisionPolicy/RationaleTemplate.ai already render the deterministic template naming the suggestion and validated cited factors and never the model explanation, matching amended F6 (A1-FB1.5)"
+    }
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": null,
+      "target": "xcrun swift test --package-path Packages/RunReadyKit",
+      "source": "profile full_check",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/R4-a1-r1.log"
+    }
+  ]
+}

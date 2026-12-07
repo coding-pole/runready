@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "P4",
+  "attempt": 1,
+  "skill": "cp-tdd",
+  "skillHash": "sha256:528cdd90235e3ee8a3b2a29c85fcaf6f8690e459a425026c137cf27921f93034",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:94b7943eaf9872c761c9a910202979809e66d2a7890bfc0d39faca457aec364d"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "evidence/targeted/P4-a1.json",
+      "sha256": "sha256:77b8c09c178b6b96a4f9298ea471af8f48283ce67c0dc50993d32addf5a45e8b"
+    }
+  ],
+  "status": "blocked",
+  "summary": "P4 tests were added and implementation makes low recent wellbeing shift category and suggestion one step toward rest, applies availability rest override with ranked factor, ignores future ratings, and preserves completeness precedence; red showed missing wellbeing and availability behavior and green passed, while Domain row 4.1 passed but lint row 4.2 exhausted its three rounds on SwiftLint function body length, parameter count, and large tuple findings.",
+  "blockers": [
+    {
+      "code": "checks-failing",
+      "detail": "Automated row 4.2 failed in all three rounds; latest SwiftLint error is Large Tuple Violation at ReadinessEvaluator.swift:78 (tuples must have at most 2 members)."
+    }
+  ],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessEvaluator.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/WellbeingAvailabilityTests.swift"
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "4.1",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DomainTests\\.'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 3,
+      "log": "evidence/targeted/P4-a1-r3.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "4.2",
+      "target": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests",
+      "source": "agent",
+      "exitCode": 2,
+      "reportedOutcome": "failed",
+      "round": 3,
+      "log": "evidence/targeted/P4-a1-r3.log"
+    }
+  ]
+}

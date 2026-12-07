@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "P6",
+  "attempt": 1,
+  "mode": "initial",
+  "parentSha": "dc5a8e1008008727bf4610d943f7e4284b206678",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-02T21:10:53.292Z",
+      "worktreeTree": "ad19f5ace11a7323ba62f87684358edbc6c17940",
+      "log": "evidence/targeted/P6-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "6.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DomainTests\\.'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 2567,
+          "result": "passed"
+        },
+        {
+          "row": "6.2",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 251,
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "at": "2026-12-02T21:12:26.168Z",
+      "worktreeTree": "6c92ccf7c6b8c2b5c752c64d110ad89f0c79e984",
+      "log": "evidence/targeted/P6-a1-r2.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "6.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DomainTests\\.'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 2526,
+          "result": "passed"
+        },
+        {
+          "row": "6.2",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 255,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "planHash": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861",
+  "tdd": {
+    "runs": [
+      {
+        "run": 1,
+        "kind": "red",
+        "at": "2026-12-02T21:09:52.901Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift Packages/RunReadyKit/Tests/DomainTests/FakeRecommendationDecider.swift Packages/RunReadyKit/Tests/DomainTests/TestClock.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/FakeRecommendationDecider.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/TestClock.swift"
+        ],
+        "exitCode": 1,
+        "timedOut": false,
+        "durationMs": 3930,
+        "valid": true,
+        "log": "evidence/targeted/P6-a1-tdd-1-red.log",
+        "outputHash": "sha256:8e89173b1783779e972714402b3dcb9a53613105707d15dbc66e8ef9049a7391",
+        "worktreeTree": "53d738c74d9c054db87344c04f2f8cf48928116f",
+        "redTree": "53d738c74d9c054db87344c04f2f8cf48928116f",
+        "nonTestChanges": [],
+        "createdByRun": []
+      },
+      {
+        "run": 2,
+        "kind": "green",
+        "at": "2026-12-02T21:10:19.357Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift Packages/RunReadyKit/Tests/DomainTests/FakeRecommendationDecider.swift Packages/RunReadyKit/Tests/DomainTests/TestClock.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/FakeRecommendationDecider.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/TestClock.swift"
+        ],
+        "exitCode": 1,
+        "timedOut": false,
+        "durationMs": 3055,
+        "valid": false,
+        "log": "evidence/targeted/P6-a1-tdd-2-green.log",
+        "outputHash": "sha256:14eedf45a8e2b1bd62d66cf09b88bdaa248c14ec495b2674a8dc9724cc8bf093",
+        "worktreeTree": "5f8bec4d06efe822be76f056a11d45741fe353ad",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Domain/Recommendation/ComputeDailyRecommendation.swift"
+        ],
+        "createdByRun": []
+      },
+      {
+        "run": 3,
+        "kind": "green",
+        "at": "2026-12-02T21:10:39.912Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift Packages/RunReadyKit/Tests/DomainTests/FakeRecommendationDecider.swift Packages/RunReadyKit/Tests/DomainTests/TestClock.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/FakeRecommendationDecider.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/TestClock.swift"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 5021,
+        "valid": true,
+        "log": "evidence/targeted/P6-a1-tdd-3-green.log",
+        "outputHash": "sha256:616f20d0f5d9757d247f546d139c916388a705693bb27f0de23833cb06c48b5e",
+        "worktreeTree": "ad19f5ace11a7323ba62f87684358edbc6c17940",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Domain/Recommendation/ComputeDailyRecommendation.swift"
+        ],
+        "createdByRun": []
+      },
+      {
+        "run": 4,
+        "kind": "red",
+        "at": "2026-12-02T21:11:56.971Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift Packages/RunReadyKit/Tests/DomainTests/FakeRecommendationDecider.swift Packages/RunReadyKit/Tests/DomainTests/TestClock.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/FakeRecommendationDecider.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/TestClock.swift"
+        ],
+        "exitCode": 1,
+        "timedOut": false,
+        "durationMs": 4375,
+        "valid": true,
+        "log": "evidence/targeted/P6-a1-tdd-4-red.log",
+        "outputHash": "sha256:d196da6d53c507971a80f7c5f6d2c53f86fc00f7081fbacb1966df7075ad7a8f",
+        "worktreeTree": "c653cc21819f77b0a5e8b61ee8f7d0bde77c5546",
+        "redTree": "c653cc21819f77b0a5e8b61ee8f7d0bde77c5546",
+        "nonTestChanges": [],
+        "createdByRun": []
+      },
+      {
+        "run": 5,
+        "kind": "green",
+        "at": "2026-12-02T21:12:18.889Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift Packages/RunReadyKit/Tests/DomainTests/FakeRecommendationDecider.swift Packages/RunReadyKit/Tests/DomainTests/TestClock.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/FakeRecommendationDecider.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/TestClock.swift"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 4932,
+        "valid": true,
+        "log": "evidence/targeted/P6-a1-tdd-5-green.log",
+        "outputHash": "sha256:a4a061b3f8c03bdde0ecac48e5e43096407e9ea1707a1cc1a0be6af611a1de33",
+        "worktreeTree": "6c92ccf7c6b8c2b5c752c64d110ad89f0c79e984",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Domain/Recommendation/ComputeDailyRecommendation.swift"
+        ],
+        "createdByRun": []
+      }
+    ]
+  }
+}

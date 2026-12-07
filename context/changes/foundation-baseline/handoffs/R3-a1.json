@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "R3",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:753d6f7b4bad67c7f6986bd3e629c7a45329cd264b96e6db2a2ee4816e6bb5d1",
+  "mode": "fix-feedback",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    },
+    {
+      "path": "feedback/rev-1.json",
+      "sha256": "sha256:20c1123a44578eb9d93fe94263fe2cab1dbf4cc810a50254a8c3c4d2e6b1dbbf"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:94b7943eaf9872c761c9a910202979809e66d2a7890bfc0d39faca457aec364d"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861"
+    },
+    {
+      "path": "evidence/targeted/R3-a1.json",
+      "sha256": "sha256:c1353c6e0c5ce0fa749c2fbeff8b42aae355c4d7bae88cce004b8420d46de32d"
+    }
+  ],
+  "status": "completed",
+  "summary": "R3 fix-feedback for revision 1 completed: FB1.1, FB1.2, FB1.3 and FB1.6 fixed, FB1.4 and FB1.5 deferred to a plan amendment. FB1.1: ReadinessEvaluator sums acute and chronic training load in ascending day order (new test trainingLoadSumsDailyValuesInAscendingDayOrder, AC-1). FB1.2: DailySeries.reduce drops non-finite samples, so a NaN or infinite reading is missing data (tests nonFiniteTodayValueIsReportedAsMissing and nonFiniteBaselineValueDoesNotCountTowardTheBaseline, AC-3; deliberate break red). FB1.3: RationaleTemplate cites the top two ranked factors including availability and renders availability only through the opening sentence (RationaleTemplateTests and ComputeDailyRecommendationTests updated, AC-5, AC-9; deliberate break red). FB1.6: re-applied the out-of-band commit edd9760 (raw ratio thresholds for training load, injected calendar in PersonalBaseline and CompletenessCheck, zero-width baseline as no baseline, rationale grammar, prompt label for a workout planned on another day, swiftlint tightening, and their tests) except its training-load history guard and the guard's test shortTrainingHistoryIsNeutralAndCannotDriveRest, which contradict plan.md:106 and wait for FB1.4. full_check passed (58 tests) and swiftlint --strict passed. All changes are inside the allowed scope. ADAPT: none.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    ".swiftlint.yml",
+    "Packages/RunReadyKit/Sources/Data/Decision/DecisionPromptBuilder.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/CompletenessCheck.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/DailySeries.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/PersonalBaseline.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessEvaluator.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/SignalDeviation.swift",
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/RationaleTemplate.swift",
+    "Packages/RunReadyKit/Tests/DataTests/DecisionPromptBuilderTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/RationaleTemplateTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/ReadinessEvaluatorTests.swift"
+  ],
+  "feedbackOutcomes": [
+    {
+      "item": "FB1.1",
+      "outcome": "fixed",
+      "detail": "ReadinessEvaluator.swift: acute and chronic sums go through ascendingSum (sorted by LocalDay); regression test with fractional and 1e16 loads asserts the exact deviation"
+    },
+    {
+      "item": "FB1.2",
+      "outcome": "fixed",
+      "detail": "DailySeries.swift: non-finite samples are filtered before reduction; tests cover NaN/+inf/-inf today (reports .today(.hrv)) and a NaN baseline day (reports .baseline(.hrv))"
+    },
+    {
+      "item": "FB1.3",
+      "outcome": "fixed",
+      "detail": "RationaleTemplate.swift: factorKeys/citedFactors keep availability as a top-two ranked factor; the summary skips it and the opening sentence states today is not an available training day"
+    },
+    {
+      "item": "FB1.4",
+      "outcome": "deferred",
+      "cites": "plan.md:106 'Days without a workout count as zero load, so training load never makes the data incomplete. A chronic load of zero makes the factor neutral with deviation 0.'",
+      "detail": "Keeping training load neutral until 28 days of history contradicts the approved Technical Assumption; the guard code from edd9760 was not re-applied and needs a plan amendment first"
+    },
+    {
+      "item": "FB1.5",
+      "outcome": "deferred",
+      "cites": "plan.md:75 'For an accepted AI decision: the AI's explanation plus the display names of the valid cited factors (AC-6).'",
+      "detail": "The code already uses the safe template since R2; the plan text still promises the model explanation and needs an amendment, no code change"
+    },
+    {
+      "item": "FB1.6",
+      "outcome": "fixed",
+      "detail": "Re-applied edd9760 in DecisionPromptBuilder, CompletenessCheck, PersonalBaseline, ReadinessEvaluator, SignalDeviation, RationaleTemplate, .swiftlint.yml and their tests, except the training-load history guard (deferred with FB1.4) and with availability kept cited (FB1.3)"
+    }
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": null,
+      "target": "swiftlint --strict --quiet",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/R3-a1-r1.log"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "R3",
+  "attempt": 1,
+  "mode": "fix-feedback",
+  "parentSha": "012accbfec6f3439414a86086d02cb9668d34a4d",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-07T09:18:42.847Z",
+      "worktreeTree": "c672c4e3942ddfbc21a8f3b5623b7d79dec8a9a4",
+      "log": "evidence/targeted/R3-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": null,
+          "command": "swiftlint --strict --quiet",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 165,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": [
+    {
+      "at": "2026-12-07T09:18:35.298Z",
+      "file": "Packages/RunReadyKit/Sources/Domain/Readiness/DailySeries.swift",
+      "test": "xcrun swift test --package-path Packages/RunReadyKit --filter 'nonFinite'",
+      "brokeFile": true,
+      "exitCode": 1,
+      "wentRed": true,
+      "restored": true
+    },
+    {
+      "at": "2026-12-07T09:18:39.566Z",
+      "file": "Packages/RunReadyKit/Sources/Domain/Recommendation/RationaleTemplate.swift",
+      "test": "xcrun swift test --package-path Packages/RunReadyKit --filter 'unavailableDay'",
+      "brokeFile": true,
+      "exitCode": 1,
+      "wentRed": true,
+      "restored": true
+    }
+  ]
+}

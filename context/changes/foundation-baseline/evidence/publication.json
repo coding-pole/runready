@@ -7,9 +7,9 @@
   "base": "main",
   "prNumber": 1,
   "prUrl": "https://github.com/coding-pole/runready/pull/1",
-  "headSha": "efd04640014a4eb0556f804b17b6b2228cfce634",
-  "verifiedSha": "e7061f2c1476786209a77bf756661efbea2fbd17",
-  "codeTreeHash": "sha256:8c2694fc49f0dcd6778cf44d5ac9abee0e53ae1aebaf6f8e845ae219f80c5a75",
+  "headSha": "ecba91f7f5d38eeffb934b63c47adb935fca1a96",
+  "verifiedSha": "39c937b0ec6f5befab7fc9033ca847b087d9eb9b",
+  "codeTreeHash": "sha256:f22d9b4b4b25a7e3bdcdfb687e9964fd71a32a2532d42737d7da90287de57235",
   "adopted": false,
-  "at": "2026-12-03T08:38:19.618Z"
+  "at": "2026-12-07T14:59:45.149Z"
 }

@@ -106,5 +106,5 @@ private func recommendationInputs(
         history: history,
         wellbeingRatings: [],
         availability: Availability(availableWeekdays: availableWeekdays),
-        plannedWorkout: PlannedWorkout(kind: "easy", plannedMinutes: 30, day: plannedWorkoutDay))
+        plannedWorkout: PlannedWorkout(kind: .easy, plannedMinutes: 30, day: plannedWorkoutDay))
 }

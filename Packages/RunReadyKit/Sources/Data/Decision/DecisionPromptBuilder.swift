@@ -35,11 +35,21 @@ enum DecisionPromptBuilder {
     }
 
     private static func workoutDescription(for assessment: RulesAssessment, workout: PlannedWorkout) -> String {
-        let details = "\(workout.kind), \(workout.plannedMinutes) minutes"
+        let details = "\(promptName(for: workout.kind)), \(workout.plannedMinutes) minutes"
         guard workout.day == assessment.day else {
             let date = String(format: "%04d-%02d-%02d", workout.day.year, workout.day.month, workout.day.day)
             return "No workout is planned today. Planned workout on \(date): \(details)."
         }
         return "Today's workout: \(details)."
+    }
+
+    private static func promptName(for kind: WorkoutKind) -> String {
+        switch kind {
+        case .easy: "easy run"
+        case .recovery: "recovery run"
+        case .long: "long run"
+        case .tempo: "tempo run"
+        case .intervals: "interval session"
+        }
     }
 }

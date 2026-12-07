@@ -7,7 +7,7 @@ import Testing
         history: RecoveryHistory(hrv: [], restingHeartRate: [], sleep: [], trainingLoad: []),
         wellbeingRatings: [],
         availability: Availability(availableWeekdays: Set(1...7)),
-        plannedWorkout: PlannedWorkout(kind: "easy", plannedMinutes: 30, day: recoveryDay))
+        plannedWorkout: PlannedWorkout(kind: .easy, plannedMinutes: 30, day: recoveryDay))
 
     let outcome = ReadinessEvaluator.evaluate(inputs, on: recoveryDay, calendar: recoveryCalendar())
 
@@ -204,7 +204,7 @@ func nonFiniteTodayValueIsReportedAsMissing(value: Double) {
         trainingLoad: [])
     let inputs = RecommendationInputs(
         history: history, wellbeingRatings: [], availability: Availability(availableWeekdays: Set(1...7)),
-        plannedWorkout: PlannedWorkout(kind: "easy", plannedMinutes: 30, day: day))
+        plannedWorkout: PlannedWorkout(kind: .easy, plannedMinutes: 30, day: day))
 
     #expect(CompletenessCheck.check(history, on: day, calendar: calendar) == nil)
     guard case let .assessed(assessment) = ReadinessEvaluator.evaluate(inputs, on: day, calendar: calendar) else {
@@ -299,5 +299,5 @@ private func evaluatorInputs(
             trainingLoad: trainingLoad),
         wellbeingRatings: [],
         availability: Availability(availableWeekdays: Set(1...7)),
-        plannedWorkout: PlannedWorkout(kind: "easy", plannedMinutes: 30, day: recoveryDay))
+        plannedWorkout: PlannedWorkout(kind: .easy, plannedMinutes: 30, day: recoveryDay))
 }

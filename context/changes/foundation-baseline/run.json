@@ -14,23 +14,95 @@
     "baseBranch": "main",
     "baseSha": "6146c22f8039317ed91e683e526394f1b83c55aa"
   },
-  "stage": "verifying",
+  "stage": "implementing",
   "status": "active",
-  "currentStep": null,
+  "currentStep": "R5",
   "attempt": {
-    "startedAt": "2026-12-07T14:59:35.112Z",
+    "startedAt": "2026-12-07T15:00:48.588Z",
     "finishedAt": null,
-    "step": null,
+    "step": "R5",
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "39c937b0ec6f5befab7fc9033ca847b087d9eb9b",
-      "tree": "sha256:f22d9b4b4b25a7e3bdcdfb687e9964fd71a32a2532d42737d7da90287de57235",
-      "reason": "local check record"
+      "parent": "ecba91f7f5d38eeffb934b63c47adb935fca1a96",
+      "handoff": {
+        "path": "handoffs/R5-a1.json",
+        "sha256": "sha256:97955e8fab19aea5d9cdb55d41450ea6256ff28dc884907e95034fd9ca243b25"
+      },
+      "changedFiles": [
+        "Packages/RunReadyKit/Sources/Data/Decision/DecisionPromptBuilder.swift",
+        "Packages/RunReadyKit/Sources/Domain/Plan/PlannedWorkout.swift",
+        "Packages/RunReadyKit/Sources/Domain/Plan/WorkoutKind.swift",
+        "Packages/RunReadyKit/Tests/DataTests/DecisionPromptBuilderTests.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/ReadinessEvaluatorTests.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/WellbeingAvailabilityTests.swift"
+      ],
+      "scope": [
+        {
+          "path": "Packages/RunReadyKit/Sources/Data/Decision/DecisionPromptBuilder.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Plan/PlannedWorkout.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Plan/WorkoutKind.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Tests/DataTests/DecisionPromptBuilderTests.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Tests/DomainTests/ReadinessEvaluatorTests.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Tests/DomainTests/WellbeingAvailabilityTests.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        }
+      ],
+      "skillAttempt": {
+        "startedAt": "2026-12-07T14:59:51.562Z",
+        "finishedAt": null,
+        "step": "R5",
+        "skill": "cp-implement",
+        "mode": "fix-feedback",
+        "details": {
+          "stepKey": "R5",
+          "parent": "ecba91f7f5d38eeffb934b63c47adb935fca1a96"
+        },
+        "id": "implement-R5-a1",
+        "kind": "skill",
+        "intent": "cp-implement R5",
+        "number": 1,
+        "handoffRepairs": 0,
+        "repairBaseline": null
+      }
     },
-    "id": "context-verify-39c937b",
-    "kind": "context-commit",
-    "intent": "context-only commit with the local check record"
+    "id": "checkpoint-R5-1",
+    "kind": "checkpoint",
+    "intent": "checkpoint commit R5"
   },
   "budgets": {
     "checkRepairs": {
@@ -66,11 +138,21 @@
   },
   "pr": {
     "number": 1,
-    "headSha": "012accbfec6f3439414a86086d02cb9668d34a4d",
+    "headSha": "ecba91f7f5d38eeffb934b63c47adb935fca1a96",
     "url": "https://github.com/coding-pole/runready/pull/1",
     "finalSha": null
   },
-  "repair": null,
+  "repair": {
+    "kind": "feedback",
+    "n": 5,
+    "step": "R5",
+    "mode": "fix-feedback",
+    "reason": "PR #1 review comments: Watch target, typed cited factors, timeout, WorkoutKind",
+    "evidence": [
+      "feedback/rev-3.json"
+    ],
+    "revision": 3
+  },
   "handoffRevision": 1,
   "blocker": null,
   "runner": {
@@ -91,9 +173,9 @@
     "cp-impl-review": "sha256:1783e3486e03658cb9fdeb17c6922408bdd8d4d673b4b68bb1c8b5af5de59722"
   },
   "createdAt": "2026-12-01T11:40:07.525Z",
-  "updatedAt": "2026-12-07T14:59:35.112Z",
+  "updatedAt": "2026-12-07T15:00:48.588Z",
   "lightRoute": null,
-  "repairCount": 4,
+  "repairCount": 5,
   "lastApprovedPlan": "sha256:9461212dd1b94cbd8486fa6ec47f30ac326291a53f007108afd03a2b23052ecf",
   "amendment": null
 }

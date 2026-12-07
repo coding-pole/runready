@@ -88,7 +88,7 @@ import Testing
         history: RecoveryHistory(hrv: [], restingHeartRate: [], sleep: [], trainingLoad: []),
         wellbeingRatings: [],
         availability: Availability(availableWeekdays: []),
-        plannedWorkout: PlannedWorkout(kind: "easy", plannedMinutes: 30, day: recoveryDay))
+        plannedWorkout: PlannedWorkout(kind: .easy, plannedMinutes: 30, day: recoveryDay))
 
     let outcome = ReadinessEvaluator.evaluate(inputs, on: recoveryDay, calendar: recoveryCalendar())
 
@@ -117,7 +117,7 @@ private func completeInputs(
         history: history,
         wellbeingRatings: ratings,
         availability: Availability(availableWeekdays: availableWeekdays),
-        plannedWorkout: PlannedWorkout(kind: "easy", plannedMinutes: 30, day: recoveryDay))
+        plannedWorkout: PlannedWorkout(kind: .easy, plannedMinutes: 30, day: recoveryDay))
 }
 
 private func rating(_ score: Int, on day: LocalDay) -> WellbeingRating {

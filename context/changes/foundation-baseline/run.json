@@ -14,23 +14,23 @@
     "baseBranch": "main",
     "baseSha": "6146c22f8039317ed91e683e526394f1b83c55aa"
   },
-  "stage": "verifying",
+  "stage": "pr-checks",
   "status": "active",
-  "currentStep": null,
+  "currentStep": "impl-review",
   "attempt": {
-    "startedAt": "2026-12-07T15:27:46.781Z",
+    "startedAt": "2026-12-07T15:32:33.084Z",
     "finishedAt": null,
     "step": null,
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "3b8b3214916c3262acf44bda64258ad86cedc2e9",
+      "parent": "94677ac94e5b7de6ea6341151b2f1fb79fb4a135",
       "tree": "sha256:8387f99425d33242f39aa322474315c49d3a00b141a45df76d1f0cec8d9c6856",
-      "reason": "local check record"
+      "reason": "readiness records"
     },
-    "id": "context-verify-3b8b321",
+    "id": "context-ready-94677ac",
     "kind": "context-commit",
-    "intent": "context-only commit with the local check record"
+    "intent": "final context-only commit"
   },
   "budgets": {
     "checkRepairs": {
@@ -66,7 +66,7 @@
   },
   "pr": {
     "number": 1,
-    "headSha": "ecba91f7f5d38eeffb934b63c47adb935fca1a96",
+    "headSha": "94677ac94e5b7de6ea6341151b2f1fb79fb4a135",
     "url": "https://github.com/coding-pole/runready/pull/1",
     "finalSha": null
   },
@@ -88,10 +88,10 @@
     "cp-plan-review": "sha256:82845390771fa4422e8824c815186a5066d3ce386848c971cf43c131a037c0a6",
     "cp-tdd": "sha256:528cdd90235e3ee8a3b2a29c85fcaf6f8690e459a425026c137cf27921f93034",
     "cp-implement": "sha256:098117f28188fead87cecd62d879a7ec44b31a1cfb7e9612be0d2bf93483424f",
-    "cp-impl-review": "sha256:1783e3486e03658cb9fdeb17c6922408bdd8d4d673b4b68bb1c8b5af5de59722"
+    "cp-impl-review": "sha256:64c93d8ffeb8d0e12fcda20c87c8136ba99913976da0e06e14ca802664b535d6"
   },
   "createdAt": "2026-12-01T11:40:07.525Z",
-  "updatedAt": "2026-12-07T15:27:46.781Z",
+  "updatedAt": "2026-12-07T15:32:33.084Z",
   "lightRoute": null,
   "repairCount": 6,
   "lastApprovedPlan": "sha256:c8bf5ee91c39c7d327ec08a8c4e4300ea17ee9a47575509ed33e6d3800ca62da",

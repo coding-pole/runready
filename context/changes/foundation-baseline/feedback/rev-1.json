@@ -12,30 +12,36 @@
       "title": "Sum training load in ascending-day order (AC-1)",
       "detail": "Decision: fix now. The acute and chronic sums use Dictionary .values.reduce, whose iteration order is randomized per process; floating-point addition is order-dependent, so fractional loads near a ratio threshold can classify differently across launches. Sum the daily values sorted by LocalDay ascending, as the plan requires. Add a regression test with fractional daily loads that asserts the exact factor.",
       "location": "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessEvaluator.swift:153",
-      "status": "fixed",
+      "status": "verified",
       "step": "R3",
       "commit": "eabfb94b1d6b30f9729e6d497e0863f48a53c01e",
-      "outcomeDetail": "ReadinessEvaluator.swift: acute and chronic sums go through ascendingSum (sorted by LocalDay); regression test with fractional and 1e16 loads asserts the exact deviation"
+      "outcomeDetail": "ReadinessEvaluator.swift: acute and chronic sums go through ascendingSum (sorted by LocalDay); regression test with fractional and 1e16 loads asserts the exact deviation",
+      "verifiedTree": "sha256:8387f99425d33242f39aa322474315c49d3a00b141a45df76d1f0cec8d9c6856",
+      "report": "reviews/impl-review-94677ac.md"
     },
     {
       "id": "FB1.2",
       "title": "Treat non-finite samples as missing data (AC-3)",
       "detail": "Decision: fix now. A NaN (or infinite) sample counts as today's value in CompletenessCheck, then fails both deviation comparisons and classifies as positive, so the run can recommend keep or send deviation=nan to the model. Drop non-finite samples in DailySeries.reduce so they never reach completeness, baselines or deviations; a day whose only HRV sample is NaN reports .today(.hrv) missing. Add tests for today and baseline cases.",
       "location": "Packages/RunReadyKit/Sources/Domain/Readiness/DailySeries.swift",
-      "status": "fixed",
+      "status": "verified",
       "step": "R3",
       "commit": "eabfb94b1d6b30f9729e6d497e0863f48a53c01e",
-      "outcomeDetail": "DailySeries.swift: non-finite samples are filtered before reduction; tests cover NaN/+inf/-inf today (reports .today(.hrv)) and a NaN baseline day (reports .baseline(.hrv))"
+      "outcomeDetail": "DailySeries.swift: non-finite samples are filtered before reduction; tests cover NaN/+inf/-inf today (reports .today(.hrv)) and a NaN baseline day (reports .baseline(.hrv))",
+      "verifiedTree": "sha256:8387f99425d33242f39aa322474315c49d3a00b141a45df76d1f0cec8d9c6856",
+      "report": "reviews/impl-review-94677ac.md"
     },
     {
       "id": "FB1.3",
       "title": "Cite availability on an unavailable day (AC-5, AC-9)",
       "detail": "Decision: fix now. edd9760 filters .availability out before picking the top two ranked factors, so an unavailable-day rest cites only e.g. HRV and sleep. Per the plan (availability ranked first; template names the top two ranked factors), keep .availability in Rationale.factorKeys / citedFactors, and render it only through the opening 'Today is not an available training day.' sentence (no 'Availability is ...' phrase in the summary). Add a test asserting citedFactors contains availability on an unavailable day.",
       "location": "Packages/RunReadyKit/Sources/Domain/Recommendation/RationaleTemplate.swift:5",
-      "status": "fixed",
+      "status": "verified",
       "step": "R3",
       "commit": "eabfb94b1d6b30f9729e6d497e0863f48a53c01e",
-      "outcomeDetail": "RationaleTemplate.swift: factorKeys/citedFactors keep availability as a top-two ranked factor; the summary skips it and the opening sentence states today is not an available training day"
+      "outcomeDetail": "RationaleTemplate.swift: factorKeys/citedFactors keep availability as a top-two ranked factor; the summary skips it and the opening sentence states today is not an available training day",
+      "verifiedTree": "sha256:8387f99425d33242f39aa322474315c49d3a00b141a45df76d1f0cec8d9c6856",
+      "report": "reviews/impl-review-94677ac.md"
     },
     {
       "id": "FB1.4",
@@ -70,10 +76,12 @@
       "title": "Re-apply the edd9760 fixes through the harness",
       "detail": "Decision: re-apply. Commit edd9760 ('Fix /code-review findings in the decision core') was made outside the harness after readiness; the PR branch was reset to 012accb and the commit is kept on the local branch backup/foundation-baseline-edd9760. Re-apply its changes (git show edd9760) in R3 so they are checkpointed and reviewed: training-load classification from the raw ratio thresholds (strong above 1.5, neutral at exactly 1.3) with normalized deviation for ranking only; training load neutral until history spans the 28-day chronic window (see FB1.4); injected calendar in PersonalBaseline shared with CompletenessCheck; zero-width baseline band treated as no baseline; rationale grammar fixes (but keep availability cited, see FB1.3); label a workout planned on another day in the AI prompt; the .swiftlint.yml Network-import and date-rule tightening; and the DecisionPromptBuilder tests.",
       "location": "backup/foundation-baseline-edd9760 (edd9760)",
-      "status": "fixed",
+      "status": "verified",
       "step": "R3",
       "commit": "eabfb94b1d6b30f9729e6d497e0863f48a53c01e",
-      "outcomeDetail": "Re-applied edd9760 in DecisionPromptBuilder, CompletenessCheck, PersonalBaseline, ReadinessEvaluator, SignalDeviation, RationaleTemplate, .swiftlint.yml and their tests, except the training-load history guard (deferred with FB1.4) and with availability kept cited (FB1.3)"
+      "outcomeDetail": "Re-applied edd9760 in DecisionPromptBuilder, CompletenessCheck, PersonalBaseline, ReadinessEvaluator, SignalDeviation, RationaleTemplate, .swiftlint.yml and their tests, except the training-load history guard (deferred with FB1.4) and with availability kept cited (FB1.3)",
+      "verifiedTree": "sha256:8387f99425d33242f39aa322474315c49d3a00b141a45df76d1f0cec8d9c6856",
+      "report": "reviews/impl-review-94677ac.md"
     }
   ],
   "prNumber": 1,

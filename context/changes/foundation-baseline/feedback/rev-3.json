@@ -53,10 +53,12 @@
       "title": "Use a type instead of String for PlannedWorkout.kind",
       "detail": "Reviewer (PR #1, PlannedWorkout.swift:4): \"Types instead of Strings\". Replace `kind: String` with a Domain enum of workout types (FR-003 'which workout type'), update DecisionPromptBuilder, DemoData fixtures and tests.",
       "location": "Packages/RunReadyKit/Sources/Domain/Plan/PlannedWorkout.swift:4",
-      "status": "fixed",
+      "status": "verified",
       "step": "R5",
       "commit": "a4b957560b2719a19e3574d58f2f4d9ad056c16c",
-      "outcomeDetail": "Domain/Plan/WorkoutKind.swift adds the enum; PlannedWorkout.kind is WorkoutKind; DecisionPromptBuilder.promptName maps kinds to prompt text; DecisionPromptBuilderTests.promptNamesEveryWorkoutKind"
+      "outcomeDetail": "Domain/Plan/WorkoutKind.swift adds the enum; PlannedWorkout.kind is WorkoutKind; DecisionPromptBuilder.promptName maps kinds to prompt text; DecisionPromptBuilderTests.promptNamesEveryWorkoutKind",
+      "verifiedTree": "sha256:8387f99425d33242f39aa322474315c49d3a00b141a45df76d1f0cec8d9c6856",
+      "report": "reviews/impl-review-94677ac.md"
     }
   ],
   "prNumber": 1,

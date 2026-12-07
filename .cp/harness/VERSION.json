@@ -1,6 +1,6 @@
 {
-  "version": "0.3.0",
-  "hash": "sha256:0eecd2203aecc96d55299d078edb3aff45522a2be3186b5dbe5fe507899c6071",
-  "installedAt": "2026-12-06T15:10:57.557Z",
+  "version": "0.3.1",
+  "hash": "sha256:50df060f99c723cb04bff60d218811bed437b65c60f785f818c4f3ef267e6d1b",
+  "installedAt": "2026-12-07T13:48:36.373Z",
   "workflow": "cp-workflow@1"
 }

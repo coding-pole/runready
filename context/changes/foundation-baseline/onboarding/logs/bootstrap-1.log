@@ -1,0 +1,10 @@
+$ xcodegen generate
+# exit 0
+--- stdout
+⚙️  Generating plists...
+⚙️  Generating project...
+⚙️  Writing project...
+Created project at /Users/polszacki/Developer/CodingPole/RunReady/RunReady.xcodeproj
+
+--- stderr
+

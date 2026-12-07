@@ -40,7 +40,7 @@ Native Swift. iOS app + watchOS app from one XcodeGen project, with shared code.
 
 `bootstrapper_confidence` is **best-effort** (custom starter, not in the registry). Expect manual steps. The conventions below make up for that gap. Keep them precise and up to date.
 
-## Project layout *(planned, confirm after bootstrap)*
+## Project layout *(scaffolded by cp-bootstrapper; the folders under Features/ fill in as features land)*
 
 ```
 project.yml                     # XcodeGen spec: the only place targets, settings, entitlements and Info.plist keys are defined
@@ -59,19 +59,19 @@ Config/                         # *.xcconfig. Secrets.xcconfig is git-ignored an
 context/                        # All documentation artifacts (see below)
 ```
 
-## Commands *(planned)*
+## Commands *(verified by cp-onboard, 2026-12-01)*
 
-The repository profile holds the verified commands. Once `cp-onboard` has run, use the profile, not this list.
+`.cp/repository-profile.yaml` is the source of truth for these commands. Use `xcrun` for every Swift command: the swiftly toolchain first on `PATH` fails against the macOS 28 SDK.
 
 ```bash
-brew install xcodegen swiftlint maestro   # one-time toolchain setup (Maestro needs a JDK)
-xcodegen generate                         # regenerate RunReady.xcodeproj after any project.yml change
-xcodebuild -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 17' build
-xcodebuild -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 17' test
-xcodebuild -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 17' test -only-testing:RunReadyTests/<Suite>
-swift test --package-path Packages/RunReadyKit   # Domain + Data tests, no simulator
-swift format lint -r --strict . && swiftlint --strict
-maestro test .maestro/flows                      # app installed on a booted simulator
+brew install xcodegen swiftlint                          # one-time toolchain setup (maestro: ~/.maestro/bin)
+xcodegen generate                                        # bootstrap: regenerate the git-ignored RunReady.xcodeproj
+xcrun swift test --package-path Packages/RunReadyKit     # full_check: Domain + Data tests, no simulator
+xcrun swift test --package-path Packages/RunReadyKit --filter '^DomainTests\.'   # one test module (targeted_test)
+xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test   # build
+swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests   # lint
+xcodebuild -project RunReady.xcodeproj -scheme RunReadyWatch -destination 'platform=watchOS Simulator,name=Apple Watch Series 12 (46mm),OS=27.2' -derivedDataPath .build/DerivedData test   # Watch smoke (not in the profile)
+maestro test .maestro/flows                              # app installed on a booted iOS simulator (not in the profile)
 ```
 
 Run `xcrun simctl list devices available` and pick a simulator that is installed. Don't hard-code one that isn't.

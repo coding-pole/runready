@@ -9,12 +9,15 @@
     "workflowVersion",
     "title",
     "source",
+    "lightRoute",
     "repository",
     "stage",
     "status",
     "currentStep",
     "attempt",
     "budgets",
+    "repairCount",
+    "lastApprovedPlan",
     "pins",
     "worktree",
     "pr",
@@ -71,6 +74,21 @@
           ]
         }
       }
+    },
+    "lightRoute": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "kind", "reason"],
+          "properties": {
+            "status": { "enum": ["candidate", "approved", "full"] },
+            "kind": { "enum": ["tweak", "rename", "ui", "test"] },
+            "reason": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
     },
     "repository": {
       "type": "object",
@@ -248,7 +266,7 @@
             "handoffRepairs": {
               "type": "integer",
               "minimum": 0,
-              "maximum": 1
+              "maximum": 2
             },
             "repairBaseline": {
               "anyOf": [
@@ -274,7 +292,8 @@
       "type": "object",
       "required": [
         "checkRepairs",
-        "reviewRepairs"
+        "reviewRepairs",
+        "qaRepairs"
       ],
       "additionalProperties": false,
       "properties": {
@@ -313,8 +332,58 @@
               "minimum": 0
             }
           }
+        },
+        "qaRepairs": {
+          "type": "object",
+          "required": [
+            "used",
+            "max"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "used": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "repairTotal": {
+          "type": "object",
+          "required": [
+            "used",
+            "max"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "used": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
         }
       }
+    },
+    "repairCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "lastApprovedPlan": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/sha256"
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "pins": {
       "type": "object",
@@ -512,7 +581,9 @@
             "kind": {
               "enum": [
                 "check",
-                "review"
+                "review",
+                "qa",
+                "feedback"
               ]
             },
             "n": {
@@ -526,8 +597,13 @@
             "mode": {
               "enum": [
                 "fix-check",
-                "fix-review"
+                "fix-review",
+                "fix-feedback"
               ]
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
             },
             "reason": {
               "type": "string",
@@ -537,6 +613,120 @@
               "type": "array",
               "items": {
                 "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "amendment": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "n",
+            "status",
+            "items",
+            "basePlan",
+            "baseRequirements"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "n": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "status": {
+              "enum": [
+                "drafting",
+                "proposed",
+                "repair-pending"
+              ]
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^FB[1-9][0-9]*\\.[1-9][0-9]*$"
+              }
+            },
+            "basePlan": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "baseRequirements": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "returnTo": {
+              "enum": [
+                "pr-checks",
+                "verifying"
+              ]
+            },
+            "rejections": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "successorRevision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "proposed": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "plan",
+                "json"
+              ],
+              "properties": {
+                "plan": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                },
+                "json": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                },
+                "requirements": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "review": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "sha256"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        }
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
               }
             }
           }

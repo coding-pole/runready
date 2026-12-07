@@ -65,8 +65,6 @@ const NOT_CODE = new RegExp([
   "^(context|\\.cp|\\.vscode|\\.idea)/",
   "^\\.github/workflows/", // CI configuration
   "^\\.(github|claude)/(.*/)?[^/]+\\.(md|markdown|json|ya?ml|txt)$", // Data files only; a script under .github/ or .claude/ is code
-  "^\\.claude/skills/cp-[^/]+/", // The harness's own installed cp-* skills (their scripts included) are not repository code. Local patch, report upstream.
-  "^[^/]+\\.(md|markdown)$", // Top-level Markdown documents (an idea pitch, notes) are not code. Local patch, report upstream.
   "^\\.github/(.*/)?(CODEOWNERS|FUNDING)$",
   "^\\.(?![^/]*\\.(js|cjs|mjs|ts)$)[^/]+$", // a top-level dotfile (.gitignore, .nvmrc, .editorconfig, .env.example, ...) unless it is a script (.eslintrc.js)
   "^(README|LICENSE|LICENCE|NOTICE|CHANGELOG|CONTRIBUTING|CODE_OF_CONDUCT|SECURITY)(\\.[A-Za-z]+)?$",
@@ -252,7 +250,7 @@ export function onboardStartDetails(ctx, s) {
     d.prdSha = ctx.run.pins.prd;
     d.protectedBefore = protectedDigest(ctx, [TECH_STACK_PATH, PRD_FILE]);
     d.scaffoldBefore = scaffoldFiles(ctx.root);
-    d.trackedBefore = trackedDigest(ctx, [PRD_FILE, TECH_STACK_PATH]); // Local patch: tech-stack.md is this step's own output (report upstream).
+    d.trackedBefore = trackedDigest(ctx, [PRD_FILE]);
   } else {
     d.techStackSha = gf.stack?.techStack.sha256 ?? null;
     d.protectedBefore = protectedDigest(ctx);
@@ -313,7 +311,7 @@ export function techStackHandoffErrors(ctx, h) {
   if (prdBlock && !prdErr) errs.push(`handoff-invalid: the handoff reports prd-missing, but ${PRD_FILE} matches the revision the run pinned`);
   if (d.protectedBefore && protectedDigest(ctx, [TECH_STACK_PATH, PRD_FILE]) !== d.protectedBefore) errs.push("files under context/ or .cp/ other than tech-stack.md changed during the attempt: cp-tech-stack-selector writes only context/foundation/tech-stack.md");
   if (d.scaffoldBefore && scaffoldFiles(ctx.root).join("\n") !== d.scaffoldBefore.join("\n")) errs.push("the working tree changed outside context/: cp-tech-stack-selector never scaffolds");
-  if (d.trackedBefore !== undefined && trackedDigest(ctx, [PRD_FILE, TECH_STACK_PATH]) !== d.trackedBefore) errs.push("tracked files in the primary checkout changed: revert them, then cp gate again");
+  if (d.trackedBefore !== undefined && trackedDigest(ctx, [PRD_FILE]) !== d.trackedBefore) errs.push("tracked files in the primary checkout changed: revert them, then cp gate again");
   if (prdErr && !prdBlock) errs.push(prdErr);
   if (h.status === "completed") {
     if (!h.outputs.some((o) => o.path === TECH_STACK_PATH)) errs.push(`a completed handoff must list ${TECH_STACK_PATH} as an output`);

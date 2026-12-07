@@ -1,0 +1,1064 @@
+<title>RunReady Wireframes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an annotated wireframe board. Grayscale device frames on a drafting-paper ground, one blue annotation ink, sections in flow order. */
+:root {
+  --paper: #eef0f3;
+  --frame: #f8f9fb;
+  --screen: #ffffff;
+  --ink: #1d2026;
+  --muted: #6b7180;
+  --line: #c3c8d1;
+  --fill: #e6e9ee;
+  --note: #2c56c9;
+  --note-bg: #e3eafb;
+  --flag: #a2560b;
+  --flag-bg: #fbeedd;
+  --font-ui: -apple-system, "SF Pro Text", Inter, system-ui, sans-serif;
+  --font-body: Inter, system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", Inter, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #15171b; --frame: #1f2228; --screen: #24272e; --ink: #e8eaef; --muted: #9aa1ae;
+    --line: #474d58; --fill: #31353d; --note: #8eaaf5; --note-bg: #233150; --flag: #f0b070; --flag-bg: #3c2c19;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #15171b; --frame: #1f2228; --screen: #24272e; --ink: #e8eaef; --muted: #9aa1ae;
+  --line: #474d58; --fill: #31353d; --note: #8eaaf5; --note-bg: #233150; --flag: #f0b070; --flag-bg: #3c2c19;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 14px; line-height: 1.5;
+  background-image: radial-gradient(var(--line) 0.6px, transparent 0.6px); background-size: 18px 18px;
+}
+.wrap { max-width: 1320px; margin: 0 auto; padding-block: 40px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 56px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+h1 { font-size: 2.4rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.5rem; }
+code, .mono { font-family: var(--font-mono); font-size: 0.82em; }
+.lede { max-width: 68ch; color: var(--muted); margin: 8px 0 0; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--note); }
+
+/* Header + summary */
+header { display: flex; flex-direction: column; gap: 6px; }
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.panel { background: var(--frame); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; min-width: 0; }
+.panel h3 { font-size: 1rem; margin-bottom: 8px; }
+.panel ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.panel.flag { background: var(--flag-bg); border-color: var(--flag); }
+.panel.flag h3 { color: var(--flag); }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.85rem; }
+.flow span.s { background: var(--screen); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; }
+.flow span.a { color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px 22px; font-size: 0.85rem; }
+.legend > span { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Sections */
+section { display: flex; flex-direction: column; gap: 22px; }
+.sec-head { display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+.frames { display: flex; flex-wrap: wrap; gap: 40px 32px; align-items: flex-start; }
+figure.fig { margin: 0; width: 280px; display: flex; flex-direction: column; gap: 12px; }
+figure.fig.w { width: 200px; }
+figcaption { display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; min-width: 0; }
+figcaption h4 { margin: 0; font-family: var(--font-display); font-size: 0.98rem; }
+figcaption .meta { display: flex; flex-wrap: wrap; gap: 4px; }
+.tag { font-family: var(--font-mono); font-size: 0.7rem; background: var(--note-bg); color: var(--note); border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere; }
+.tag.fr { background: var(--fill); color: var(--ink); }
+.tag.flagged { background: var(--flag-bg); color: var(--flag); }
+figcaption ol { margin: 0; padding-left: 18px; color: var(--ink); display: flex; flex-direction: column; gap: 3px; }
+figcaption ol li::marker { color: var(--note); font-family: var(--font-mono); font-size: 0.75rem; }
+
+/* Device frames */
+.phone { width: 280px; height: 590px; border: 2px solid var(--ink); border-radius: 38px; padding: 9px; background: var(--frame); max-width: 100%; }
+.scr { height: 100%; border-radius: 30px; background: var(--screen); overflow: hidden; display: flex; flex-direction: column; position: relative; font-family: var(--font-ui); font-size: 11.5px; line-height: 1.35; }
+.sb { display: flex; justify-content: space-between; align-items: center; padding: 9px 20px 2px; font-weight: 600; font-size: 11px; }
+.sb .isl { width: 72px; height: 20px; background: var(--ink); border-radius: 12px; }
+.nav { display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; padding: 6px 14px 4px; }
+.nav .t { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+.nav .sub { color: var(--muted); font-size: 10.5px; }
+.nav.small { justify-content: center; position: relative; padding-top: 8px; }
+.nav.small .t { font-size: 13px; }
+.nav.small .back { position: absolute; left: 12px; bottom: 5px; color: var(--note); font-size: 12px; }
+.pill { font-family: var(--font-mono); font-size: 9px; font-weight: 600; letter-spacing: 0.06em; border: 1.5px dashed var(--note); color: var(--note); border-radius: 20px; padding: 1px 7px; }
+.body { flex: 1; padding: 6px 12px 10px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; min-height: 0; }
+.body.center { justify-content: center; text-align: center; align-items: center; gap: 12px; }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); padding: 6px 0 14px; text-align: center; font-size: 9.5px; color: var(--muted); }
+.tabs .on { color: var(--ink); font-weight: 700; }
+.tabs i { display: block; width: 18px; height: 14px; margin: 0 auto 2px; border: 1.5px solid currentColor; border-radius: 4px; }
+.card { border: 1.5px solid var(--line); border-radius: 12px; padding: 9px 10px; display: flex; flex-direction: column; gap: 6px; }
+.card.strong { border-color: var(--ink); }
+.card.dashed { border-style: dashed; }
+.card.fill { background: var(--fill); border-color: transparent; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.row.start { justify-content: flex-start; }
+.muted { color: var(--muted); }
+.small { font-size: 10px; }
+.b { font-weight: 700; }
+.big { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+.huge { font-size: 26px; font-weight: 700; }
+.strike { text-decoration: line-through; color: var(--muted); }
+.btn { border: 1.5px solid var(--ink); border-radius: 11px; padding: 8px; text-align: center; font-weight: 600; font-size: 12px; }
+.btn.primary { background: var(--ink); color: var(--screen); }
+.btn.ghost { border-color: transparent; color: var(--note); padding: 4px; }
+.btn.sm { padding: 4px 9px; font-size: 10.5px; border-radius: 8px; }
+.stack { display: flex; flex-direction: column; gap: 6px; }
+.spacer { flex: 1; }
+.ph { background: repeating-linear-gradient(45deg, var(--fill) 0 6px, transparent 6px 12px); border: 1.5px solid var(--line); border-radius: 12px; display: grid; place-items: center; color: var(--muted); font-size: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip { border: 1.5px solid var(--line); border-radius: 16px; padding: 4px 9px; font-weight: 600; font-size: 10.5px; }
+.chip.on { background: var(--ink); color: var(--screen); border-color: var(--ink); }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1.5px solid var(--line); border-radius: 9px; overflow: hidden; font-size: 10.5px; font-weight: 600; text-align: center; }
+.seg span { padding: 5px 0; }
+.seg span + span { border-left: 1.5px solid var(--line); }
+.seg .on { background: var(--ink); color: var(--screen); }
+.progress { display: flex; gap: 4px; }
+.progress i { flex: 1; height: 3px; border-radius: 2px; background: var(--line); }
+.progress i.on { background: var(--ink); }
+.toggle { width: 30px; height: 18px; border-radius: 10px; border: 1.5px solid var(--line); position: relative; flex: none; }
+.toggle::after { content: ""; position: absolute; top: 2px; left: 2px; width: 11px; height: 11px; border-radius: 50%; background: var(--line); }
+.toggle.on { background: var(--ink); border-color: var(--ink); }
+.toggle.on::after { left: 14px; background: var(--screen); }
+.toggle.lock { opacity: 0.35; }
+.radio { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--line); flex: none; position: relative; }
+.radio.on { border-color: var(--ink); background: var(--ink); }
+.radio.on::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--screen); }
+.list > div.sel { background: var(--fill); }
+.list { border: 1.5px solid var(--line); border-radius: 12px; overflow: hidden; }
+.list > div { padding: 7px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.list > div + div { border-top: 1px solid var(--line); }
+.list-h { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding: 4px 4px 0; }
+.chev::after { content: "›"; color: var(--muted); margin-left: 4px; }
+.note-inline { font-size: 9.5px; color: var(--muted); text-align: center; }
+.flagmark { font-family: var(--font-mono); font-size: 8.5px; color: var(--flag); background: var(--flag-bg); border-radius: 3px; padding: 0 4px; }
+
+/* Readiness category glyph: shape, not color */
+.glyph { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); flex: none; display: inline-block; }
+.glyph.full { background: var(--ink); }
+.glyph.half { background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); }
+.glyph.none { border-style: dashed; border-color: var(--muted); }
+.cat { display: flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 700; }
+.sugg { display: inline-block; font-family: var(--font-mono); font-size: 9.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; border: 1.5px solid var(--ink); border-radius: 5px; padding: 1px 6px; }
+
+/* Factor rows with a position-in-normal-band bar */
+.facs { display: flex; flex-direction: column; gap: 6px; }
+.fac { display: grid; grid-template-columns: 12px 1fr 58px; align-items: center; gap: 6px; font-size: 10.5px; }
+.fac .ar { font-weight: 700; text-align: center; }
+.fac .nm b { font-weight: 600; }
+.bar { position: relative; height: 8px; border-radius: 4px; background: var(--fill); }
+.bar::before { content: ""; position: absolute; top: 0; bottom: 0; left: 30%; width: 40%; border-left: 1px solid var(--line); border-right: 1px solid var(--line); background: var(--line); opacity: 0.55; }
+.bar i { position: absolute; top: -2px; width: 4px; height: 12px; border-radius: 2px; background: var(--ink); transform: translateX(-50%); }
+
+/* Faces (wellbeing 1–5) */
+.faces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; text-align: center; font-size: 9px; }
+.face { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.face svg { width: 48px; height: 48px; }
+.faces .face span { font-size: 11px; font-weight: 600; }
+.face svg circle.h { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.face svg .f { fill: var(--ink); }
+.face svg path { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; }
+
+/* Overlays */
+.dim { position: absolute; inset: 0; background: rgba(20, 22, 27, 0.38); display: flex; flex-direction: column; justify-content: flex-end; padding: 8px; gap: 8px; }
+.sheet { position: absolute; inset: 36px 0 0; background: var(--screen); border-radius: 18px 18px 0 0; border-top: 1.5px solid var(--line); display: flex; flex-direction: column; box-shadow: 0 -6px 20px rgba(0,0,0,0.12); }
+.grab { width: 36px; height: 4px; border-radius: 3px; background: var(--line); margin: 7px auto 2px; }
+.underlay { opacity: 0.35; }
+.alert { background: var(--screen); border-radius: 14px; overflow: hidden; text-align: center; }
+.alert .msg { padding: 12px; display: flex; flex-direction: column; gap: 4px; }
+.alert .act { border-top: 1px solid var(--line); padding: 9px; font-weight: 600; color: var(--note); font-size: 12px; }
+.toast { border-radius: 12px; background: var(--ink); color: var(--screen); padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; }
+.toast b { color: var(--screen); text-decoration: underline; }
+.lock { background: var(--fill); }
+.lock .clock { font-size: 46px; font-weight: 300; text-align: center; letter-spacing: -0.02em; }
+.notif { background: var(--screen); border-radius: 14px; padding: 9px 10px; display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--line); }
+.nact { background: var(--screen); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+.nact div { padding: 7px 10px; font-size: 11px; }
+.nact div + div { border-top: 1px solid var(--line); }
+.spark { width: 100%; height: 34px; }
+.spark .band { fill: var(--fill); }
+.spark .ln { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+.spark .dot { fill: var(--ink); }
+.spark .mid { stroke: var(--line); stroke-dasharray: 2 2; }
+
+/* Watch */
+.watch { width: 184px; height: 222px; border: 2px solid var(--ink); border-radius: 44px; padding: 8px; background: var(--frame); position: relative; }
+.watch::after { content: ""; position: absolute; right: -7px; top: 58px; width: 5px; height: 26px; border-radius: 3px; background: var(--ink); }
+.wscr { height: 100%; border-radius: 36px; background: var(--screen); overflow: hidden; font-family: var(--font-ui); font-size: 11px; line-height: 1.3; padding: 10px 14px; display: flex; flex-direction: column; gap: 5px; }
+.wtop { display: flex; justify-content: space-between; font-size: 10px; font-weight: 600; color: var(--muted); }
+.wfaces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.wfaces .face svg { width: 40px; height: 40px; }
+.wfaces .face span { font-size: 9.5px; font-weight: 600; }
+
+@media (max-width: 420px) {
+  h1 { font-size: 1.8rem; }
+  .frames { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="f1" viewBox="0 0 34 34"><circle class="h" cx="17" cy="17" r="15"/><path d="M11 13l3 2M23 13l-3 2"/><path d="M11 25q6-6 12 0"/></symbol>
+    <symbol id="f2" viewBox="0 0 34 34"><circle class="h" cx="17" cy="17" r="15"/><circle class="f" cx="12" cy="14" r="1.6"/><circle class="f" cx="22" cy="14" r="1.6"/><path d="M11 24q6-3 12 0"/></symbol>
+    <symbol id="f3" viewBox="0 0 34 34"><circle class="h" cx="17" cy="17" r="15"/><circle class="f" cx="12" cy="14" r="1.6"/><circle class="f" cx="22" cy="14" r="1.6"/><path d="M11 22h12"/></symbol>
+    <symbol id="f4" viewBox="0 0 34 34"><circle class="h" cx="17" cy="17" r="15"/><circle class="f" cx="12" cy="14" r="1.6"/><circle class="f" cx="22" cy="14" r="1.6"/><path d="M11 21q6 4 12 0"/></symbol>
+    <symbol id="f5" viewBox="0 0 34 34"><circle class="h" cx="17" cy="17" r="15"/><path d="M10 14q2-3 4 0M20 14q2-3 4 0"/><path d="M10 20q7 8 14 0z"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">context/foundation/wireframes · lo-fi · 2026-12-07</span>
+  <h1>RunReady wireframes</h1>
+  <p class="lede">iPhone and Apple Watch screens for the MVP flow in PRD v2. The sample data is one synthetic runner: a 10K goal with a 48:00 target time on Sun 7 Feb 2027, 3 runs a week on Tue, Thu and Sat, with Sun as a spare day. Most frames show Tue 8 Dec 2026. Blue tags give the route or accessibility ID, grey tags give the requirement, and orange marks scope that needs a PRD revision first.</p>
+</header>
+
+<div class="summary">
+  <div class="panel">
+    <h3>Flow</h3>
+    <div class="flow">
+      <span class="s">Welcome</span><span class="a">→</span><span class="s">Apple Health</span><span class="a">→</span><span class="s">Goal</span><span class="a">→</span><span class="s">Runs / week</span><span class="a">→</span><span class="s">Days</span><span class="a">→</span><span class="s">Your week</span><span class="a">→</span><span class="s">Today</span>
+    </div>
+    <p class="muted small" style="margin:10px 0 0">"Try with demo data" goes from Welcome straight to Today. Tabs: Today · Week · Settings. Sheets: Rating, Weekly check-in.</p>
+  </div>
+  <div class="panel">
+    <h3>Legend</h3>
+    <div class="legend">
+      <span><i class="glyph full"></i> Ready</span>
+      <span><i class="glyph half"></i> Moderate</span>
+      <span><i class="glyph"></i> Recovering</span>
+      <span><i class="glyph none"></i> Not enough data</span>
+      <span><span class="sugg">Keep</span> <span class="sugg">Reduce</span> <span class="sugg">Rest</span></span>
+    </div>
+    <p class="muted small" style="margin:10px 0 0">The category is shown as a shape and a word, never by color alone. Factor bars show today's value against the runner's normal band (shaded) from the last 28 days.</p>
+  </div>
+  <div class="panel flag">
+    <h3>Needs a PRD revision to v3 (cp-prd)</h3>
+    <ul>
+      <li><b>Race goal and paces</b> (FR-001, FR-003, Non-Goals). The goal is "Stay fit" or "Train for a race" with a distance, target time and date. The target time sets <b>paces</b> for each workout, and the race date adds a countdown and a lighter <b>taper week</b>. This goes beyond the weekly sketch and the "no race periodization" non-goal.</li>
+      <li><b>Three-option rating</b> (FR-010, FR-011, US-01). Hard / OK / Good, stored as 2 / 3 / 4 on the 1–5 scale. The rules only tell apart ≤ 2, 3 and ≥ 4, and three options fit the Watch and the notification actions.</li>
+    </ul>
+    <p class="small" style="margin:8px 0 0">The frames draw both, but they can't be built until PRD v3 is approved. Details are in README.md next to this page.</p>
+  </div>
+</div>
+
+<!-- ============ 1. ONBOARDING ============ -->
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">1 · AppRouter.phase = .onboarding</span>
+    <h2>Onboarding</h2>
+    <p class="lede">Apple Health access comes first, then three questions (FR-001 allows at most 3–4). Strava is optional and lives in Settings.</p>
+  </div>
+  <div class="frames">
+
+    <figure class="fig">
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>9:41</span><span class="isl"></span><span>●●●</span></div>
+        <div class="body center">
+          <div class="ph" style="width:84px;height:84px;border-radius:22px">app icon</div>
+          <div class="huge">RunReady</div>
+          <div class="muted" style="max-width:200px">Each morning: keep, reduce or rest, based on how you recovered.</div>
+          <div class="spacer"></div>
+          <div class="stack" style="width:100%">
+            <div class="btn primary">Get started</div>
+            <div class="btn">Try with demo data</div>
+          </div>
+          <div class="note-inline">Your health data stays on this iPhone.<br>No account needed.</div>
+        </div>
+      </div></div>
+      <figcaption>
+        <h4>Welcome</h4>
+        <div class="meta"><span class="tag">onboarding.getStarted</span><span class="tag">onboarding.tryDemo</span><span class="tag fr">FR-014</span></div>
+        <ol>
+          <li>"Try with demo data" turns on Demo Mode and skips Apple Health and the questions. The app opens on Today with the "Good day" scenario.</li>
+          <li>No sign-up screen anywhere (PRD Access Control).</li>
+        </ol>
+      </figcaption>
+    </figure>
+
+    <figure class="fig">
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>9:41</span><span class="isl"></span><span>●●●</span></div>
+        <div class="body">
+          <div class="ph" style="height:90px">Apple Health illustration</div>
+          <div class="big">Connect Apple Health</div>
+          <div class="muted">RunReady compares today with your own normal. It reads:</div>
+          <div class="list">
+            <div><span>Heart rate variability</span><span class="muted small">recovery</span></div>
+            <div><span>Resting heart rate</span><span class="muted small">recovery</span></div>
+            <div><span>Sleep</span><span class="muted small">recovery</span></div>
+            <div><span>Workouts</span><span class="muted small">load, rating prompt</span></div>
+          </div>
+          <div class="muted small">Read only. Nothing leaves your devices. Garmin and other apps that sync to Apple Health are included.</div>
+          <div class="spacer"></div>
+          <div class="btn primary">Continue</div>
+          <div class="btn ghost">Not now</div>
+        </div>
+      </div></div>
+      <figcaption>
+        <h4>Apple Health access</h4>
+        <div class="meta"><span class="tag">onboarding.health.continue</span><span class="tag fr">FR-005</span><span class="tag fr">FR-007 fallback</span></div>
+        <ol>
+          <li>"Continue" opens the system HealthKit sheet with exactly these 4 types.</li>
+          <li>If the user taps "Not now" or denies access, onboarding goes on. Today then shows the incomplete-data state, never poor recovery (NFR).</li>
+        </ol>
+      </figcaption>
+    </figure>
+
+    <figure class="fig">
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>9:41</span><span class="isl"></span><span>●●●</span></div>
+        <div class="body">
+          <div class="progress"><i class="on"></i><i></i><i></i></div>
+          <div class="muted small">Question 1 of 3</div>
+          <div class="big">What are you training for?</div>
+          <div class="muted small">Choose one.</div>
+          <div class="list">
+            <div><span class="radio"></span><span style="flex:1"><span class="b">Stay fit</span><br><span class="muted small">Run regularly, no race. Effort-based runs.</span></span></div>
+            <div class="sel"><span class="radio on"></span><span style="flex:1"><span class="b">Train for a race</span><br><span class="muted small">Runs with paces for your target time.</span></span></div>
+          </div>
+          <div class="list-h">Your race <span class="flagmark">PRD v3</span></div>
+          <div class="list">
+            <div><span>Distance</span><span class="muted chev">10K</span></div>
+            <div><span>Target time</span><span class="muted chev">48:00</span></div>
+            <div><span>Race date</span><span class="muted chev">Sun 7 Feb 2027</span></div>
+          </div>
+          <div class="spacer"></div>
+          <div class="btn primary">Next</div>
+        </div>
+      </div></div>
+      <figcaption>
+        <h4>Goal</h4>
+        <div class="meta"><span class="tag">onboarding.goal.casual</span><span class="tag">onboarding.goal.race</span><span class="tag">onboarding.race.distance|time|date</span><span class="tag fr">FR-001</span><span class="tag flagged">needs cp-prd</span></div>
+        <ol>
+          <li>A single-choice list with radio circles, so it's clear the two options exclude each other. The whole row is tappable, and the selected row is shaded (VoiceOver: "selected").</li>
+          <li>The "Your race" group appears only when "Train for a race" is selected. Each row opens an inline picker: a distance menu (5K / 10K / Half / Marathon), a time wheel and a date picker.</li>
+          <li>The target time sets workout paces. The race date drives the countdown and the taper week.</li>
+          <li>"Next" is enabled once a goal is chosen and, for a race, all three fields are filled.</li>
+        </ol>
+      </figcaption>
+    </figure>
+
+    <figure class="fig">
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>9:41</span><span class="isl"></span><span>●●●</span></div>
+        <div class="body">
+          <div class="progress"><i class="on"></i><i class="on"></i><i></i></div>
+          <div class="muted small">Question 2 of 3</div>
+          <div class="big">How many runs a week?</div>
+          <div class="muted">In a normal week. You can change it every Monday.</div>
+          <div class="row" style="justify-content:center;gap:22px;margin-top:30px">
+            <div class="btn" style="width:44px;border-radius:50%">−</div>
+            <div style="font-size:52px;font-weight:700">3</div>
+            <div class="btn" style="width:44px;border-radius:50%">+</div>
+          </div>
+          <div class="note-inline">2 to 6 runs</div>
+          <div class="spacer"></div>
+          <div class="btn primary">Next</div>
+        </div>
+      </div></div>
+      <figcaption>
+        <h4>Runs per week</h4>
+        <div class="meta"><span class="tag">onboarding.runsPerWeek</span><span class="tag fr">FR-001</span></div>
+        <ol><li>A stepper from 2 to 6. Defaults to 3.</li></ol>
+      </figcaption>
+    </figure>
+
+    <figure class="fig">
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>9:41</span><span class="isl"></span><span>●●●</span></div>
+        <div class="body">
+          <div class="progress"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+          <div class="muted small">Question 3 of 3</div>
+          <div class="big">Which days can you usually run?</div>
+          <div class="muted">Pick at least 3, one for each run.</div>
+          <div class="chips" style="margin-top:8px">
+            <span class="chip">Mon</span><span class="chip on">Tue</span><span class="chip">Wed</span><span class="chip on">Thu</span><span class="chip">Fri</span><span class="chip on">Sat</span><span class="chip on">Sun</span>
+          </div>
+          <div class="muted small">Extra days give the plan room to move a run when life gets in the way.</div>
+          <div class="spacer"></div>
+          <div class="btn primary">Build my week</div>
+        </div>
+      </div></div>
+      <figcaption>
+        <h4>Available days</h4>
+        <div class="meta"><span class="tag">onboarding.days.&lt;weekday&gt;</span><span class="tag fr">FR-001</span></div>
+        <ol>
+          <li>The button is disabled until at least as many days as runs are selected.</li>
+          <li>These become <code>Availability.availableWeekdays</code>. On any other day the recommendation is rest.</li>
+        </ol>
+      </figcaption>
+    </figure>
+
+    <figure class="fig">
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>9:41</span><span class="isl"></span><span>●●●</span></div>
+        <div class="body">
+          <div class="big">Your week</div>
+          <div class="muted small">9 weeks to 10K · target 48:00</div>
+          <div class="list">
+            <div><span class="muted">Mon</span><span class="muted">Rest</span></div>
+            <div><span class="b">Tue</span><span>Tempo · 40 min · 5:10/km</span></div>
+            <div><span class="muted">Wed</span><span class="muted">Rest</span></div>
+            <div><span class="b">Thu</span><span>Easy · 30 min · 5:55/km</span></div>
+            <div><span class="muted">Fri</span><span class="muted">Rest</span></div>
+            <div><span class="b">Sat</span><span>Long · 70 min · 6:00/km</span></div>
+            <div><span class="muted">Sun</span><span class="muted">Spare day</span></div>
+          </div>
+          <div class="muted small">Each morning RunReady checks how you recovered and may suggest an easier run or rest instead.</div>
+          <div class="spacer"></div>
+          <div class="btn primary">Start</div>
+        </div>
+      </div></div>
+      <figcaption>
+        <h4>Your week (plan sketch preview)</h4>
+        <div class="meta"><span class="tag">onboarding.planPreview.start</span><span class="tag fr">FR-003</span><span class="tag flagged">paces need cp-prd</span></div>
+        <ol>
+          <li>The sketch shows a type and a duration for each run. Paces appear only for a race goal.</li>
+          <li>"Start" switches <code>phase</code> to <code>.main</code> and opens the Today tab.</li>
+        </ol>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<!-- ============ 2. TODAY ============ -->
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">2 · tab = .today · runready://today</span>
+    <h2>Today</h2>
+    <p class="lede">One screen with one job: what to do today and why. Every state shows a rationale that names at least one factor (FR-009), the top 3 factors, and "Not medical advice". It doesn't say whether the AI or the rules made the call.</p>
+  </div>
+  <div class="frames">
+
+    <figure class="fig">
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>7:02</span><span class="isl"></span><span>●●●</span></div>
+        <div class="nav"><div><div class="sub">Tuesday 8 Dec · 9 weeks to 10K</div><div class="t">Today</div></div><span class="pill">DEMO</span></div>
+        <div class="body">
+          <div class="card strong">
+            <div class="row"><div class="cat"><i class="glyph full"></i>Ready</div><span class="sugg">Keep</span></div>
+            <div class="big">Tempo · 40 min</div>
+            <div class="muted">Target 5:10/km · 10 min warm-up, 20 min tempo, 10 min cool-down</div>
+          </div>
+          <div>Your HRV and sleep are within your normal range, and Sunday's run felt good. Go ahead with the tempo.</div>
+          <div class="facs">
+            <div class="fac"><span class="ar">↑</span><span class="nm"><b>HRV</b> 4% above normal</span><span class="bar"><i style="left:62%"></i></span></div>
+            <div class="fac"><span class="ar">·</span><span class="nm"><b>Sleep</b> 7 h 40 min</span><span class="bar"><i style="left:55%"></i></span></div>
+            <div class="fac"><span class="ar">↑</span><span class="nm"><b>Last run</b> felt Good</span><span class="bar" style="visibility:hidden"></span></div>
+          </div>
+          <div class="btn ghost chev" style="text-align:left">All factors</div>
+          <div class="spacer"></div>
+          <div class="btn">Can't train today</div>
+          <div class="note-inline">Suggestions only. Not medical advice.</div>
+        </div>
+        <div class="tabs"><span class="on"><i></i>Today</span><span><i></i>Week</span><span><i></i>Settings</span></div>
+      </div></div>
+      <figcaption>
+        <h4>Ready · keep</h4>
+        <div class="meta"><span class="tag">today.category</span><span class="tag">today.suggestion</span><span class="tag">today.rationale</span><span class="tag">today.factors</span><span class="tag">today.cantTrain</span><span class="tag fr">FR-008</span><span class="tag fr">FR-009</span><span class="tag fr">FR-012</span></div>
+        <ol>
+          <li>The category is a word plus a shape, never a 0–100 score.</li>
+          <li>Factor rows are the top 3 by rank. "All factors" pushes Factor detail.</li>
+          <li>The DEMO pill appears only in Demo Mode.</li>
+        </ol>
+      </figcaption>
+    </figure>
+
+    <figure class="fig">
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>7:02</span><span class="isl"></span><span>●●●</span></div>
+        <div class="nav"><div><div class="sub">Tuesday 8 Dec · 9 weeks to 10K</div><div class="t">Today</div></div></div>
+        <div class="body">
+          <div class="card strong">
+            <div class="row"><div class="cat"><i class="glyph half"></i>Moderate</div><span class="sugg">Reduce</span></div>
+            <div class="big">Easy · 25 min</div>
+            <div class="muted">Target 5:55/km · <span class="strike">Tempo · 40 min</span></div>
+          </div>
+          <div>Your HRV is 14% below your normal range. Swap the tempo for an easy run today.</div>
+          <div class="facs">
+            <div class="fac"><span class="ar">↓</span><span class="nm"><b>HRV</b> 14% below normal</span><span class="bar"><i style="left:18%"></i></span></div>
+            <div class="fac"><span class="ar">·</span><span class="nm"><b>Sleep</b> 6 h 55 min</span><span class="bar"><i style="left:40%"></i></span></div>
+            <div class="fac"><span class="ar">·</span><span class="nm"><b>Training load</b> normal</span><span class="bar"><i style="left:52%"></i></span></div>
+          </div>
+          <div class="btn ghost chev" style="text-align:left">All factors</div>
+          <div class="spacer"></div>
+          <div class="btn">Can't train today</div>
+          <div class="note-inline">Suggestions only. Not medical advice.</div>
+        </div>
+        <div class="tabs"><span class="on"><i></i>Today</span><span><i></i>Week</span><span><i></i>Settings</span></div>
+      </div></div>
+      <figcaption>
+        <h4>Moderate · reduce</h4>
+        <div class="meta"><span class="tag">today.reducedWorkout</span><span class="tag fr">FR-009</span></div>
+        <ol>
+          <li>Reduce shows a concrete, smaller workout, with the planned one struck through.</li>
+          <li>For a "Stay fit" goal the pace line becomes effort words, e.g. "conversational".</li>
+        </ol>
+      </figcaption>
+    </figure>
+
+    <figure class="fig">
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>7:02</span><span class="isl"></span><span>●●●</span></div>
+        <div class="nav"><div><div class="sub">Tuesday 8 Dec · 9 weeks to 10K</div><div class="t">Today</div></div></div>
+        <div class="body">
+          <div class="card strong">
+            <div class="row"><div class="cat"><i class="glyph"></i>Recovering</div><span class="sugg">Rest</span></div>
+            <div class="big">Rest today</div>
+            <div class="muted">Skip <span class="strike">Tempo · 40 min</span></div>
+          </div>
+          <div>You slept 2 hours less than usual, and Sunday's long run felt hard. Resting today protects Thursday's run.</div>
+          <div class="facs">
+            <div class="fac"><span class="ar">↓</span><span class="nm"><b>Sleep</b> 5 h 20 min</span><span class="bar"><i style="left:6%"></i></span></div>
+            <div class="fac"><span class="ar">↓</span><span class="nm"><b>Last run</b> felt Hard</span><span class="bar" style="visibility:hidden"></span></div>
+            <div class="fac"><span class="ar">↓</span><span class="nm"><b>Resting HR</b> +6 bpm</span><span class="bar"><i style="left:84%"></i></span></div>
+          </div>
+          <div class="btn ghost chev" style="text-align:left">All factors</div>
+          <div class="spacer"></div>
+          <div class="note-inline">Suggestions only. Not medical advice.</div>
+        </div>
+        <div class="tabs"><span class="on"><i></i>Today</span><span><i></i>Week</span><span><i></i>Settings</span></div>
+      </div></div>
+      <figcaption>
+        <h4>Recovering · rest</h4>
+        <div class="meta"><span class="tag fr">FR-009</span><span class="tag fr">FR-012</span></div>
+        <ol>
+          <li>A "Hard" rating (stored as 2) appears as its own factor, which shows the rating made a difference (FR-012).</li>
+          <li>"Can't train today" is hidden because the suggestion is already rest.</li>
+        </ol>
+      </figcaption>
+    </figure>
+
+    <figure class="fig">
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>7:02</span><span class="isl"></span><span>●●●</span></div>
+        <div class="nav"><div><div class="sub">Tuesday 8 Dec · 9 weeks to 10K</div><div class="t">Today</div></div></div>
+        <div class="body">
+          <div class="card dashed">
+            <div class="row"><div class="cat" style="font-size:13px"><i class="glyph none"></i>Not enough data yet</div></div>
+            <div class="big">Tempo · 40 min</div>
+            <div class="muted">Planned. Go by feel today.</div>
+          </div>
+          <div class="muted">RunReady needs a few more days to learn your normal. Here's what's missing:</div>
+          <div class="list">
+            <div><span>✓ Resting heart rate</span><span class="muted small">21 of 14 days</span></div>
+            <div><span>○ HRV history</span><span class="muted small">9 of 14 nights</span></div>
+            <div><span>○ Sleep last night</span><span class="muted small">no data</span></div>
+          </div>
+          <div class="muted small">Tip: wear your Apple Watch to bed to record sleep and HRV.</div>
+          <div class="spacer"></div>
+          <div class="btn">Can't train today</div>
+          <div class="note-inline">Suggestions only. Not medical advice.</div>
+        </div>
+        <div class="tabs"><span class="on"><i></i>Today</span><span><i></i>Week</span><span><i></i>Settings</span></div>
+      </div></div>
+      <figcaption>
+        <h4>Incomplete data</h4>
+        <div class="meta"><span class="tag">today.completeness</span><span class="tag fr">FR-008</span><span class="tag fr">NFR</span></div>
+        <ol>
+          <li>No category and no keep / reduce / rest. The dashed, neutral card can't be mistaken for "Recovering".</li>
+          <li>The checklist comes from <code>DataCompleteness</code>, one row per missing baseline or today value.</li>
+          <li>The planned workout is still shown, so the screen is useful.</li>
+        </ol>
+      </figcaption>
+    </figure>
+
+    <figure class="fig">
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>7:02</span><span class="isl"></span><span>●●●</span></div>
+        <div class="nav"><div><div class="sub">Monday 7 Dec · 9 weeks to 10K</div><div class="t">Today</div></div></div>
+        <div class="body">
+          <div class="card fill">
+            <div class="b">Plan your week</div>
+            <div class="muted small">Same as last week? 3 runs on Tue, Thu, Sat.</div>
+            <div class="row start"><span class="btn sm primary">Plan week</span><span class="btn sm">Keep last week</span></div>
+          </div>
+          <div class="card fill">
+            <div class="row"><span class="b">How did your run feel?</span><span class="btn sm">Rate</span></div>
+            <div class="muted small">Long · 72 min · Sat 5 Dec</div>
+          </div>
+          <div class="card strong">
+            <div class="row"><div class="cat"><i class="glyph full"></i>Ready</div><span class="sugg">Rest</span></div>
+            <div class="big">Rest day</div>
+            <div class="muted">Monday isn't one of your running days.</div>
+          </div>
+          <div class="facs">
+            <div class="fac"><span class="ar">·</span><span class="nm"><b>Not a running day</b></span><span class="bar" style="visibility:hidden"></span></div>
+            <div class="fac"><span class="ar">↑</span><span class="nm"><b>HRV</b> 6% above normal</span><span class="bar"><i style="left:66%"></i></span></div>
+            <div class="fac"><span class="ar">·</span><span class="nm"><b>Sleep</b> 7 h 15 min</span><span class="bar"><i style="left:47%"></i></span></div>
+          </div>
+          <div class="spacer"></div>
+          <div class="note-inline">Suggestions only. Not medical advice.</div>
+        </div>
+        <div class="tabs"><span class="on"><i></i>Today</span><span><i></i>Week</span><span><i></i>Settings</span></div>
+      </div></div>
+      <figcaption>
+        <h4>Monday: check-in and rating cards</h4>
+        <div class="meta"><span class="tag">today.weeklyCard</span><span class="tag">today.ratingCard</span><span class="tag fr">FR-002</span><span class="tag fr">FR-010</span></div>
+        <ol>
+          <li>The "Plan your week" card shows from Monday until the user answers or taps "Keep last week". "Plan week" opens the check-in sheet. If the user does nothing, last week's availability carries over.</li>
+          <li>The rating card opens the Rating sheet. It disappears once the run is rated on either device.</li>
+          <li>On a day that isn't available, the category stays and the suggestion is rest. "Not a running day" is ranked first.</li>
+        </ol>
+      </figcaption>
+    </figure>
+
+    <figure class="fig">
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>7:02</span><span class="isl"></span><span>●●●</span></div>
+        <div class="nav"><div><div class="sub">Tuesday 8 Dec · 9 weeks to 10K</div><div class="t">Today</div></div></div>
+        <div class="body underlay">
+          <div class="card strong"><div class="row"><div class="cat"><i class="glyph full"></i>Ready</div><span class="sugg">Keep</span></div><div class="big">Tempo · 40 min</div></div>
+          <div class="ph" style="height:120px">rationale + factors</div>
+        </div>
+        <div class="dim">
+          <div class="alert">
+            <div class="msg"><span class="b">Can't run today?</span><span class="muted small">Today becomes a rest day, and the rest of the week is re-planned around your other days.</span></div>
+            <div class="act">Mark today unavailable</div>
+          </div>
+          <div class="alert"><div class="act" style="border-top:0">Cancel</div></div>
+        </div>
+      </div></div>
+      <figcaption>
+        <h4>Can't train today · confirm</h4>
+        <div class="meta"><span class="tag">today.cantTrain.confirm</span><span class="tag fr">FR-004</span></div>
+        <ol><li>A confirmation dialog. It is a quicker way to switch off today's availability toggle in the Week tab.</li></ol>
+      </figcaption>
+    </figure>
+
+    <figure class="fig">
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>7:03</span><span class="isl"></span><span>●●●</span></div>
+        <div class="nav"><div><div class="sub">Tuesday 8 Dec · 9 weeks to 10K</div><div class="t">Today</div></div></div>
+        <div class="body">
+          <div class="card strong">
+            <div class="row"><div class="cat"><i class="glyph full"></i>Ready</div><span class="sugg">Rest</span></div>
+            <div class="big">Rest day</div>
+            <div class="muted">You marked today unavailable.</div>
+          </div>
+          <div class="card fill">
+            <div class="b">Week re-planned</div>
+            <div class="small">Thu: <b>Tempo · 40 min</b> <span class="strike">Easy · 30 min</span></div>
+            <div class="small">Sun: <b>Easy · 30 min</b> <span class="muted">(spare day used)</span></div>
+            <div class="btn ghost chev" style="text-align:left;padding:0">See the week</div>
+          </div>
+          <div class="spacer"></div>
+          <div class="toast"><span>Today marked unavailable</span><b>Undo</b></div>
+          <div class="note-inline">Suggestions only. Not medical advice.</div>
+        </div>
+        <div class="tabs"><span class="on"><i></i>Today</span><span><i></i>Week</span><span><i></i>Settings</span></div>
+      </div></div>
+      <figcaption>
+        <h4>Can't train today · result</h4>
+        <div class="meta"><span class="tag">today.undo</span><span class="tag fr">FR-004</span></div>
+        <ol>
+          <li>The Undo toast stays for about 8 s. After it closes, the user can still undo in the Week tab.</li>
+          <li>The "Week re-planned" card shows what changed, the same diff the Week tab shows.</li>
+        </ol>
+      </figcaption>
+    </figure>
+
+    <figure class="fig">
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>7:04</span><span class="isl"></span><span>●●●</span></div>
+        <div class="nav small"><span class="back">‹ Today</span><div class="t">Why this suggestion</div></div>
+        <div class="body">
+          <div class="muted small">Compared with your own last 28 days. The shaded band is your normal range.</div>
+          <div class="stack">
+            <div class="row"><span class="b">HRV</span><span>48 ms · <span class="muted">normal 52–62</span></span></div>
+            <svg class="spark" viewBox="0 0 240 34" preserveAspectRatio="none"><rect class="band" x="0" y="9" width="240" height="14"/><polyline class="ln" points="0,15 20,13 40,17 60,12 80,16 100,14 120,18 140,13 160,15 180,17 200,14 220,20 236,27"/><circle class="dot" cx="236" cy="27" r="3"/></svg>
+          </div>
+          <div class="stack">
+            <div class="row"><span class="b">Sleep</span><span>6 h 55 min · <span class="muted">normal 6:40–7:50</span></span></div>
+            <svg class="spark" viewBox="0 0 240 34" preserveAspectRatio="none"><rect class="band" x="0" y="8" width="240" height="16"/><polyline class="ln" points="0,14 20,17 40,12 60,15 80,19 100,13 120,16 140,11 160,18 180,14 200,16 220,13 236,19"/><circle class="dot" cx="236" cy="19" r="3"/></svg>
+          </div>
+          <div class="stack">
+            <div class="row"><span class="b">Resting HR</span><span>52 bpm · <span class="muted">normal 49–54</span></span></div>
+            <svg class="spark" viewBox="0 0 240 34" preserveAspectRatio="none"><rect class="band" x="0" y="10" width="240" height="14"/><polyline class="ln" points="0,17 20,16 40,18 60,15 80,17 100,19 120,16 140,17 160,15 180,18 200,16 220,17 236,15"/><circle class="dot" cx="236" cy="15" r="3"/></svg>
+          </div>
+          <div class="list">
+            <div><span class="b">Training load</span><span>1.0× your normal</span></div>
+            <div><span class="b">Last run</span><span>Good · Sun</span></div>
+            <div><span class="b">Running day</span><span>Yes (Tue)</span></div>
+          </div>
+        </div>
+      </div></div>
+      <figcaption>
+        <h4>Factor detail</h4>
+        <div class="meta"><span class="tag">todayPath: [.factors]</span><span class="tag">runready://today/factors</span><span class="tag fr">FR-008</span></div>
+        <ol>
+          <li>Lists every factor in rank order. Signals with a baseline get a 28-day chart (Swift Charts) with the normal band.</li>
+          <li>The values are shown so the user can check them. There is still no overall score.</li>
+        </ol>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<!-- ============ 3. WEEK ============ -->
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">3 · tab = .week · runready://week</span>
+    <h2>Week</h2>
+    <p class="lede">The weekly plan sketch, with an availability toggle on each remaining day. Changing a toggle re-plans the days left in the week.</p>
+  </div>
+  <div class="frames">
+
+    <figure class="fig">
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>12:30</span><span class="isl"></span><span>●●●</span></div>
+        <div class="nav"><div><div class="sub">7–13 Dec · 9 weeks to 10K</div><div class="t">Week</div></div><span class="btn sm">Edit week</span></div>
+        <div class="body">
+          <div class="list">
+            <div><span><span class="b">Mon</span> <span class="muted">Rest</span></span><span class="toggle lock"></span></div>
+            <div><span><span class="b">Tue</span> Tempo · 40 min <span class="muted small">today</span></span><span class="toggle on"></span></div>
+            <div><span><span class="b">Wed</span> <span class="muted">Rest</span></span><span class="toggle"></span></div>
+            <div><span><span class="b">Thu</span> Easy · 30 min</span><span class="toggle on"></span></div>
+            <div><span><span class="b">Fri</span> <span class="muted">Rest</span></span><span class="toggle"></span></div>
+            <div><span><span class="b">Sat</span> Long · 70 min</span><span class="toggle on"></span></div>
+            <div><span><span class="b">Sun</span> <span class="muted">Spare</span></span><span class="toggle on"></span></div>
+          </div>
+          <div class="muted small">Toggles mean "I can run this day". Past days are locked.</div>
+          <div class="list-h">Last week</div>
+          <div class="list">
+            <div><span>Tue Tempo · 38 min</span><svg width="18" height="18"><use href="#f4"/></svg></div>
+            <div><span>Thu Easy · 31 min</span><svg width="18" height="18"><use href="#f3"/></svg></div>
+            <div><span>Sat Long · 72 min</span><span class="muted small">not rated</span></div>
+          </div>
+        </div>
+        <div class="tabs"><span><i></i>Today</span><span class="on"><i></i>Week</span><span><i></i>Settings</span></div>
+      </div></div>
+      <figcaption>
+        <h4>Week</h4>
+        <div class="meta"><span class="tag">week.day.&lt;weekday&gt;.available</span><span class="tag">week.editWeek</span><span class="tag fr">FR-003</span><span class="tag fr">FR-004</span></div>
+        <ol>
+          <li>Tapping a day pushes a simple day detail with the workout description (<code>weekPath</code>).</li>
+          <li>"Edit week" opens the Weekly check-in sheet.</li>
+          <li>Completed runs show their rating face. "Not rated" opens the Rating sheet.</li>
+        </ol>
+      </figcaption>
+    </figure>
+
+    <figure class="fig">
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>12:31</span><span class="isl"></span><span>●●●</span></div>
+        <div class="nav"><div><div class="sub">7–13 Dec · 9 weeks to 10K</div><div class="t">Week</div></div><span class="btn sm">Edit week</span></div>
+        <div class="body">
+          <div class="card fill">
+            <div class="b">Plan updated</div>
+            <div class="small">You can't run on Thursday, so:</div>
+            <div class="small">Sat: <b>Tempo · 40 min</b> <span class="strike">Long · 70 min</span></div>
+            <div class="small">Sun: <b>Long · 60 min</b> <span class="muted">(spare day used)</span></div>
+            <div class="small muted">Easy · 30 min dropped this week.</div>
+          </div>
+          <div class="list">
+            <div><span><span class="b">Mon</span> <span class="muted">Rest</span></span><span class="toggle lock"></span></div>
+            <div><span><span class="b">Tue</span> Tempo · 40 min ✓</span><span class="toggle on lock"></span></div>
+            <div><span><span class="b">Wed</span> <span class="muted">Rest</span></span><span class="toggle"></span></div>
+            <div><span><span class="b">Thu</span> <span class="muted">Unavailable</span></span><span class="toggle"></span></div>
+            <div><span><span class="b">Fri</span> <span class="muted">Rest</span></span><span class="toggle"></span></div>
+            <div><span><span class="b">Sat</span> Tempo · 40 min</span><span class="toggle on"></span></div>
+            <div><span><span class="b">Sun</span> Long · 60 min</span><span class="toggle on"></span></div>
+          </div>
+        </div>
+        <div class="tabs"><span><i></i>Today</span><span class="on"><i></i>Week</span><span><i></i>Settings</span></div>
+      </div></div>
+      <figcaption>
+        <h4>Week · after an availability change</h4>
+        <div class="meta"><span class="tag">week.planDiff</span><span class="tag fr">FR-004</span></div>
+        <ol>
+          <li>The diff card shows what moved, shrank or was dropped. It stays until the user leaves the tab.</li>
+          <li>Only the days left in the week are re-planned. Past days don't change.</li>
+          <li>The taper week (1–7 Feb) has the same layout with shorter runs and a "Race week" header. <span class="flagmark">PRD v3</span></li>
+        </ol>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<!-- ============ 4. SHEETS & PROMPTS ============ -->
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">4 · AppRouter.sheet</span>
+    <h2>Weekly check-in and rating</h2>
+    <p class="lede">Both are short and can be skipped. Rating is one tap on one of three faces (Hard / OK / Good), and each workout is asked about once across iPhone and Apple Watch (FR-011).</p>
+  </div>
+  <div class="frames">
+
+    <figure class="fig">
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>7:05</span><span class="isl"></span><span>●●●</span></div>
+        <div class="body underlay"><div class="ph" style="height:60px">Today</div></div>
+        <div class="sheet">
+          <div class="grab"></div>
+          <div class="body">
+            <div class="row"><span class="btn ghost" style="padding:0">Skip</span><span class="b">Plan your week</span><span style="width:24px"></span></div>
+            <div class="muted small" style="text-align:center">7–13 Dec</div>
+            <div class="b">Runs this week</div>
+            <div class="row" style="justify-content:center;gap:18px"><span class="btn sm" style="border-radius:50%">−</span><span class="huge">2</span><span class="btn sm" style="border-radius:50%">+</span></div>
+            <div class="b">Days you can run</div>
+            <div class="chips"><span class="chip">Mon</span><span class="chip on">Tue</span><span class="chip">Wed</span><span class="chip">Thu</span><span class="chip">Fri</span><span class="chip on">Sat</span><span class="chip on">Sun</span></div>
+            <div class="row"><span><span class="b">Unusual week</span><br><span class="muted small">Holiday, travel, a sick kid</span></span><span class="toggle on"></span></div>
+            <div class="spacer"></div>
+            <div class="btn primary">Update plan</div>
+            <div class="note-inline">If you skip, last week's days are used.</div>
+          </div>
+        </div>
+      </div></div>
+      <figcaption>
+        <h4>Weekly check-in sheet</h4>
+        <div class="meta"><span class="tag">sheet: .weeklyCheckIn</span><span class="tag">runready://checkin</span><span class="tag fr">FR-002</span></div>
+        <ol>
+          <li>Pre-filled with last week's answers, so "Update plan" alone works like "Keep".</li>
+          <li>"Skip" and swiping down both keep last week's availability (FR-002 default).</li>
+          <li>"Unusual week" labels the week in the Week tab. What it changes in the sketch is decided in planning (M-3/S-2).</li>
+        </ol>
+      </figcaption>
+    </figure>
+
+    <figure class="fig">
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>7:05</span><span class="isl"></span><span>●●●</span></div>
+        <div class="body underlay"><div class="ph" style="height:60px">Today</div></div>
+        <div class="sheet" style="inset:250px 0 0">
+          <div class="grab"></div>
+          <div class="body">
+            <div class="row"><span class="btn ghost" style="padding:0">Not now</span><span></span></div>
+            <div class="big" style="text-align:center">How did your run feel?</div>
+            <div class="muted small" style="text-align:center">Long · 72 min · Sat 5 Dec · Apple Watch</div>
+            <div class="faces" style="margin-top:6px">
+              <div class="face"><svg><use href="#f2"/></svg><span>Hard</span></div>
+              <div class="face"><svg><use href="#f3"/></svg><span>OK</span></div>
+              <div class="face"><svg><use href="#f4"/></svg><span>Good</span></div>
+            </div>
+            <div class="note-inline">One tap saves it. Your Watch won't ask again.</div>
+          </div>
+        </div>
+      </div></div>
+      <figcaption>
+        <h4>Rating sheet</h4>
+        <div class="meta"><span class="tag">sheet: .rating(WorkoutID)</span><span class="tag">rating.option.hard|ok|good</span><span class="tag flagged">needs cp-prd</span><span class="tag fr">FR-010</span><span class="tag fr">FR-011</span></div>
+        <ol>
+          <li>Three faces: Hard, OK and Good, stored as 2 / 3 / 4 on the Domain 1–5 scale. A tap saves the rating and closes the sheet. There's no confirm button.</li>
+          <li>"Not now" keeps the Today card and the Watch prompt.</li>
+          <li>The source line shows where the workout came from (Apple Watch, Strava, via Apple Health). Duplicate workouts are merged first (FR-006).</li>
+        </ol>
+      </figcaption>
+    </figure>
+
+    <figure class="fig">
+      <div class="phone"><div class="scr lock">
+        <div class="sb"><span></span><span class="isl"></span><span>●●●</span></div>
+        <div class="body">
+          <div class="note-inline" style="margin-top:6px">Saturday 5 December</div>
+          <div class="clock">10:48</div>
+          <div class="spacer"></div>
+          <div class="notif">
+            <div class="row"><span class="b small">RUNREADY</span><span class="muted small">now</span></div>
+            <div class="b">How did your run feel?</div>
+            <div class="small">Long · 72 min. Long-press to rate.</div>
+          </div>
+          <div class="nact">
+            <div>Good</div><div>OK</div><div>Hard</div>
+          </div>
+        </div>
+      </div></div>
+      <figcaption>
+        <h4>Rating notification</h4>
+        <div class="meta"><span class="tag">UNNotificationCategory "rating"</span><span class="tag">runready://rate/&lt;workoutID&gt;</span><span class="tag fr">FR-010</span></div>
+        <ol>
+          <li>Sent when a new workout is detected (HealthKit background delivery). An action saves the rating without opening the app.</li>
+          <li>Tapping the notification body opens the app on the Rating sheet through DeepLink.</li>
+          <li>The notification is removed once the workout is rated on either device.</li>
+          <li>Three actions, the same options as the sheet and the Watch, so no custom notification view is needed.</li>
+        </ol>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<!-- ============ 5. SETTINGS ============ -->
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">5 · tab = .settings · runready://settings</span>
+    <h2>Settings</h2>
+    <p class="lede">Data sources, goal and plan, Demo Mode, and privacy.</p>
+  </div>
+  <div class="frames">
+
+    <figure class="fig">
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>9:41</span><span class="isl"></span><span>●●●</span></div>
+        <div class="nav"><div class="t">Settings</div></div>
+        <div class="body" style="gap:5px">
+          <div class="list-h">Data sources</div>
+          <div class="list">
+            <div><span>Apple Health</span><span class="muted small chev">Connected</span></div>
+            <div><span>Strava</span><span class="btn sm">Connect</span></div>
+            <div><span>Garmin</span><span class="muted small">via Apple Health</span></div>
+          </div>
+          <div class="list-h">Goal and plan</div>
+          <div class="list">
+            <div><span>Goal</span><span class="muted small chev">10K · 48:00 · 7 Feb</span></div>
+            <div><span>Runs per week</span><span class="muted small chev">3</span></div>
+            <div><span>Running days</span><span class="muted small chev">Tue Thu Sat Sun</span></div>
+          </div>
+          <div class="list-h">Demo Mode</div>
+          <div class="list">
+            <div><span>Use demo data</span><span class="toggle"></span></div>
+          </div>
+          <div class="list-h">About</div>
+          <div class="list">
+            <div><span>Privacy</span><span class="chev"></span></div>
+            <div><span class="small muted">Suggestions only. Not medical advice.</span></div>
+          </div>
+        </div>
+        <div class="tabs"><span><i></i>Today</span><span><i></i>Week</span><span class="on"><i></i>Settings</span></div>
+      </div></div>
+      <figcaption>
+        <h4>Settings</h4>
+        <div class="meta"><span class="tag">settings.strava.connect</span><span class="tag">settings.demoMode</span><span class="tag fr">FR-005</span><span class="tag fr">FR-006</span><span class="tag fr">FR-007</span></div>
+        <ol>
+          <li>Strava "Connect" opens the Strava sign-in (<code>ASWebAuthenticationSession</code>). When connected, the row reads "Connected · Disconnect".</li>
+          <li>Garmin has no direct connection in the MVP. The row explains that its data arrives through Apple Health.</li>
+          <li>Goal, runs per week and running days reuse the onboarding screens.</li>
+          <li>Privacy says health data stays on the device, rating and AI included.</li>
+        </ol>
+      </figcaption>
+    </figure>
+
+    <figure class="fig">
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>9:41</span><span class="isl"></span><span>●●●</span></div>
+        <div class="nav"><div class="t">Settings</div><span class="pill">DEMO</span></div>
+        <div class="body" style="gap:5px">
+          <div class="card fill"><div class="small">You're seeing synthetic data. Your Apple Health data isn't used.</div></div>
+          <div class="list-h">Demo Mode</div>
+          <div class="list">
+            <div><span>Use demo data</span><span class="toggle on"></span></div>
+          </div>
+          <div class="list-h">Scenario</div>
+          <div class="list">
+            <div><span>Good day</span><span class="b">✓</span></div>
+            <div><span>Tired</span><span></span></div>
+            <div><span>Not enough data</span><span></span></div>
+            <div><span>Run to rate</span><span></span></div>
+          </div>
+          <div class="spacer"></div>
+          <div class="btn">Exit Demo Mode</div>
+        </div>
+        <div class="tabs"><span><i></i>Today</span><span><i></i>Week</span><span class="on"><i></i>Settings</span></div>
+      </div></div>
+      <figcaption>
+        <h4>Settings · Demo Mode on</h4>
+        <div class="meta"><span class="tag">settings.demo.scenario.&lt;name&gt;</span><span class="tag">settings.demo.exit</span><span class="tag">-demoMode -fixture</span><span class="tag fr">FR-014</span></div>
+        <ol>
+          <li>The scenarios map to the DemoData fixtures, the same ones <code>-fixture &lt;name&gt;</code> loads for Maestro.</li>
+          <li>"Exit Demo Mode" goes back to real data. If the user never onboarded, it opens Welcome.</li>
+          <li>Data sources and Goal are hidden while Demo Mode is on.</li>
+        </ol>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<!-- ============ 6. WATCH ============ -->
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">6 · RunReadyWatch · reads WatchSnapshot</span>
+    <h2>Apple Watch</h2>
+    <p class="lede">One scrolling screen for today's recommendation, plus the rating prompt when a run is waiting for a rating. There's no complication in the MVP.</p>
+  </div>
+  <div class="frames">
+
+    <figure class="fig w">
+      <div class="watch"><div class="wscr">
+        <div class="wtop"><span>RunReady</span><span>7:02</span></div>
+        <div class="cat" style="font-size:14px"><i class="glyph full"></i>Ready</div>
+        <span class="sugg" style="align-self:flex-start">Keep</span>
+        <div class="b" style="font-size:13px">Tempo · 40 min</div>
+        <div class="muted small">5:10/km</div>
+        <div class="small">↑ HRV 4% above normal</div>
+        <div class="muted small">Your HRV and sleep are within your normal…</div>
+      </div></div>
+      <figcaption>
+        <h4>Watch Today</h4>
+        <div class="meta"><span class="tag">watch.today.category</span><span class="tag">watch.today.suggestion</span><span class="tag fr">FR-013</span></div>
+        <ol>
+          <li>Scroll with the Digital Crown to see the full rationale and the top 3 factors.</li>
+          <li>Reduce and rest have the same layout, with "instead of …" in muted text.</li>
+        </ol>
+      </figcaption>
+    </figure>
+
+    <figure class="fig w">
+      <div class="watch"><div class="wscr">
+        <div class="wtop"><span>RunReady</span><span>7:02</span></div>
+        <div class="cat" style="font-size:12px"><i class="glyph none"></i>Not enough data</div>
+        <div class="b" style="font-size:13px">Tempo · 40 min</div>
+        <div class="muted small">Planned. Go by feel.</div>
+        <div class="small">○ HRV 9 of 14 nights</div>
+        <div class="small">○ No sleep last night</div>
+      </div></div>
+      <figcaption>
+        <h4>Watch · incomplete data</h4>
+        <div class="meta"><span class="tag">watch.today.completeness</span><span class="tag fr">NFR</span></div>
+        <ol><li>Same rule as on the iPhone: neutral, never shown as poor recovery.</li></ol>
+      </figcaption>
+    </figure>
+
+    <figure class="fig w">
+      <div class="watch"><div class="wscr">
+        <div class="wtop"><span>RunReady</span><span>10:48</span></div>
+        <div class="b" style="font-size:13px">How did it feel?</div>
+        <div class="muted small">Long · 72 min</div>
+        <div class="wfaces">
+          <div class="face"><svg><use href="#f2"/></svg><span>Hard</span></div>
+          <div class="face"><svg><use href="#f3"/></svg><span>OK</span></div>
+          <div class="face"><svg><use href="#f4"/></svg><span>Good</span></div>
+        </div>
+        <div class="muted small" style="text-align:center">↓ Today's suggestion</div>
+      </div></div>
+      <figcaption>
+        <h4>Watch · rating prompt</h4>
+        <div class="meta"><span class="tag">watch.rating.option.hard|ok|good</span><span class="tag fr">FR-010</span><span class="tag fr">FR-011</span></div>
+        <ol>
+          <li>Shown at the top while <code>WatchSnapshot.pendingRatings</code> isn't empty. Today's suggestion is below it.</li>
+          <li>A tap sends <code>RatingSubmitted</code> (<code>transferUserInfo</code>). The iPhone keeps the first rating it receives.</li>
+        </ol>
+      </figcaption>
+    </figure>
+
+    <figure class="fig w">
+      <div class="watch"><div class="wscr" style="justify-content:center;align-items:center;text-align:center">
+        <svg width="40" height="40"><use href="#f4"/></svg>
+        <div class="b" style="font-size:13px">Thanks</div>
+        <div class="muted small">Saved as Good. Tomorrow's suggestion will take it into account.</div>
+      </div></div>
+      <figcaption>
+        <h4>Watch · rated</h4>
+        <div class="meta"><span class="tag">watch.rating.done</span><span class="tag fr">FR-011</span><span class="tag fr">FR-012</span></div>
+        <ol>
+          <li>Shown for about 2 s, then the screen goes back to Today.</li>
+          <li>The iPhone pushes a new snapshot and clears its own card and notification.</li>
+        </ol>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
+</div>

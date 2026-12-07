@@ -1,0 +1,6 @@
+$ xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests
+# exit 0
+--- stdout
+
+--- stderr
+

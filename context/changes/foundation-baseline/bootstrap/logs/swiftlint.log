@@ -1,0 +1,6 @@
+$ swiftlint --strict --quiet
+# exit 0
+--- stdout
+
+--- stderr
+

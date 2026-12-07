@@ -2,12 +2,14 @@ import Foundation
 
 public enum RationaleTemplate {
     public static func rules(_ assessment: RulesAssessment) -> Rationale {
-        let factors = Array(assessment.factors.prefix(2))
-        let factorKeys = factors.map(\.signal)
+        let cited = Array(assessment.factors.prefix(2))
+        let factorKeys = cited.map(\.signal)
+        // Availability is cited like any top-ranked factor, but it is rendered only by the opening sentence below.
+        let summarized = cited.filter { $0.signal != .availability }
         let explanation =
-            factors.isEmpty
+            summarized.isEmpty
             ? "There are no computed recovery factors to summarize."
-            : summarize(factors)
+            : summarize(summarized)
         let unavailablePrefix =
             assessment.isAvailableDay
             ? ""
@@ -35,14 +37,16 @@ public enum RationaleTemplate {
     private static func summarize(_ factors: [ReadinessFactor]) -> String {
         let grouped = Dictionary(grouping: factors, by: \.impact)
         let phrases: [String] = [
-            (FactorImpact.negative, "are affecting your recovery"),
-            (.neutral, "are within your normal range"),
-            (.positive, "are supporting your recovery"),
+            (FactorImpact.negative, "affecting your recovery"),
+            (.neutral, "within your normal range"),
+            (.positive, "supporting your recovery"),
         ].compactMap { impact, phrase in
             guard let matchingFactors = grouped[impact], !matchingFactors.isEmpty else {
                 return nil
             }
-            return "\(joined(matchingFactors.map { $0.signal.displayName })) \(phrase)"
+            let names = joined(matchingFactors.map { $0.signal.displayName })
+            let verb = matchingFactors.count == 1 ? "is" : "are"
+            return capitalizedFirstWord("\(names) \(verb) \(phrase)")
         }
         return phrases.joined(separator: "; ") + "."
     }
@@ -58,5 +62,10 @@ public enum RationaleTemplate {
         default:
             "\(names.dropLast().joined(separator: ", ")), and \(names[names.count - 1])"
         }
+    }
+
+    private static func capitalizedFirstWord(_ value: String) -> String {
+        guard let first = value.first else { return value }
+        return first.uppercased() + value.dropFirst()
     }
 }

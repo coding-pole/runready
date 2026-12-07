@@ -7,8 +7,7 @@ import Testing
     let rationale = RationaleTemplate.rules(assessment)
 
     #expect(rationale.factorKeys == [.hrv, .sleep])
-    #expect(rationale.text.contains("HRV"))
-    #expect(rationale.text.contains("sleep"))
+    #expect(rationale.text == "HRV and sleep are affecting your recovery.")
 }
 
 @Test func templateNamesMixedImpactFactors() {
@@ -17,8 +16,7 @@ import Testing
     let rationale = RationaleTemplate.rules(assessment)
 
     #expect(rationale.factorKeys == [.hrv, .sleep])
-    #expect(rationale.text.contains("HRV"))
-    #expect(rationale.text.contains("sleep"))
+    #expect(rationale.text == "HRV is affecting your recovery; Sleep is within your normal range.")
 }
 
 @Test func templateNamesTopTwoNeutralFactorsAsWithinNormalRange() {
@@ -27,7 +25,7 @@ import Testing
     let rationale = RationaleTemplate.rules(assessment)
 
     #expect(rationale.factorKeys == [.hrv, .sleep])
-    #expect(rationale.text.contains("HRV and sleep are within your normal range"))
+    #expect(rationale.text == "HRV and sleep are within your normal range.")
 }
 
 @Test func templateNamesSingleFactor() {
@@ -36,7 +34,7 @@ import Testing
     let rationale = RationaleTemplate.rules(assessment)
 
     #expect(rationale.factorKeys == [.wellbeing])
-    #expect(rationale.text.contains("wellbeing"))
+    #expect(rationale.text == "Wellbeing is supporting your recovery.")
 }
 
 @Test func unavailableDayRationaleStartsWithAvailabilitySentence() {
@@ -44,9 +42,14 @@ import Testing
 
     let rationale = RationaleTemplate.rules(assessment)
 
-    #expect(rationale.text.hasPrefix("Today is not an available training day."))
-    #expect(rationale.text.contains("HRV"))
-    #expect(rationale.text.contains("sleep"))
+    #expect(rationale.factorKeys == [.availability, .hrv])
+    #expect(rationale.text == "Today is not an available training day. HRV is affecting your recovery.")
+}
+
+@Test func twoFactorsUsePluralGrammarAndCapitalizedSentenceStarts() {
+    let assessment = rationaleAssessment(impacts: [.negative, .negative])
+
+    #expect(RationaleTemplate.rules(assessment).text == "HRV and sleep are affecting your recovery.")
 }
 
 private func rationaleAssessment(
@@ -57,10 +60,14 @@ private func rationaleAssessment(
     let factors = zip(signals, impacts).map { signal, impact in
         ReadinessFactor(signal: signal, impact: impact, deviation: 0, isStrong: false)
     }
+    let allFactors =
+        isAvailableDay
+        ? factors
+        : [ReadinessFactor(signal: .availability, impact: .negative, deviation: 0, isStrong: false)] + factors
     return RulesAssessment(
         day: LocalDay(year: 2026, month: 12, day: 1),
         category: .moderate,
-        factors: factors,
+        factors: allFactors,
         suggested: .reduce,
         isAvailableDay: isAvailableDay)
 }

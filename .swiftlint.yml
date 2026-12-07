@@ -24,6 +24,7 @@ custom_rules:
     name: "No ambient date or calendar in RunReadyKit"
     included: "Packages/RunReadyKit/(Sources|Tests)/.*\\.swift"
     regex: '\bDate\(\)|\bDate\.now\b|\b(Calendar|TimeZone|Locale)\.current\b'
+    message: "Use AppClock, never Date(), Date.now or Calendar/TimeZone/Locale.current (architecture D-17)."
     severity: error
     excluded_match_kinds: [comment, doccomment]
   no_network_in_decision:
@@ -31,7 +32,7 @@ custom_rules:
     included:
       - "Packages/RunReadyKit/Sources/Domain/.*\\.swift"
       - "Packages/RunReadyKit/Sources/Data/Decision/.*\\.swift"
-    regex: '\b(URLSession|URLRequest|NSURLConnection|CFNetwork|CFStream|NWConnection|PrivateCloudComputeLanguageModel)\b|\b(Data|String|NSData|NSString|NSArray|NSDictionary|XMLParser)\s*\(\s*contentsOf:'
+    regex: '\b(URLSession|URLRequest|NSURLConnection|CFNetwork|CFStream|NWConnection|NWListener|NWBrowser|NWPathMonitor|NWEndpoint|PrivateCloudComputeLanguageModel)\b|\b(Data|String|NSData|NSString|NSArray|NSDictionary|XMLParser)\s*\(\s*contentsOf:'
     message: "Decision code must not use network or URL-loading APIs."
     severity: error
     excluded_match_kinds: [comment, doccomment]
@@ -40,7 +41,7 @@ custom_rules:
     included:
       - "Packages/RunReadyKit/Sources/Domain/.*\\.swift"
       - "Packages/RunReadyKit/Sources/Data/Decision/.*\\.swift"
-    regex: '^import Network\b'
+    regex: '^\s*(@\w+\s+)*import\s+(\w+\s+)?Network\b'
     message: "Decision code must not import Network."
     severity: error
   no_real_model_in_tests:

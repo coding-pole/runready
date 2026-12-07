@@ -1,4 +1,5 @@
 import Domain
+import Foundation
 import Testing
 
 @Test func evaluatorReturnsCompletenessBeforeAssessment() {
@@ -50,6 +51,133 @@ import Testing
     #expect(assessment.category == .moderate)
     #expect(assessment.suggested == .reduce)
     #expect(assessment.factors.first?.signal == .trainingLoad)
+}
+
+@Test func stronglyHighTrainingLoadAloneMapsToLowAndRest() {
+    let inputs = evaluatorInputs(hrvToday: 100, sleepToday: 8, trainingPrior: 1, trainingRecent: 1.9)
+
+    guard
+        case let .assessed(assessment) = ReadinessEvaluator.evaluate(
+            inputs, on: recoveryDay, calendar: recoveryCalendar())
+    else {
+        Issue.record("Expected assessment")
+        return
+    }
+
+    #expect(assessment.factors.first?.signal == .trainingLoad)
+    #expect(assessment.factors.first?.isStrong == true)
+    #expect(assessment.category == .low)
+    #expect(assessment.suggested == .rest)
+}
+
+@Test func trainingLoadSumsDailyValuesInAscendingDayOrder() {
+    let calendar = recoveryCalendar()
+    // Day 21 of 28 (oldest first) carries a load whose magnitude makes floating-point sums order-dependent.
+    let loads = (0..<28).map { index in index == 21 ? 1e16 : 0.7 }
+    let trainingLoad = loads.enumerated().map { index, value in
+        sample(day: recoveryDay.adding(days: index - 27, in: calendar), value: value)
+    }
+    let base = evaluatorInputs(hrvToday: 100, sleepToday: 8, trainingPrior: 0, trainingRecent: 0)
+    let inputs = RecommendationInputs(
+        history: RecoveryHistory(
+            hrv: base.history.hrv,
+            restingHeartRate: base.history.restingHeartRate,
+            sleep: base.history.sleep,
+            trainingLoad: trainingLoad.reversed()),
+        wellbeingRatings: [], availability: base.availability, plannedWorkout: base.plannedWorkout)
+    let acute = loads[21...].reduce(0, +)
+    let chronic = loads.reduce(0, +) / 4
+    let expectedDeviation = (acute / chronic - 1.0) / (1.3 - 1.0)
+
+    for _ in 0..<20 {
+        guard case let .assessed(assessment) = ReadinessEvaluator.evaluate(inputs, on: recoveryDay, calendar: calendar)
+        else {
+            Issue.record("Expected assessment")
+            return
+        }
+        let trainingFactor = assessment.factors.first { $0.signal == .trainingLoad }
+        #expect(trainingFactor?.deviation == expectedDeviation)
+    }
+}
+
+@Test(arguments: [Double.nan, .infinity, -.infinity])
+func nonFiniteTodayValueIsReportedAsMissing(value: Double) {
+    let base = evaluatorInputs(hrvToday: 100, sleepToday: 8, trainingPrior: 0, trainingRecent: 0)
+    let hrv = base.history.hrv.filter { $0.day != recoveryDay } + [sample(day: recoveryDay, value: value)]
+    let history = RecoveryHistory(
+        hrv: hrv, restingHeartRate: base.history.restingHeartRate, sleep: base.history.sleep,
+        trainingLoad: base.history.trainingLoad)
+    let inputs = RecommendationInputs(
+        history: history, wellbeingRatings: [], availability: base.availability, plannedWorkout: base.plannedWorkout)
+
+    guard
+        case let .incompleteData(completeness) = ReadinessEvaluator.evaluate(
+            inputs, on: recoveryDay, calendar: recoveryCalendar())
+    else {
+        Issue.record("Expected a non-finite HRV reading to be incomplete data")
+        return
+    }
+    #expect(completeness.missing == [.today(.hrv)])
+}
+
+@Test func nonFiniteBaselineValueDoesNotCountTowardTheBaseline() {
+    let base = evaluatorInputs(hrvToday: 100, sleepToday: 8, trainingPrior: 0, trainingRecent: 0)
+    let oldestPriorDay = recoveryDay.adding(days: -14, in: recoveryCalendar())
+    let hrv = base.history.hrv.map { $0.day == oldestPriorDay ? sample(day: $0.day, value: .nan) : $0 }
+    let history = RecoveryHistory(
+        hrv: hrv, restingHeartRate: base.history.restingHeartRate, sleep: base.history.sleep,
+        trainingLoad: base.history.trainingLoad)
+
+    #expect(
+        CompletenessCheck.check(history, on: recoveryDay, calendar: recoveryCalendar())?.missing == [.baseline(.hrv)])
+}
+
+@Test func buddhistCalendarIsSharedByCompletenessAndBaseline() {
+    var calendar = Calendar(identifier: .buddhist)
+    calendar.timeZone = TimeZone(secondsFromGMT: 0) ?? .gmt
+    let date =
+        DateComponents(calendar: calendar, timeZone: calendar.timeZone, year: 2569, month: 12, day: 1).date
+        ?? .distantPast
+    let day = LocalDay(date: date, calendar: calendar)
+    func samples(_ value: Double, includeToday: Bool) -> [SignalSample] {
+        let prior = (1...14).map { day.adding(days: -$0, in: calendar) }
+        let days = includeToday ? prior + [day] : prior
+        return days.map { sample(day: $0, value: value) }
+    }
+    let history = RecoveryHistory(
+        hrv: samples(100, includeToday: true),
+        restingHeartRate: samples(60, includeToday: true),
+        sleep: samples(8, includeToday: true),
+        trainingLoad: [])
+    let inputs = RecommendationInputs(
+        history: history, wellbeingRatings: [], availability: Availability(availableWeekdays: Set(1...7)),
+        plannedWorkout: PlannedWorkout(kind: "easy", plannedMinutes: 30, day: day))
+
+    #expect(CompletenessCheck.check(history, on: day, calendar: calendar) == nil)
+    guard case let .assessed(assessment) = ReadinessEvaluator.evaluate(inputs, on: day, calendar: calendar) else {
+        Issue.record("Expected assessment")
+        return
+    }
+    #expect(assessment.factors.contains { $0.signal == .hrv })
+}
+
+@Test func zeroSleepBaselineIsIncompleteWithoutNonFiniteFactor() {
+    let completeInputs = evaluatorInputs(hrvToday: 100, sleepToday: 0, trainingPrior: 0, trainingRecent: 0)
+    let zeroSleep = completeInputs.history.sleep.map { sample(day: $0.day, value: 0) }
+    let inputs = RecommendationInputs(
+        history: RecoveryHistory(
+            hrv: completeInputs.history.hrv,
+            restingHeartRate: completeInputs.history.restingHeartRate,
+            sleep: zeroSleep,
+            trainingLoad: completeInputs.history.trainingLoad),
+        wellbeingRatings: [], availability: completeInputs.availability,
+        plannedWorkout: completeInputs.plannedWorkout)
+    let outcome = ReadinessEvaluator.evaluate(inputs, on: recoveryDay, calendar: recoveryCalendar())
+    guard case let .incompleteData(completeness) = outcome else {
+        Issue.record("Expected unusable sleep baseline to be incomplete")
+        return
+    }
+    #expect(completeness.missing.contains(.baseline(.sleep)))
 }
 
 @Test func evaluatorIsStableForShuffledAndDuplicatedSamplesAndBreaksExactTiesBySignalOrder() {

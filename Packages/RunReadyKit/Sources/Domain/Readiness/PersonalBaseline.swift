@@ -8,10 +8,11 @@ public struct PersonalBaseline: Sendable, Equatable {
     public static func compute(
         _ samples: [SignalSample],
         signal: ReadinessSignal,
-        before day: LocalDay
+        before day: LocalDay,
+        calendar: Calendar
     ) -> PersonalBaseline? {
-        let values = DailySeries.reduce(samples, as: signal, through: day.adding(days: -1, in: utcCalendar()))
-        let firstDay = day.adding(days: -ReadinessThresholds.baselineWindowDays, in: utcCalendar())
+        let values = DailySeries.reduce(samples, as: signal, through: day.adding(days: -1, in: calendar))
+        let firstDay = day.adding(days: -ReadinessThresholds.baselineWindowDays, in: calendar)
         let window = values.filter { $0.key >= firstDay && $0.key < day }.sorted { $0.key < $1.key }
             .map(\.value)
         guard window.count >= ReadinessThresholds.minimumBaselineDays else { return nil }
@@ -21,6 +22,7 @@ public struct PersonalBaseline: Sendable, Equatable {
         let halfWidth = max(
             ReadinessThresholds.standardDeviationMultiplier * deviation,
             ReadinessThresholds.minimumBandMeanFraction * abs(mean))
+        guard halfWidth > 0 else { return nil }
         return PersonalBaseline(mean: mean, standardDeviation: deviation, bandHalfWidth: halfWidth)
     }
 
@@ -28,11 +30,5 @@ public struct PersonalBaseline: Sendable, Equatable {
         self.mean = mean
         self.standardDeviation = standardDeviation
         self.bandHalfWidth = bandHalfWidth
-    }
-
-    private static func utcCalendar() -> Calendar {
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = TimeZone(secondsFromGMT: 0) ?? .gmt
-        return calendar
     }
 }

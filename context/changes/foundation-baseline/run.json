@@ -14,23 +14,144 @@
     "baseBranch": "main",
     "baseSha": "6146c22f8039317ed91e683e526394f1b83c55aa"
   },
-  "stage": "pr-checks",
+  "stage": "implementing",
   "status": "active",
-  "currentStep": "impl-review",
+  "currentStep": "R3",
   "attempt": {
-    "startedAt": "2026-12-03T08:43:28.284Z",
+    "startedAt": "2026-12-07T09:18:59.274Z",
     "finishedAt": null,
-    "step": null,
+    "step": "R3",
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "efd04640014a4eb0556f804b17b6b2228cfce634",
-      "tree": "sha256:8c2694fc49f0dcd6778cf44d5ac9abee0e53ae1aebaf6f8e845ae219f80c5a75",
-      "reason": "readiness records"
+      "parent": "012accbfec6f3439414a86086d02cb9668d34a4d",
+      "handoff": {
+        "path": "handoffs/R3-a1.json",
+        "sha256": "sha256:82890a1a0a4a6f5f52cf3c97338e7c900e4b422e505f67c55b00d4ad371138f2"
+      },
+      "changedFiles": [
+        ".swiftlint.yml",
+        "Packages/RunReadyKit/Sources/Data/Decision/DecisionPromptBuilder.swift",
+        "Packages/RunReadyKit/Sources/Domain/Readiness/CompletenessCheck.swift",
+        "Packages/RunReadyKit/Sources/Domain/Readiness/DailySeries.swift",
+        "Packages/RunReadyKit/Sources/Domain/Readiness/PersonalBaseline.swift",
+        "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessEvaluator.swift",
+        "Packages/RunReadyKit/Sources/Domain/Readiness/SignalDeviation.swift",
+        "Packages/RunReadyKit/Sources/Domain/Recommendation/RationaleTemplate.swift",
+        "Packages/RunReadyKit/Tests/DataTests/DecisionPromptBuilderTests.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/RationaleTemplateTests.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/ReadinessEvaluatorTests.swift"
+      ],
+      "scope": [
+        {
+          "path": ".swiftlint.yml",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Data/Decision/DecisionPromptBuilder.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Readiness/CompletenessCheck.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Readiness/DailySeries.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Readiness/PersonalBaseline.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessEvaluator.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Readiness/SignalDeviation.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/RationaleTemplate.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Tests/DataTests/DecisionPromptBuilderTests.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Tests/DomainTests/RationaleTemplateTests.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Tests/DomainTests/ReadinessEvaluatorTests.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        }
+      ],
+      "skillAttempt": {
+        "startedAt": "2026-12-07T09:16:42.930Z",
+        "finishedAt": null,
+        "step": "R3",
+        "skill": "cp-implement",
+        "mode": "fix-feedback",
+        "details": {
+          "stepKey": "R3",
+          "parent": "012accbfec6f3439414a86086d02cb9668d34a4d"
+        },
+        "id": "implement-R3-a1",
+        "kind": "skill",
+        "intent": "cp-implement R3",
+        "number": 1,
+        "handoffRepairs": 0,
+        "repairBaseline": null
+      }
     },
-    "id": "context-ready-efd0464",
-    "kind": "context-commit",
-    "intent": "final context-only commit"
+    "id": "checkpoint-R3-1",
+    "kind": "checkpoint",
+    "intent": "checkpoint commit R3"
   },
   "budgets": {
     "checkRepairs": {
@@ -38,7 +159,7 @@
       "max": 2
     },
     "reviewRepairs": {
-      "used": 2,
+      "used": 0,
       "max": 2
     },
     "qaRepairs": {
@@ -62,11 +183,21 @@
   },
   "pr": {
     "number": 1,
-    "headSha": "efd04640014a4eb0556f804b17b6b2228cfce634",
+    "headSha": "012accbfec6f3439414a86086d02cb9668d34a4d",
     "url": "https://github.com/coding-pole/runready/pull/1",
     "finalSha": null
   },
-  "repair": null,
+  "repair": {
+    "kind": "feedback",
+    "n": 3,
+    "step": "R3",
+    "mode": "fix-feedback",
+    "reason": "Codex review of PR #1 at edd9760: fix 3 findings, amend the plan for 2",
+    "evidence": [
+      "feedback/rev-1.json"
+    ],
+    "revision": 1
+  },
   "handoffRevision": 1,
   "blocker": null,
   "runner": {
@@ -83,12 +214,12 @@
     "cp-plan": "sha256:5674abe4d3939262e7b963e052142d2432bc75d7ec4e9d04b706c6d14904094e",
     "cp-plan-review": "sha256:82845390771fa4422e8824c815186a5066d3ce386848c971cf43c131a037c0a6",
     "cp-tdd": "sha256:528cdd90235e3ee8a3b2a29c85fcaf6f8690e459a425026c137cf27921f93034",
-    "cp-implement": "sha256:d9af5a5a5ca01b1741d210a04230f4e2d3cedf021a903aaf3c90a42c1049f3a8",
+    "cp-implement": "sha256:753d6f7b4bad67c7f6986bd3e629c7a45329cd264b96e6db2a2ee4816e6bb5d1",
     "cp-impl-review": "sha256:1783e3486e03658cb9fdeb17c6922408bdd8d4d673b4b68bb1c8b5af5de59722"
   },
   "createdAt": "2026-12-01T11:40:07.525Z",
-  "updatedAt": "2026-12-03T08:43:28.285Z",
+  "updatedAt": "2026-12-07T09:18:59.274Z",
   "lightRoute": null,
-  "repairCount": 2,
+  "repairCount": 3,
   "lastApprovedPlan": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861"
 }

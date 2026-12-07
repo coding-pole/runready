@@ -8,7 +8,7 @@ import Testing
 ])
 func valuesInsideNormalBandAreNeutral(signal: ReadinessSignal, baselineValue: Double, today: Double) {
     let baseline = baselineSamples(value: baselineValue)
-    let computed = PersonalBaseline.compute(baseline, signal: signal, before: recoveryDay)
+    let computed = PersonalBaseline.compute(baseline, signal: signal, before: recoveryDay, calendar: recoveryCalendar())
     #expect(computed != nil)
     guard let computed else { return }
     let factor = SignalDeviation.factor(signal: signal, today: today, baseline: computed)
@@ -30,7 +30,7 @@ func deviationsFollowEachSignalsUnfavourableDirection(
 ) {
     let baselineValue = signal == .sleep ? 8.0 : 100.0
     let baseline = PersonalBaseline.compute(
-        baselineSamples(value: baselineValue), signal: signal, before: recoveryDay)
+        baselineSamples(value: baselineValue), signal: signal, before: recoveryDay, calendar: recoveryCalendar())
     #expect(baseline != nil)
     guard let baseline else { return }
 
@@ -62,9 +62,10 @@ func deviationsFollowEachSignalsUnfavourableDirection(
     let today = sample(day: recoveryDay, value: 100)
     let future = sample(day: recoveryDay.adding(days: 1, in: calendar), value: 100)
 
-    #expect(PersonalBaseline.compute(duplicatesOnOneDay, signal: .hrv, before: recoveryDay) == nil)
-    #expect(PersonalBaseline.compute([old, today, future], signal: .hrv, before: recoveryDay) == nil)
-    #expect(PersonalBaseline.compute(withinWindow, signal: .hrv, before: recoveryDay) != nil)
+    #expect(PersonalBaseline.compute(duplicatesOnOneDay, signal: .hrv, before: recoveryDay, calendar: calendar) == nil)
+    #expect(
+        PersonalBaseline.compute([old, today, future], signal: .hrv, before: recoveryDay, calendar: calendar) == nil)
+    #expect(PersonalBaseline.compute(withinWindow, signal: .hrv, before: recoveryDay, calendar: calendar) != nil)
 }
 
 @Test func baselineUsesSampleStandardDeviation() {
@@ -73,7 +74,7 @@ func deviationsFollowEachSignalsUnfavourableDirection(
         sample(day: source.day, value: value)
     }
 
-    let baseline = PersonalBaseline.compute(samples, signal: .hrv, before: recoveryDay)
+    let baseline = PersonalBaseline.compute(samples, signal: .hrv, before: recoveryDay, calendar: recoveryCalendar())
 
     #expect(baseline != nil)
     guard let baseline else { return }
@@ -82,7 +83,7 @@ func deviationsFollowEachSignalsUnfavourableDirection(
 
 @Test func normalizedDeviationUsesFivePercentFloorAndTrainingLoadRatio() {
     let samples = baselineSamples(value: 100)
-    let baseline = PersonalBaseline.compute(samples, signal: .hrv, before: recoveryDay)
+    let baseline = PersonalBaseline.compute(samples, signal: .hrv, before: recoveryDay, calendar: recoveryCalendar())
     #expect(baseline != nil)
     guard let baseline else { return }
     let factor = SignalDeviation.factor(signal: .hrv, today: 90, baseline: baseline)
@@ -92,4 +93,28 @@ func deviationsFollowEachSignalsUnfavourableDirection(
     #expect(SignalDeviation.trainingLoad(ratio: 1.4).impact == .negative)
     #expect(SignalDeviation.trainingLoad(ratio: 0.7).impact == .positive)
     #expect(SignalDeviation.trainingLoad(acute: 7, chronic: 0).impact == .neutral)
+}
+
+@Test(arguments: [
+    (1.3, FactorImpact.neutral, false),
+    (1.31, .negative, false),
+    (1.5, .negative, false),
+    (1.55, .negative, true),
+    (0.8, .neutral, false),
+    (0.79, .positive, false),
+])
+func trainingLoadUsesRawRatioThresholds(ratio: Double, impact: FactorImpact, isStrong: Bool) {
+    let factor = SignalDeviation.trainingLoad(ratio: ratio)
+
+    #expect(factor.impact == impact)
+    #expect(factor.isStrong == isStrong)
+    #expect(factor.deviation.isFinite)
+}
+
+@Test func zeroBaselineHasNoUsableDeviation() {
+    let samples = (1...14).map { offset in
+        sample(day: recoveryDay.adding(days: -offset, in: recoveryCalendar()), value: 0)
+    }
+
+    #expect(PersonalBaseline.compute(samples, signal: .sleep, before: recoveryDay, calendar: recoveryCalendar()) == nil)
 }

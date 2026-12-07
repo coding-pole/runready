@@ -6,6 +6,9 @@ public enum SignalDeviation {
         today: Double,
         baseline: PersonalBaseline
     ) -> ReadinessFactor {
+        guard baseline.bandHalfWidth > 0 else {
+            return ReadinessFactor(signal: signal, impact: .neutral, deviation: 0, isStrong: false)
+        }
         let deviation: Double
         switch signal {
         case .hrv, .sleep:
@@ -19,7 +22,17 @@ public enum SignalDeviation {
     }
 
     public static func trainingLoad(ratio: Double) -> ReadinessFactor {
-        makeFactor(signal: .trainingLoad, deviation: (ratio - 1.0) / 0.3)
+        let deviation = (ratio - 1.0) / (ReadinessThresholds.highTrainingLoadRatio - 1.0)
+        let impact: FactorImpact
+        if ratio > ReadinessThresholds.highTrainingLoadRatio {
+            impact = .negative
+        } else if ratio < ReadinessThresholds.lowTrainingLoadRatio {
+            impact = .positive
+        } else {
+            impact = .neutral
+        }
+        let strong = impact == .negative && ratio > ReadinessThresholds.strongTrainingLoadRatio
+        return ReadinessFactor(signal: .trainingLoad, impact: impact, deviation: deviation, isStrong: strong)
     }
 
     public static func trainingLoad(acute: Double, chronic: Double) -> ReadinessFactor {
@@ -30,18 +43,10 @@ public enum SignalDeviation {
     private static func makeFactor(signal: ReadinessSignal, deviation: Double) -> ReadinessFactor {
         let impact: FactorImpact
         switch signal {
-        case .hrv, .sleep, .trainingLoad, .wellbeing:
-            if signal == .trainingLoad {
-                if deviation > 1 {
-                    impact = .negative
-                } else if deviation < -0.6666666667 {
-                    impact = .positive
-                } else {
-                    impact = .neutral
-                }
-            } else {
-                impact = abs(deviation) <= 1 ? .neutral : deviation > 1 ? .negative : .positive
-            }
+        case .hrv, .sleep, .wellbeing:
+            impact = abs(deviation) <= 1 ? .neutral : deviation > 1 ? .negative : .positive
+        case .trainingLoad:
+            impact = .neutral
         case .restingHeartRate:
             impact = abs(deviation) <= 1 ? .neutral : deviation > 1 ? .negative : .positive
         case .availability:

@@ -1,9 +1,9 @@
 ---
 change_id: foundation-baseline
 title: "Bring the PRD and tech stack under the harness and apply architecture follow-ups"
-status: pr-checks
+status: implementing
 created: 2026-12-01
-updated: 2026-12-03
+updated: 2026-12-07
 archived_at: null
 ---
 

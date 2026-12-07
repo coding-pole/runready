@@ -31,6 +31,8 @@ import Testing
     #expect(recommendation.suggestion == .rest)
     #expect(recommendation.decidedBy == .rules(.notAnAvailableDay))
     #expect(recommendation.rationale.text.hasPrefix("Today is not an available training day."))
+    #expect(recommendation.citedFactors.first == .availability)
+    #expect(recommendation.rationale.factorKeys.first == .availability)
     #expect(await decider.callCount() == 0)
 }
 
@@ -64,9 +66,8 @@ func unavailableOrFailedDeciderUsesNonThrowingRulesFallback(
 @Test func validAIDecisionFlowsThroughAndUsesClockDay() async {
     let decision = AIDecision(suggestion: .reduce, citedFactors: ["hrv"], explanation: "synthetic")
     let decider = FakeRecommendationDecider(outcome: .decided(decision))
-    let workoutDay = recoveryDay.adding(days: 1, in: recoveryCalendar())
     let inputs = recommendationInputs(
-        complete: true, availableWeekdays: Set(1...7), plannedWorkoutDay: workoutDay)
+        complete: true, availableWeekdays: Set(1...7), plannedWorkoutDay: recoveryDay)
 
     let result = await ComputeDailyRecommendation(clock: TestClock(), decider: decider)(inputs)
 

@@ -46,13 +46,11 @@ public enum ReadinessEvaluator {
         calendar: Calendar
     ) -> EvaluationState {
         var factors: [ReadinessFactor] = []
-        appendFactor(.hrv, samples: inputs.history.hrv, today: day, factors: &factors)
+        appendFactor(.hrv, samples: inputs.history.hrv, today: day, calendar: calendar, factors: &factors)
         appendFactor(
-            .restingHeartRate,
-            samples: inputs.history.restingHeartRate,
-            today: day,
+            .restingHeartRate, samples: inputs.history.restingHeartRate, today: day, calendar: calendar,
             factors: &factors)
-        appendFactor(.sleep, samples: inputs.history.sleep, today: day, factors: &factors)
+        appendFactor(.sleep, samples: inputs.history.sleep, today: day, calendar: calendar, factors: &factors)
         factors.append(trainingLoadFactor(inputs.history.trainingLoad, on: day, calendar: calendar))
 
         let negativeFactors = factors.filter { $0.impact == .negative }
@@ -126,12 +124,14 @@ public enum ReadinessEvaluator {
         _ signal: ReadinessSignal,
         samples: [SignalSample],
         today: LocalDay,
+        calendar: Calendar,
         factors: inout [ReadinessFactor]
     ) {
         let values = DailySeries.reduce(samples, as: signal, through: today)
         guard
             let todayValue = values[today],
-            let baseline = PersonalBaseline.compute(samples, signal: signal, before: today)
+            let baseline = PersonalBaseline.compute(
+                samples, signal: signal, before: today, calendar: calendar)
         else { return }
         factors.append(SignalDeviation.factor(signal: signal, today: todayValue, baseline: baseline))
     }
@@ -144,10 +144,19 @@ public enum ReadinessEvaluator {
         let values = DailySeries.reduce(samples, as: .trainingLoad, through: day)
         let acuteStart = day.adding(days: -ReadinessThresholds.acuteLoadWindowDays + 1, in: calendar)
         let chronicStart = day.adding(days: -ReadinessThresholds.chronicLoadWindowDays + 1, in: calendar)
-        let acute = values.filter { $0.key >= acuteStart && $0.key <= day }.values.reduce(0, +)
-        let chronicTotal = values.filter { $0.key >= chronicStart && $0.key <= day }.values.reduce(0, +)
+        let acute = ascendingSum(of: values, from: acuteStart, through: day)
+        let chronicTotal = ascendingSum(of: values, from: chronicStart, through: day)
         let chronicAverage = chronicTotal / 4
         return SignalDeviation.trainingLoad(acute: acute, chronic: chronicAverage)
+    }
+
+    /// Sums daily values in ascending day order, so rounding never depends on dictionary order (AC-1).
+    private static func ascendingSum(of values: [LocalDay: Double], from start: LocalDay, through end: LocalDay)
+        -> Double
+    {
+        values.filter { $0.key >= start && $0.key <= end }
+            .sorted { $0.key < $1.key }
+            .reduce(0) { $0 + $1.value }
     }
 
     private static func rank(_ factors: [ReadinessFactor]) -> [ReadinessFactor] {

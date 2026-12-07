@@ -33,7 +33,7 @@ func invalidAIChoicesFallBackToRules(_ citations: [String]) {
     #expect(recommendation.decidedBy == .rules(.aiCitedNoComputedFactor))
     #expect(recommendation.citedFactors == [.sleep, .hrv])
     #expect(recommendation.rationale.factorKeys == [.sleep, .hrv])
-    #expect(recommendation.rationale.text.contains("sleep"))
+    #expect(recommendation.rationale.text.contains("Sleep"))
     #expect(recommendation.rationale.text.contains("HRV"))
 }
 

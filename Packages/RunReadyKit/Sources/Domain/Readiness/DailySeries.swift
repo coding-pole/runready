@@ -8,7 +8,7 @@ public enum DailySeries {
     ) -> [LocalDay: Double] {
         let ordered =
             samples
-            .filter { $0.day <= day }
+            .filter { $0.day <= day && $0.value.isFinite }
             .sorted {
                 if $0.day != $1.day { return $0.day < $1.day }
                 if $0.recordedAt != $1.recordedAt { return $0.recordedAt < $1.recordedAt }

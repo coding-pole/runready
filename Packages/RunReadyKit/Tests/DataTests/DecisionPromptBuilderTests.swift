@@ -31,3 +31,19 @@ import Testing
 @Test func citableKeysMatchAllReadinessSignals() {
     #expect(DecisionPromptBuilder.citableKeys == ReadinessSignal.allCases.map(\.rawValue))
 }
+
+@Test func promptDatesWorkoutWhenItIsNotOnAssessmentDay() {
+    let assessment = RulesAssessment(
+        day: LocalDay(year: 2026, month: 12, day: 1), category: .high,
+        factors: [ReadinessFactor(signal: .hrv, impact: .neutral, deviation: 0, isStrong: false)],
+        suggested: .keep, isAvailableDay: true)
+    let workout = PlannedWorkout(
+        kind: "long run", plannedMinutes: 60, day: LocalDay(year: 2026, month: 12, day: 2))
+
+    let prompt = DecisionPromptBuilder.prompt(for: assessment, workout: workout)
+    let instructions = DecisionPromptBuilder.instructions(for: assessment, workout: workout)
+
+    #expect(prompt.contains("No workout is planned today. Planned workout on 2026-12-02"))
+    #expect(instructions.contains("No workout is planned today. Planned workout on 2026-12-02"))
+    #expect(!prompt.contains("Today's workout"))
+}

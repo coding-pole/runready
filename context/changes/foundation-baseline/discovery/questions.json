@@ -78,6 +78,40 @@
         "key": "4fd868f7917fcae4",
         "kind": "question"
       }
+    },
+    {
+      "id": "Q-7",
+      "text": "Plan amendment needed for FB1.4 \"Plan amendment: training-load history guard is the approved rule\": Decision: keep the code, amend the plan. edd9760 keeps training load neutral (ratio 1) until the earliest workout is at least 27 days old, so missing history is never shown as poor recovery (NFR). This contradicts the plan's Technical Assumption 'days without a workout count as zero load'. Amend the plan to state the guard as the rule and note the known limitation (a load spike after a long break with no older workout is not flagged); proper history-coverage tracking is deferred to the HealthKit slice (M-2). No code change. (cites: plan.md:106 'Days without a workout count as zero load, so training load never makes the data incomplete. A chronic load of zero makes the factor neutral with deviation 0.'). What rule should apply instead? cp-plan drafts the amendment from your answer.",
+      "recommendedAnswer": null,
+      "blocking": true,
+      "status": "resolved",
+      "owner": "approver",
+      "askedAt": "2026-12-07T09:18:59.576Z",
+      "answer": "Guard until 28 days: training load stays neutral (ratio 1, deviation 0) until the earliest workout sample is at least 27 days before today; after that, days without a workout count as zero load. Known limitation: a load spike after a long break is not flagged without an older workout. History-coverage tracking moves to the HealthKit slice (M-2). Also amend F6 (FB1.5): an accepted AI decision uses the deterministic template naming the suggestion and the validated cited factors, never the model's explanation (no-medical-advice guardrail, R2).",
+      "answeredBy": "Przemek",
+      "resolvedAt": "2026-12-07T10:09:40.698Z",
+      "relay": {
+        "via": "agent",
+        "key": "3743a1ac00bcb922",
+        "kind": "question"
+      }
+    },
+    {
+      "id": "Q-8",
+      "text": "Plan amendment needed for FB1.5 \"Plan amendment: AI rationale uses the safe template, not the model explanation\": Decision: keep the code, amend the plan. R2 (impl-review-87534f8 F2) replaced the model's explanation with a deterministic template naming the suggestion and validated cited factors, to enforce the no-medical-advice guardrail; impl-review-efd0464 confirmed it. Plan F6 still says the accepted AI rationale is 'the AI's explanation plus the display names of the valid cited factors'. Amend F6 (and the P5 intent) to match the code. No code change. (cites: plan.md:75 'For an accepted AI decision: the AI's explanation plus the display names of the valid cited factors (AC-6).'). What rule should apply instead? cp-plan drafts the amendment from your answer.",
+      "recommendedAnswer": null,
+      "blocking": true,
+      "status": "resolved",
+      "owner": "approver",
+      "askedAt": "2026-12-07T09:18:59.576Z",
+      "answer": "Amend plan to match code: for an accepted AI decision, DecisionPolicy composes the rationale with the deterministic template naming the selected suggestion and the display names of the validated cited factors; the model's explanation is kept on AIDecision but never rendered (no-medical-advice guardrail, R2 / impl-review-87534f8 F2). Update F6 and the P5 intent accordingly; no code change.",
+      "answeredBy": "Przemek",
+      "resolvedAt": "2026-12-07T10:09:47.838Z",
+      "relay": {
+        "via": "agent",
+        "key": "61d617548666883a",
+        "kind": "question"
+      }
     }
   ]
 }

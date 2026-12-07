@@ -70,6 +70,59 @@ import Testing
     #expect(assessment.suggested == .rest)
 }
 
+@Test(arguments: [7, 20, 26])
+func shortTrainingHistoryIsNeutralAndCannotDriveRest(historyDays: Int) {
+    let calendar = recoveryCalendar()
+    // A spike in the last 7 days with no workout older than `historyDays - 1` days before today.
+    let trainingLoad = (0..<historyDays).map { age in
+        sample(day: recoveryDay.adding(days: -age, in: calendar), value: age < 7 ? 10 : 0)
+    }
+    let inputs = withTrainingLoad(trainingLoad)
+
+    guard case let .assessed(assessment) = ReadinessEvaluator.evaluate(inputs, on: recoveryDay, calendar: calendar)
+    else {
+        Issue.record("Expected assessment")
+        return
+    }
+    let trainingFactor = assessment.factors.first { $0.signal == .trainingLoad }
+    #expect(trainingFactor?.impact == .neutral)
+    #expect(trainingFactor?.deviation == 0)
+    #expect(assessment.suggested == .keep)
+}
+
+@Test func trainingLoadIsEvaluatedOnceTheEarliestWorkoutIs27DaysOld() {
+    let calendar = recoveryCalendar()
+    // The same spike, with the earliest workout exactly 27 days before today: zero-load days now count.
+    let trainingLoad = (0..<28).map { age in
+        sample(day: recoveryDay.adding(days: -age, in: calendar), value: age < 7 ? 10 : (age == 27 ? 1 : 0))
+    }
+    let inputs = withTrainingLoad(trainingLoad)
+
+    guard case let .assessed(assessment) = ReadinessEvaluator.evaluate(inputs, on: recoveryDay, calendar: calendar)
+    else {
+        Issue.record("Expected assessment")
+        return
+    }
+    let trainingFactor = assessment.factors.first { $0.signal == .trainingLoad }
+    #expect(trainingFactor?.impact == .negative)
+    #expect(trainingFactor?.isStrong == true)
+}
+
+@Test func futureAndNonFiniteTrainingSamplesDoNotSatisfyTheHistoryGuard() {
+    let calendar = recoveryCalendar()
+    let recent = (0..<7).map { sample(day: recoveryDay.adding(days: -$0, in: calendar), value: 10) }
+    let oldNaN = sample(day: recoveryDay.adding(days: -27, in: calendar), value: .nan)
+    let future = sample(day: recoveryDay.adding(days: 1, in: calendar), value: 1)
+    let inputs = withTrainingLoad(recent + [oldNaN, future])
+
+    guard case let .assessed(assessment) = ReadinessEvaluator.evaluate(inputs, on: recoveryDay, calendar: calendar)
+    else {
+        Issue.record("Expected assessment")
+        return
+    }
+    #expect(assessment.factors.first { $0.signal == .trainingLoad }?.impact == .neutral)
+}
+
 @Test func trainingLoadSumsDailyValuesInAscendingDayOrder() {
     let calendar = recoveryCalendar()
     // Day 21 of 28 (oldest first) carries a load whose magnitude makes floating-point sums order-dependent.
@@ -204,6 +257,18 @@ func nonFiniteTodayValueIsReportedAsMissing(value: Double) {
     } else {
         Issue.record("Expected assessment")
     }
+}
+
+/// Neutral HRV, resting HR and sleep, with the given training-load samples.
+private func withTrainingLoad(_ trainingLoad: [SignalSample]) -> RecommendationInputs {
+    let base = evaluatorInputs(hrvToday: 100, sleepToday: 8, trainingPrior: 0, trainingRecent: 0)
+    return RecommendationInputs(
+        history: RecoveryHistory(
+            hrv: base.history.hrv,
+            restingHeartRate: base.history.restingHeartRate,
+            sleep: base.history.sleep,
+            trainingLoad: trainingLoad),
+        wellbeingRatings: [], availability: base.availability, plannedWorkout: base.plannedWorkout)
 }
 
 private func evaluatorInputs(

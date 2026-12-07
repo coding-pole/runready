@@ -74,5 +74,20 @@
     "sha256": "sha256:8fee5010686b43fdcc925bc4987bf52220ddb1e5d8e628d5870068bf6c91a73c"
   },
   "adopted": false,
-  "at": "2026-12-02T21:17:14.940Z"
+  "at": "2026-12-02T21:17:14.940Z",
+  "requirementsHash": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f",
+  "phaseHash": "sha256:bee6de131bcaea6a2df5b4e66a93c1f0c1be9b641d8710c0a17b9efb2fd1caf3",
+  "recovered": {
+    "requirementsHash": "events.jsonl line 36 (FROZEN handoff); agrees with amendments/A1.base-plan.md requirements_sha256",
+    "phaseHash": "amendments/A1.base-plan.md",
+    "approval": "approvals/006-amendment.json",
+    "at": "2026-12-07T13:48:40.233Z"
+  },
+  "carried": [
+    {
+      "planHash": "sha256:9461212dd1b94cbd8486fa6ec47f30ac326291a53f007108afd03a2b23052ecf",
+      "approval": "approvals/006-amendment.json",
+      "requirementsHash": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    }
+  ]
 }

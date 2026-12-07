@@ -142,6 +142,11 @@ public enum ReadinessEvaluator {
         calendar: Calendar
     ) -> ReadinessFactor {
         let values = DailySeries.reduce(samples, as: .trainingLoad, through: day)
+        // A short history stays neutral, so missing workouts are never shown as poor recovery (A1-FB1.4).
+        let fullHistoryStart = day.adding(days: -ReadinessThresholds.chronicLoadWindowDays + 1, in: calendar)
+        guard let earliestDay = values.keys.min(), earliestDay <= fullHistoryStart else {
+            return SignalDeviation.trainingLoad(ratio: 1)
+        }
         let acuteStart = day.adding(days: -ReadinessThresholds.acuteLoadWindowDays + 1, in: calendar)
         let chronicStart = day.adding(days: -ReadinessThresholds.chronicLoadWindowDays + 1, in: calendar)
         let acute = ascendingSum(of: values, from: acuteStart, through: day)

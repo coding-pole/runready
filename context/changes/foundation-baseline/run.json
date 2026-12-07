@@ -16,110 +16,26 @@
   },
   "stage": "implementing",
   "status": "active",
-  "currentStep": "R3",
+  "currentStep": "R4",
   "attempt": {
-    "startedAt": "2026-12-07T09:18:59.274Z",
+    "startedAt": "2026-12-07T14:59:29.829Z",
     "finishedAt": null,
-    "step": "R3",
+    "step": "R4",
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "012accbfec6f3439414a86086d02cb9668d34a4d",
+      "parent": "eabfb94b1d6b30f9729e6d497e0863f48a53c01e",
       "handoff": {
-        "path": "handoffs/R3-a1.json",
-        "sha256": "sha256:82890a1a0a4a6f5f52cf3c97338e7c900e4b422e505f67c55b00d4ad371138f2"
+        "path": "handoffs/R4-a1.json",
+        "sha256": "sha256:649aade43c2ea504a3173e0ba63e67eef182c9bffe56e9aa49eaa5ecb26a0473"
       },
       "changedFiles": [
-        ".swiftlint.yml",
-        "Packages/RunReadyKit/Sources/Data/Decision/DecisionPromptBuilder.swift",
-        "Packages/RunReadyKit/Sources/Domain/Readiness/CompletenessCheck.swift",
-        "Packages/RunReadyKit/Sources/Domain/Readiness/DailySeries.swift",
-        "Packages/RunReadyKit/Sources/Domain/Readiness/PersonalBaseline.swift",
         "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessEvaluator.swift",
-        "Packages/RunReadyKit/Sources/Domain/Readiness/SignalDeviation.swift",
-        "Packages/RunReadyKit/Sources/Domain/Recommendation/RationaleTemplate.swift",
-        "Packages/RunReadyKit/Tests/DataTests/DecisionPromptBuilderTests.swift",
-        "Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift",
-        "Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift",
-        "Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift",
-        "Packages/RunReadyKit/Tests/DomainTests/RationaleTemplateTests.swift",
         "Packages/RunReadyKit/Tests/DomainTests/ReadinessEvaluatorTests.swift"
       ],
       "scope": [
         {
-          "path": ".swiftlint.yml",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/Data/Decision/DecisionPromptBuilder.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/Domain/Readiness/CompletenessCheck.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/Domain/Readiness/DailySeries.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/Domain/Readiness/PersonalBaseline.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
           "path": "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessEvaluator.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/Domain/Readiness/SignalDeviation.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/RationaleTemplate.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Tests/DataTests/DecisionPromptBuilderTests.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Tests/DomainTests/RationaleTemplateTests.swift",
           "status": "M",
           "cls": "allowed",
           "why": "plan scope"
@@ -132,26 +48,26 @@
         }
       ],
       "skillAttempt": {
-        "startedAt": "2026-12-07T09:16:42.930Z",
+        "startedAt": "2026-12-07T14:58:09.388Z",
         "finishedAt": null,
-        "step": "R3",
+        "step": "R4",
         "skill": "cp-implement",
         "mode": "fix-feedback",
         "details": {
-          "stepKey": "R3",
-          "parent": "012accbfec6f3439414a86086d02cb9668d34a4d"
+          "stepKey": "R4",
+          "parent": "eabfb94b1d6b30f9729e6d497e0863f48a53c01e"
         },
-        "id": "implement-R3-a1",
+        "id": "implement-R4-a1",
         "kind": "skill",
-        "intent": "cp-implement R3",
+        "intent": "cp-implement R4",
         "number": 1,
         "handoffRepairs": 0,
         "repairBaseline": null
       }
     },
-    "id": "checkpoint-R3-1",
+    "id": "checkpoint-R4-1",
     "kind": "checkpoint",
-    "intent": "checkpoint commit R3"
+    "intent": "checkpoint commit R4"
   },
   "budgets": {
     "checkRepairs": {
@@ -165,19 +81,23 @@
     "qaRepairs": {
       "used": 0,
       "max": 2
+    },
+    "repairTotal": {
+      "used": 0,
+      "max": 8
     }
   },
   "pins": {
     "requirements": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f",
     "prd": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f",
     "roadmap": null,
-    "plan": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861",
-    "planReview": "sha256:c75ccdccb76b06da7fd9715e98bf9c0ab51512784f2e89c91d28316b6831328e"
+    "plan": "sha256:9461212dd1b94cbd8486fa6ec47f30ac326291a53f007108afd03a2b23052ecf",
+    "planReview": null
   },
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/foundation-baseline",
     "branch": "cp/foundation-baseline",
-    "lastCheckpoint": "e7061f2c1476786209a77bf756661efbea2fbd17",
+    "lastCheckpoint": "eabfb94b1d6b30f9729e6d497e0863f48a53c01e",
     "verifiedSha": "e7061f2c1476786209a77bf756661efbea2fbd17",
     "verifiedTree": "sha256:8c2694fc49f0dcd6778cf44d5ac9abee0e53ae1aebaf6f8e845ae219f80c5a75"
   },
@@ -189,14 +109,15 @@
   },
   "repair": {
     "kind": "feedback",
-    "n": 3,
-    "step": "R3",
+    "n": 4,
+    "step": "R4",
     "mode": "fix-feedback",
-    "reason": "Codex review of PR #1 at edd9760: fix 3 findings, amend the plan for 2",
+    "reason": "amendment A1 approved: FB1.4, FB1.5 can now be fixed",
     "evidence": [
-      "feedback/rev-1.json"
+      "feedback/rev-2.json",
+      "amendments/A1.json"
     ],
-    "revision": 1
+    "revision": 2
   },
   "handoffRevision": 1,
   "blocker": null,
@@ -211,15 +132,16 @@
     "cp-tech-stack-selector": "sha256:aa36a41f825ef5590bdc38ee42c91e1c58b542ea14ee990ec38215ba169be5aa",
     "cp-bootstrapper": "sha256:ae49aad798758e4dae7821d830b077c737b81473e3c760605ac6ab4011d4b96b",
     "cp-onboard": "sha256:caeb114918bed0c23eda24ac45b21939327b118b3bcbbba39025b1cc5a82678c",
-    "cp-plan": "sha256:5674abe4d3939262e7b963e052142d2432bc75d7ec4e9d04b706c6d14904094e",
+    "cp-plan": "sha256:5b904cb2bf2b8801d30002ebff65aa2b78e369f409b93f2ab44268b6ebb5920a",
     "cp-plan-review": "sha256:82845390771fa4422e8824c815186a5066d3ce386848c971cf43c131a037c0a6",
     "cp-tdd": "sha256:528cdd90235e3ee8a3b2a29c85fcaf6f8690e459a425026c137cf27921f93034",
-    "cp-implement": "sha256:753d6f7b4bad67c7f6986bd3e629c7a45329cd264b96e6db2a2ee4816e6bb5d1",
+    "cp-implement": "sha256:098117f28188fead87cecd62d879a7ec44b31a1cfb7e9612be0d2bf93483424f",
     "cp-impl-review": "sha256:1783e3486e03658cb9fdeb17c6922408bdd8d4d673b4b68bb1c8b5af5de59722"
   },
   "createdAt": "2026-12-01T11:40:07.525Z",
-  "updatedAt": "2026-12-07T09:18:59.274Z",
+  "updatedAt": "2026-12-07T14:59:29.829Z",
   "lightRoute": null,
-  "repairCount": 3,
-  "lastApprovedPlan": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861"
+  "repairCount": 4,
+  "lastApprovedPlan": "sha256:9461212dd1b94cbd8486fa6ec47f30ac326291a53f007108afd03a2b23052ecf",
+  "amendment": null
 }

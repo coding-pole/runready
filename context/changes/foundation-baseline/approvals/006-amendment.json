@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "seq": 6,
+  "subject": "amendment",
+  "decision": "approved",
+  "approver": "CodingPole",
+  "refs": [
+    {
+      "path": "amendments/A1.base-plan.md",
+      "sha256": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861"
+    },
+    {
+      "path": "plan.md",
+      "sha256": "sha256:9461212dd1b94cbd8486fa6ec47f30ac326291a53f007108afd03a2b23052ecf"
+    },
+    {
+      "path": "amendments/A1.json",
+      "sha256": "sha256:04cf4448d14423bf475720a2c28e4ee3fde964963b6d2566eef3cd681cc96bea"
+    }
+  ],
+  "note": null,
+  "at": "2026-12-07T10:17:19.601Z",
+  "source": "cp approve",
+  "stage": "plan-approval",
+  "amendment": "A1",
+  "items": [
+    "FB1.4",
+    "FB1.5"
+  ]
+}

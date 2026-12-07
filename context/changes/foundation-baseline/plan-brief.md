@@ -23,6 +23,9 @@ A scaffold with `AppClock`, `LocalDay`, a `FixedClock` in DemoData and a placeho
 | The AI picks any of keep / reduce / rest and must cite at least one rules factor; otherwise the rules' suggestion stands; rules also stand when the AI is unavailable | Q-1, Q-2, ADR-1 |
 | This run delivers the decision core only (DL-1), no UI | Q-3 |
 | Custom Swift stack, iOS/watchOS 27, Swift Testing, SwiftLint + swift-format; work stays in the scaffolded `RunReadyKit` package | Q-4, Q-5 (scaffold) |
+| Personal baseline standard deviation uses the sample divisor (n−1) | Q-6 |
+| Amendment A1: training load stays neutral until 28 days of workout history exist; days without a workout count as zero after that | Q-7 (FB1.4) |
+| Amendment A1: an accepted AI decision's rationale is the deterministic template; the model's explanation is never rendered | Q-8 (FB1.5) |
 | **A1 (F1)** Availability is a hard rule: on an unavailable day the decider is not called, the result is the rules' rest with `.rules(.notAnAvailableDay)`; `DecisionPolicy` also ignores AI outcomes on such days; AC-5 mapped to P4 and P6, with a P6 test where a fake returning keep gets zero calls | Human approver Przemek, `approvals/002-plan.json` |
 | **A2 (F2)** Completeness needs HRV, resting HR and sleep, each with a 14-of-28-day baseline and today's value (HRV/RHR: latest sample of today's local day; sleep: the night whose wake day is today); a partial-data category is deferred to DL-2 | Human approver Przemek, `approvals/002-plan.json` |
 | **A3 (F3)** Data completeness wins over an unavailable day: `.incompleteData`, no rest suggestion, no decider call; pinned by a P4 test | Human approver Przemek, `approvals/002-plan.json` |

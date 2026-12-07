@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "plan",
+  "attempt": 4,
+  "skill": "cp-plan",
+  "skillHash": "sha256:5b904cb2bf2b8801d30002ebff65aa2b78e369f409b93f2ab44268b6ebb5920a",
+  "inputs": [
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    },
+    {
+      "path": "handoff/prd.md",
+      "sha256": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:e3f916453166c6370a82060567a0ebadfdd8be83e1ceb26e82d327f27ccf7661"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:cc6d6afc0e06236186ae40ba783c0a9ea9a107c4a95499d58ac06e986fadc375"
+    },
+    {
+      "path": "reviews/plan-review-r3.md",
+      "sha256": "sha256:c75ccdccb76b06da7fd9715e98bf9c0ab51512784f2e89c91d28316b6831328e"
+    },
+    {
+      "path": "amendments/A1.base-plan.md",
+      "sha256": "sha256:6086dd6daba514c2b1b35fbfc06425a09c22ee43c6506a255eb03bd7dbdfa0ce"
+    },
+    {
+      "path": "plan-history/plan-r1.md",
+      "sha256": "sha256:0ab0bcb05e1575ec201d723d95786ae41a33ca5606f545420d10b1ee7fb19b75"
+    },
+    {
+      "path": "plan-history/plan-r2.md",
+      "sha256": "sha256:3021871d061afa289b7f7c80aee8d8d3aedbad6c6aa624aab4b05a1e27e0b601"
+    },
+    {
+      "path": "plan-history/plan-r3.md",
+      "sha256": "sha256:6086dd6daba514c2b1b35fbfc06425a09c22ee43c6506a255eb03bd7dbdfa0ce"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:9461212dd1b94cbd8486fa6ec47f30ac326291a53f007108afd03a2b23052ecf"
+    },
+    {
+      "path": "plan-brief.md",
+      "sha256": "sha256:6e932d59dbfd2122d87d7870dda051a8aceaa328338e3c5b23e0db405f80d793"
+    },
+    {
+      "path": "plan-history/plan-r1.md",
+      "sha256": "sha256:0ab0bcb05e1575ec201d723d95786ae41a33ca5606f545420d10b1ee7fb19b75"
+    },
+    {
+      "path": "plan-history/plan-r2.md",
+      "sha256": "sha256:3021871d061afa289b7f7c80aee8d8d3aedbad6c6aa624aab4b05a1e27e0b601"
+    },
+    {
+      "path": "plan-history/plan-r3.md",
+      "sha256": "sha256:6086dd6daba514c2b1b35fbfc06425a09c22ee43c6506a255eb03bd7dbdfa0ce"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:cc6d6afc0e06236186ae40ba783c0a9ea9a107c4a95499d58ac06e986fadc375"
+    },
+    {
+      "path": "amendments/A1.json",
+      "sha256": "sha256:04cf4448d14423bf475720a2c28e4ee3fde964963b6d2566eef3cd681cc96bea"
+    },
+    {
+      "path": "amendments/A1.md",
+      "sha256": "sha256:8d733eb65df920ab292a702edd0b4e44c979799e5dabb96ece0e3e8a901712ab"
+    }
+  ],
+  "status": "completed",
+  "summary": "Amendment A1 to the approved plan (plan_revision 4) for deferred feedback items FB1.4 and FB1.5, no new or changed phases, ACs or scope. FB1.4 (Q-7): the Technical Assumption on training load now keeps the factor neutral until the earliest training-load sample is at least 27 days before today, after which days without a workout count as zero load; the known limitation and the move of coverage tracking to M-2 are stated. FB1.5 (Q-8): Rationale ownership (F6) now says an accepted AI decision uses a deterministic template naming the suggestion and the valid cited factors and never renders the model's explanation, matching the code since R2. The brief cites Q-6, Q-7 and Q-8. Review should check that the guard wording matches the edd9760 implementation the repair step will restore. [AC mapping counted from plan.md: 11/11 mapped; automated 11, ui-qa 0, manual 0]",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

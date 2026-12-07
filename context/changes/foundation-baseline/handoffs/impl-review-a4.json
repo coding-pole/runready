@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "impl-review",
+  "attempt": 4,
+  "skill": "cp-impl-review",
+  "skillHash": "sha256:64c93d8ffeb8d0e12fcda20c87c8136ba99913976da0e06e14ca802664b535d6",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:c8bf5ee91c39c7d327ec08a8c4e4300ea17ee9a47575509ed33e6d3800ca62da"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    },
+    {
+      "path": "handoff/prd.md",
+      "sha256": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:e3f916453166c6370a82060567a0ebadfdd8be83e1ceb26e82d327f27ccf7661"
+    },
+    {
+      "path": "evidence/publication.json",
+      "sha256": "sha256:fe28045def35c9e53fa8b13cc08fa7f7fec0b14bdb21dd6eeed2ef37e42ec2df"
+    },
+    {
+      "path": "evidence/local-check-3b8b321.json",
+      "sha256": "sha256:f443091630d74c6e53c22902f65210d85f51342554008fe386f03d1320b6c1f7"
+    },
+    {
+      "path": "evidence/ci-94677ac.json",
+      "sha256": "sha256:e5837a1914b8c353000121f1230d710e208a44e146b39c64ae741f5c70da6e16"
+    },
+    {
+      "path": "evidence/checkpoints/P1.json",
+      "sha256": "sha256:534e116183e5a9d6f37b0f200088b5193df6ca84e0277c3bd47510eae1ced13c"
+    },
+    {
+      "path": "evidence/checkpoints/P2.json",
+      "sha256": "sha256:d0f10915381234fa8a4334e91cb405f073852c60a9f4fbd6e426883a106d91d3"
+    },
+    {
+      "path": "evidence/checkpoints/P3.json",
+      "sha256": "sha256:700ab0cec3d1e6ad602183b3f8f4f52b0afccd388a4ca97c31602215fa4d4391"
+    },
+    {
+      "path": "evidence/checkpoints/P4.json",
+      "sha256": "sha256:63569e2759467c2b2dec70f09fd97ca5cfd9b19abc24028d0d99f46e5af54231"
+    },
+    {
+      "path": "evidence/checkpoints/P5.json",
+      "sha256": "sha256:14856a6ef84f8633dc9cd0567e5ce6d99095f20afea070409879fcc93a5b8d95"
+    },
+    {
+      "path": "evidence/checkpoints/P6.json",
+      "sha256": "sha256:e2f701e31f5ce434de0ef250b9140284acd236a867ed826f485965576a6a7668"
+    },
+    {
+      "path": "evidence/checkpoints/P7.json",
+      "sha256": "sha256:3e8c45c3d7845d50c7886268da9db37d0d4eac83ba4efdc041a12b7e1920a2ad"
+    },
+    {
+      "path": "evidence/targeted/P1-a1.json",
+      "sha256": "sha256:bfcaca8117ad64384ab3a04b76a338b0898461f678bf1e1efb7685c482cf38f2"
+    },
+    {
+      "path": "evidence/targeted/P2-a1.json",
+      "sha256": "sha256:78f3c5f44c0920a7c289201cf444b2c0136e55bc56631aef283eddf9044ee835"
+    },
+    {
+      "path": "evidence/targeted/P2-a2.json",
+      "sha256": "sha256:93adf006059b84bd880a14da9aefd743f54b63a2cb8c857902b76d4a41a4b44c"
+    },
+    {
+      "path": "evidence/targeted/P3-a1.json",
+      "sha256": "sha256:f1ba8256b7d432fde458fcec91fa0060ac4ed0e60eda742080a949cd8a7f0ab6"
+    },
+    {
+      "path": "evidence/targeted/P4-a1.json",
+      "sha256": "sha256:77b8c09c178b6b96a4f9298ea471af8f48283ce67c0dc50993d32addf5a45e8b"
+    },
+    {
+      "path": "evidence/targeted/P4-a2.json",
+      "sha256": "sha256:3cda412a71142b17543b523296f1a271f1acfe03a11a7d124323b0761dc1da03"
+    },
+    {
+      "path": "evidence/targeted/P5-a1.json",
+      "sha256": "sha256:00cc865c1077e7d8aa6de61cfb30939451a308fd8ca413fa018b48fa03aa9fa0"
+    },
+    {
+      "path": "evidence/targeted/P6-a1.json",
+      "sha256": "sha256:eb54aacba5568b8367e89909ec917be2da1ef968387355b0110c5040d3b73968"
+    },
+    {
+      "path": "evidence/targeted/P7-a1.json",
+      "sha256": "sha256:754233a04a7b4011d62a8ea8bf020b0464ded80c632d5d3e8e91876cdd4bc50a"
+    },
+    {
+      "path": "evidence/targeted/R1-a1.json",
+      "sha256": "sha256:81f182ef2fcd80362557f31d5158f73024481275171831b81943817fded4027d"
+    },
+    {
+      "path": "evidence/targeted/R2-a1.json",
+      "sha256": "sha256:9fbada990bd57d67c289e292a06e01fd7312f1be5c12ddb785cad49879664be8"
+    },
+    {
+      "path": "evidence/targeted/R3-a1.json",
+      "sha256": "sha256:c1353c6e0c5ce0fa749c2fbeff8b42aae355c4d7bae88cce004b8420d46de32d"
+    },
+    {
+      "path": "evidence/targeted/R4-a1.json",
+      "sha256": "sha256:37bf5b11271bfc1a5a9fe7b87cca0239c52d1ea4a2366b8c74562d2a58dc6d85"
+    },
+    {
+      "path": "evidence/targeted/R5-a1.json",
+      "sha256": "sha256:7d694cd58a2d21d2b7a310f6cb60531284df14564929b3d4733db0218f7c6a6b"
+    },
+    {
+      "path": "evidence/targeted/R6-a1.json",
+      "sha256": "sha256:64293541dfe835f93999a4ca4dc7a7958809c4e8e7d528233674faa01c158f74"
+    },
+    {
+      "path": "reviews/impl-review-416726e.md",
+      "sha256": "sha256:c6214fa27ccf5d452c1473e7e2d9df853e27fdb97fda13c97eabccf1d6f7821a"
+    },
+    {
+      "path": "reviews/impl-review-87534f8.md",
+      "sha256": "sha256:b409058430619d8ee60ac364b2c8e644d87d35f871d0a6724d6c33ff84efc98b"
+    },
+    {
+      "path": "reviews/impl-review-efd0464.md",
+      "sha256": "sha256:c92e82503b9690b2efd8cf55e9833f2bb016fcab776a7dd884d04f3815b3bc1e"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:17b0c6fdbfc2683c9dbac9e2851980b0c8448e6edbf4fc52b5bc353826d38582"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reviews/impl-review-94677ac.md",
+      "sha256": "sha256:4c50fe09ad01b1d3508b6d3e09c8b2cd421c9bd50fe322937cdd9b5faa3961e8"
+    }
+  ],
+  "status": "completed",
+  "summary": "Re-review of PR #1 at 94677ac (code tree 8387f994, base 6146c22) after fix-feedback repairs R3-R6: APPROVED, 0 critical, 0 warnings, 4 observations, blocking none. All 11 snapshot ACs are implemented and asserted by synthetic fixed-clock tests; plan adherence matches amendments A1/A2; all 58 paths in scope; M1-M5/M8/M9 pass, M6 (3 justified unplanned files) and M7 advisory. Worst Spec-axis item: F4 (AC-2 in-band test only checks deviation 0, observation). Worst Standards-axis item: F6 (citableKeys speculative generality, baseline smell). Also F3 (wellbeing thresholds defined but evaluator hard-codes literals) and F5 (ManualClock.waitForSleeper unbounded spin). Riskiest claim verified: the R6 throwing timeout race on the injected clock cancels the loser and resumes each ManualClock continuation exactly once. All 10 feedback items (FB1.1, FB1.2, FB1.3, FB1.6, FB2.1, FB2.2, FB3.4, FB4.1, FB4.2, FB4.3) verified at the head. No prior findings to account for (efd0464 had none; F1/F2 stay resolved). Manual row 7.5 confirmed by source review. Lesson candidate: every ReadinessThresholds constant must be referenced by the code applying it.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

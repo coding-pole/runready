@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "R1",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:d9af5a5a5ca01b1741d210a04230f4e2d3cedf021a903aaf3c90a42c1049f3a8",
+  "mode": "fix-review",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    },
+    {
+      "path": "reviews/impl-review-416726e.md",
+      "sha256": "sha256:c6214fa27ccf5d452c1473e7e2d9df853e27fdb97fda13c97eabccf1d6f7821a"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:94b7943eaf9872c761c9a910202979809e66d2a7890bfc0d39faca457aec364d"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861"
+    },
+    {
+      "path": "evidence/targeted/R1-a1.json",
+      "sha256": "sha256:81f182ef2fcd80362557f31d5158f73024481275171831b81943817fded4027d"
+    }
+  ],
+  "status": "completed",
+  "summary": "F1 fixed: recorded the plan's exact quoted Domain test command in R1 evidence, which M8 can bind to AC-1 (P3), AC-2 (P2), AC-4 and AC-5 (P4), and AC-6, AC-7, AC-9 (P5); the full package check also passed. No source changes; Manual row 7.5 remains for human review.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": null,
+      "target": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DomainTests\\.'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/R1-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": null,
+      "target": "xcrun swift test --package-path Packages/RunReadyKit",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/R1-a1-r1.log"
+    }
+  ]
+}

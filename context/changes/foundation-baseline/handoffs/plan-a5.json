@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "plan",
+  "attempt": 5,
+  "skill": "cp-plan",
+  "skillHash": "sha256:2234ca3acf1383f50f0313bf69dc9d06e48d9a1f99e65c6ba914fb04e34103ae",
+  "inputs": [
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    },
+    {
+      "path": "handoff/prd.md",
+      "sha256": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:e3f916453166c6370a82060567a0ebadfdd8be83e1ceb26e82d327f27ccf7661"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:17b0c6fdbfc2683c9dbac9e2851980b0c8448e6edbf4fc52b5bc353826d38582"
+    },
+    {
+      "path": "reviews/plan-review-r3.md",
+      "sha256": "sha256:c75ccdccb76b06da7fd9715e98bf9c0ab51512784f2e89c91d28316b6831328e"
+    },
+    {
+      "path": "amendments/A2.base-plan.md",
+      "sha256": "sha256:e67be0e8239be1e836e372b6fdcc50cf918aeece91fcba650aad221178bb007d"
+    },
+    {
+      "path": "plan-history/plan-r1.md",
+      "sha256": "sha256:0ab0bcb05e1575ec201d723d95786ae41a33ca5606f545420d10b1ee7fb19b75"
+    },
+    {
+      "path": "plan-history/plan-r2.md",
+      "sha256": "sha256:3021871d061afa289b7f7c80aee8d8d3aedbad6c6aa624aab4b05a1e27e0b601"
+    },
+    {
+      "path": "plan-history/plan-r3.md",
+      "sha256": "sha256:6086dd6daba514c2b1b35fbfc06425a09c22ee43c6506a255eb03bd7dbdfa0ce"
+    },
+    {
+      "path": "plan-history/plan-r4.md",
+      "sha256": "sha256:e67be0e8239be1e836e372b6fdcc50cf918aeece91fcba650aad221178bb007d"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:c8bf5ee91c39c7d327ec08a8c4e4300ea17ee9a47575509ed33e6d3800ca62da"
+    },
+    {
+      "path": "plan-brief.md",
+      "sha256": "sha256:6e932d59dbfd2122d87d7870dda051a8aceaa328338e3c5b23e0db405f80d793"
+    },
+    {
+      "path": "plan-history/plan-r1.md",
+      "sha256": "sha256:0ab0bcb05e1575ec201d723d95786ae41a33ca5606f545420d10b1ee7fb19b75"
+    },
+    {
+      "path": "plan-history/plan-r2.md",
+      "sha256": "sha256:3021871d061afa289b7f7c80aee8d8d3aedbad6c6aa624aab4b05a1e27e0b601"
+    },
+    {
+      "path": "plan-history/plan-r3.md",
+      "sha256": "sha256:6086dd6daba514c2b1b35fbfc06425a09c22ee43c6506a255eb03bd7dbdfa0ce"
+    },
+    {
+      "path": "plan-history/plan-r4.md",
+      "sha256": "sha256:e67be0e8239be1e836e372b6fdcc50cf918aeece91fcba650aad221178bb007d"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:17b0c6fdbfc2683c9dbac9e2851980b0c8448e6edbf4fc52b5bc353826d38582"
+    },
+    {
+      "path": "amendments/A2.json",
+      "sha256": "sha256:1f19f2003fe9d9850a8fdbbf034a9418dc8ff9eb84b3a6691c0d15b2afa48b87"
+    },
+    {
+      "path": "amendments/A2.md",
+      "sha256": "sha256:849e84bfd42ae4b5695cfcaa73b170f4d2c2828f4fb69048b9de693114012fff"
+    }
+  ],
+  "status": "completed",
+  "summary": "Amendment A2 changes the approved plan in place for FB3.1–FB3.3 from Przemek's PR #1 comments, using the recorded answers: Data is iPhone-only with canImport-only FoundationModels guards and a grep check replacing the watchOS build check (Q-9); cited factors are typed end to end as a @Generable AIFactor in Data and [ReadinessSignal] in Domain, with AC-7 text unchanged (Q-10); withDecisionTimeout throws DecisionTimeoutError.timedOut and sleeps on an injected Clock (Q-11). 17 rules across Implementation Approach, Technical Assumptions, Acceptance Mapping, Testing Strategy and Phases 1, 5, 7; no AC, scope, phase or requirements change; plan_revision 5. Narrowed: Q-11's 'logs the timeout' becomes a separate catch branch because no Logging boundary exists in this slice. Reviewer should check that Progress row 7.6 keeps its old title and SHA while the Phase 7 bullet now states the iPhone-only check. [AC mapping counted from plan.md: 11/11 mapped; automated 11, ui-qa 0, manual 0]",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

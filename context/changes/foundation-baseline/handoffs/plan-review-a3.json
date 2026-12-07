@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "plan-review",
+  "attempt": 3,
+  "skill": "cp-plan-review",
+  "skillHash": "sha256:82845390771fa4422e8824c815186a5066d3ce386848c971cf43c131a037c0a6",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861"
+    },
+    {
+      "path": "plan-brief.md",
+      "sha256": "sha256:85992eff2f4ad5dc6b5483288a67c74fbe7e8467dddc11846e6fbb6751d4d14d"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    },
+    {
+      "path": "handoff/prd.md",
+      "sha256": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:e3f916453166c6370a82060567a0ebadfdd8be83e1ceb26e82d327f27ccf7661"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:e9ac1a986ede44ac1359f26e3c59e790b2de01bd867b77d09d18dbf8b96cb8c1"
+    },
+    {
+      "path": "reviews/plan-review-r1.md",
+      "sha256": "sha256:ee6298d03cd85081cb80d9ce92f4083dd45680783cce17372b0d4b4b5e1156a6"
+    },
+    {
+      "path": "reviews/plan-review-r2.md",
+      "sha256": "sha256:adaae3a00d6a1335d98742aaef3ad1c419e04ef295e46f1a6dfa099ca42aed75"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reviews/plan-review-r3.md",
+      "sha256": "sha256:c75ccdccb76b06da7fd9715e98bf9c0ab51512784f2e89c91d28316b6831328e"
+    }
+  ],
+  "status": "completed",
+  "summary": "Round r3 of plan revision 3: verdict SOUND, 0 critical, 0 warnings, 1 observation (F15, PENDING: a zero-width normal band from a constant zero or negative baseline makes the normalized deviation NaN or infinite, which breaks AC-1 equality for such inputs). Blocking: none. All four r2 findings are resolved (F11-F14), none persist, none accepted. Riskiest claim verified: the A4 SwiftLint rules moved into P1 behave as contracted on SwiftLint 0.65.1 (scratch probe: append/insert(contentsOf:) and comments do not match; Data(contentsOf:), Date(), import Network and Calendar.current in tests do match), and no base file matches them. Also verified the A5 normalized-deviation signs and the P3 cross-unit ranking values, the A6 sleep sum, the A7 cooperative-cancellation test, and that P1 as a tdd step can change .swiftlint.yml after its red run. Grounding 8/8 paths, 13/13 symbols, brief-plan consistent; mechanical checks all pass (M11 advisory, new files only).",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

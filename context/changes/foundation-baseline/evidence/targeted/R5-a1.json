@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "R5",
+  "attempt": 1,
+  "mode": "fix-feedback",
+  "parentSha": "ecba91f7f5d38eeffb934b63c47adb935fca1a96",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-07T15:00:36.455Z",
+      "worktreeTree": "c43f020f59e2bb86042b46a5d4fc084ee21009bf",
+      "log": "evidence/targeted/R5-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": null,
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "profile full_check",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 8422,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": []
+}

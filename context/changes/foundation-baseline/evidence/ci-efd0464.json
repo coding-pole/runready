@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "headSha": "efd04640014a4eb0556f804b17b6b2228cfce634",
+  "requiredChecks": [],
+  "checks": [],
+  "missing": [],
+  "ignoredForOtherHeads": 0,
+  "result": "passed",
+  "at": "2026-12-03T08:38:19.938Z"
+}

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "P7",
+  "attempt": 1,
+  "mode": "initial",
+  "parentSha": "ff2d1e318141ddbbf3e74c3f68442546d7a29a37",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-02T21:16:40.949Z",
+      "worktreeTree": "3598f40c6eda782f077c72f646589cc5c536730a",
+      "log": "evidence/targeted/P7-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "7.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 7274,
+          "result": "passed"
+        },
+        {
+          "row": "7.2",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter \"^DataTests\\.\"",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 2415,
+          "result": "passed"
+        },
+        {
+          "row": "7.3",
+          "command": "swiftlint --strict --quiet",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 165,
+          "result": "passed"
+        },
+        {
+          "row": "7.4",
+          "command": "xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 170,
+          "result": "passed"
+        },
+        {
+          "row": "7.6",
+          "command": "sh -c 'cd Packages/RunReadyKit && xcodebuild -scheme Data -destination \"generic/platform=watchOS\" -derivedDataPath .build/DerivedData-watchos build'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 12134,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": []
+}

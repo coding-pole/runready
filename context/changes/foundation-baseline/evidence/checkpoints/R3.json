@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "R3",
+  "commitSha": "eabfb94b1d6b30f9729e6d497e0863f48a53c01e",
+  "parentSha": "012accbfec6f3439414a86086d02cb9668d34a4d",
+  "planHash": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861",
+  "requirementsHash": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f",
+  "codeTreeHash": "sha256:c8aee2ffdb3b553b1b22a445085e51b12635ba61b070b10210a53357778c7e0e",
+  "changedFiles": [
+    ".swiftlint.yml",
+    "Packages/RunReadyKit/Sources/Data/Decision/DecisionPromptBuilder.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/CompletenessCheck.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/DailySeries.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/PersonalBaseline.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessEvaluator.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/SignalDeviation.swift",
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/RationaleTemplate.swift",
+    "Packages/RunReadyKit/Tests/DataTests/DecisionPromptBuilderTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/RationaleTemplateTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/ReadinessEvaluatorTests.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": ".swiftlint.yml",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Decision/DecisionPromptBuilder.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Readiness/CompletenessCheck.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Readiness/DailySeries.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Readiness/PersonalBaseline.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessEvaluator.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Readiness/SignalDeviation.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/RationaleTemplate.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DataTests/DecisionPromptBuilderTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/RationaleTemplateTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/ReadinessEvaluatorTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/R3-a1.json",
+    "sha256": "sha256:82890a1a0a4a6f5f52cf3c97338e7c900e4b422e505f67c55b00d4ad371138f2"
+  },
+  "adopted": false,
+  "at": "2026-12-07T09:18:59.536Z"
+}

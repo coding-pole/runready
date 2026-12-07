@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "amendment": 1,
+  "items": [
+    "FB1.4",
+    "FB1.5"
+  ],
+  "basePlan": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861",
+  "baseRequirements": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f",
+  "summary": "Training load stays neutral until 28 days of workout history exist (FB1.4, Q-7); an accepted AI decision's rationale is the deterministic template, never the model's explanation (FB1.5, Q-8).",
+  "rules": [
+    {
+      "item": "FB1.4",
+      "location": "## Technical Assumptions",
+      "old": "Days without a workout count as zero load, so training load never makes the data incomplete.",
+      "new": "Training load stays `neutral` (ratio 1, deviation 0) until the earliest training-load sample on or before today is at least 27 days before today, so a short history is never shown as poor recovery; from then on, days without a workout count as zero load (A1-FB1.4, Q-7). Known limitation: a load spike after a long break is not flagged when no older workout exists; tracking history coverage moves to the HealthKit slice (M-2). Training load never makes the data incomplete."
+    },
+    {
+      "item": "FB1.5",
+      "location": "## Implementation Approach",
+      "old": "For an accepted AI decision: the AI's explanation plus the display names of the valid cited factors (AC-6).",
+      "new": "For an accepted AI decision: a deterministic template naming the selected suggestion and the display names of the valid cited factors (AC-6); the model's explanation is kept on `AIDecision` but never rendered, so generated text cannot bypass the no-medical-advice guardrail (A1-FB1.5, Q-8)."
+    }
+  ],
+  "acs": [],
+  "affectedPhases": [],
+  "newPhases": [],
+  "scope": {
+    "added": []
+  },
+  "requirements": null
+}

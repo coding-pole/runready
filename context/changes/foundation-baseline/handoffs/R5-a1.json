@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "R5",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:098117f28188fead87cecd62d879a7ec44b31a1cfb7e9612be0d2bf93483424f",
+  "mode": "fix-feedback",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:9461212dd1b94cbd8486fa6ec47f30ac326291a53f007108afd03a2b23052ecf"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    },
+    {
+      "path": "feedback/rev-3.json",
+      "sha256": "sha256:cadaae18bbc8b3dbf948036e5ef45fb7656f0726fc6526a6c21344865a08afa4"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:cc6d6afc0e06236186ae40ba783c0a9ea9a107c4a95499d58ac06e986fadc375"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:9461212dd1b94cbd8486fa6ec47f30ac326291a53f007108afd03a2b23052ecf"
+    },
+    {
+      "path": "evidence/targeted/R5-a1.json",
+      "sha256": "sha256:7d694cd58a2d21d2b7a310f6cb60531284df14564929b3d4733db0218f7c6a6b"
+    }
+  ],
+  "status": "completed",
+  "summary": "R5 (fix-feedback) for PR #1 review comments. FB3.4 fixed: PlannedWorkout.kind is now a Domain WorkoutKind enum (easy, recovery, long, tempo, intervals; String raw values, Codable); DecisionPromptBuilder maps each kind to its prompt name; tests updated to typed kinds and a parameterized prompt test covers every kind. FB3.1, FB3.2 and FB3.3 are deferred because each contradicts an approved plan line (quoted in cites) and needs a plan amendment first. full_check passed (round 1); swiftlint --strict and swift-format lint --strict pass. ADAPT: the plan does not list WorkoutKind cases; the set follows FR-003 'workout type' and can be extended by the plan sketch slice (DL-5).",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Data/Decision/DecisionPromptBuilder.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/PlannedWorkout.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/WorkoutKind.swift",
+    "Packages/RunReadyKit/Tests/DataTests/DecisionPromptBuilderTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/ReadinessEvaluatorTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/WellbeingAvailabilityTests.swift"
+  ],
+  "feedbackOutcomes": [
+    {
+      "item": "FB3.4",
+      "outcome": "fixed",
+      "detail": "Domain/Plan/WorkoutKind.swift adds the enum; PlannedWorkout.kind is WorkoutKind; DecisionPromptBuilder.promptName maps kinds to prompt text; DecisionPromptBuilderTests.promptNamesEveryWorkoutKind"
+    },
+    {
+      "item": "FB3.1",
+      "outcome": "deferred",
+      "cites": "plan.md:80 'Every file in Data/Decision that names a FoundationModels type ... is wrapped in #if canImport(FoundationModels) && !os(watchOS)'; plan.md:416 'The watchOS guard holds: Data builds for watchOS'",
+      "detail": "Splitting a Watch-only target and dropping the !os(watchOS) guards contradicts the approved Watch-safety rule and needs Package.swift/project.yml (requires approval) and architecture.md (prohibited)"
+    },
+    {
+      "item": "FB3.2",
+      "outcome": "deferred",
+      "cites": "plan.md:229 'The AI's suggestion, cited factor keys ([String], unvalidated) and explanation text.'; plan.md:387 'citedFactors: [String] guided with @Guide(.element(.anyOf(DecisionPromptBuilder.citableKeys)), .minimumCount(1))'",
+      "detail": "Typing cited factors removes the unknown-key path that AC-7 tests and contradicts the approved String contract"
+    },
+    {
+      "item": "FB3.3",
+      "outcome": "deferred",
+      "cites": "plan.md:393 'withDecisionTimeout(_ timeout: Duration, operation:) async -> T?, a task-group race against Task.sleep(for:) that cancels the loser and returns nil on timeout'; plan.md:81 'The live decider maps nil to .failed'",
+      "detail": "Option B (throwing DecisionTimeoutError) plus an injected clock changes the approved nil-returning signature and its tests"
+    }
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": null,
+      "target": "xcrun swift test --package-path Packages/RunReadyKit",
+      "source": "profile full_check",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/R5-a1-r1.log"
+    }
+  ]
+}

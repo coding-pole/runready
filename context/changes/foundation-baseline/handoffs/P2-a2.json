@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "P2",
+  "attempt": 2,
+  "skill": "cp-tdd",
+  "skillHash": "sha256:528cdd90235e3ee8a3b2a29c85fcaf6f8690e459a425026c137cf27921f93034",
+  "mode": "resume",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:94b7943eaf9872c761c9a910202979809e66d2a7890bfc0d39faca457aec364d"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861"
+    },
+    {
+      "path": "evidence/targeted/P2-a2.json",
+      "sha256": "sha256:93adf006059b84bd880a14da9aefd743f54b63a2cb8c857902b76d4a41a4b44c"
+    }
+  ],
+  "status": "completed",
+  "summary": "Implemented P2 baseline deviation and completeness: the final test-first red showed the planned Domain APIs were missing, then green passed with sample standard deviation (n−1) per resolved Q-6; rows 2.1 and 2.2 pass, providing automated AC-2 evidence. No plan/API adaptation was needed; no Manual rows remain.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Domain/Readiness/CompletenessCheck.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/DailySeries.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/PersonalBaseline.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/SignalDeviation.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/RecoveryFixtures.swift"
+  ],
+  "tdd": {
+    "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift",
+    "testFiles": [
+      "Packages/RunReadyKit/Tests/DomainTests/BaselineDeviationTests.swift",
+      "Packages/RunReadyKit/Tests/DomainTests/DataCompletenessTests.swift"
+    ],
+    "evidence": "evidence/targeted/P2-a2.json",
+    "red": {
+      "run": 1,
+      "exitCode": 1,
+      "outputHash": "sha256:7c28b3c71f192aa440b5ac66b4a51b091d8057b5fd8c75b61719c4e60f1925fd",
+      "log": "evidence/targeted/P2-a1-tdd-1-red.log"
+    },
+    "green": {
+      "run": 9,
+      "exitCode": 0,
+      "outputHash": "sha256:527fa963d4672ab3eddb24c85acbda9bc761ed33d9355a5eba6ce82e0dcf307d",
+      "log": "evidence/targeted/P2-a2-tdd-9-green.log"
+    }
+  },
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.1",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit --filter ^DomainTests\\.",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 4,
+      "log": "evidence/targeted/P2-a2-r4.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.2",
+      "target": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 4,
+      "log": "evidence/targeted/P2-a2-r4.log"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "R6",
+  "commitSha": "3b8b3214916c3262acf44bda64258ad86cedc2e9",
+  "parentSha": "a4b957560b2719a19e3574d58f2f4d9ad056c16c",
+  "planHash": "sha256:c8bf5ee91c39c7d327ec08a8c4e4300ea17ee9a47575509ed33e6d3800ca62da",
+  "requirementsHash": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f",
+  "codeTreeHash": "sha256:8387f99425d33242f39aa322474315c49d3a00b141a45df76d1f0cec8d9c6856",
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Data/Decision/AIDecisionOutput.swift",
+    "Packages/RunReadyKit/Sources/Data/Decision/DecisionTimeout.swift",
+    "Packages/RunReadyKit/Sources/Data/Decision/DecisionTimeoutError.swift",
+    "Packages/RunReadyKit/Sources/Data/Decision/FoundationModelsMapping.swift",
+    "Packages/RunReadyKit/Sources/Data/Decision/LiveFoundationModelsDecider.swift",
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/AIDecision.swift",
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/DecisionPolicy.swift",
+    "Packages/RunReadyKit/Tests/DataTests/DecisionTimeoutTests.swift",
+    "Packages/RunReadyKit/Tests/DataTests/FoundationModelsMappingTests.swift",
+    "Packages/RunReadyKit/Tests/DataTests/ManualClock.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Decision/AIDecisionOutput.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Decision/DecisionTimeout.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Decision/DecisionTimeoutError.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Decision/FoundationModelsMapping.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Decision/LiveFoundationModelsDecider.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/AIDecision.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/DecisionPolicy.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DataTests/DecisionTimeoutTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DataTests/FoundationModelsMappingTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DataTests/ManualClock.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/R6-a1.json",
+    "sha256": "sha256:2137c478df274ca3b592d63772e27c748822b2d93d255420ef26b7e762de821a"
+  },
+  "adopted": false,
+  "at": "2026-12-07T15:27:44.192Z"
+}

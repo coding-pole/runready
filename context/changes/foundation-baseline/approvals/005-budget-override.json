@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "seq": 5,
+  "subject": "budget-override",
+  "decision": "approved",
+  "approver": "Przemek",
+  "refs": [],
+  "note": "Allow one more review repair for F2: replace the model's free-text explanation in the rationale with a safe template naming the validated cited factors.",
+  "at": "2026-12-03T08:35:24.880Z",
+  "source": "cp decide",
+  "stage": "pr-checks",
+  "counter": "reviewRepairs",
+  "increment": 1,
+  "relay": {
+    "via": "agent",
+    "key": "0d8d317f72cc782d",
+    "kind": "budget-override"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "R1",
+  "commitSha": "62949075f8a38ccc5b102692b47c0afadac25f6f",
+  "parentSha": "416726ecd003b4491b47f98c4e845c3e8a45ccf7",
+  "planHash": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861",
+  "codeTreeHash": "sha256:2a6c5c71c0fc17ae34acd3a84d86edc38fd2efdfa022e2330a33972ba99be5c7",
+  "changedFiles": [],
+  "scope": {
+    "result": "pass",
+    "classified": []
+  },
+  "handoff": {
+    "path": "handoffs/R1-a1.json",
+    "sha256": "sha256:e5178aedc0bd4eb081f11fd2442486f1cea0cb6ccc8bfc6abc30822b41759339"
+  },
+  "adopted": false,
+  "at": "2026-12-03T08:20:34.683Z"
+}

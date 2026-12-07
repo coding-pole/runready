@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "R4",
+  "commitSha": "39c937b0ec6f5befab7fc9033ca847b087d9eb9b",
+  "parentSha": "eabfb94b1d6b30f9729e6d497e0863f48a53c01e",
+  "planHash": "sha256:9461212dd1b94cbd8486fa6ec47f30ac326291a53f007108afd03a2b23052ecf",
+  "requirementsHash": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f",
+  "codeTreeHash": "sha256:f22d9b4b4b25a7e3bdcdfb687e9964fd71a32a2532d42737d7da90287de57235",
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessEvaluator.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/ReadinessEvaluatorTests.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessEvaluator.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/ReadinessEvaluatorTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/R4-a1.json",
+    "sha256": "sha256:649aade43c2ea504a3173e0ba63e67eef182c9bffe56e9aa49eaa5ecb26a0473"
+  },
+  "adopted": false,
+  "at": "2026-12-07T14:59:30.084Z"
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "revision": 3,
+  "initiatedBy": "human",
+  "source": "human",
+  "reason": "PR #1 review comments: Watch target, typed cited factors, timeout, WorkoutKind",
+  "items": [
+    {
+      "id": "FB3.1",
+      "title": "Keep watchOS out of the Data target instead of guarding with !os(watchOS)",
+      "detail": "Reviewer (PR #1, AIDecisionOutput.swift:1): \"Can we solve this with another approach? What about using separate target for watch os app? WatchOS app will have very little common functionality.\" The Watch app links only Domain (project.yml), so Data is never built for watchOS by the app. Proposal: give the Watch its own small package target for what it shares with the phone (sync DTOs / WatchConnectivity), keep Data iPhone-only, and drop the `&& !os(watchOS)` guards from Data files. This touches architecture D-1/D-9 and the architecture.md rule that Data builds for watchOS via #if guards; if it contradicts the approved plan, defer it for an amendment.",
+      "location": "Packages/RunReadyKit/Sources/Data/Decision/AIDecisionOutput.swift:1",
+      "status": "amended",
+      "step": "R5",
+      "commit": "a4b957560b2719a19e3574d58f2f4d9ad056c16c",
+      "cites": "plan.md:80 'Every file in Data/Decision that names a FoundationModels type ... is wrapped in #if canImport(FoundationModels) && !os(watchOS)'; plan.md:416 'The watchOS guard holds: Data builds for watchOS'",
+      "outcomeDetail": "Splitting a Watch-only target and dropping the !os(watchOS) guards contradicts the approved Watch-safety rule and needs Package.swift/project.yml (requires approval) and architecture.md (prohibited)",
+      "questionId": "Q-9",
+      "amendedBy": "A2",
+      "successor": "FB4.1"
+    },
+    {
+      "id": "FB3.2",
+      "title": "Strongly type the AI's cited factors",
+      "detail": "Reviewer (PR #1, AIDecisionOutput.swift:15): \"Could this be strongly typed? Analyze this\". citedFactors is [String] constrained by @Guide(.anyOf(citableKeys)) and re-parsed into ReadinessSignal in DecisionPolicy. Analyze and, where the SDK allows, use a @Generable enum of citable factors in Data and [ReadinessSignal] in Domain's AIDecision, keeping DecisionPolicy's check that cited factors are among the evaluated ones (ADR-1). Also assess whether AIDecision/AIDecisionOutput.explanation is still needed now that the rationale comes from the safe template (FB1.5/FB2.2).",
+      "location": "Packages/RunReadyKit/Sources/Data/Decision/AIDecisionOutput.swift:15",
+      "status": "amended",
+      "step": "R5",
+      "commit": "a4b957560b2719a19e3574d58f2f4d9ad056c16c",
+      "cites": "plan.md:229 'The AI's suggestion, cited factor keys ([String], unvalidated) and explanation text.'; plan.md:387 'citedFactors: [String] guided with @Guide(.element(.anyOf(DecisionPromptBuilder.citableKeys)), .minimumCount(1))'",
+      "outcomeDetail": "Typing cited factors removes the unknown-key path that AC-7 tests and contradicts the approved String contract",
+      "questionId": "Q-10",
+      "amendedBy": "A2",
+      "successor": "FB4.2"
+    },
+    {
+      "id": "FB3.3",
+      "title": "Make the decision timeout a typed outcome with an injected clock",
+      "detail": "Reviewer (PR #1, DecisionTimeout.swift:19): \"What's this sleep doing?\" The Task.sleep child is the deadline arm of a race (first child to finish wins, the other is cancelled). Decision (Przemek, options B + C): (B) make withDecisionTimeout `async throws` on a withThrowingTaskGroup whose deadline child throws `DecisionTimeoutError.timedOut`, so a timeout is distinguishable from a model failure; LiveFoundationModelsDecider catches it, logs the timeout and falls back to the rules decision as today. (C) inject the clock (`some Clock<Duration>`, defaulting to ContinuousClock in the live path) and sleep on it, so DecisionTimeoutTests use a test clock instead of real wall-clock sleeps. Keep a test for 'operation wins' and 'deadline wins'.",
+      "location": "Packages/RunReadyKit/Sources/Data/Decision/DecisionTimeout.swift:19",
+      "status": "amended",
+      "step": "R5",
+      "commit": "a4b957560b2719a19e3574d58f2f4d9ad056c16c",
+      "cites": "plan.md:393 'withDecisionTimeout(_ timeout: Duration, operation:) async -> T?, a task-group race against Task.sleep(for:) that cancels the loser and returns nil on timeout'; plan.md:81 'The live decider maps nil to .failed'",
+      "outcomeDetail": "Option B (throwing DecisionTimeoutError) plus an injected clock changes the approved nil-returning signature and its tests",
+      "questionId": "Q-11",
+      "amendedBy": "A2",
+      "successor": "FB4.3"
+    },
+    {
+      "id": "FB3.4",
+      "title": "Use a type instead of String for PlannedWorkout.kind",
+      "detail": "Reviewer (PR #1, PlannedWorkout.swift:4): \"Types instead of Strings\". Replace `kind: String` with a Domain enum of workout types (FR-003 'which workout type'), update DecisionPromptBuilder, DemoData fixtures and tests.",
+      "location": "Packages/RunReadyKit/Sources/Domain/Plan/PlannedWorkout.swift:4",
+      "status": "verified",
+      "step": "R5",
+      "commit": "a4b957560b2719a19e3574d58f2f4d9ad056c16c",
+      "outcomeDetail": "Domain/Plan/WorkoutKind.swift adds the enum; PlannedWorkout.kind is WorkoutKind; DecisionPromptBuilder.promptName maps kinds to prompt text; DecisionPromptBuilderTests.promptNamesEveryWorkoutKind",
+      "verifiedTree": "sha256:8387f99425d33242f39aa322474315c49d3a00b141a45df76d1f0cec8d9c6856",
+      "report": "reviews/impl-review-94677ac.md"
+    }
+  ],
+  "prNumber": 1,
+  "prHead": "ecba91f7f5d38eeffb934b63c47adb935fca1a96",
+  "codeTree": "sha256:f22d9b4b4b25a7e3bdcdfb687e9964fd71a32a2532d42737d7da90287de57235",
+  "planHash": "sha256:9461212dd1b94cbd8486fa6ec47f30ac326291a53f007108afd03a2b23052ecf",
+  "withdrewReadiness": false,
+  "at": "2026-12-07T14:59:48.990Z",
+  "repairStep": "R5"
+}

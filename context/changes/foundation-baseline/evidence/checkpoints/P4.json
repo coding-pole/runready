@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "P4",
+  "commitSha": "37365a33e6cebf2713a012ecee1c19640820d1db",
+  "parentSha": "21c569fec0729f62aa50aac8506f35418650a561",
+  "planHash": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861",
+  "codeTreeHash": "sha256:c477de839c0c30bd4e4ab4e16daba47b5065f68b4f77a30f2ccb757e12675613",
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessEvaluator.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/WellbeingAvailabilityTests.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessEvaluator.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/WellbeingAvailabilityTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/P4-a2.json",
+    "sha256": "sha256:02a6464f507951fadafdc44ff73ce0707271b8afeccfe210543e0072a0a4329a"
+  },
+  "tdd": {
+    "evidence": "evidence/targeted/P4-a2.json",
+    "red": {
+      "run": 1,
+      "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/WellbeingAvailabilityTests.swift",
+      "exitCode": 1,
+      "outputHash": "sha256:2bcfd8aa559a0179a2dcb0b9aa70c8c4a80bbded1c120cc0a4cbd3f1ed75965f",
+      "log": "evidence/targeted/P4-a1-tdd-1-red.log",
+      "testFiles": [
+        "Packages/RunReadyKit/Tests/DomainTests/WellbeingAvailabilityTests.swift"
+      ],
+      "redTree": "926d3c11b7a3c0e6f322deed64d4a9dbc877c761"
+    },
+    "green": {
+      "run": 5,
+      "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/WellbeingAvailabilityTests.swift",
+      "exitCode": 0,
+      "outputHash": "sha256:4ac7860a3ef360508a8eba10134875884b1b0a90539fb163a7104e2d97b53466",
+      "log": "evidence/targeted/P4-a2-tdd-5-green.log",
+      "testFiles": [
+        "Packages/RunReadyKit/Tests/DomainTests/WellbeingAvailabilityTests.swift"
+      ]
+    }
+  },
+  "runnerGreen": {
+    "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/WellbeingAvailabilityTests.swift",
+    "exitCode": 0,
+    "outputHash": "sha256:9585d7611bc587d8023a2514f70691ec128302d61702ccb680d6049b6a0e3bf3",
+    "log": "evidence/checkpoints/P4-runner-green.log",
+    "at": "2026-12-02T21:04:37.603Z"
+  },
+  "adopted": false,
+  "at": "2026-12-02T21:04:37.848Z",
+  "requirementsHash": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f",
+  "phaseHash": "sha256:8a5fd6c3f414a9479d39190e3295daec041ad704cdc450b7acfc7dcdaaca5e96",
+  "recovered": {
+    "requirementsHash": "events.jsonl line 36 (FROZEN handoff); agrees with amendments/A1.base-plan.md requirements_sha256",
+    "phaseHash": "amendments/A1.base-plan.md",
+    "approval": "approvals/006-amendment.json",
+    "at": "2026-12-07T13:48:40.190Z"
+  },
+  "carried": [
+    {
+      "planHash": "sha256:9461212dd1b94cbd8486fa6ec47f30ac326291a53f007108afd03a2b23052ecf",
+      "approval": "approvals/006-amendment.json",
+      "requirementsHash": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    },
+    {
+      "planHash": "sha256:c8bf5ee91c39c7d327ec08a8c4e4300ea17ee9a47575509ed33e6d3800ca62da",
+      "approval": "approvals/007-amendment.json",
+      "requirementsHash": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    }
+  ]
+}

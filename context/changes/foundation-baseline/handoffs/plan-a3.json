@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "plan",
+  "attempt": 3,
+  "skill": "cp-plan",
+  "skillHash": "sha256:5674abe4d3939262e7b963e052142d2432bc75d7ec4e9d04b706c6d14904094e",
+  "inputs": [
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    },
+    {
+      "path": "handoff/prd.md",
+      "sha256": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:e3f916453166c6370a82060567a0ebadfdd8be83e1ceb26e82d327f27ccf7661"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:e9ac1a986ede44ac1359f26e3c59e790b2de01bd867b77d09d18dbf8b96cb8c1"
+    },
+    {
+      "path": "reviews/plan-review-r2.md",
+      "sha256": "sha256:adaae3a00d6a1335d98742aaef3ad1c419e04ef295e46f1a6dfa099ca42aed75"
+    },
+    {
+      "path": "plan-history/plan-r1.md",
+      "sha256": "sha256:0ab0bcb05e1575ec201d723d95786ae41a33ca5606f545420d10b1ee7fb19b75"
+    },
+    {
+      "path": "plan-history/plan-r2.md",
+      "sha256": "sha256:3021871d061afa289b7f7c80aee8d8d3aedbad6c6aa624aab4b05a1e27e0b601"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861"
+    },
+    {
+      "path": "plan-brief.md",
+      "sha256": "sha256:85992eff2f4ad5dc6b5483288a67c74fbe7e8467dddc11846e6fbb6751d4d14d"
+    },
+    {
+      "path": "plan-history/plan-r1.md",
+      "sha256": "sha256:0ab0bcb05e1575ec201d723d95786ae41a33ca5606f545420d10b1ee7fb19b75"
+    },
+    {
+      "path": "plan-history/plan-r2.md",
+      "sha256": "sha256:3021871d061afa289b7f7c80aee8d8d3aedbad6c6aa624aab4b05a1e27e0b601"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:e9ac1a986ede44ac1359f26e3c59e790b2de01bd867b77d09d18dbf8b96cb8c1"
+    }
+  ],
+  "status": "completed",
+  "summary": "Plan revision 3 for the decision core (DL-1): 7 steps, P1-P6 tdd and P7 implement, step IDs and Progress rows unchanged. It applies the approver's rejection of revision 2 (approvals/003-plan.json) as A4-A7, resolving plan-review-r2 F11-F14: SwiftLint guards move to P1 with a narrowed contentsOf: pattern, comment exclusion and a separate import Network rule (A4); normalized unitless deviation per signal, training load as a recovery factor, availability override leaves the category unchanged, plus a P3 cross-unit ranking test (A5); sleep summed per wake day and a P4 future-rating test (A6); cooperative-cancellation timeout, a flag-based cancellation test and @unknown default mapped to .modelNotReady (A7). Earlier decisions Q-1 to Q-5 and A1-A3 are unchanged. Reviewer should check: the normalized deviation signs and the cross-unit test values in P3, that the narrowed lint regexes hold for the base code, and that moving .swiftlint.yml into a tdd step is acceptable for its red/green evidence. [AC mapping counted from plan.md: 11/11 mapped; automated 11, ui-qa 0, manual 0]",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

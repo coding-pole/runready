@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "P4",
+  "attempt": 2,
+  "skill": "cp-tdd",
+  "skillHash": "sha256:528cdd90235e3ee8a3b2a29c85fcaf6f8690e459a425026c137cf27921f93034",
+  "mode": "resume",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:94b7943eaf9872c761c9a910202979809e66d2a7890bfc0d39faca457aec364d"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861"
+    },
+    {
+      "path": "evidence/targeted/P4-a2.json",
+      "sha256": "sha256:3cda412a71142b17543b523296f1a271f1acfe03a11a7d124323b0761dc1da03"
+    }
+  ],
+  "status": "completed",
+  "summary": "Refactored ReadinessEvaluator intermediate state into private structs without changing rule behavior; the carried P4 red showed missing wellbeing shifts and availability override (8 failed assertions), green passed, and Automated rows 4.1 and 4.2 passed, evidencing AC-4 and AC-5. No Manual rows apply to P4.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessEvaluator.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/WellbeingAvailabilityTests.swift"
+  ],
+  "tdd": {
+    "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/WellbeingAvailabilityTests.swift",
+    "testFiles": [
+      "Packages/RunReadyKit/Tests/DomainTests/WellbeingAvailabilityTests.swift"
+    ],
+    "evidence": "evidence/targeted/P4-a2.json",
+    "red": {
+      "run": 1,
+      "exitCode": 1,
+      "outputHash": "sha256:2bcfd8aa559a0179a2dcb0b9aa70c8c4a80bbded1c120cc0a4cbd3f1ed75965f",
+      "log": "evidence/targeted/P4-a1-tdd-1-red.log"
+    },
+    "green": {
+      "run": 5,
+      "exitCode": 0,
+      "outputHash": "sha256:4ac7860a3ef360508a8eba10134875884b1b0a90539fb163a7104e2d97b53466",
+      "log": "evidence/targeted/P4-a2-tdd-5-green.log"
+    }
+  },
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "4.1",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit --filter ^DomainTests.",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P4-a2-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "4.2",
+      "target": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P4-a2-r1.log"
+    }
+  ]
+}

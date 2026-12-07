@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "P1",
+  "attempt": 1,
+  "skill": "cp-tdd",
+  "skillHash": "sha256:528cdd90235e3ee8a3b2a29c85fcaf6f8690e459a425026c137cf27921f93034",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:e9ac1a986ede44ac1359f26e3c59e790b2de01bd867b77d09d18dbf8b96cb8c1"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:012a953fd66eb23874dfacb30a0cc9a1f17b71a662ed3a39148e90fa4e48f861"
+    },
+    {
+      "path": "evidence/targeted/P1-a1.json",
+      "sha256": "sha256:bfcaca8117ad64384ab3a04b76a338b0898461f678bf1e1efb7685c482cf38f2"
+    }
+  ],
+  "status": "completed",
+  "summary": "Completed P1 Decision core contracts. Added test-first LocalDay calendar behavior and the core Domain value contracts, plus the required SwiftLint guards. The final red compile failure identified the missing APIs; the latest green run passed, and both P1 automated check rows pass.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    ".swiftlint.yml",
+    "Packages/RunReadyKit/Sources/Domain/LocalDay.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/PlannedWorkout.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/Availability.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/DataCompleteness.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/FactorImpact.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/MissingInput.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessCategory.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessFactor.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessOutcome.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessSignal.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessThresholds.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/RecoveryHistory.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/RulesAssessment.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/SignalSample.swift",
+    "Packages/RunReadyKit/Sources/Domain/Readiness/WellbeingRating.swift",
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/AIDecision.swift",
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/AIUnavailableReason.swift",
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/DailyRecommendation.swift",
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/DailyRecommendationResult.swift",
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/DeciderOutcome.swift",
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/DecisionSource.swift",
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/Rationale.swift",
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/RecommendationDecider.swift",
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/RecommendationInputs.swift",
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/RulesFallbackReason.swift",
+    "Packages/RunReadyKit/Sources/Domain/Recommendation/Suggestion.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/LocalDayTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/SuggestionTests.swift"
+  ],
+  "tdd": {
+    "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/LocalDayTests.swift Packages/RunReadyKit/Tests/DomainTests/SuggestionTests.swift",
+    "testFiles": [
+      "Packages/RunReadyKit/Tests/DomainTests/LocalDayTests.swift",
+      "Packages/RunReadyKit/Tests/DomainTests/SuggestionTests.swift"
+    ],
+    "evidence": "evidence/targeted/P1-a1.json",
+    "red": {
+      "run": 1,
+      "exitCode": 1,
+      "outputHash": "sha256:0cef8414844a44b0e44dfd73731529b94bc78dc58b70d4e5ef09c2c482f6a671",
+      "log": "evidence/targeted/P1-a1-tdd-1-red.log"
+    },
+    "green": {
+      "run": 5,
+      "exitCode": 0,
+      "outputHash": "sha256:b4f1a1f4001948531675ad5684c057eed68db7377ebd77a2a6705d078a820e22",
+      "log": "evidence/targeted/P1-a1-tdd-5-green.log"
+    }
+  },
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "1.1",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit --filter \"^DomainTests\\.\"",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 3,
+      "log": "evidence/targeted/P1-a1-r3.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "1.2",
+      "target": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 3,
+      "log": "evidence/targeted/P1-a1-r3.log"
+    }
+  ]
+}

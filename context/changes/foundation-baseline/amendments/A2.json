@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "amendment": 2,
+  "items": [
+    "FB3.1",
+    "FB3.2",
+    "FB3.3"
+  ],
+  "basePlan": "sha256:9461212dd1b94cbd8486fa6ec47f30ac326291a53f007108afd03a2b23052ecf",
+  "baseRequirements": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f",
+  "summary": "Data is iPhone-only with canImport-only FoundationModels guards (FB3.1, Q-9); the AI's cited factors are typed end to end as AIFactor/ReadinessSignal (FB3.2, Q-10); the decision timeout throws DecisionTimeoutError.timedOut and sleeps on an injected clock (FB3.3, Q-11).",
+  "rules": [
+    {
+      "item": "FB3.3",
+      "location": "## Implementation Approach",
+      "old": "The fast-path test uses a one-hour timeout, and the slow-path test asserts cancellation through a flag set by the operation, not elapsed time.",
+      "new": "The timeout sleeps on an injected clock, so the tests drive the deadline with a test clock instead of wall-clock time, and the slow-path test asserts cancellation through a flag set by the operation, not elapsed time (A2-FB3.3, Q-11)."
+    },
+    {
+      "item": "FB3.2",
+      "location": "## Implementation Approach",
+      "old": "- **Mixed citations.** Cited keys are de-duplicated (first occurrence kept); unknown keys and keys of signals not in the assessment are dropped; the decision is accepted when at least one known key remains (AC-6), discarded when none remains (AC-7).",
+      "new": "- **Mixed citations.** Cited factors are typed `ReadinessSignal` values (A2-FB3.2, Q-10). They are de-duplicated (first occurrence kept); factors not in the assessment are dropped; the decision is accepted when at least one computed factor remains (AC-6), discarded when none remains (AC-7)."
+    },
+    {
+      "item": "FB3.1",
+      "location": "## Implementation Approach",
+      "old": "- **Watch safety (F8).** Every file in `Data/Decision` that names a FoundationModels type (`AIDecisionOutput.swift`, `FoundationModelsMapping.swift`, the live branch of `LiveFoundationModelsDecider.swift`) and its test file (`FoundationModelsMappingTests.swift`) is wrapped in `#if canImport(FoundationModels) && !os(watchOS)`. `DecisionPromptBuilder.swift` and `DecisionTimeout.swift` name no FoundationModels type and stay unguarded. `LiveFoundationModelsDecider` exists on every platform; its `#else` branch returns `.unavailable(.unsupportedPlatform)`. A P7 check builds the `Data` scheme for `generic/platform=watchOS`.",
+      "new": "- **Data is iPhone-only (A2-FB3.1, Q-9).** The Watch target links only `Domain` (`project.yml`), and `Data` is not built for watchOS. Every file in `Data/Decision` that names a FoundationModels type (`AIDecisionOutput.swift`, `FoundationModelsMapping.swift`, the live branch of `LiveFoundationModelsDecider.swift`) and its test file (`FoundationModelsMappingTests.swift`) is wrapped in `#if canImport(FoundationModels)` only, with no `os(watchOS)` guard. `DecisionPromptBuilder.swift` and `DecisionTimeout.swift` name no FoundationModels type and stay unguarded. `LiveFoundationModelsDecider` keeps its `#else` branch returning `.unavailable(.unsupportedPlatform)`. A small Watch-shared target (sync DTOs) is created by the Watch sync slice; architecture.md is updated in a foundation change, not here."
+    },
+    {
+      "item": "FB3.3",
+      "location": "## Implementation Approach",
+      "old": "a task-group race between the operation and `Task.sleep(for:)` that cancels the loser and returns `nil` on timeout. The live decider maps `nil` to `.failed`. Default timeout: 10 seconds, injected through `init` so tests can use a short one.",
+      "new": "a throwing task-group race between the operation and a sleep on an injected `Clock<Duration>` that cancels the loser and throws `DecisionTimeoutError.timedOut` when the deadline wins, so a timeout is distinguishable from a model failure (A2-FB3.3, Q-11). The live decider catches the timeout in its own branch and maps it, like any other error, to `.failed`; logging that branch waits for the `Logging` boundary, which this slice does not add. Default timeout: 10 seconds on `ContinuousClock`, both injected through `init`."
+    },
+    {
+      "item": "FB3.2",
+      "location": "## Implementation Approach",
+      "old": "This plan accepts when at least one cited key is a computed factor and drops unknown keys (AC-6 \"at least one\").",
+      "new": "This plan accepts when at least one cited factor is a computed factor and drops the others (AC-6 \"at least one\")."
+    },
+    {
+      "item": "FB3.2",
+      "location": "## Technical Assumptions",
+      "old": "- **Guide keys.** The `@Guide` on `citedFactors` uses `DecisionPromptBuilder.citableKeys`, a static list equal to `ReadinessSignal.allCases.map(\\.rawValue)`; a Data test asserts that equality. If the macro requires a literal, the literal is kept in `citableKeys` and the same test guards it.",
+      "new": "- **Cited factor type (A2-FB3.2, Q-10).** The model output's `citedFactors` is `[AIFactor]`, a `@Generable` enum in Data with one case per `ReadinessSignal`, guided with `.minimumCount(1)`; `FoundationModelsMapping` maps each case to its `ReadinessSignal`, and a Data test asserts that every `ReadinessSignal` has exactly one `AIFactor`. `DecisionPromptBuilder.citableKeys` stays equal to `ReadinessSignal.allCases.map(\\.rawValue)` for the keys listed in the prompt."
+    },
+    {
+      "item": "FB3.2",
+      "location": "## Acceptance Mapping",
+      "old": "| Empty and unknown-only citations are discarded;",
+      "new": "| Empty citations and citations of only factors the rules did not compute are discarded;"
+    },
+    {
+      "item": "FB3.2",
+      "location": "Phase 1",
+      "old": "**Intent**: The AI's suggestion, cited factor keys (`[String]`, unvalidated) and explanation text.",
+      "new": "**Intent**: The AI's suggestion, cited factors (`[ReadinessSignal]`, not yet checked against the assessment) and explanation text (A2-FB3.2, Q-10)."
+    },
+    {
+      "item": "FB3.2",
+      "location": "Phase 5",
+      "old": "empty citations, unknown-only citations and mixed citations (accepted, unknown and duplicate keys dropped)",
+      "new": "empty citations, citations of only non-computed factors and mixed citations (accepted, non-computed and duplicate factors dropped)"
+    },
+    {
+      "item": "FB3.2",
+      "location": "Phase 7",
+      "old": "`citedFactors: [String]` guided with `@Guide(.element(.anyOf(DecisionPromptBuilder.citableKeys)), .minimumCount(1))`, and a short explanation. Never free-text parsing. Wrapped in `#if canImport(FoundationModels) && !os(watchOS)`.",
+      "new": "`citedFactors: [AIFactor]` (a `@Generable` enum of the citable signals) guided with `.minimumCount(1)`, and a short explanation. Never free-text parsing. Wrapped in `#if canImport(FoundationModels)` (A2-FB3.1, A2-FB3.2)."
+    },
+    {
+      "item": "FB3.3",
+      "location": "Phase 7",
+      "old": "**Intent**: `withDecisionTimeout(_ timeout: Duration, operation:) async -> T?`, a task-group race against `Task.sleep(for:)` that cancels the loser and returns `nil` on timeout.",
+      "new": "**Intent**: `withDecisionTimeout(_ timeout: Duration, clock:, operation:) async throws -> T`, a throwing task-group race against a sleep on the injected clock that cancels the loser and throws `DecisionTimeoutError.timedOut` when the deadline wins (A2-FB3.3)."
+    },
+    {
+      "item": "FB3.1",
+      "location": "Phase 7",
+      "old": "(A7, F14). Wrapped in `#if canImport(FoundationModels) && !os(watchOS)`.",
+      "new": "(A7, F14). Wrapped in `#if canImport(FoundationModels)` (A2-FB3.1)."
+    },
+    {
+      "item": "FB3.3",
+      "location": "Phase 7",
+      "old": "with `init(timeout: Duration = .seconds(10))`. Checks `availability` before every call; on `.available` opens a fresh `LanguageModelSession(model:instructions:)` and calls `respond(to:generating: AIDecisionOutput.self)` inside `withDecisionTimeout`; a timeout or any error returns `.failed`. The live branch is wrapped in `#if canImport(FoundationModels) && !os(watchOS)`;",
+      "new": "with `init(timeout: Duration = .seconds(10), clock: some Clock<Duration> = ContinuousClock())`. Checks `availability` before every call; on `.available` opens a fresh `LanguageModelSession(model:instructions:)` and calls `respond(to:generating: AIDecisionOutput.self)` inside `withDecisionTimeout`; `DecisionTimeoutError.timedOut` and any other error return `.failed`. The live branch is wrapped in `#if canImport(FoundationModels)` (A2-FB3.1);"
+    },
+    {
+      "item": "FB3.1",
+      "location": "Phase 7",
+      "old": "and the output mapping, using synthetic values and no model call. Wrapped in `#if canImport(FoundationModels) && !os(watchOS)`.",
+      "new": "and the output mapping (every `AIFactor` maps to its `ReadinessSignal`), using synthetic values and no model call. Wrapped in `#if canImport(FoundationModels)` (A2-FB3.1, A2-FB3.2)."
+    },
+    {
+      "item": "FB3.3",
+      "location": "Phase 7",
+      "old": "**Intent**: An operation that returns immediately yields its value under a one-hour timeout; an operation suspended on a one-hour `Task.sleep` yields `nil` under a 50 ms timeout, and a flag",
+      "new": "**Intent**: With a test clock that never reaches the deadline, an operation that returns immediately yields its value; with a test clock that reaches the deadline, an operation suspended on a one-hour `Task.sleep` makes the call throw `DecisionTimeoutError.timedOut`, and a flag"
+    },
+    {
+      "item": "FB3.1",
+      "location": "Phase 7",
+      "old": "- The watchOS guard holds: `Data` builds for watchOS via `sh -c 'cd Packages/RunReadyKit && xcodebuild -scheme Data -destination \"generic/platform=watchOS\" -derivedDataPath .build/DerivedData-watchos build'`.",
+      "new": "- Data is iPhone-only (A2-FB3.1): no `os(watchOS)` guard remains in Data and the Watch target links only `Domain`, via `sh -c '! grep -rn \"os(watchOS)\" Packages/RunReadyKit/Sources/Data && ! grep -A12 \"^  RunReadyWatch:\" project.yml | grep -q \"product: Data\"'`."
+    },
+    {
+      "item": "FB3.1",
+      "location": "## Testing Strategy",
+      "old": "by building it (macOS and watchOS)",
+      "new": "by building it (macOS; Data is iPhone-only, A2-FB3.1)"
+    }
+  ],
+  "acs": [],
+  "affectedPhases": [
+    "P1",
+    "P5",
+    "P7"
+  ],
+  "newPhases": [],
+  "scope": {
+    "added": []
+  },
+  "requirements": null
+}

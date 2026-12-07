@@ -1,4 +1,4 @@
-#if canImport(FoundationModels) && !os(watchOS)
+#if canImport(FoundationModels)
     import Domain
     import FoundationModels
     import Testing
@@ -34,7 +34,7 @@
     ) {
         let output = AIDecisionOutput(
             suggestion: suggestion,
-            citedFactors: ["hrv"],
+            citedFactors: [.hrv, .sleep],
             explanation: "HRV supports this choice."
         )
 
@@ -44,8 +44,14 @@
             decision
                 == AIDecision(
                     suggestion: expected,
-                    citedFactors: ["hrv"],
+                    citedFactors: [.hrv, .sleep],
                     explanation: "HRV supports this choice."
                 ))
+    }
+
+    @Test func everyReadinessSignalHasExactlyOneAIFactor() {
+        let signals = AIFactor.allCases.map(FoundationModelsMapping.signal(for:))
+        #expect(signals.count == ReadinessSignal.allCases.count)
+        #expect(Set(signals) == Set(ReadinessSignal.allCases))
     }
 #endif

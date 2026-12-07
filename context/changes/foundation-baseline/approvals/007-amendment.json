@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "seq": 7,
+  "subject": "amendment",
+  "decision": "approved",
+  "refs": [
+    {
+      "path": "amendments/A2.base-plan.md",
+      "sha256": "sha256:9461212dd1b94cbd8486fa6ec47f30ac326291a53f007108afd03a2b23052ecf"
+    },
+    {
+      "path": "plan.md",
+      "sha256": "sha256:c8bf5ee91c39c7d327ec08a8c4e4300ea17ee9a47575509ed33e6d3800ca62da"
+    },
+    {
+      "path": "amendments/A2.json",
+      "sha256": "sha256:1f19f2003fe9d9850a8fdbbf034a9418dc8ff9eb84b3a6691c0d15b2afa48b87"
+    }
+  ],
+  "note": null,
+  "at": "2026-12-07T15:25:30.911Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "amendment": "A2",
+  "items": [
+    "FB3.1",
+    "FB3.2",
+    "FB3.3"
+  ],
+  "relay": {
+    "via": "agent",
+    "key": "187fe5414cae569f",
+    "kind": "amendment"
+  }
+}

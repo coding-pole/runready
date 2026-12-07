@@ -1,4 +1,4 @@
-#if canImport(FoundationModels) && !os(watchOS)
+#if canImport(FoundationModels)
     import Domain
     import FoundationModels
 
@@ -35,9 +35,20 @@
             }
             return AIDecision(
                 suggestion: suggestion,
-                citedFactors: output.citedFactors,
+                citedFactors: output.citedFactors.map(signal(for:)),
                 explanation: output.explanation
             )
+        }
+
+        static func signal(for factor: AIFactor) -> ReadinessSignal {
+            switch factor {
+            case .hrv: .hrv
+            case .restingHeartRate: .restingHeartRate
+            case .sleep: .sleep
+            case .trainingLoad: .trainingLoad
+            case .wellbeing: .wellbeing
+            case .availability: .availability
+            }
         }
     }
 #endif

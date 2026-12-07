@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "changeId": "foundation-baseline",
+  "step": "R6",
+  "attempt": 1,
+  "mode": "fix-feedback",
+  "parentSha": "a4b957560b2719a19e3574d58f2f4d9ad056c16c",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-07T15:27:22.796Z",
+      "worktreeTree": "6d0f1951f60472e95c68df7a8bfe2d4fc795da74",
+      "log": "evidence/targeted/R6-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": null,
+          "command": "sh -c '! grep -rn \"os(watchOS)\" Packages/RunReadyKit/Sources/Data && ! grep -A12 \"^  RunReadyWatch:\" project.yml | grep -q \"product: Data\"'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 126,
+          "result": "passed"
+        },
+        {
+          "row": null,
+          "command": "swiftlint --strict --quiet",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 153,
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "at": "2026-12-07T15:27:31.449Z",
+      "worktreeTree": "6d0f1951f60472e95c68df7a8bfe2d4fc795da74",
+      "log": "evidence/targeted/R6-a1-r2.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": null,
+          "command": "sh -c '! grep -rn \"os(watchOS)\" Packages/RunReadyKit/Sources/Data && ! grep -A12 \"^  RunReadyWatch:\" project.yml | grep -q \"product: Data\"'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 61,
+          "result": "passed"
+        },
+        {
+          "row": null,
+          "command": "swiftlint --strict --quiet",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 184,
+          "result": "passed"
+        },
+        {
+          "row": null,
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 3243,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": [
+    {
+      "at": "2026-12-07T15:27:22.041Z",
+      "file": "Packages/RunReadyKit/Sources/Data/Decision/DecisionTimeout.swift",
+      "test": "xcrun swift test --package-path Packages/RunReadyKit --filter 'DataTests.deadlineThrowsTimedOutAndCancelsTheOperation'",
+      "brokeFile": true,
+      "exitCode": 1,
+      "wentRed": true,
+      "restored": true
+    }
+  ]
+}

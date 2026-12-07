@@ -10,15 +10,8 @@ public enum DecisionPolicy {
         case let .decided(decision):
             let computedSignals = Set(assessment.factors.map(\.signal))
             var seenSignals = Set<ReadinessSignal>()
-            let citedSignals = decision.citedFactors.compactMap { key -> ReadinessSignal? in
-                guard
-                    let signal = ReadinessSignal(rawValue: key),
-                    computedSignals.contains(signal),
-                    seenSignals.insert(signal).inserted
-                else {
-                    return nil
-                }
-                return signal
+            let citedSignals = decision.citedFactors.filter { signal in
+                computedSignals.contains(signal) && seenSignals.insert(signal).inserted
             }
             guard !citedSignals.isEmpty else {
                 return rulesDecision(assessment, reason: .aiCitedNoComputedFactor)

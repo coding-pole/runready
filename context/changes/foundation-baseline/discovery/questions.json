@@ -112,6 +112,54 @@
         "key": "61d617548666883a",
         "kind": "question"
       }
+    },
+    {
+      "id": "Q-9",
+      "text": "Plan amendment needed for FB3.1 \"Keep watchOS out of the Data target instead of guarding with !os(watchOS)\": Reviewer (PR #1, AIDecisionOutput.swift:1): \"Can we solve this with another approach? What about using separate target for watch os app? WatchOS app will have very little common functionality.\" The Watch app links only Domain (project.yml), so Data is never built for watchOS by the app. Proposal: give the Watch its own small package target for what it shares with the phone (sync DTOs / WatchConnectivity), keep Data iPhone-only, and drop the `&& !os(watchOS)` guards from Data files. This touches architecture D-1/D-9 and the architecture.md rule that Data builds for watchOS via #if guards; if it contradicts the approved plan, defer it for an amendment. (cites: plan.md:80 'Every file in Data/Decision that names a FoundationModels type ... is wrapped in #if canImport(FoundationModels) && !os(watchOS)'; plan.md:416 'The watchOS guard holds: Data builds for watchOS'). What rule should apply instead? cp-plan drafts the amendment from your answer.",
+      "recommendedAnswer": null,
+      "blocking": true,
+      "status": "resolved",
+      "owner": "approver",
+      "askedAt": "2026-12-07T15:00:48.911Z",
+      "answer": "FB3.1: Data is iPhone-only. Drop the '&& !os(watchOS)' guards (keep '#if canImport(FoundationModels)') and drop the 'Data builds for watchOS' check; the Watch keeps linking only Domain. A small Watch-shared target (sync DTOs) is created later by the Watch sync slice; architecture.md is updated in a foundation change, not here. FB3.2: typed end to end. A @Generable AIFactor enum in Data replaces citedFactors: [String] in AIDecisionOutput; Domain AIDecision.citedFactors becomes [ReadinessSignal]; DecisionPolicy still discards cited factors the rules did not compute (AC-7 unchanged), so 'unknown key' tests become 'not evaluated factor' tests; explanation stays on AIDecision but is never rendered (A1). FB3.3: withDecisionTimeout becomes 'async throws' on a throwing task group whose deadline child throws DecisionTimeoutError.timedOut, and it sleeps on an injected Clock<Duration> (ContinuousClock in the live decider); the live decider logs the timeout and maps it to .failed as today; tests use a test clock for 'operation wins' and 'deadline wins' and keep the cancellation-flag check.",
+      "resolvedAt": "2026-12-07T15:20:47.810Z",
+      "relay": {
+        "via": "agent",
+        "key": "a8e85829facd5a17",
+        "kind": "question"
+      }
+    },
+    {
+      "id": "Q-10",
+      "text": "Plan amendment needed for FB3.2 \"Strongly type the AI's cited factors\": Reviewer (PR #1, AIDecisionOutput.swift:15): \"Could this be strongly typed? Analyze this\". citedFactors is [String] constrained by @Guide(.anyOf(citableKeys)) and re-parsed into ReadinessSignal in DecisionPolicy. Analyze and, where the SDK allows, use a @Generable enum of citable factors in Data and [ReadinessSignal] in Domain's AIDecision, keeping DecisionPolicy's check that cited factors are among the evaluated ones (ADR-1). Also assess whether AIDecision/AIDecisionOutput.explanation is still needed now that the rationale comes from the safe template (FB1.5/FB2.2). (cites: plan.md:229 'The AI's suggestion, cited factor keys ([String], unvalidated) and explanation text.'; plan.md:387 'citedFactors: [String] guided with @Guide(.element(.anyOf(DecisionPromptBuilder.citableKeys)), .minimumCount(1))'). What rule should apply instead? cp-plan drafts the amendment from your answer.",
+      "recommendedAnswer": null,
+      "blocking": true,
+      "status": "resolved",
+      "owner": "approver",
+      "askedAt": "2026-12-07T15:00:48.911Z",
+      "answer": "Typed end to end. A @Generable AIFactor enum in Data replaces citedFactors: [String] in AIDecisionOutput; Domain AIDecision.citedFactors becomes [ReadinessSignal]; DecisionPolicy still discards cited factors the rules did not compute (AC-7 unchanged), so 'unknown key' tests become 'not evaluated factor' tests; explanation stays on AIDecision but is never rendered (A1).",
+      "resolvedAt": "2026-12-07T15:20:55.482Z",
+      "relay": {
+        "via": "agent",
+        "key": "6ba77b5b9318a044",
+        "kind": "question"
+      }
+    },
+    {
+      "id": "Q-11",
+      "text": "Plan amendment needed for FB3.3 \"Make the decision timeout a typed outcome with an injected clock\": Reviewer (PR #1, DecisionTimeout.swift:19): \"What's this sleep doing?\" The Task.sleep child is the deadline arm of a race (first child to finish wins, the other is cancelled). Decision (Przemek, options B + C): (B) make withDecisionTimeout `async throws` on a withThrowingTaskGroup whose deadline child throws `DecisionTimeoutError.timedOut`, so a timeout is distinguishable from a model failure; LiveFoundationModelsDecider catches it, logs the timeout and falls back to the rules decision as today. (C) inject the clock (`some Clock<Duration>`, defaulting to ContinuousClock in the live path) and sleep on it, so DecisionTimeoutTests use a test clock instead of real wall-clock sleeps. Keep a test for 'operation wins' and 'deadline wins'. (cites: plan.md:393 'withDecisionTimeout(_ timeout: Duration, operation:) async -> T?, a task-group race against Task.sleep(for:) that cancels the loser and returns nil on timeout'; plan.md:81 'The live decider maps nil to .failed'). What rule should apply instead? cp-plan drafts the amendment from your answer.",
+      "recommendedAnswer": null,
+      "blocking": true,
+      "status": "resolved",
+      "owner": "approver",
+      "askedAt": "2026-12-07T15:00:48.912Z",
+      "answer": "B + C. withDecisionTimeout becomes 'async throws' on a throwing task group whose deadline child throws DecisionTimeoutError.timedOut, and it sleeps on an injected Clock<Duration> (ContinuousClock in the live decider); the live decider logs the timeout and maps it to .failed as today; tests use a test clock for 'operation wins' and 'deadline wins' and keep the cancellation-flag check.",
+      "resolvedAt": "2026-12-07T15:20:58.870Z",
+      "relay": {
+        "via": "agent",
+        "key": "362c810caa0334e4",
+        "kind": "question"
+      }
     }
   ]
 }

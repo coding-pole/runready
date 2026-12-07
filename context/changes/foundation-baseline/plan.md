@@ -5,7 +5,7 @@ research_sha256: null
 roadmap_sha256: null
 milestone: null
 slice: null
-plan_revision: 4
+plan_revision: 5
 ---
 
 # Plan for the decision core (daily keep / reduce / rest)
@@ -65,7 +65,7 @@ Recorded from the rejection of plan revision 2 by approver Przemek, `context/cha
 - **A4 — Lint guards land first and skip comments (F11).** The `.swiftlint.yml` changes move from P7 to P1, so the lint checks of P2–P6 enforce them while the Domain code is written. The network rule bans only URL-loading initializers that take `contentsOf:`, not `append(contentsOf:)` and similar collection APIs. The custom regex rules ignore comments and doc comments, except the `import Network` rule, which matches code only by its anchor. Progress row 7.3 stays the AC-10 / AC-11 evidence.
 - **A5 — Normalized deviation and factor roles (F12).** Every factor's deviation is a unitless, normalized number (formulas under Technical Assumptions), so factors in ms, bpm, hours and ratios rank on one scale. Training load is a recovery factor in the category rule. The wellbeing shift is applied after the recovery mapping. The availability override sets rest without changing the category. P3 adds a ranking test across signals with different units.
 - **A6 — Sleep is summed per wake day (F13).** A wake day's sleep value is the sum of its samples, like training load, so naps, split nights and stage segments add up instead of replacing the main sleep. P4 adds a test for a rating dated tomorrow.
-- **A7 — Timeout semantics and unknown availability (F14).** The timeout relies on cooperative cancellation (stated below). The fast-path test uses a one-hour timeout, and the slow-path test asserts cancellation through a flag set by the operation, not elapsed time. An `@unknown default` availability reason maps to `.modelNotReady`.
+- **A7 — Timeout semantics and unknown availability (F14).** The timeout relies on cooperative cancellation (stated below). The timeout sleeps on an injected clock, so the tests drive the deadline with a test clock instead of wall-clock time, and the slow-path test asserts cancellation through a flag set by the operation, not elapsed time (A2-FB3.3, Q-11). An `@unknown default` availability reason maps to `.modelNotReady`.
 
 ### Design decisions derived from the code and the architecture
 
@@ -73,18 +73,18 @@ Recorded from the rejection of plan revision 2 by approver Przemek, `context/cha
 - **Factor identity.** `ReadinessSignal` is a `String`-raw enum (`hrv`, `restingHeartRate`, `sleep`, `trainingLoad`, `wellbeing`, `availability`); a `ReadinessFactor` is identified by its signal key. The AI cites keys; the policy validates them against the assessment's factors.
 - **Factors include every evaluated signal**, each with an `impact` (`negative`, `neutral`, `positive`) and a signed deviation, ranked: the `availability` factor first when present, then negative before neutral before positive, then strong before non-strong, then by the absolute value of the normalized deviation (descending; A5, see Technical Assumptions), then by `ReadinessSignal` declaration order. This is a total order, so ranking is deterministic (AC-1). A signal inside the normal band is `neutral` and never `negative` (AC-2).
 - **Rationale ownership (F6).** `DecisionPolicy` composes the final `Rationale`. For an accepted AI decision: a deterministic template naming the selected suggestion and the display names of the valid cited factors (AC-6); the model's explanation is kept on `AIDecision` but never rendered, so generated text cannot bypass the no-medical-advice guardrail (A1-FB1.5, Q-8). For a rules decision: `RationaleTemplate` always names the **top two ranked factors** (one when only one exists), whatever their impact, for example "HRV and sleep are within your normal range" on an all-neutral day; on an unavailable day it opens with a sentence that today is not an available training day (AC-5, AC-7). `Rationale.factorKeys` and `DailyRecommendation.citedFactors` are therefore never empty for any recommendation (AC-9).
-- **Mixed citations.** Cited keys are de-duplicated (first occurrence kept); unknown keys and keys of signals not in the assessment are dropped; the decision is accepted when at least one known key remains (AC-6), discarded when none remains (AC-7).
+- **Mixed citations.** Cited factors are typed `ReadinessSignal` values (A2-FB3.2, Q-10). They are de-duplicated (first occurrence kept); factors not in the assessment are dropped; the decision is accepted when at least one computed factor remains (AC-6), discarded when none remains (AC-7).
 - **Order of checks in the use case.** Evaluate → if `.incompleteData`, return it (no decider call; A3) → if today is not available, return `DecisionPolicy.rulesDecision(assessment, reason: .notAnAvailableDay)` (no decider call; A1) → otherwise ask the decider and `DecisionPolicy.resolve`.
 - **Use case inputs.** `ComputeDailyRecommendation.callAsFunction(_ inputs: RecommendationInputs) async -> DailyRecommendationResult`. Today is derived from `AppClock` (`LocalDay(date:calendar:)`). Repository protocols for recovery, ratings and plan arrive with DL-3/DL-4/DL-5, which will feed `RecommendationInputs` (see Deviations).
 - **Test doubles live in the test targets** (`FakeRecommendationDecider`, `TestClock` in `Tests/DomainTests/`), because `DomainTests` does not depend on `DemoData` and changing that needs a manifest edit.
-- **Watch safety (F8).** Every file in `Data/Decision` that names a FoundationModels type (`AIDecisionOutput.swift`, `FoundationModelsMapping.swift`, the live branch of `LiveFoundationModelsDecider.swift`) and its test file (`FoundationModelsMappingTests.swift`) is wrapped in `#if canImport(FoundationModels) && !os(watchOS)`. `DecisionPromptBuilder.swift` and `DecisionTimeout.swift` name no FoundationModels type and stay unguarded. `LiveFoundationModelsDecider` exists on every platform; its `#else` branch returns `.unavailable(.unsupportedPlatform)`. A P7 check builds the `Data` scheme for `generic/platform=watchOS`.
-- **Timeout (F8).** The model call is bounded by `withDecisionTimeout(_:operation:)` in `Data/Decision/DecisionTimeout.swift`, a task-group race between the operation and `Task.sleep(for:)` that cancels the loser and returns `nil` on timeout. The live decider maps `nil` to `.failed`. Default timeout: 10 seconds, injected through `init` so tests can use a short one. **Cancellation is cooperative (A7, F14):** a task group cannot return until every child has finished, so the caller is released at the deadline only if the cancelled operation honours cancellation promptly. `LanguageModelSession.respond` is `async throws` and is expected to end with a `CancellationError` when cancelled; a non-cooperative call would delay the `.failed` result until it finishes, but never change it. Releasing the caller through an unstructured `Task` plus a continuation is not adopted, because it would leave the model call running unowned.
+- **Data is iPhone-only (A2-FB3.1, Q-9).** The Watch target links only `Domain` (`project.yml`), and `Data` is not built for watchOS. Every file in `Data/Decision` that names a FoundationModels type (`AIDecisionOutput.swift`, `FoundationModelsMapping.swift`, the live branch of `LiveFoundationModelsDecider.swift`) and its test file (`FoundationModelsMappingTests.swift`) is wrapped in `#if canImport(FoundationModels)` only, with no `os(watchOS)` guard. `DecisionPromptBuilder.swift` and `DecisionTimeout.swift` name no FoundationModels type and stay unguarded. `LiveFoundationModelsDecider` keeps its `#else` branch returning `.unavailable(.unsupportedPlatform)`. A small Watch-shared target (sync DTOs) is created by the Watch sync slice; architecture.md is updated in a foundation change, not here.
+- **Timeout (F8).** The model call is bounded by `withDecisionTimeout(_:operation:)` in `Data/Decision/DecisionTimeout.swift`, a throwing task-group race between the operation and a sleep on an injected `Clock<Duration>` that cancels the loser and throws `DecisionTimeoutError.timedOut` when the deadline wins, so a timeout is distinguishable from a model failure (A2-FB3.3, Q-11). The live decider catches the timeout in its own branch and maps it, like any other error, to `.failed`; logging that branch waits for the `Logging` boundary, which this slice does not add. Default timeout: 10 seconds on `ContinuousClock`, both injected through `init`. **Cancellation is cooperative (A7, F14):** a task group cannot return until every child has finished, so the caller is released at the deadline only if the cancelled operation honours cancellation promptly. `LanguageModelSession.respond` is `async throws` and is expected to end with a `CancellationError` when cancelled; a non-cooperative call would delay the `.failed` result until it finishes, but never change it. Releasing the caller through an unstructured `Task` plus a continuation is not adopted, because it would leave the model call running unowned.
 
 ### Deviations from architecture.md (F10)
 
 `context/foundation/architecture.md` (D-7 row and "Daily recommendation flow") differs from this plan in these points. The frozen snapshot's ACs and the approver's decisions win; the architecture.md update is proposed as a follow-up in the handoff, not edited in this change:
 
-1. **Citation rule.** architecture.md accepts the AI only if `citedFactors ⊆ factors` and is non-empty. This plan accepts when at least one cited key is a computed factor and drops unknown keys (AC-6 "at least one").
+1. **Citation rule.** architecture.md accepts the AI only if `citedFactors ⊆ factors` and is non-empty. This plan accepts when at least one cited factor is a computed factor and drops the others (AC-6 "at least one").
 2. **Use case inputs.** architecture.md and AGENTS.md inject Recovery/Rating/Plan repositories into `ComputeDailyRecommendation`. This plan passes a `RecommendationInputs` value; the repositories arrive with DL-3/DL-4/DL-5, whose sources do not exist yet.
 3. **No `RulesOnlyDecider`.** The rules fallback is `DecisionPolicy.rulesDecision(_:reason:)`, not a decider implementation, so the fallback reason is recorded (AC-9).
 4. **Completeness outside the assessment.** architecture.md puts `completeness` inside `RulesAssessment`. This plan returns `ReadinessOutcome.incompleteData(DataCompleteness)` instead of an assessment, so an incomplete day cannot carry a category (AC-3, A2).
@@ -111,7 +111,7 @@ Thresholds are named, documented constants in `Domain/Readiness/ReadinessThresho
 - **Planned workout:** `RecommendationInputs` carries a non-optional `PlannedWorkout` for today; a day without a planned session is expressed through availability, which the plan sketch (DL-5) will own.
 - **Lint as the structural proxy (F7).** AC-10 ("no network request") is verified structurally: a SwiftLint rule proves the decision code references no networking API, and the only runtime collaborator is the on-device decider; a manual reviewer check backs it. The ambient-time rule is widened so tests cannot read the real date. A future `LiveClock` in `Data` (DL-2) will need an explicit, commented `swiftlint:disable:next` for its one ambient call; that is out of scope here.
 - **Foundation Models in `swift test`:** the `@Generable` macro builds under `xcrun swift test` on macOS from the platform plugin directory (confirmed by plan-review-r1 with a scratch probe). If it fails in P7, P7 stops as a blocked step rather than dropping `@Generable`.
-- **Guide keys.** The `@Guide` on `citedFactors` uses `DecisionPromptBuilder.citableKeys`, a static list equal to `ReadinessSignal.allCases.map(\.rawValue)`; a Data test asserts that equality. If the macro requires a literal, the literal is kept in `citableKeys` and the same test guards it.
+- **Cited factor type (A2-FB3.2, Q-10).** The model output's `citedFactors` is `[AIFactor]`, a `@Generable` enum in Data with one case per `ReadinessSignal`, guided with `.minimumCount(1)`; `FoundationModelsMapping` maps each case to its `ReadinessSignal`, and a Data test asserts that every `ReadinessSignal` has exactly one `AIFactor`. `DecisionPromptBuilder.citableKeys` stays equal to `ReadinessSignal.allCases.map(\.rawValue)` for the keys listed in the prompt.
 
 ## Rollout and Rollback
 
@@ -152,7 +152,7 @@ prohibited:
 | AC-5 | P4 | automated: `xcrun swift test --package-path Packages/RunReadyKit --filter '^DomainTests\.'` | Rules side: an unavailable weekday with complete data yields rest, an `availability` factor ranked first and `isAvailableDay == false`; with incomplete data it yields `.incompleteData` (A3) |
 | AC-5 | P6 | automated: `xcrun swift test --package-path Packages/RunReadyKit --filter '^DomainTests\.'` | Final result: with a fake decider scripted to return keep on an unavailable weekday, the result is rest, `decidedBy == .rules(.notAnAvailableDay)`, the rationale states today is not an available training day, and the fake records zero calls |
 | AC-6 | P5 | automated: `xcrun swift test --package-path Packages/RunReadyKit --filter '^DomainTests\.'` | For each of keep / reduce / rest, an AI decision citing a computed factor is final and the rationale names the cited factor(s) |
-| AC-7 | P5 | automated: `xcrun swift test --package-path Packages/RunReadyKit --filter '^DomainTests\.'` | Empty and unknown-only citations are discarded; the rules' suggestion is final with a template rationale naming the top two ranked factors, including on an all-neutral day |
+| AC-7 | P5 | automated: `xcrun swift test --package-path Packages/RunReadyKit --filter '^DomainTests\.'` | Empty citations and citations of only factors the rules did not compute are discarded; the rules' suggestion is final with a template rationale naming the top two ranked factors, including on an all-neutral day |
 | AC-8 | P6 | automated: `xcrun swift test --package-path Packages/RunReadyKit --filter '^DomainTests\.'` | Fake decider returning each unavailable reason and `.failed` yields the rules' suggestion, a template rationale and a non-throwing result |
 | AC-9 | P5 | automated: `xcrun swift test --package-path Packages/RunReadyKit --filter '^DomainTests\.'` | Every final recommendation carries `decidedBy` (`.ai` or `.rules(reason)`) and a non-empty `citedFactors` |
 | AC-10 | P7 | automated: `swiftlint --strict --quiet` | The `no_network_in_decision` rules (added in P1, A4) pass over Domain and `Data/Decision`, including the live decider; the live decider uses `SystemLanguageModel.default` only |
@@ -226,7 +226,7 @@ Add the Domain value types and the decider protocol that the later steps fill wi
 **Intent**: Every threshold from Technical Assumptions as a named `static let`, each with a doc comment stating its meaning and unit.
 
 **File**: `Packages/RunReadyKit/Sources/Domain/Recommendation/AIDecision.swift`
-**Intent**: The AI's suggestion, cited factor keys (`[String]`, unvalidated) and explanation text.
+**Intent**: The AI's suggestion, cited factors (`[ReadinessSignal]`, not yet checked against the assessment) and explanation text (A2-FB3.2, Q-10).
 
 **File**: `Packages/RunReadyKit/Sources/Domain/Recommendation/AIUnavailableReason.swift`
 **Intent**: `deviceNotEligible`, `appleIntelligenceNotEnabled`, `modelNotReady`, `unsupportedPlatform`.
@@ -338,7 +338,7 @@ Skill: tdd
 #### Changes Required
 
 **File**: `Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift`
-**Intent**: Red first. Parameterized over keep / reduce / rest: a decision citing a computed factor is final, `decidedBy == .ai`, and the rationale names every valid cited factor (AC-6); empty citations, unknown-only citations and mixed citations (accepted, unknown and duplicate keys dropped); a rejected decision yields the rules' suggestion with `.rules(.aiCitedNoComputedFactor)` and a template rationale naming the top two ranked factors (AC-7); `.unavailable` and `.failed` yield the rules' suggestion with the matching reason; an unavailable-day assessment with a `.decided(keep)` outcome yields rest and `.rules(.notAnAvailableDay)` (A1, defence in depth); on an all-neutral day `citedFactors` is non-empty; every result carries `decidedBy` and non-empty `citedFactors` (AC-9).
+**Intent**: Red first. Parameterized over keep / reduce / rest: a decision citing a computed factor is final, `decidedBy == .ai`, and the rationale names every valid cited factor (AC-6); empty citations, citations of only non-computed factors and mixed citations (accepted, non-computed and duplicate factors dropped); a rejected decision yields the rules' suggestion with `.rules(.aiCitedNoComputedFactor)` and a template rationale naming the top two ranked factors (AC-7); `.unavailable` and `.failed` yield the rules' suggestion with the matching reason; an unavailable-day assessment with a `.decided(keep)` outcome yields rest and `.rules(.notAnAvailableDay)` (A1, defence in depth); on an all-neutral day `citedFactors` is non-empty; every result carries `decidedBy` and non-empty `citedFactors` (AC-9).
 
 **File**: `Packages/RunReadyKit/Tests/DomainTests/RationaleTemplateTests.swift`
 **Intent**: Red first. The template names the top two ranked factors whatever their impact (two negatives; one negative and one neutral; all neutral, for example "HRV and sleep are within your normal range"; a single factor), and on an unavailable day opens with the sentence that today is not an available training day (AC-5, AC-7, F6).
@@ -384,28 +384,28 @@ Skill: implement
 #### Changes Required
 
 **File**: `Packages/RunReadyKit/Sources/Data/Decision/AIDecisionOutput.swift`
-**Intent**: `@Generable` output: a `@Generable` suggestion enum, `citedFactors: [String]` guided with `@Guide(.element(.anyOf(DecisionPromptBuilder.citableKeys)), .minimumCount(1))`, and a short explanation. Never free-text parsing. Wrapped in `#if canImport(FoundationModels) && !os(watchOS)`.
+**Intent**: `@Generable` output: a `@Generable` suggestion enum, `citedFactors: [AIFactor]` (a `@Generable` enum of the citable signals) guided with `.minimumCount(1)`, and a short explanation. Never free-text parsing. Wrapped in `#if canImport(FoundationModels)` (A2-FB3.1, A2-FB3.2).
 
 **File**: `Packages/RunReadyKit/Sources/Data/Decision/DecisionPromptBuilder.swift`
 **Intent**: Pure builder of the instructions and prompt from a `RulesAssessment` and `PlannedWorkout`: lists factor keys, impacts and the rules' suggestion, asks for keep / reduce / rest with at least one cited key; exposes `citableKeys`. Names no FoundationModels type, builds on every platform and is testable without the model.
 
 **File**: `Packages/RunReadyKit/Sources/Data/Decision/DecisionTimeout.swift`
-**Intent**: `withDecisionTimeout(_ timeout: Duration, operation:) async -> T?`, a task-group race against `Task.sleep(for:)` that cancels the loser and returns `nil` on timeout. A doc comment states that it relies on cooperative cancellation of the operation (A7, F14). Names no FoundationModels type.
+**Intent**: `withDecisionTimeout(_ timeout: Duration, clock:, operation:) async throws -> T`, a throwing task-group race against a sleep on the injected clock that cancels the loser and throws `DecisionTimeoutError.timedOut` when the deadline wins (A2-FB3.3). A doc comment states that it relies on cooperative cancellation of the operation (A7, F14). Names no FoundationModels type.
 
 **File**: `Packages/RunReadyKit/Sources/Data/Decision/FoundationModelsMapping.swift`
-**Intent**: Pure mappings: `SystemLanguageModel.Availability` → `AIUnavailableReason?`, and `AIDecisionOutput` → `AIDecision`. `UnavailableReason` is not `@frozen` in the pinned SDK, so the switch has an `@unknown default` that maps to `.modelNotReady` (A7, F14). Wrapped in `#if canImport(FoundationModels) && !os(watchOS)`.
+**Intent**: Pure mappings: `SystemLanguageModel.Availability` → `AIUnavailableReason?`, and `AIDecisionOutput` → `AIDecision`. `UnavailableReason` is not `@frozen` in the pinned SDK, so the switch has an `@unknown default` that maps to `.modelNotReady` (A7, F14). Wrapped in `#if canImport(FoundationModels)` (A2-FB3.1).
 
 **File**: `Packages/RunReadyKit/Sources/Data/Decision/LiveFoundationModelsDecider.swift`
-**Intent**: `RecommendationDecider` using `SystemLanguageModel.default` only, with `init(timeout: Duration = .seconds(10))`. Checks `availability` before every call; on `.available` opens a fresh `LanguageModelSession(model:instructions:)` and calls `respond(to:generating: AIDecisionOutput.self)` inside `withDecisionTimeout`; a timeout or any error returns `.failed`. The live branch is wrapped in `#if canImport(FoundationModels) && !os(watchOS)`; the `#else` branch returns `.unavailable(.unsupportedPlatform)`. It never references `PrivateCloudComputeLanguageModel`.
+**Intent**: `RecommendationDecider` using `SystemLanguageModel.default` only, with `init(timeout: Duration = .seconds(10), clock: some Clock<Duration> = ContinuousClock())`. Checks `availability` before every call; on `.available` opens a fresh `LanguageModelSession(model:instructions:)` and calls `respond(to:generating: AIDecisionOutput.self)` inside `withDecisionTimeout`; `DecisionTimeoutError.timedOut` and any other error return `.failed`. The live branch is wrapped in `#if canImport(FoundationModels)` (A2-FB3.1); the `#else` branch returns `.unavailable(.unsupportedPlatform)`. It never references `PrivateCloudComputeLanguageModel`.
 
 **File**: `Packages/RunReadyKit/Tests/DataTests/FoundationModelsMappingTests.swift`
-**Intent**: Tests for the availability mapping (every unavailable reason, written as type-inferred literals such as `.unavailable(.modelNotReady)` or with the explicit FoundationModels type names, both allowed by the lint rule), and the output mapping, using synthetic values and no model call. Wrapped in `#if canImport(FoundationModels) && !os(watchOS)`.
+**Intent**: Tests for the availability mapping (every unavailable reason, written as type-inferred literals such as `.unavailable(.modelNotReady)` or with the explicit FoundationModels type names, both allowed by the lint rule), and the output mapping (every `AIFactor` maps to its `ReadinessSignal`), using synthetic values and no model call. Wrapped in `#if canImport(FoundationModels)` (A2-FB3.1, A2-FB3.2).
 
 **File**: `Packages/RunReadyKit/Tests/DataTests/DecisionPromptBuilderTests.swift`
 **Intent**: The prompt contains every factor key of a synthetic assessment and the rules' suggestion; `citableKeys` equals `ReadinessSignal.allCases.map(\.rawValue)`.
 
 **File**: `Packages/RunReadyKit/Tests/DataTests/DecisionTimeoutTests.swift`
-**Intent**: An operation that returns immediately yields its value under a one-hour timeout; an operation suspended on a one-hour `Task.sleep` yields `nil` under a 50 ms timeout, and a flag that the operation sets when it observes cancellation (actor-backed or `Mutex`-protected, no `nonisolated(unsafe)`) proves it was cancelled. No assertion on elapsed time (A7, F14).
+**Intent**: With a test clock that never reaches the deadline, an operation that returns immediately yields its value; with a test clock that reaches the deadline, an operation suspended on a one-hour `Task.sleep` makes the call throw `DecisionTimeoutError.timedOut`, and a flag that the operation sets when it observes cancellation (actor-backed or `Mutex`-protected, no `nonisolated(unsafe)`) proves it was cancelled. No assertion on elapsed time (A7, F14).
 
 #### Automated Verification
 
@@ -413,7 +413,7 @@ Skill: implement
 - The Data tests pass via `xcrun swift test --package-path Packages/RunReadyKit --filter '^DataTests\.'`.
 - The on-device and test guards pass via `swiftlint --strict --quiet`.
 - Format lint passes via `xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift`.
-- The watchOS guard holds: `Data` builds for watchOS via `sh -c 'cd Packages/RunReadyKit && xcodebuild -scheme Data -destination "generic/platform=watchOS" -derivedDataPath .build/DerivedData-watchos build'`.
+- Data is iPhone-only (A2-FB3.1): no `os(watchOS)` guard remains in Data and the Watch target links only `Domain`, via `sh -c '! grep -rn "os(watchOS)" Packages/RunReadyKit/Sources/Data && ! grep -A12 "^  RunReadyWatch:" project.yml | grep -q "product: Data"'`.
 
 #### Manual Verification
 
@@ -425,7 +425,7 @@ Skill: implement
 - Tests use Swift Testing (`@Test`, `#expect`, parameterized arguments), synthetic series built around 2026-12-01 in a UTC Gregorian calendar, and a `TestClock`. No test touches HealthKit, the network or the real model (AC-11), enforced by `no_real_model_in_tests`; no test reads the real date, enforced by the widened `no_date_init_in_package`. These guards land in P1 (A4), so every step's lint check enforces them.
 - Determinism (AC-1) is tested with shuffled inputs and same-day duplicates, which the one-value-per-day reduction makes order-independent.
 - Test files sit directly in `Tests/DomainTests/` and `Tests/DataTests/` because the profile's `targeted_test` derives the module from the parent folder name.
-- The live decider is verified by building it (macOS and watchOS) and by testing its pure mapping, prompt and timeout functions; its model call is not unit-tested by design (architecture D-7, AC-11).
+- The live decider is verified by building it (macOS; Data is iPhone-only, A2-FB3.1) and by testing its pure mapping, prompt and timeout functions; its model call is not unit-tested by design (architecture D-7, AC-11).
 - `full_check` (`xcrun swift test --package-path Packages/RunReadyKit`) runs in P7 and at the runner's local check.
 
 ## References

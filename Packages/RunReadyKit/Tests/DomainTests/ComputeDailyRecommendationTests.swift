@@ -3,7 +3,7 @@ import Testing
 
 @Test func incompleteDataReturnsWithoutCallingDeciderEvenOnUnavailableDay() async {
     let decider = FakeRecommendationDecider(
-        outcome: .decided(AIDecision(suggestion: .keep, citedFactors: ["hrv"], explanation: "synthetic")))
+        outcome: .decided(AIDecision(suggestion: .keep, citedFactors: [.hrv], explanation: "synthetic")))
     let inputs = recommendationInputs(complete: false, availableWeekdays: [])
 
     let result = await ComputeDailyRecommendation(clock: TestClock(), decider: decider)(inputs)
@@ -18,7 +18,7 @@ import Testing
 
 @Test func unavailableDayReturnsRestWithoutCallingDecider() async {
     let decider = FakeRecommendationDecider(
-        outcome: .decided(AIDecision(suggestion: .keep, citedFactors: ["hrv"], explanation: "synthetic")))
+        outcome: .decided(AIDecision(suggestion: .keep, citedFactors: [.hrv], explanation: "synthetic")))
     let inputs = recommendationInputs(complete: true, availableWeekdays: [])
 
     let result = await ComputeDailyRecommendation(clock: TestClock(), decider: decider)(inputs)
@@ -64,7 +64,7 @@ func unavailableOrFailedDeciderUsesNonThrowingRulesFallback(
 }
 
 @Test func validAIDecisionFlowsThroughAndUsesClockDay() async {
-    let decision = AIDecision(suggestion: .reduce, citedFactors: ["hrv"], explanation: "synthetic")
+    let decision = AIDecision(suggestion: .reduce, citedFactors: [.hrv], explanation: "synthetic")
     let decider = FakeRecommendationDecider(outcome: .decided(decision))
     let inputs = recommendationInputs(
         complete: true, availableWeekdays: Set(1...7), plannedWorkoutDay: recoveryDay)

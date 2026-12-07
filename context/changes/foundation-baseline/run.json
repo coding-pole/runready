@@ -16,50 +16,91 @@
   },
   "stage": "implementing",
   "status": "active",
-  "currentStep": "R5",
+  "currentStep": "R6",
   "attempt": {
-    "startedAt": "2026-12-07T15:00:48.588Z",
+    "startedAt": "2026-12-07T15:27:43.909Z",
     "finishedAt": null,
-    "step": "R5",
+    "step": "R6",
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "ecba91f7f5d38eeffb934b63c47adb935fca1a96",
+      "parent": "a4b957560b2719a19e3574d58f2f4d9ad056c16c",
       "handoff": {
-        "path": "handoffs/R5-a1.json",
-        "sha256": "sha256:97955e8fab19aea5d9cdb55d41450ea6256ff28dc884907e95034fd9ca243b25"
+        "path": "handoffs/R6-a1.json",
+        "sha256": "sha256:2137c478df274ca3b592d63772e27c748822b2d93d255420ef26b7e762de821a"
       },
       "changedFiles": [
-        "Packages/RunReadyKit/Sources/Data/Decision/DecisionPromptBuilder.swift",
-        "Packages/RunReadyKit/Sources/Domain/Plan/PlannedWorkout.swift",
-        "Packages/RunReadyKit/Sources/Domain/Plan/WorkoutKind.swift",
-        "Packages/RunReadyKit/Tests/DataTests/DecisionPromptBuilderTests.swift",
+        "Packages/RunReadyKit/Sources/Data/Decision/AIDecisionOutput.swift",
+        "Packages/RunReadyKit/Sources/Data/Decision/DecisionTimeout.swift",
+        "Packages/RunReadyKit/Sources/Data/Decision/DecisionTimeoutError.swift",
+        "Packages/RunReadyKit/Sources/Data/Decision/FoundationModelsMapping.swift",
+        "Packages/RunReadyKit/Sources/Data/Decision/LiveFoundationModelsDecider.swift",
+        "Packages/RunReadyKit/Sources/Domain/Recommendation/AIDecision.swift",
+        "Packages/RunReadyKit/Sources/Domain/Recommendation/DecisionPolicy.swift",
+        "Packages/RunReadyKit/Tests/DataTests/DecisionTimeoutTests.swift",
+        "Packages/RunReadyKit/Tests/DataTests/FoundationModelsMappingTests.swift",
+        "Packages/RunReadyKit/Tests/DataTests/ManualClock.swift",
         "Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift",
-        "Packages/RunReadyKit/Tests/DomainTests/ReadinessEvaluatorTests.swift",
-        "Packages/RunReadyKit/Tests/DomainTests/WellbeingAvailabilityTests.swift"
+        "Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift"
       ],
       "scope": [
         {
-          "path": "Packages/RunReadyKit/Sources/Data/Decision/DecisionPromptBuilder.swift",
+          "path": "Packages/RunReadyKit/Sources/Data/Decision/AIDecisionOutput.swift",
           "status": "M",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Sources/Domain/Plan/PlannedWorkout.swift",
+          "path": "Packages/RunReadyKit/Sources/Data/Decision/DecisionTimeout.swift",
           "status": "M",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Sources/Domain/Plan/WorkoutKind.swift",
+          "path": "Packages/RunReadyKit/Sources/Data/Decision/DecisionTimeoutError.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Tests/DataTests/DecisionPromptBuilderTests.swift",
+          "path": "Packages/RunReadyKit/Sources/Data/Decision/FoundationModelsMapping.swift",
           "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Data/Decision/LiveFoundationModelsDecider.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/AIDecision.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/DecisionPolicy.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Tests/DataTests/DecisionTimeoutTests.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Tests/DataTests/FoundationModelsMappingTests.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Tests/DataTests/ManualClock.swift",
+          "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
@@ -70,39 +111,33 @@
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Tests/DomainTests/ReadinessEvaluatorTests.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Tests/DomainTests/WellbeingAvailabilityTests.swift",
+          "path": "Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift",
           "status": "M",
           "cls": "allowed",
           "why": "plan scope"
         }
       ],
       "skillAttempt": {
-        "startedAt": "2026-12-07T14:59:51.562Z",
+        "startedAt": "2026-12-07T15:25:35.683Z",
         "finishedAt": null,
-        "step": "R5",
+        "step": "R6",
         "skill": "cp-implement",
         "mode": "fix-feedback",
         "details": {
-          "stepKey": "R5",
-          "parent": "ecba91f7f5d38eeffb934b63c47adb935fca1a96"
+          "stepKey": "R6",
+          "parent": "a4b957560b2719a19e3574d58f2f4d9ad056c16c"
         },
-        "id": "implement-R5-a1",
+        "id": "implement-R6-a1",
         "kind": "skill",
-        "intent": "cp-implement R5",
+        "intent": "cp-implement R6",
         "number": 1,
         "handoffRepairs": 0,
         "repairBaseline": null
       }
     },
-    "id": "checkpoint-R5-1",
+    "id": "checkpoint-R6-1",
     "kind": "checkpoint",
-    "intent": "checkpoint commit R5"
+    "intent": "checkpoint commit R6"
   },
   "budgets": {
     "checkRepairs": {
@@ -126,13 +161,13 @@
     "requirements": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f",
     "prd": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f",
     "roadmap": null,
-    "plan": "sha256:9461212dd1b94cbd8486fa6ec47f30ac326291a53f007108afd03a2b23052ecf",
+    "plan": "sha256:c8bf5ee91c39c7d327ec08a8c4e4300ea17ee9a47575509ed33e6d3800ca62da",
     "planReview": null
   },
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/foundation-baseline",
     "branch": "cp/foundation-baseline",
-    "lastCheckpoint": "39c937b0ec6f5befab7fc9033ca847b087d9eb9b",
+    "lastCheckpoint": "a4b957560b2719a19e3574d58f2f4d9ad056c16c",
     "verifiedSha": "39c937b0ec6f5befab7fc9033ca847b087d9eb9b",
     "verifiedTree": "sha256:f22d9b4b4b25a7e3bdcdfb687e9964fd71a32a2532d42737d7da90287de57235"
   },
@@ -144,14 +179,15 @@
   },
   "repair": {
     "kind": "feedback",
-    "n": 5,
-    "step": "R5",
+    "n": 6,
+    "step": "R6",
     "mode": "fix-feedback",
-    "reason": "PR #1 review comments: Watch target, typed cited factors, timeout, WorkoutKind",
+    "reason": "amendment A2 approved: FB3.1, FB3.2, FB3.3 can now be fixed",
     "evidence": [
-      "feedback/rev-3.json"
+      "feedback/rev-4.json",
+      "amendments/A2.json"
     ],
-    "revision": 3
+    "revision": 4
   },
   "handoffRevision": 1,
   "blocker": null,
@@ -166,16 +202,16 @@
     "cp-tech-stack-selector": "sha256:aa36a41f825ef5590bdc38ee42c91e1c58b542ea14ee990ec38215ba169be5aa",
     "cp-bootstrapper": "sha256:ae49aad798758e4dae7821d830b077c737b81473e3c760605ac6ab4011d4b96b",
     "cp-onboard": "sha256:caeb114918bed0c23eda24ac45b21939327b118b3bcbbba39025b1cc5a82678c",
-    "cp-plan": "sha256:5b904cb2bf2b8801d30002ebff65aa2b78e369f409b93f2ab44268b6ebb5920a",
+    "cp-plan": "sha256:2234ca3acf1383f50f0313bf69dc9d06e48d9a1f99e65c6ba914fb04e34103ae",
     "cp-plan-review": "sha256:82845390771fa4422e8824c815186a5066d3ce386848c971cf43c131a037c0a6",
     "cp-tdd": "sha256:528cdd90235e3ee8a3b2a29c85fcaf6f8690e459a425026c137cf27921f93034",
     "cp-implement": "sha256:098117f28188fead87cecd62d879a7ec44b31a1cfb7e9612be0d2bf93483424f",
     "cp-impl-review": "sha256:1783e3486e03658cb9fdeb17c6922408bdd8d4d673b4b68bb1c8b5af5de59722"
   },
   "createdAt": "2026-12-01T11:40:07.525Z",
-  "updatedAt": "2026-12-07T15:00:48.588Z",
+  "updatedAt": "2026-12-07T15:27:43.909Z",
   "lightRoute": null,
-  "repairCount": 5,
-  "lastApprovedPlan": "sha256:9461212dd1b94cbd8486fa6ec47f30ac326291a53f007108afd03a2b23052ecf",
+  "repairCount": 6,
+  "lastApprovedPlan": "sha256:c8bf5ee91c39c7d327ec08a8c4e4300ea17ee9a47575509ed33e6d3800ca62da",
   "amendment": null
 }

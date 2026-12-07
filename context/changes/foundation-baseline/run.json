@@ -14,130 +14,23 @@
     "baseBranch": "main",
     "baseSha": "6146c22f8039317ed91e683e526394f1b83c55aa"
   },
-  "stage": "implementing",
+  "stage": "verifying",
   "status": "active",
-  "currentStep": "R6",
+  "currentStep": null,
   "attempt": {
-    "startedAt": "2026-12-07T15:27:43.909Z",
+    "startedAt": "2026-12-07T15:27:46.781Z",
     "finishedAt": null,
-    "step": "R6",
+    "step": null,
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "a4b957560b2719a19e3574d58f2f4d9ad056c16c",
-      "handoff": {
-        "path": "handoffs/R6-a1.json",
-        "sha256": "sha256:2137c478df274ca3b592d63772e27c748822b2d93d255420ef26b7e762de821a"
-      },
-      "changedFiles": [
-        "Packages/RunReadyKit/Sources/Data/Decision/AIDecisionOutput.swift",
-        "Packages/RunReadyKit/Sources/Data/Decision/DecisionTimeout.swift",
-        "Packages/RunReadyKit/Sources/Data/Decision/DecisionTimeoutError.swift",
-        "Packages/RunReadyKit/Sources/Data/Decision/FoundationModelsMapping.swift",
-        "Packages/RunReadyKit/Sources/Data/Decision/LiveFoundationModelsDecider.swift",
-        "Packages/RunReadyKit/Sources/Domain/Recommendation/AIDecision.swift",
-        "Packages/RunReadyKit/Sources/Domain/Recommendation/DecisionPolicy.swift",
-        "Packages/RunReadyKit/Tests/DataTests/DecisionTimeoutTests.swift",
-        "Packages/RunReadyKit/Tests/DataTests/FoundationModelsMappingTests.swift",
-        "Packages/RunReadyKit/Tests/DataTests/ManualClock.swift",
-        "Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift",
-        "Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift"
-      ],
-      "scope": [
-        {
-          "path": "Packages/RunReadyKit/Sources/Data/Decision/AIDecisionOutput.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/Data/Decision/DecisionTimeout.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/Data/Decision/DecisionTimeoutError.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/Data/Decision/FoundationModelsMapping.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/Data/Decision/LiveFoundationModelsDecider.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/AIDecision.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/Domain/Recommendation/DecisionPolicy.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Tests/DataTests/DecisionTimeoutTests.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Tests/DataTests/FoundationModelsMappingTests.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Tests/DataTests/ManualClock.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Tests/DomainTests/ComputeDailyRecommendationTests.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Tests/DomainTests/DecisionPolicyTests.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        }
-      ],
-      "skillAttempt": {
-        "startedAt": "2026-12-07T15:25:35.683Z",
-        "finishedAt": null,
-        "step": "R6",
-        "skill": "cp-implement",
-        "mode": "fix-feedback",
-        "details": {
-          "stepKey": "R6",
-          "parent": "a4b957560b2719a19e3574d58f2f4d9ad056c16c"
-        },
-        "id": "implement-R6-a1",
-        "kind": "skill",
-        "intent": "cp-implement R6",
-        "number": 1,
-        "handoffRepairs": 0,
-        "repairBaseline": null
-      }
+      "parent": "3b8b3214916c3262acf44bda64258ad86cedc2e9",
+      "tree": "sha256:8387f99425d33242f39aa322474315c49d3a00b141a45df76d1f0cec8d9c6856",
+      "reason": "local check record"
     },
-    "id": "checkpoint-R6-1",
-    "kind": "checkpoint",
-    "intent": "checkpoint commit R6"
+    "id": "context-verify-3b8b321",
+    "kind": "context-commit",
+    "intent": "context-only commit with the local check record"
   },
   "budgets": {
     "checkRepairs": {
@@ -167,9 +60,9 @@
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/foundation-baseline",
     "branch": "cp/foundation-baseline",
-    "lastCheckpoint": "a4b957560b2719a19e3574d58f2f4d9ad056c16c",
-    "verifiedSha": "39c937b0ec6f5befab7fc9033ca847b087d9eb9b",
-    "verifiedTree": "sha256:f22d9b4b4b25a7e3bdcdfb687e9964fd71a32a2532d42737d7da90287de57235"
+    "lastCheckpoint": "3b8b3214916c3262acf44bda64258ad86cedc2e9",
+    "verifiedSha": "3b8b3214916c3262acf44bda64258ad86cedc2e9",
+    "verifiedTree": "sha256:8387f99425d33242f39aa322474315c49d3a00b141a45df76d1f0cec8d9c6856"
   },
   "pr": {
     "number": 1,
@@ -177,18 +70,7 @@
     "url": "https://github.com/coding-pole/runready/pull/1",
     "finalSha": null
   },
-  "repair": {
-    "kind": "feedback",
-    "n": 6,
-    "step": "R6",
-    "mode": "fix-feedback",
-    "reason": "amendment A2 approved: FB3.1, FB3.2, FB3.3 can now be fixed",
-    "evidence": [
-      "feedback/rev-4.json",
-      "amendments/A2.json"
-    ],
-    "revision": 4
-  },
+  "repair": null,
   "handoffRevision": 1,
   "blocker": null,
   "runner": {
@@ -209,7 +91,7 @@
     "cp-impl-review": "sha256:1783e3486e03658cb9fdeb17c6922408bdd8d4d673b4b68bb1c8b5af5de59722"
   },
   "createdAt": "2026-12-01T11:40:07.525Z",
-  "updatedAt": "2026-12-07T15:27:43.909Z",
+  "updatedAt": "2026-12-07T15:27:46.781Z",
   "lightRoute": null,
   "repairCount": 6,
   "lastApprovedPlan": "sha256:c8bf5ee91c39c7d327ec08a8c4e4300ea17ee9a47575509ed33e6d3800ca62da",

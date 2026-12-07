@@ -13,18 +13,25 @@
       "title": "Plan amendment: training-load history guard is the approved rule",
       "detail": "Decision: keep the code, amend the plan. edd9760 keeps training load neutral (ratio 1) until the earliest workout is at least 27 days old, so missing history is never shown as poor recovery (NFR). This contradicts the plan's Technical Assumption 'days without a workout count as zero load'. Amend the plan to state the guard as the rule and note the known limitation (a load spike after a long break with no older workout is not flagged); proper history-coverage tracking is deferred to the HealthKit slice (M-2). No code change.\nAmends FB1.4 (A1): the plan now allows this fix; see amendments/A1.json.",
       "location": "context/changes/foundation-baseline/plan.md:106",
-      "status": "open",
+      "status": "fixed",
       "from": "FB1.4",
-      "amendedBy": "A1"
+      "amendedBy": "A1",
+      "step": "R4",
+      "commit": "39c937b0ec6f5befab7fc9033ca847b087d9eb9b",
+      "cites": "27 days before today; tests in ReadinessEvaluatorTests cover short history, the 27-day boundary, NaN and future samples",
+      "outcomeDetail": "ReadinessEvaluator.trainingLoadFactor returns neutral ratio 1 until the earliest training-load day is >"
     },
     {
       "id": "FB2.2",
       "title": "Plan amendment: AI rationale uses the safe template, not the model explanation",
       "detail": "Decision: keep the code, amend the plan. R2 (impl-review-87534f8 F2) replaced the model's explanation with a deterministic template naming the suggestion and validated cited factors, to enforce the no-medical-advice guardrail; impl-review-efd0464 confirmed it. Plan F6 still says the accepted AI rationale is 'the AI's explanation plus the display names of the valid cited factors'. Amend F6 (and the P5 intent) to match the code. No code change.\nAmends FB1.5 (A1): the plan now allows this fix; see amendments/A1.json.",
       "location": "context/changes/foundation-baseline/plan.md:75",
-      "status": "open",
+      "status": "fixed",
       "from": "FB1.5",
-      "amendedBy": "A1"
+      "amendedBy": "A1",
+      "step": "R4",
+      "commit": "39c937b0ec6f5befab7fc9033ca847b087d9eb9b",
+      "outcomeDetail": "No code change needed: DecisionPolicy/RationaleTemplate.ai already render the deterministic template naming the suggestion and validated cited factors and never the model explanation, matching amended F6 (A1-FB1.5)"
     }
   ],
   "prNumber": 1,

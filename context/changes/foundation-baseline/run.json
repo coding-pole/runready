@@ -14,60 +14,23 @@
     "baseBranch": "main",
     "baseSha": "6146c22f8039317ed91e683e526394f1b83c55aa"
   },
-  "stage": "implementing",
+  "stage": "verifying",
   "status": "active",
-  "currentStep": "R4",
+  "currentStep": null,
   "attempt": {
-    "startedAt": "2026-12-07T14:59:29.829Z",
+    "startedAt": "2026-12-07T14:59:35.112Z",
     "finishedAt": null,
-    "step": "R4",
+    "step": null,
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "eabfb94b1d6b30f9729e6d497e0863f48a53c01e",
-      "handoff": {
-        "path": "handoffs/R4-a1.json",
-        "sha256": "sha256:649aade43c2ea504a3173e0ba63e67eef182c9bffe56e9aa49eaa5ecb26a0473"
-      },
-      "changedFiles": [
-        "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessEvaluator.swift",
-        "Packages/RunReadyKit/Tests/DomainTests/ReadinessEvaluatorTests.swift"
-      ],
-      "scope": [
-        {
-          "path": "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessEvaluator.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Tests/DomainTests/ReadinessEvaluatorTests.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        }
-      ],
-      "skillAttempt": {
-        "startedAt": "2026-12-07T14:58:09.388Z",
-        "finishedAt": null,
-        "step": "R4",
-        "skill": "cp-implement",
-        "mode": "fix-feedback",
-        "details": {
-          "stepKey": "R4",
-          "parent": "eabfb94b1d6b30f9729e6d497e0863f48a53c01e"
-        },
-        "id": "implement-R4-a1",
-        "kind": "skill",
-        "intent": "cp-implement R4",
-        "number": 1,
-        "handoffRepairs": 0,
-        "repairBaseline": null
-      }
+      "parent": "39c937b0ec6f5befab7fc9033ca847b087d9eb9b",
+      "tree": "sha256:f22d9b4b4b25a7e3bdcdfb687e9964fd71a32a2532d42737d7da90287de57235",
+      "reason": "local check record"
     },
-    "id": "checkpoint-R4-1",
-    "kind": "checkpoint",
-    "intent": "checkpoint commit R4"
+    "id": "context-verify-39c937b",
+    "kind": "context-commit",
+    "intent": "context-only commit with the local check record"
   },
   "budgets": {
     "checkRepairs": {
@@ -97,9 +60,9 @@
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/foundation-baseline",
     "branch": "cp/foundation-baseline",
-    "lastCheckpoint": "eabfb94b1d6b30f9729e6d497e0863f48a53c01e",
-    "verifiedSha": "e7061f2c1476786209a77bf756661efbea2fbd17",
-    "verifiedTree": "sha256:8c2694fc49f0dcd6778cf44d5ac9abee0e53ae1aebaf6f8e845ae219f80c5a75"
+    "lastCheckpoint": "39c937b0ec6f5befab7fc9033ca847b087d9eb9b",
+    "verifiedSha": "39c937b0ec6f5befab7fc9033ca847b087d9eb9b",
+    "verifiedTree": "sha256:f22d9b4b4b25a7e3bdcdfb687e9964fd71a32a2532d42737d7da90287de57235"
   },
   "pr": {
     "number": 1,
@@ -107,18 +70,7 @@
     "url": "https://github.com/coding-pole/runready/pull/1",
     "finalSha": null
   },
-  "repair": {
-    "kind": "feedback",
-    "n": 4,
-    "step": "R4",
-    "mode": "fix-feedback",
-    "reason": "amendment A1 approved: FB1.4, FB1.5 can now be fixed",
-    "evidence": [
-      "feedback/rev-2.json",
-      "amendments/A1.json"
-    ],
-    "revision": 2
-  },
+  "repair": null,
   "handoffRevision": 1,
   "blocker": null,
   "runner": {
@@ -139,7 +91,7 @@
     "cp-impl-review": "sha256:1783e3486e03658cb9fdeb17c6922408bdd8d4d673b4b68bb1c8b5af5de59722"
   },
   "createdAt": "2026-12-01T11:40:07.525Z",
-  "updatedAt": "2026-12-07T14:59:29.829Z",
+  "updatedAt": "2026-12-07T14:59:35.112Z",
   "lightRoute": null,
   "repairCount": 4,
   "lastApprovedPlan": "sha256:9461212dd1b94cbd8486fa6ec47f30ac326291a53f007108afd03a2b23052ecf",

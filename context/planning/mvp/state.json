@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "release": "mvp",
+  "kind": "mvp",
+  "context": "greenfield",
+  "stage": "frozen",
+  "documents": {
+    "prd": {
+      "path": "context/product/prd.md",
+      "status": "accepted",
+      "revision": "sha256:83ceaf1cba32b840180d260a0032954624f28ffc3b14695ba7a286e2440f3295"
+    },
+    "release": {
+      "path": "context/product/releases/mvp.md",
+      "status": "accepted",
+      "revision": "sha256:a8fa2b460ef8ffc8e0ed6eff43a92395d6c9d27c5b0aa0bdc4fc048ef0fc7d47"
+    },
+    "nfr": {
+      "path": "context/product/nfr.md",
+      "status": "accepted",
+      "revision": "sha256:1b556e5ba10a4140289791b51dc04f2c915d854b4d62a26b30dafecab3e32e24"
+    },
+    "stack": {
+      "path": "context/tech/stack.md",
+      "status": "accepted",
+      "revision": "sha256:fd6a2e484e522067b7b78a6b8e00d1fe20bf78d566ea6ba67abc922d4d6be260"
+    },
+    "architecture": {
+      "path": "context/tech/architecture.md",
+      "status": "accepted",
+      "revision": "sha256:fc21816ec73e50b650751b74c171ae9909e4dc3700a16875f0b514ab7cd85834"
+    }
+  },
+  "backlog": {
+    "drafted": "context/planning/mvp/backlog-draft.md",
+    "accepted": "sha256:8218f5099130d22dd1c09513482aa3095da936430aedb2f71aa60bc6c9e45099",
+    "published": [
+      {
+        "clientId": "mvp-onboarding-profile",
+        "ref": "files:MVP-001"
+      },
+      {
+        "clientId": "mvp-today-view-state",
+        "ref": "files:MVP-002"
+      },
+      {
+        "clientId": "mvp-watch-snapshot",
+        "ref": "files:MVP-003"
+      }
+    ]
+  },
+  "openQuestions": [],
+  "updatedAt": "2026-12-13T15:32:19.962Z"
+}

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "profile_sha256": "sha256:c7def8ad6708e847df63e7fc97171c86460fd89dc2307d208fe99fe4237a7d20",
-  "handoff_sha256": "sha256:3ab7a47481c963e9d2e5c997804d3b883e8370ee8e65a34124e8691e11a549ab",
-  "report_sha256": "sha256:7ae468022a58d13679f668a840f231851cb9c06dfa317eac99ba19441b677766",
-  "run_id": "foundation-baseline",
-  "at": "2026-12-01T14:40:53.096Z",
+  "profile_sha256": "sha256:d7bb8c8fe002314c3530e54b2faab78085405ceaf43a12b01521ab4fde5fb0fb",
+  "handoff_sha256": "sha256:ebc9771dee16f4572e2003cd756f730791f2ded67151dd7ef55f7494f2aa40a8",
+  "report_sha256": "sha256:7b65bf2f74b26b2cff2de7e3f4e2955fb0ab00b93392fcec19bf12c582ae449c",
+  "run_id": "run-5-onboarding-answers-become-a-validated-profile",
+  "at": "2026-12-13T15:45:24.124Z",
   "commands": [
     {
       "name": "bootstrap",

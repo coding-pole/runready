@@ -1,7 +1,11 @@
 {
-  "version": "0.5.0",
-  "hash": "sha256:a3f460abb439d5f5375102478962efe117444ac796c4b151255912f37ad8bdd1",
-  "uiHash": "sha256:6ca8125edd64857c03746c57d3da08140d7a105337e1cf316705c622cb9e1617",
-  "installedAt": "2026-12-08T13:12:10.058Z",
-  "workflow": "cp-workflow@1"
+  "version": "0.6.0",
+  "hash": "sha256:6b33202aff0876184ea1e7376c2b41e979c3703a763f0b966a3bb363ff321d32",
+  "uiHash": "sha256:7fdcf6b5c9466cf6e4cbb3ab89d59d105aebbe3eda71a50538c32dd971f4d9b6",
+  "installedAt": "2026-12-12T15:45:35.927Z",
+  "workflow": "cp-workflow@1",
+  "source": {
+    "location": "/Users/polszacki/Developer/CodingPole/AgenticHarness",
+    "tag": null
+  }
 }

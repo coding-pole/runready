@@ -1,0 +1,17 @@
+{
+  "movedAt": "2026-12-13T15:33:42.375Z",
+  "tickets": [
+    {
+      "from": "files:MVP-001",
+      "to": "linear:RUN-5"
+    },
+    {
+      "from": "files:MVP-002",
+      "to": "linear:RUN-6"
+    },
+    {
+      "from": "files:MVP-003",
+      "to": "linear:RUN-7"
+    }
+  ]
+}

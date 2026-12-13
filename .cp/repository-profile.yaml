@@ -1,7 +1,7 @@
 # .cp/repository-profile.yaml — Shared Contracts §9. Version-controlled; pinned by hash per run.
 # Written by cp-onboard (change foundation-baseline), replacing the installed template.
 # Swift commands use the Xcode toolchain through xcrun: the swiftly toolchain on PATH fails against the macOS 28 SDK.
-schema_version: 1
+schema_version: 2
 repository: { id: coding-pole/runready, remote: origin, base_branch: main }
 capabilities:
   bootstrap:     { command: "xcodegen generate", timeout_seconds: 300 }
@@ -17,4 +17,8 @@ context_commit: { exclude: ["**/*.log", "**/*.png"] }
 ci: { provider: none }
 publication: { host: github, branch_prefix: "cp/", draft: true, pr_marker: "<!-- cp-run: ${change_id} -->" }
 worktree: { root: "../${repo}-cp-worktrees" }
-tracker: { kind: none, read_only: true }
+tracker:
+  kind: linear
+  linear: { team: RUN }
+  status_map: { draft: "Backlog", ready: "Todo", in-progress: "In Progress", in-review: "In Progress", done: "Done" }
+  sync: { comments: true, pr_link: true }

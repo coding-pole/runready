@@ -1,0 +1,55 @@
+{
+  "migratedAt": "2026-12-13T15:18:38.066Z",
+  "release": {
+    "id": "mvp",
+    "kind": "mvp",
+    "proposed": true
+  },
+  "project": "RunReady",
+  "context": "greenfield",
+  "sources": {
+    "prd": {
+      "path": "context/foundation/prd.md",
+      "hash": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f"
+    },
+    "roadmap": null,
+    "stack": {
+      "path": "context/foundation/tech-stack.md",
+      "hash": "sha256:fa4386018d5dfc13d0c8beb85d94029e92271e7c4eec4f6a05f0447f5d742990"
+    }
+  },
+  "moved": [
+    {
+      "from": ".cp/repository-profile.yaml",
+      "to": "context/.v1-archive/repository-profile.v1.yaml",
+      "copy": true
+    },
+    {
+      "from": "context/foundation/prd.md",
+      "to": "context/.v1-archive/foundation/prd.md"
+    },
+    {
+      "from": "context/foundation/tech-stack.md",
+      "to": "context/.v1-archive/foundation/tech-stack.md"
+    },
+    {
+      "from": "context/foundation/README.md",
+      "to": "context/.v1-archive/foundation/README.md"
+    },
+    {
+      "from": "context/foundation/architecture.md",
+      "to": "context/.v1-archive/foundation/architecture.md"
+    },
+    {
+      "from": "context/foundation/shape-notes.md",
+      "to": "context/.v1-archive/foundation/shape-notes.md"
+    },
+    {
+      "from": "context/foundation/wireframes",
+      "to": "context/.v1-archive/foundation/wireframes"
+    }
+  ],
+  "tickets": [],
+  "history": [],
+  "warnings": []
+}

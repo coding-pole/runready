@@ -14,12 +14,12 @@
     "baseBranch": "main",
     "baseSha": "6146c22f8039317ed91e683e526394f1b83c55aa"
   },
-  "stage": "pr-checks",
+  "stage": "closed",
   "status": "active",
   "currentStep": "impl-review",
   "attempt": {
     "startedAt": "2026-12-07T15:32:33.084Z",
-    "finishedAt": null,
+    "finishedAt": "2026-12-12T16:00:00.000Z",
     "step": null,
     "skill": null,
     "mode": null,

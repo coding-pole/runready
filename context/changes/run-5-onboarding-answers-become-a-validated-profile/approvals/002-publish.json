@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-5-onboarding-answers-become-a-validated-profile",
+  "seq": 2,
+  "subject": "publish",
+  "decision": "approved",
+  "repository": "coding-pole/runready",
+  "base": "main",
+  "branch": "cp/run-5-onboarding-answers-become-a-validated-profile",
+  "refs": [],
+  "note": null,
+  "at": "2026-12-13T15:49:40.638Z",
+  "source": "cp decide",
+  "stage": "publishing",
+  "relay": {
+    "via": "agent",
+    "key": "e5f8ef76a6c03a49",
+    "kind": "publish"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-5-onboarding-answers-become-a-validated-profile",
+  "headSha": "6a757d492eb9ad56f1a9ab4e5fc72b7959aaf742",
+  "requiredChecks": [],
+  "checks": [],
+  "missing": [],
+  "ignoredForOtherHeads": 0,
+  "result": "passed",
+  "at": "2026-12-13T15:49:51.222Z"
+}

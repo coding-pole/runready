@@ -15,105 +15,23 @@
     "baseBranch": "main",
     "baseSha": "7dc0aebd8baef8464a3d0508f69c474bad3ff179"
   },
-  "stage": "implementing",
+  "stage": "verifying",
   "status": "active",
-  "currentStep": "P1",
+  "currentStep": null,
   "attempt": {
-    "startedAt": "2026-12-13T15:49:25.448Z",
+    "startedAt": "2026-12-13T15:49:27.837Z",
     "finishedAt": null,
-    "step": "P1",
+    "step": null,
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "7dc0aebd8baef8464a3d0508f69c474bad3ff179",
-      "handoff": {
-        "path": "handoffs/P1-a1.json",
-        "sha256": "sha256:c2a47bbcff8531dfaac4d9bc5155f2760b91f3872abda365c53edf66c292bbb5"
-      },
-      "changedFiles": [
-        "Packages/RunReadyKit/Sources/Domain/Onboarding/OnboardingGoal.swift",
-        "Packages/RunReadyKit/Sources/Domain/Onboarding/OnboardingProfile.swift",
-        "Packages/RunReadyKit/Sources/Domain/Onboarding/OnboardingProfileError.swift",
-        "Packages/RunReadyKit/Tests/DomainTests/OnboardingProfileTests.swift"
-      ],
-      "scope": [
-        {
-          "path": "Packages/RunReadyKit/Sources/Domain/Onboarding/OnboardingGoal.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/Domain/Onboarding/OnboardingProfile.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/Domain/Onboarding/OnboardingProfileError.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Tests/DomainTests/OnboardingProfileTests.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        }
-      ],
-      "skillAttempt": {
-        "startedAt": "2026-12-13T15:48:34.592Z",
-        "finishedAt": null,
-        "step": "P1",
-        "skill": "cp-tdd",
-        "mode": "initial",
-        "details": {
-          "stepKey": "P1",
-          "parent": "7dc0aebd8baef8464a3d0508f69c474bad3ff179"
-        },
-        "id": "tdd-P1-a1",
-        "kind": "skill",
-        "intent": "cp-tdd P1",
-        "number": 1,
-        "handoffRepairs": 0,
-        "repairBaseline": null
-      },
-      "tdd": {
-        "evidence": "evidence/targeted/P1-a1.json",
-        "red": {
-          "run": 1,
-          "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/OnboardingProfileTests.swift",
-          "exitCode": 1,
-          "outputHash": "sha256:28a701c0c709f3663b2c30dcf58c77e0c720acc0958deda315180693c0a9e364",
-          "log": "evidence/targeted/P1-a1-tdd-1-red.log",
-          "testFiles": [
-            "Packages/RunReadyKit/Tests/DomainTests/OnboardingProfileTests.swift"
-          ],
-          "redTree": "637d7985d1c6a36dcad6534658158c33c4d7b22a"
-        },
-        "green": {
-          "run": 2,
-          "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/OnboardingProfileTests.swift",
-          "exitCode": 0,
-          "outputHash": "sha256:cda9104aa113f3537e0dd9b5d182bdb72d66080fd9f36a33eb66e63503c2e168",
-          "log": "evidence/targeted/P1-a1-tdd-2-green.log",
-          "testFiles": [
-            "Packages/RunReadyKit/Tests/DomainTests/OnboardingProfileTests.swift"
-          ]
-        }
-      },
-      "runnerGreen": {
-        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/OnboardingProfileTests.swift",
-        "exitCode": 0,
-        "outputHash": "sha256:0cc75e3053e26d6b554ec76a50ec88d8d02cab85e9658f356f473b34a945582d",
-        "log": "evidence/checkpoints/P1-runner-green.log",
-        "at": "2026-12-13T15:49:25.420Z"
-      }
+      "parent": "532cb287cf196bbee5dfdc271c5f14ad35e4f983",
+      "tree": "sha256:5aebba826e9a316320feb4fe634ee5dcd63f8fa4aaf3b56e68ceff415c9780cf",
+      "reason": "local check record"
     },
-    "id": "checkpoint-P1-1",
-    "kind": "checkpoint",
-    "intent": "checkpoint commit P1"
+    "id": "context-verify-532cb28",
+    "kind": "context-commit",
+    "intent": "context-only commit with the local check record"
   },
   "budgets": {
     "checkRepairs": {
@@ -147,9 +65,9 @@
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/runready-v03-pilot-cp-worktrees/run-5-onboarding-answers-become-a-validated-profile",
     "branch": "cp/run-5-onboarding-answers-become-a-validated-profile",
-    "lastCheckpoint": null,
-    "verifiedSha": null,
-    "verifiedTree": null
+    "lastCheckpoint": "532cb287cf196bbee5dfdc271c5f14ad35e4f983",
+    "verifiedSha": "532cb287cf196bbee5dfdc271c5f14ad35e4f983",
+    "verifiedTree": "sha256:5aebba826e9a316320feb4fe634ee5dcd63f8fa4aaf3b56e68ceff415c9780cf"
   },
   "pr": {
     "number": null,
@@ -171,5 +89,5 @@
     "cp-tdd": "sha256:6c2ac698b39d4a17a807823d69db827d3349b66ed688e5b703259436e54dbb34"
   },
   "createdAt": "2026-12-13T15:34:34.478Z",
-  "updatedAt": "2026-12-13T15:49:25.448Z"
+  "updatedAt": "2026-12-13T15:49:27.837Z"
 }

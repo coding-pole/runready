@@ -102,6 +102,6 @@ Not applicable: the new type has no caller, so nothing changes at runtime. Rollb
 
 #### Automated
 
-- [x] 1.1 Targeted OnboardingProfileTests go red, then green
-- [x] 1.2 Whole package check passes
-- [x] 1.3 Lint and format pass
+- [x] 1.1 Targeted OnboardingProfileTests go red, then green — 532cb28
+- [x] 1.2 Whole package check passes — 532cb28
+- [x] 1.3 Lint and format pass — 532cb28

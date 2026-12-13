@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-5-onboarding-answers-become-a-validated-profile",
+  "seq": 1,
+  "subject": "plan",
+  "decision": "approved",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:cdf86500690dae2c88d07f45884b18a9646b315beae9f19f10af72d96b3072c1"
+    },
+    {
+      "path": "reviews/plan-review-r1.md",
+      "sha256": "sha256:71a222dbdae1558548c98d08ff62efe74f59de86e55b0763bd7b761fd9332eb8"
+    }
+  ],
+  "note": null,
+  "at": "2026-12-13T15:48:26.512Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "49c522175c0449fb",
+    "kind": "plan"
+  }
+}

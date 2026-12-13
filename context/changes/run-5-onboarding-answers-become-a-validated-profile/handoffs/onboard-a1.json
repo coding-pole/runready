@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-5-onboarding-answers-become-a-validated-profile",
+  "step": "onboard",
+  "attempt": 1,
+  "skill": "cp-onboard",
+  "skillHash": "sha256:66e4ce775065891debe062f285ca08b2b55b1aa81374d344420f2c84a30a8fc7",
+  "inputs": [],
+  "outputs": [
+    {
+      "path": ".cp/repository-profile.yaml",
+      "sha256": "sha256:d7bb8c8fe002314c3530e54b2faab78085405ceaf43a12b01521ab4fde5fb0fb"
+    },
+    {
+      "path": "onboarding/report.md",
+      "sha256": "sha256:7b65bf2f74b26b2cff2de7e3f4e2955fb0ab00b93392fcec19bf12c582ae449c"
+    },
+    {
+      "path": "onboarding/commands.json",
+      "sha256": "sha256:92d2864458cc772d29d48bb70b2ef97c8f9f777e5af567581ce5a7250a0d5f57"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f750d42ca2e1cee202eb3ca085ada8b730f1ea5ee67ec7e2312222f47c82d462"
+    }
+  ],
+  "status": "completed",
+  "summary": "Re-verified the existing profile after the v2 migration and the Linear tracker change: all five commands (bootstrap, full_check, lint, build, targeted_test) passed unchanged; no gaps; no questions; no untrusted instructions. [counted: 5 command run(s), 0 failed]",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

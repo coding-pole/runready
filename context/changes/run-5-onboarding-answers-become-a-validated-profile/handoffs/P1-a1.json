@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-5-onboarding-answers-become-a-validated-profile",
+  "step": "P1",
+  "attempt": 1,
+  "skill": "cp-tdd",
+  "skillHash": "sha256:6c2ac698b39d4a17a807823d69db827d3349b66ed688e5b703259436e54dbb34",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:cdf86500690dae2c88d07f45884b18a9646b315beae9f19f10af72d96b3072c1"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:48f60cb43d4e2320d6962847261db6ddb48fdc2f8d988d1442a435fe6d105e7a"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f750d42ca2e1cee202eb3ca085ada8b730f1ea5ee67ec7e2312222f47c82d462"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:cdf86500690dae2c88d07f45884b18a9646b315beae9f19f10af72d96b3072c1"
+    },
+    {
+      "path": "evidence/targeted/P1-a1.json",
+      "sha256": "sha256:8aee5ddb5878cafe55e004e8f3b80c0f2d06e79d0e3054ddc3c62fb39e6492d3"
+    }
+  ],
+  "status": "completed",
+  "summary": "P1 test first: OnboardingProfileTests (5 tests) failed to compile for the missing OnboardingProfile, then OnboardingGoal, OnboardingProfileError and OnboardingProfile were added in Domain/Onboarding; green, whole package check and lint passed. No ADAPT, no scope extension, no untrusted instructions.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Domain/Onboarding/OnboardingGoal.swift",
+    "Packages/RunReadyKit/Sources/Domain/Onboarding/OnboardingProfile.swift",
+    "Packages/RunReadyKit/Sources/Domain/Onboarding/OnboardingProfileError.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/OnboardingProfileTests.swift"
+  ],
+  "tdd": {
+    "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/OnboardingProfileTests.swift",
+    "testFiles": [
+      "Packages/RunReadyKit/Tests/DomainTests/OnboardingProfileTests.swift"
+    ],
+    "evidence": "evidence/targeted/P1-a1.json",
+    "red": {
+      "run": 1,
+      "exitCode": 1,
+      "outputHash": "sha256:28a701c0c709f3663b2c30dcf58c77e0c720acc0958deda315180693c0a9e364",
+      "log": "evidence/targeted/P1-a1-tdd-1-red.log"
+    },
+    "green": {
+      "run": 2,
+      "exitCode": 0,
+      "outputHash": "sha256:cda9104aa113f3537e0dd9b5d182bdb72d66080fd9f36a33eb66e63503c2e168",
+      "log": "evidence/targeted/P1-a1-tdd-2-green.log"
+    }
+  },
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "1.1",
+      "target": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/OnboardingProfileTests.swift",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P1-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "1.2",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P1-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "1.3",
+      "target": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P1-a1-r1.log"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 2,
+  "changeId": "run-5-onboarding-answers-become-a-validated-profile",
+  "workflowVersion": "cp-workflow@2",
+  "title": "Onboarding answers become a validated profile",
+  "source": {
+    "kind": "ticket",
+    "ref": "linear:RUN-5",
+    "revision": "sha256:48f60cb43d4e2320d6962847261db6ddb48fdc2f8d988d1442a435fe6d105e7a"
+  },
+  "lightRoute": null,
+  "repository": {
+    "id": "coding-pole/runready",
+    "profileHash": "sha256:d7bb8c8fe002314c3530e54b2faab78085405ceaf43a12b01521ab4fde5fb0fb",
+    "baseBranch": "main",
+    "baseSha": "7dc0aebd8baef8464a3d0508f69c474bad3ff179"
+  },
+  "stage": "pr-checks",
+  "status": "active",
+  "currentStep": "impl-review",
+  "attempt": {
+    "startedAt": "2026-12-13T15:50:51.596Z",
+    "finishedAt": null,
+    "step": null,
+    "skill": null,
+    "mode": null,
+    "details": {
+      "parent": "6a757d492eb9ad56f1a9ab4e5fc72b7959aaf742",
+      "tree": "sha256:5aebba826e9a316320feb4fe634ee5dcd63f8fa4aaf3b56e68ceff415c9780cf",
+      "reason": "readiness records"
+    },
+    "id": "context-ready-6a757d4",
+    "kind": "context-commit",
+    "intent": "final context-only commit"
+  },
+  "budgets": {
+    "checkRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "reviewRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "qaRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "repairTotal": {
+      "used": 0,
+      "max": 8
+    }
+  },
+  "repairCount": 0,
+  "lastApprovedPlan": "sha256:cdf86500690dae2c88d07f45884b18a9646b315beae9f19f10af72d96b3072c1",
+  "pins": {
+    "requirements": "sha256:48f60cb43d4e2320d6962847261db6ddb48fdc2f8d988d1442a435fe6d105e7a",
+    "docs": {
+      "context/product/prd.md": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c",
+      "context/product/releases/mvp.md": "sha256:98afc6d53cb5e2e823b3aafc1aa9c189c0224b12db83537a574441e4d578dcca"
+    },
+    "plan": "sha256:cdf86500690dae2c88d07f45884b18a9646b315beae9f19f10af72d96b3072c1",
+    "planReview": "sha256:71a222dbdae1558548c98d08ff62efe74f59de86e55b0763bd7b761fd9332eb8"
+  },
+  "worktree": {
+    "path": "/Users/polszacki/Developer/CodingPole/runready-v03-pilot-cp-worktrees/run-5-onboarding-answers-become-a-validated-profile",
+    "branch": "cp/run-5-onboarding-answers-become-a-validated-profile",
+    "lastCheckpoint": "532cb287cf196bbee5dfdc271c5f14ad35e4f983",
+    "verifiedSha": "532cb287cf196bbee5dfdc271c5f14ad35e4f983",
+    "verifiedTree": "sha256:5aebba826e9a316320feb4fe634ee5dcd63f8fa4aaf3b56e68ceff415c9780cf"
+  },
+  "pr": {
+    "number": 3,
+    "headSha": "6a757d492eb9ad56f1a9ab4e5fc72b7959aaf742",
+    "url": "https://github.com/coding-pole/runready/pull/3",
+    "finalSha": null
+  },
+  "repair": null,
+  "handoffRevision": 1,
+  "blocker": null,
+  "runner": {
+    "version": "0.6.0",
+    "hash": "sha256:6b33202aff0876184ea1e7376c2b41e979c3703a763f0b966a3bb363ff321d32"
+  },
+  "skillHashes": {
+    "cp-onboard": "sha256:66e4ce775065891debe062f285ca08b2b55b1aa81374d344420f2c84a30a8fc7",
+    "cp-plan": "sha256:8b1f0a395c73a8412b99080efd2b9e8887248b8eda7df9f3680fdb92c2069f6b",
+    "cp-plan-review": "sha256:bfe73439a6830b66cd074fe04ee68e35ab9d2e0e6e112d6e18f976de879f5334",
+    "cp-tdd": "sha256:6c2ac698b39d4a17a807823d69db827d3349b66ed688e5b703259436e54dbb34",
+    "cp-impl-review": "sha256:b5b78969db8b81cc53a894204a173d47e2eb4727db450f7f79dfd02cec4bee55"
+  },
+  "createdAt": "2026-12-13T15:34:34.478Z",
+  "updatedAt": "2026-12-13T15:50:51.596Z"
+}

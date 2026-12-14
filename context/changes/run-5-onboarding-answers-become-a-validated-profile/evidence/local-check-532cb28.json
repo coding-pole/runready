@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "runner": "cp",
+  "changeId": "run-5-onboarding-answers-become-a-validated-profile",
+  "capability": "repository.full_check",
+  "commitSha": "532cb287cf196bbee5dfdc271c5f14ad35e4f983",
+  "codeTreeHash": "sha256:5aebba826e9a316320feb4fe634ee5dcd63f8fa4aaf3b56e68ceff415c9780cf",
+  "profileHash": "sha256:d7bb8c8fe002314c3530e54b2faab78085405ceaf43a12b01521ab4fde5fb0fb",
+  "resolvedCommand": "xcrun swift test --package-path Packages/RunReadyKit",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-13T15:49:25.790Z",
+  "finishedAt": "2026-12-13T15:49:27.809Z",
+  "logArtifact": "evidence/local-check-532cb28.log",
+  "result": "passed",
+  "category": null
+}

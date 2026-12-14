@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "profileSha256": "sha256:d7bb8c8fe002314c3530e54b2faab78085405ceaf43a12b01521ab4fde5fb0fb",
+  "runs": [
+    {
+      "name": "bootstrap",
+      "command": "xcodegen generate",
+      "exitCode": 0,
+      "timedOut": false,
+      "outputHash": "sha256:d6a936f08ba095357f8392a056f230ffebac68696f498097de7743a45fe47f87",
+      "log": "onboarding/logs/bootstrap-1.log",
+      "durationMs": 324
+    },
+    {
+      "name": "full_check",
+      "command": "xcrun swift test --package-path Packages/RunReadyKit",
+      "exitCode": 0,
+      "timedOut": false,
+      "outputHash": "sha256:00037a60e8f2ae6ea6457b3b64c5e95ce0c238013e488f4d2ca32f092f94e36c",
+      "log": "onboarding/logs/full_check-1.log",
+      "durationMs": 2654
+    },
+    {
+      "name": "lint",
+      "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+      "exitCode": 0,
+      "timedOut": false,
+      "outputHash": "sha256:2ed08cbbfc7796ca2535885842b8c74eb982cdf2e4571aa578c1b743c94b802f",
+      "log": "onboarding/logs/lint-1.log",
+      "durationMs": 942
+    },
+    {
+      "name": "build",
+      "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+      "exitCode": 0,
+      "timedOut": false,
+      "outputHash": "sha256:e30ce5773315d9fa0cf9c8c97d742cd0af713fc7c2e13ef585809b7eca0dd68d",
+      "log": "onboarding/logs/build-1.log",
+      "durationMs": 76533
+    },
+    {
+      "name": "targeted_test",
+      "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/LocalDayTests.swift",
+      "exitCode": 0,
+      "timedOut": false,
+      "outputHash": "sha256:35fa38e58df1b12472b0402eab323cb2835f2e6fb6fc8abd0eee0fbe643330dd",
+      "log": "onboarding/logs/targeted_test-1.log",
+      "durationMs": 3027
+    }
+  ]
+}

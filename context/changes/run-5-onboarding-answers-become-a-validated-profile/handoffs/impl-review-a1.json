@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-5-onboarding-answers-become-a-validated-profile",
+  "step": "impl-review",
+  "attempt": 1,
+  "skill": "cp-impl-review",
+  "skillHash": "sha256:b5b78969db8b81cc53a894204a173d47e2eb4727db450f7f79dfd02cec4bee55",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:cdf86500690dae2c88d07f45884b18a9646b315beae9f19f10af72d96b3072c1"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:48f60cb43d4e2320d6962847261db6ddb48fdc2f8d988d1442a435fe6d105e7a"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:4e39d654cf353fb3320a0abd418364c0fcfcb4aacb5d0871121f818531b6678a"
+    },
+    {
+      "path": "evidence/publication.json",
+      "sha256": "sha256:c33ee7312aeb50afdaab01a8c90c9263baa804e99ffe4da9bfc64651bc31016c"
+    },
+    {
+      "path": "evidence/local-check-532cb28.json",
+      "sha256": "sha256:c05a4b3d250a7c3d8eb48536dee5de36fe0d0ec4cb6eee3fb36733f0b300c50e"
+    },
+    {
+      "path": "evidence/ci-6a757d4.json",
+      "sha256": "sha256:df2678cc9ea283afafc6eb3b2254dfc6c4dd8cf1c0b6fd1e272646231d972c6e"
+    },
+    {
+      "path": "evidence/checkpoints/P1.json",
+      "sha256": "sha256:266853c2f61c2d3976d26472bfac9a2665c59ce044a27466292b9fcdafd9c4f5"
+    },
+    {
+      "path": "evidence/targeted/P1-a1.json",
+      "sha256": "sha256:8aee5ddb5878cafe55e004e8f3b80c0f2d06e79d0e3054ddc3c62fb39e6492d3"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f750d42ca2e1cee202eb3ca085ada8b730f1ea5ee67ec7e2312222f47c82d462"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reviews/impl-review-6a757d4.md",
+      "sha256": "sha256:3fa25d77bda284421e4f6b39fcfdd80ad3490d54cbf28d3a4f612e52366ebabb"
+    }
+  ],
+  "status": "completed",
+  "summary": "APPROVED: 0 critical, 0 warnings, 1 observation (F1, provisional goal set). No blocking IDs. Spec axis clean, standards axis clean. Riskiest claim verified: validation order and the workouts-equal-to-days boundary at OnboardingProfile.swift:13-21, plus all five ACs asserted in tests. No lesson candidate.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

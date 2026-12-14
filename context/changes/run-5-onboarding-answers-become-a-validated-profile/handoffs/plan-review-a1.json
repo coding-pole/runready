@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-5-onboarding-answers-become-a-validated-profile",
+  "step": "plan-review",
+  "attempt": 1,
+  "skill": "cp-plan-review",
+  "skillHash": "sha256:bfe73439a6830b66cd074fe04ee68e35ab9d2e0e6e112d6e18f976de879f5334",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:cdf86500690dae2c88d07f45884b18a9646b315beae9f19f10af72d96b3072c1"
+    },
+    {
+      "path": "plan-brief.md",
+      "sha256": "sha256:1b89e8b9990ccf5aec0618cea97e098424585a838e9dc6a945906ac8afea2380"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:48f60cb43d4e2320d6962847261db6ddb48fdc2f8d988d1442a435fe6d105e7a"
+    },
+    {
+      "path": "handoff/docs/product/prd.md",
+      "sha256": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c"
+    },
+    {
+      "path": "handoff/docs/product/releases/mvp.md",
+      "sha256": "sha256:98afc6d53cb5e2e823b3aafc1aa9c189c0224b12db83537a574441e4d578dcca"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:4e39d654cf353fb3320a0abd418364c0fcfcb4aacb5d0871121f818531b6678a"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f750d42ca2e1cee202eb3ca085ada8b730f1ea5ee67ec7e2312222f47c82d462"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reviews/plan-review-r1.md",
+      "sha256": "sha256:71a222dbdae1558548c98d08ff62efe74f59de86e55b0763bd7b761fd9332eb8"
+    }
+  ],
+  "status": "completed",
+  "summary": "Verdict SOUND: 0 critical, 0 warnings, 2 observations (F1, F2), nothing blocking. Riskiest claim verified: typed throws is available (Swift 6.2, Package.swift) though first use in the codebase; no name collisions or callers at base. First round.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-5-onboarding-answers-become-a-validated-profile",
+  "reviewedHead": "6a757d492eb9ad56f1a9ab4e5fc72b7959aaf742",
+  "codeTreeHash": "sha256:5aebba826e9a316320feb4fe634ee5dcd63f8fa4aaf3b56e68ceff415c9780cf",
+  "budgets": {
+    "checkRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "reviewRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "qaRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "repairTotal": {
+      "used": 0,
+      "max": 8
+    }
+  },
+  "at": "2026-12-13T15:50:51.590Z"
+}

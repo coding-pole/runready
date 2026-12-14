@@ -1,0 +1,29 @@
+{
+  "name": "full_check",
+  "command": "xcrun swift test --package-path Packages/RunReadyKit",
+  "exitCode": 0,
+  "timedOut": false,
+  "outputHash": "sha256:61f198ca8410701ea8aff8667f9f81de9f0ab3b6316cf0724095e59f7d9adc32",
+  "log": "evidence/onboarding-check.log",
+  "headSha": "7dc0aebd8baef8464a3d0508f69c474bad3ff179",
+  "profileHash": "sha256:d7bb8c8fe002314c3530e54b2faab78085405ceaf43a12b01521ab4fde5fb0fb",
+  "at": "2026-12-13T15:45:24.116Z",
+  "others": {
+    "lint": {
+      "name": "lint",
+      "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+      "exitCode": 0,
+      "timedOut": false,
+      "outputHash": "sha256:2ed08cbbfc7796ca2535885842b8c74eb982cdf2e4571aa578c1b743c94b802f",
+      "log": "evidence/onboarding-lint.log"
+    },
+    "build": {
+      "name": "build",
+      "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+      "exitCode": 0,
+      "timedOut": false,
+      "outputHash": "sha256:988db0d41ebba7bcc39d70dc3e804a5f68f38b0ebb34e856cac8a510aca9ffad",
+      "log": "evidence/onboarding-build.log"
+    }
+  }
+}

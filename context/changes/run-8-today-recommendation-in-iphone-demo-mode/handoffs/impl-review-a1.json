@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-8-today-recommendation-in-iphone-demo-mode",
+  "step": "impl-review",
+  "attempt": 1,
+  "skill": "cp-impl-review",
+  "skillHash": "sha256:b5b78969db8b81cc53a894204a173d47e2eb4727db450f7f79dfd02cec4bee55",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:887a6cf948dba43268837babbddee85ae109e4ba3f7b8ca48aef186831ac7375"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:0e70d3e41113fb775e1832aa6944fd1a0be5c7c8ff121f652363da9994f36c62"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:0baddd23081f44602348844e6364de8fc5dff46dbb9a1281b0baf9e0c0cb3d5b"
+    },
+    {
+      "path": "evidence/publication.json",
+      "sha256": "sha256:64438d11aa5f7b13e1c0448d2d3ec15a3cd128e689307891463abfad3fb4cf98"
+    },
+    {
+      "path": "evidence/local-check-6b9439e.json",
+      "sha256": "sha256:b1991250f3d112f9d121fd13c6de4dfde6e54b51917112384bd1e4877388cb94"
+    },
+    {
+      "path": "evidence/ci-9962cbe.json",
+      "sha256": "sha256:6f84653ed63d9d9a28f33504ac7a2c2a7965f8eebfbfd84f49727fea649e8936"
+    },
+    {
+      "path": "evidence/checkpoints/P1.json",
+      "sha256": "sha256:325541edc4f261ba6dc988ae377d3d8833280263c5a63284e9a84ebc75633401"
+    },
+    {
+      "path": "evidence/checkpoints/P2.json",
+      "sha256": "sha256:c70a8bfe367d02a7e611078105910ec0a4232772541d5b4a0bdea0a418ed8a7e"
+    },
+    {
+      "path": "evidence/checkpoints/P3.json",
+      "sha256": "sha256:ae747d0bbe9a8106e638c9c95c5c4f505dd2f857edd4f150f5a2a86405496989"
+    },
+    {
+      "path": "evidence/checkpoints/P4.json",
+      "sha256": "sha256:c737f5d8243cf4c8c99a81ea3c76e41f1507f1e17a81ce6f0ee18f233b527c0e"
+    },
+    {
+      "path": "evidence/checkpoints/P5.json",
+      "sha256": "sha256:59c463d64385949efc377e698408d0b23cdfe335d93e5142070f5bd5f0c943b8"
+    },
+    {
+      "path": "evidence/targeted/P1-a1.json",
+      "sha256": "sha256:8ecceac6c0b24153f75d19d40cb2c7360a7771492b1c3cbba228e80d88082f7d"
+    },
+    {
+      "path": "evidence/targeted/P2-a2.json",
+      "sha256": "sha256:faf6a8ee32b64d7b01664c07e415481bea21daef7946442f62c29d8f7a53f357"
+    },
+    {
+      "path": "evidence/targeted/P3-a1.json",
+      "sha256": "sha256:4fe2f5ba823ab8dfba9b1c225aebd5f8d9b8a74de67ed01059b6df5befc93625"
+    },
+    {
+      "path": "evidence/targeted/P4-a1.json",
+      "sha256": "sha256:42e2bef8c3def8e2338ea8b906e7ad649cd882fa42265235aa2217727bd7692d"
+    },
+    {
+      "path": "evidence/targeted/P5-a1.json",
+      "sha256": "sha256:2b8fd51b0347ef6ef867e1ee07fbda4d4bcd42ccb37eb7aea311f2f2fbef0b92"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:056c0c7a76c46e6ceb42b0d0f02a276de0c6d9adbff1d45e715626bacea01b1e"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reviews/impl-review-9962cbe.md",
+      "sha256": "sha256:7268ac301a19c066a526e39f2eea84abcd92d15e56c96f351d38d96fa7ac34ce"
+    }
+  ],
+  "status": "completed",
+  "summary": "Verdict APPROVED at head 9962cbe (PR #4): 0 critical, 0 warnings, 6 observations; blocking none. Spec axis clean: AC-1..AC-9 implemented, and the demo fixtures traced through ReadinessEvaluator give keep high/keep, reduce moderate/reduce with Easy 20 min beside Tempo 30 min, rest low/rest with the original kept, and missingSleep incompleteData. Worst on the Standards axis: F2, test doubles in RunReadyTests/TodayTestFakes.swift break the Fake* prefix and one-type-per-file rules (OBSERVATION). Riskiest claim verified: the AC-5 no-HealthKit guard (row 5.2). At this head it exits 1 although HealthKit appears in comments, because macOS git grep -E does not treat \\b as a word boundary. Only HKHealthStore and HKObjectType are guarded (F1, an amendment to the plan's command). AC-5 itself holds: there is no HealthKit import or API. Other observations: F3, ReadyContent subview has no ViewModel. F4, load() writes .failed after cancellation and has no single-flight guard. F5, the 14-day literal duplicates ReadinessThresholds.minimumBaselineDays. F6, AC-9 badge rendering and Welcome wiring are covered only by the unrun Maestro manual row 5.4. Lesson candidate: in this repository, word-boundary guards in git grep must use -w, not \\b, since macOS ERE ignores it. First review.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

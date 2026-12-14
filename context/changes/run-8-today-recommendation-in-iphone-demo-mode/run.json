@@ -17,29 +17,37 @@
   },
   "stage": "implementing",
   "status": "active",
-  "currentStep": "P2",
+  "currentStep": "P3",
   "attempt": {
-    "startedAt": "2026-12-14T17:29:15.395Z",
+    "startedAt": "2026-12-14T17:32:58.764Z",
     "finishedAt": null,
-    "step": "P2",
+    "step": "P3",
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "5ce81cd2e2372bc2c598552eec9c4a3634cafbd1",
+      "parent": "47f52a3c5eaf6b79edfe102174bd70c980456820",
       "handoff": {
-        "path": "handoffs/P2-a2.json",
-        "sha256": "sha256:83f0a054a3b4b00cd7ad43a1dbb70ae84020bb966e4d825bd81cd3a979adb720"
+        "path": "handoffs/P3-a1.json",
+        "sha256": "sha256:3ce668981b1f1421ba14b85a18ec60c55dfe0deba9834383cb510a5add1ad196"
       },
       "changedFiles": [
+        "Packages/RunReadyKit/Package.resolved",
         "Packages/RunReadyKit/Package.swift",
-        "Packages/RunReadyKit/Sources/DemoData/DemoClock.swift",
-        "Packages/RunReadyKit/Sources/DemoData/DemoFixture.swift",
-        "Packages/RunReadyKit/Sources/DemoData/DemoRecommendationDecider.swift",
-        "Packages/RunReadyKit/Sources/DemoData/DemoRecoveryHistory.swift",
-        "Packages/RunReadyKit/Sources/DemoData/DemoRecoveryInputsRepository.swift",
-        "Packages/RunReadyKit/Tests/DemoDataTests/DemoFixtureTests.swift"
+        "Packages/RunReadyKit/Sources/Data/Dependencies/AppClockKey.swift",
+        "Packages/RunReadyKit/Sources/Data/Dependencies/LiveAppClock.swift",
+        "Packages/RunReadyKit/Sources/Data/Dependencies/RecommendationDeciderKey.swift",
+        "Packages/RunReadyKit/Sources/Data/Dependencies/RecoveryInputsRepositoryKey.swift",
+        "Packages/RunReadyKit/Sources/Data/Dependencies/UnavailableRecoveryInputsRepository.swift",
+        "Packages/RunReadyKit/Tests/DataTests/DependencyKeysTests.swift",
+        "project.yml"
       ],
       "scope": [
+        {
+          "path": "Packages/RunReadyKit/Package.resolved",
+          "status": "A",
+          "cls": "allowed",
+          "why": "approved scope extension"
+        },
         {
           "path": "Packages/RunReadyKit/Package.swift",
           "status": "M",
@@ -47,63 +55,69 @@
           "why": "approved scope extension"
         },
         {
-          "path": "Packages/RunReadyKit/Sources/DemoData/DemoClock.swift",
+          "path": "Packages/RunReadyKit/Sources/Data/Dependencies/AppClockKey.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Sources/DemoData/DemoFixture.swift",
+          "path": "Packages/RunReadyKit/Sources/Data/Dependencies/LiveAppClock.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Sources/DemoData/DemoRecommendationDecider.swift",
+          "path": "Packages/RunReadyKit/Sources/Data/Dependencies/RecommendationDeciderKey.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Sources/DemoData/DemoRecoveryHistory.swift",
+          "path": "Packages/RunReadyKit/Sources/Data/Dependencies/RecoveryInputsRepositoryKey.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Sources/DemoData/DemoRecoveryInputsRepository.swift",
+          "path": "Packages/RunReadyKit/Sources/Data/Dependencies/UnavailableRecoveryInputsRepository.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Tests/DemoDataTests/DemoFixtureTests.swift",
+          "path": "Packages/RunReadyKit/Tests/DataTests/DependencyKeysTests.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
+        },
+        {
+          "path": "project.yml",
+          "status": "M",
+          "cls": "allowed",
+          "why": "approved scope extension"
         }
       ],
       "skillAttempt": {
-        "startedAt": "2026-12-14T17:27:33.558Z",
+        "startedAt": "2026-12-14T17:29:19.817Z",
         "finishedAt": null,
-        "step": "P2",
+        "step": "P3",
         "skill": "cp-implement",
-        "mode": "resume",
+        "mode": "initial",
         "details": {
-          "stepKey": "P2",
-          "parent": "5ce81cd2e2372bc2c598552eec9c4a3634cafbd1"
+          "stepKey": "P3",
+          "parent": "47f52a3c5eaf6b79edfe102174bd70c980456820"
         },
-        "id": "implement-P2-a2",
+        "id": "implement-P3-a1",
         "kind": "skill",
-        "intent": "cp-implement P2",
-        "number": 2,
+        "intent": "cp-implement P3",
+        "number": 1,
         "handoffRepairs": 0,
         "repairBaseline": null
       }
     },
-    "id": "checkpoint-P2-2",
+    "id": "checkpoint-P3-1",
     "kind": "checkpoint",
-    "intent": "checkpoint commit P2"
+    "intent": "checkpoint commit P3"
   },
   "budgets": {
     "checkRepairs": {
@@ -138,7 +152,7 @@
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/run-8-today-recommendation-in-iphone-demo-mode",
     "branch": "cp/run-8-today-recommendation-in-iphone-demo-mode",
-    "lastCheckpoint": "5ce81cd2e2372bc2c598552eec9c4a3634cafbd1",
+    "lastCheckpoint": "47f52a3c5eaf6b79edfe102174bd70c980456820",
     "verifiedSha": null,
     "verifiedTree": null
   },
@@ -162,5 +176,5 @@
     "cp-implement": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94"
   },
   "createdAt": "2026-12-14T16:49:41.224Z",
-  "updatedAt": "2026-12-14T17:29:15.395Z"
+  "updatedAt": "2026-12-14T17:32:58.764Z"
 }

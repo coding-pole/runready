@@ -292,16 +292,16 @@ Add the Welcome screen and the Demo entry path, compose Demo Mode at the app roo
 
 #### Automated
 
-- [x] 2.1 DemoData fixture tests pass
-- [x] 2.2 Lint passes
+- [x] 2.1 DemoData fixture tests pass — 47f52a3
+- [x] 2.2 Lint passes — 47f52a3
 
 ### Phase 3: swift-dependencies keys and live values in Data
 
 #### Automated
 
-- [ ] 3.1 Package tests pass
-- [ ] 3.2 App builds and existing tests pass
-- [ ] 3.3 Lint passes
+- [x] 3.1 Package tests pass
+- [x] 3.2 App builds and existing tests pass
+- [x] 3.3 Lint passes
 
 ### Phase 4: Today ViewModel and view
 

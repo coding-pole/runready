@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-9-read-live-apple-health-data-for-today",
+  "step": "P4",
+  "attempt": 1,
+  "mode": "initial",
+  "parentSha": "b6b9bc04d26f997a936eb641dfcd3cc6d6adc84e",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-14T19:05:01.785Z",
+      "worktreeTree": "0325251f9bcc3cb99259fa5ba5f84c02f446eb24",
+      "log": "evidence/targeted/P4-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "4.1",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 51485,
+          "result": "passed"
+        },
+        {
+          "row": "4.2",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 601,
+          "result": "passed"
+        },
+        {
+          "row": "4.4",
+          "command": "xcodegen generate",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 88,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": []
+}

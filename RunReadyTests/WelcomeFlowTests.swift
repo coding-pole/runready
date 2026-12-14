@@ -38,3 +38,13 @@ import Testing
 func launchArgumentsSelectTheInitialPhase(arguments: [String], expected: AppRouter.Phase) {
     #expect(LaunchConfiguration(arguments: arguments).initialPhase == expected)
 }
+
+@Test func useMyHealthDataRoutesThroughTheAccessScreenToLiveToday() {
+    let router = AppRouter()
+
+    router.enterHealthAccess()
+    #expect(router.phase == .healthAccess)
+
+    router.enterLive()
+    #expect(router.phase == .live)
+}

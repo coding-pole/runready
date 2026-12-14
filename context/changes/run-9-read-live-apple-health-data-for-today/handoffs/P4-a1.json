@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-9-read-live-apple-health-data-for-today",
+  "step": "P4",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:ca6cbff53c6b07520437ac1cd14b529fa1a8e5605e045446938175e5c2f924bb"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:0b32b6cf3c10be90f306687abed4a6859d950694832e3c450d217d53f5fa19f6"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:2e06ebf119f1fc7a184de328367f19b28d2d608d121acf5e208a4421ed53b9e9"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:ca6cbff53c6b07520437ac1cd14b529fa1a8e5605e045446938175e5c2f924bb"
+    },
+    {
+      "path": "evidence/targeted/P4-a1.json",
+      "sha256": "sha256:6d7f3a82b35f4130c6371a9dea793c2fea8a5c1504ac1f008cf2ee67cfb42f60"
+    }
+  ],
+  "status": "completed",
+  "summary": "P4 done: Health access screen (HealthAccessView/ViewModel, four read-only labels, no authorization before button, AC-1), Today states healthAccessGuidance (never 'denied', AC-3), noTrainingPlan, failed+retry (AC-4), labeled DEBUG test-session badge, live disclaimer, refresh()/refreshIfDayChanged() wired to scenePhase and NSCalendarDayChanged (AC-11), router phases healthAccess/live, Welcome 'Use my Health data', LiveDependencies, PlannedWorkoutSource key, DemoFailingRecoveryInputsRepository, previews per state. F7: TodayLiveStatesTests covers empty HealthKit history through LiveRecoveryInputsRepository -> guidance state with no sample values (AC-6), and the non-DEBUG no-plan state. Rows 4.1, 4.2, 4.4 passed; AC-12 manual row 4.3 left for a human. No deliberate-break run.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Data/Dependencies/LivePlannedWorkoutSource.swift",
+    "Packages/RunReadyKit/Sources/Data/Dependencies/PlannedWorkoutSourceKey.swift",
+    "Packages/RunReadyKit/Sources/Data/Dependencies/RecoveryInputsRepositoryKey.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoFailingRecoveryInputsRepository.swift",
+    "RunReady/Composition/A11yID.swift",
+    "RunReady/Composition/DemoDependencies.swift",
+    "RunReady/Composition/LiveDependencies.swift",
+    "RunReady/Features/HealthAccess/HealthAccessView.swift",
+    "RunReady/Features/HealthAccess/HealthAccessViewModel.swift",
+    "RunReady/Features/Today/TodayView.swift",
+    "RunReady/Features/Today/TodayViewModel.swift",
+    "RunReady/Features/Welcome/WelcomeView.swift",
+    "RunReady/Features/Welcome/WelcomeViewModel.swift",
+    "RunReady/Navigation/AppRouter.swift",
+    "RunReady/RunReadyApp.swift",
+    "RunReadyTests/DemoCompositionTests.swift",
+    "RunReadyTests/HealthAccessViewModelTests.swift",
+    "RunReadyTests/TodayLiveFakes.swift",
+    "RunReadyTests/TodayLiveStatesTests.swift",
+    "RunReadyTests/WelcomeFlowTests.swift"
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "4.1",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P4-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "4.2",
+      "target": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P4-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "4.4",
+      "target": "xcodegen generate",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P4-a1-r1.log"
+    }
+  ]
+}

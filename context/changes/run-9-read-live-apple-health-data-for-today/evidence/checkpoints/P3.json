@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-9-read-live-apple-health-data-for-today",
+  "step": "P3",
+  "commitSha": "b6b9bc04d26f997a936eb641dfcd3cc6d6adc84e",
+  "parentSha": "8483855ae5c34c7fc6ac320825831029aadb7ac3",
+  "planHash": "sha256:ca6cbff53c6b07520437ac1cd14b529fa1a8e5605e045446938175e5c2f924bb",
+  "requirementsHash": "sha256:0b32b6cf3c10be90f306687abed4a6859d950694832e3c450d217d53f5fa19f6",
+  "phaseHash": "sha256:ff436a2cdb7e1eecb4e07a0e9503f004e495dbbcf26f76ae61b5ef35f982f34e",
+  "codeTreeHash": "sha256:d280291a8686274948ac3b33b1b1b1140d2195e2bf63c9d45403e7a6893d57dc",
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Data/Dependencies/HealthAccessRepositoryKey.swift",
+    "Packages/RunReadyKit/Sources/Data/Dependencies/LivePlannedWorkoutSource.swift",
+    "Packages/RunReadyKit/Sources/Data/Dependencies/LiveRecoveryInputsRepository.swift",
+    "Packages/RunReadyKit/Sources/Data/Dependencies/RecoveryInputsRepositoryKey.swift",
+    "Packages/RunReadyKit/Sources/Data/Health/HealthKitStore.swift",
+    "Packages/RunReadyKit/Sources/Data/Health/HealthKitTypes.swift",
+    "Packages/RunReadyKit/Sources/Data/Health/HealthStoring.swift",
+    "Packages/RunReadyKit/Sources/Data/Health/LiveHealthAccessRepository.swift",
+    "Packages/RunReadyKit/Sources/Data/Health/LiveHealthDataRepository.swift",
+    "Packages/RunReadyKit/Sources/Domain/Health/HealthReadType.swift",
+    "Packages/RunReadyKit/Tests/DataTests/HealthAuthorizationTests.swift",
+    "RunReady/RunReady.entitlements",
+    "project.yml"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Dependencies/HealthAccessRepositoryKey.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Dependencies/LivePlannedWorkoutSource.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Dependencies/LiveRecoveryInputsRepository.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Dependencies/RecoveryInputsRepositoryKey.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Health/HealthKitStore.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Health/HealthKitTypes.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Health/HealthStoring.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Health/LiveHealthAccessRepository.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Health/LiveHealthDataRepository.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Health/HealthReadType.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DataTests/HealthAuthorizationTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/RunReady.entitlements",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "project.yml",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/P3-a1.json",
+    "sha256": "sha256:93c0d0b2cd0002d2ff21169ecbea1716cb7ce8b88a5c5ce236b8c54364f5d27f"
+  },
+  "adopted": false,
+  "at": "2026-12-14T18:31:58.172Z"
+}

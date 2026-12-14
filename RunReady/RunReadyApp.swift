@@ -11,7 +11,12 @@ struct RunReadyApp: App {
         WindowGroup {
             switch router.phase {
             case .welcome:
-                WelcomeView { router.enterDemo() }
+                WelcomeView(onTryDemo: { router.enterDemo() }, onUseHealth: { router.enterHealthAccess() })
+            case .healthAccess:
+                HealthAccessView(viewModel: HealthAccessViewModel(), onContinue: { router.enterLive() })
+            case .live:
+                // Live Today resolves the live dependency values: Apple Health reads, the on-device decider.
+                TodayView(viewModel: LiveDependencies.todayViewModel())
             case let .demo(fixture):
                 // Demo Mode is a dependency override at the app root (FR-014).
                 TodayView(viewModel: DemoDependencies.todayViewModel(fixture: fixture))

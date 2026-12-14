@@ -229,18 +229,18 @@ Not applicable beyond a normal revert: no persistence or schema change, and the 
 
 #### Automated
 
-- [x] 3.1 Data tests pass for the HealthKit authorization set
-- [x] 3.2 Full package tests pass
-- [x] 3.3 Project regenerates
-- [x] 3.4 iOS app builds
+- [x] 3.1 Data tests pass for the HealthKit authorization set — b6b9bc0
+- [x] 3.2 Full package tests pass — b6b9bc0
+- [x] 3.3 Project regenerates — b6b9bc0
+- [x] 3.4 iOS app builds — b6b9bc0
 
 ### Phase 4: Today live states, access screen and live composition
 
 #### Automated
 
-- [ ] 4.1 iOS app and ViewModel tests pass
-- [ ] 4.2 Lint and format pass
-- [ ] 4.4 Project regenerates
+- [x] 4.1 iOS app and ViewModel tests pass
+- [x] 4.2 Lint and format pass
+- [x] 4.4 Project regenerates
 
 #### Manual
 

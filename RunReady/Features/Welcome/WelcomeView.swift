@@ -3,6 +3,7 @@ import SwiftUI
 struct WelcomeView: View {
     @State private var viewModel = WelcomeViewModel()
     let onTryDemo: () -> Void
+    let onUseHealth: () -> Void
 
     var body: some View {
         VStack(spacing: 24) {
@@ -13,8 +14,12 @@ struct WelcomeView: View {
             Text(viewModel.pitch)
                 .multilineTextAlignment(.center)
             Spacer()
-            Button(viewModel.tryDemoLabel, action: onTryDemo)
+            Button(viewModel.useHealthLabel, action: onUseHealth)
                 .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .accessibilityIdentifier(A11yID.Welcome.useHealth)
+            Button(viewModel.tryDemoLabel, action: onTryDemo)
+                .buttonStyle(.bordered)
                 .controlSize(.large)
                 .accessibilityIdentifier(A11yID.Welcome.tryDemo)
             Text(viewModel.demoNote)
@@ -27,5 +32,5 @@ struct WelcomeView: View {
 }
 
 #Preview {
-    WelcomeView(onTryDemo: {})
+    WelcomeView(onTryDemo: {}, onUseHealth: {})
 }

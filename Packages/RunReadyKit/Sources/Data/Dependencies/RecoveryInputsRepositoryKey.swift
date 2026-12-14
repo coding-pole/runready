@@ -5,7 +5,8 @@ private enum RecoveryInputsRepositoryKey: DependencyKey {
     static var liveValue: any RecoveryInputsRepository {
         #if canImport(HealthKit)
             @Dependency(\.appClock) var clock
-            return LiveRecoveryInputsRepository(clock: clock)
+            @Dependency(\.plannedWorkoutSource) var plannedWorkouts
+            return LiveRecoveryInputsRepository(clock: clock, plannedWorkouts: plannedWorkouts)
         #else
             return UnavailableRecoveryInputsRepository()
         #endif

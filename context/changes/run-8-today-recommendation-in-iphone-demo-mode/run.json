@@ -17,107 +17,100 @@
   },
   "stage": "implementing",
   "status": "active",
-  "currentStep": "P3",
+  "currentStep": "P4",
   "attempt": {
-    "startedAt": "2026-12-14T17:32:58.764Z",
+    "startedAt": "2026-12-14T17:37:52.548Z",
     "finishedAt": null,
-    "step": "P3",
+    "step": "P4",
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "47f52a3c5eaf6b79edfe102174bd70c980456820",
+      "parent": "2ae612f82f88c35a93c0a491d382703a15491e1e",
       "handoff": {
-        "path": "handoffs/P3-a1.json",
-        "sha256": "sha256:3ce668981b1f1421ba14b85a18ec60c55dfe0deba9834383cb510a5add1ad196"
+        "path": "handoffs/P4-a1.json",
+        "sha256": "sha256:4f4d42ac4abc7ce245f103f41a2bea7b5d0360d2c9499b15a2820b1e3e1a5a00"
       },
       "changedFiles": [
-        "Packages/RunReadyKit/Package.resolved",
-        "Packages/RunReadyKit/Package.swift",
-        "Packages/RunReadyKit/Sources/Data/Dependencies/AppClockKey.swift",
-        "Packages/RunReadyKit/Sources/Data/Dependencies/LiveAppClock.swift",
-        "Packages/RunReadyKit/Sources/Data/Dependencies/RecommendationDeciderKey.swift",
-        "Packages/RunReadyKit/Sources/Data/Dependencies/RecoveryInputsRepositoryKey.swift",
-        "Packages/RunReadyKit/Sources/Data/Dependencies/UnavailableRecoveryInputsRepository.swift",
-        "Packages/RunReadyKit/Tests/DataTests/DependencyKeysTests.swift",
-        "project.yml"
+        "RunReady/Composition/A11yID.swift",
+        "RunReady/Composition/DemoDependencies.swift",
+        "RunReady/Features/Today/TodayView.swift",
+        "RunReady/Features/Today/TodayViewModel.swift",
+        "RunReady/RunReadyApp.swift",
+        "RunReadyTests/AppSmokeTests.swift",
+        "RunReadyTests/TodayTestFakes.swift",
+        "RunReadyTests/TodayViewModelTests.swift"
       ],
       "scope": [
         {
-          "path": "Packages/RunReadyKit/Package.resolved",
-          "status": "A",
-          "cls": "allowed",
-          "why": "approved scope extension"
-        },
-        {
-          "path": "Packages/RunReadyKit/Package.swift",
+          "path": "RunReady/Composition/A11yID.swift",
           "status": "M",
           "cls": "allowed",
-          "why": "approved scope extension"
+          "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Sources/Data/Dependencies/AppClockKey.swift",
+          "path": "RunReady/Composition/DemoDependencies.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Sources/Data/Dependencies/LiveAppClock.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/Data/Dependencies/RecommendationDeciderKey.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/Data/Dependencies/RecoveryInputsRepositoryKey.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/Data/Dependencies/UnavailableRecoveryInputsRepository.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Tests/DataTests/DependencyKeysTests.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "project.yml",
+          "path": "RunReady/Features/Today/TodayView.swift",
           "status": "M",
           "cls": "allowed",
-          "why": "approved scope extension"
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Features/Today/TodayViewModel.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/RunReadyApp.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReadyTests/AppSmokeTests.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReadyTests/TodayTestFakes.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReadyTests/TodayViewModelTests.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
         }
       ],
       "skillAttempt": {
-        "startedAt": "2026-12-14T17:29:19.817Z",
+        "startedAt": "2026-12-14T17:32:59.287Z",
         "finishedAt": null,
-        "step": "P3",
+        "step": "P4",
         "skill": "cp-implement",
         "mode": "initial",
         "details": {
-          "stepKey": "P3",
-          "parent": "47f52a3c5eaf6b79edfe102174bd70c980456820"
+          "stepKey": "P4",
+          "parent": "2ae612f82f88c35a93c0a491d382703a15491e1e"
         },
-        "id": "implement-P3-a1",
+        "id": "implement-P4-a1",
         "kind": "skill",
-        "intent": "cp-implement P3",
+        "intent": "cp-implement P4",
         "number": 1,
         "handoffRepairs": 0,
         "repairBaseline": null
       }
     },
-    "id": "checkpoint-P3-1",
+    "id": "checkpoint-P4-1",
     "kind": "checkpoint",
-    "intent": "checkpoint commit P3"
+    "intent": "checkpoint commit P4"
   },
   "budgets": {
     "checkRepairs": {
@@ -152,7 +145,7 @@
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/run-8-today-recommendation-in-iphone-demo-mode",
     "branch": "cp/run-8-today-recommendation-in-iphone-demo-mode",
-    "lastCheckpoint": "47f52a3c5eaf6b79edfe102174bd70c980456820",
+    "lastCheckpoint": "2ae612f82f88c35a93c0a491d382703a15491e1e",
     "verifiedSha": null,
     "verifiedTree": null
   },
@@ -176,5 +169,5 @@
     "cp-implement": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94"
   },
   "createdAt": "2026-12-14T16:49:41.224Z",
-  "updatedAt": "2026-12-14T17:32:58.764Z"
+  "updatedAt": "2026-12-14T17:37:52.548Z"
 }

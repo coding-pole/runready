@@ -299,16 +299,16 @@ Add the Welcome screen and the Demo entry path, compose Demo Mode at the app roo
 
 #### Automated
 
-- [x] 3.1 Package tests pass
-- [x] 3.2 App builds and existing tests pass
-- [x] 3.3 Lint passes
+- [x] 3.1 Package tests pass — 2ae612f
+- [x] 3.2 App builds and existing tests pass — 2ae612f
+- [x] 3.3 Lint passes — 2ae612f
 
 ### Phase 4: Today ViewModel and view
 
 #### Automated
 
-- [ ] 4.1 Today ViewModel tests pass
-- [ ] 4.2 Lint passes
+- [x] 4.1 Today ViewModel tests pass
+- [x] 4.2 Lint passes
 
 ### Phase 5: Welcome, AppRouter and the Demo entry
 

@@ -4,7 +4,7 @@ import SwiftUI
 struct RunReadyApp: App {
     var body: some Scene {
         WindowGroup {
-            TodayView()
+            TodayView(viewModel: TodayViewModel(isDemo: false))
         }
     }
 }

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-8-today-recommendation-in-iphone-demo-mode",
+  "step": "P4",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:887a6cf948dba43268837babbddee85ae109e4ba3f7b8ca48aef186831ac7375"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:0e70d3e41113fb775e1832aa6944fd1a0be5c7c8ff121f652363da9994f36c62"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:056c0c7a76c46e6ceb42b0d0f02a276de0c6d9adbff1d45e715626bacea01b1e"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:887a6cf948dba43268837babbddee85ae109e4ba3f7b8ca48aef186831ac7375"
+    },
+    {
+      "path": "evidence/targeted/P4-a1.json",
+      "sha256": "sha256:42e2bef8c3def8e2338ea8b906e7ad649cd882fa42265235aa2217727bd7692d"
+    }
+  ],
+  "status": "completed",
+  "summary": "P4 replaces the placeholder with the real Today screen. TodayViewModel (@Observable, @ObservationIgnored @Dependency for appClock, recoveryInputsRepository and recommendationDecider) runs LoadTodayRecommendation and maps the result to loading / incompleteData / ready / failed display values with no readiness or fallback rule. Ready shows category, planned workout, suggestion, the reduced alternative beside the original, rationale and factor rows. TodayView renders every state with the Demo badge, the disclaimer and a Retry button, and has a #Preview per state built from DemoData. DemoDependencies.apply installs the demo clock, repository and decider. A11yID.Today gains the asserted identifiers. RunReadyApp temporarily shows TodayView(isDemo: false) until P5 adds the router. TodayViewModelTests: the first test proves a withDependencies override reaches the ViewModel (plan-review F1); then AC-1, AC-2, AC-3, AC-4 (gated fake, including reload after ready), AC-6, AC-7, and AC-8 parameterized over failed, unavailable and uncited outcomes. AppSmokeTests is updated to the new initializer. Rows 4.1 (xcodegen + xcodebuild test, 9 tests passing) and 4.2 (lint) passed. Deliberate break: mapping Rest to the Keep text made the app tests fail, and the file was restored. No requires_approval files, no ADAPT lines, no manual rows.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "RunReady/Composition/A11yID.swift",
+    "RunReady/Composition/DemoDependencies.swift",
+    "RunReady/Features/Today/TodayView.swift",
+    "RunReady/Features/Today/TodayViewModel.swift",
+    "RunReady/RunReadyApp.swift",
+    "RunReadyTests/AppSmokeTests.swift",
+    "RunReadyTests/TodayTestFakes.swift",
+    "RunReadyTests/TodayViewModelTests.swift"
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "4.1",
+      "target": "xcodegen generate && xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P4-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "4.2",
+      "target": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P4-a1-r1.log"
+    }
+  ]
+}

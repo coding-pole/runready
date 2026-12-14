@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-8-today-recommendation-in-iphone-demo-mode",
+  "step": "P4",
+  "attempt": 1,
+  "mode": "initial",
+  "parentSha": "2ae612f82f88c35a93c0a491d382703a15491e1e",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-14T17:37:45.213Z",
+      "worktreeTree": "36f90d12b9f8792578ff79aa0fdb22c37cd451e3",
+      "log": "evidence/targeted/P4-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "4.1",
+          "command": "xcodegen generate && xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 45963,
+          "result": "passed"
+        },
+        {
+          "row": "4.2",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 644,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": [
+    {
+      "at": "2026-12-14T17:36:54.026Z",
+      "file": "RunReady/Features/Today/TodayViewModel.swift",
+      "test": "xcodegen generate && xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+      "brokeFile": true,
+      "exitCode": 65,
+      "wentRed": true,
+      "restored": true
+    }
+  ]
+}

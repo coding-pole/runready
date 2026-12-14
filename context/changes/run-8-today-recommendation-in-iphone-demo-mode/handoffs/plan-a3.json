@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-8-today-recommendation-in-iphone-demo-mode",
+  "step": "plan",
+  "attempt": 3,
+  "skill": "cp-plan",
+  "skillHash": "sha256:8b1f0a395c73a8412b99080efd2b9e8887248b8eda7df9f3680fdb92c2069f6b",
+  "inputs": [
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:0e70d3e41113fb775e1832aa6944fd1a0be5c7c8ff121f652363da9994f36c62"
+    },
+    {
+      "path": "handoff/docs/product/nfr.md",
+      "sha256": "sha256:815078d64f9dfef5ea07954f95a5d98be736136c859fbbf0b0627316422cba95"
+    },
+    {
+      "path": "handoff/docs/product/prd.md",
+      "sha256": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c"
+    },
+    {
+      "path": "handoff/docs/product/releases/mvp.md",
+      "sha256": "sha256:813e32b403525b8e22165cae7e6bff30bf5b8dc964ecc48e88a6fad227fb4072"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:0baddd23081f44602348844e6364de8fc5dff46dbb9a1281b0baf9e0c0cb3d5b"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:056c0c7a76c46e6ceb42b0d0f02a276de0c6d9adbff1d45e715626bacea01b1e"
+    },
+    {
+      "path": "reviews/plan-review-r2.md",
+      "sha256": "sha256:ecf4392651b5fe7c905e380981326f9909d33a5e4746e64f97a7351831fc0a88"
+    },
+    {
+      "path": "plan-history/plan-r1.md",
+      "sha256": "sha256:c3df52181848d8dfa88649dee8851fa22a15384c3a7c6be80a4396bc2f5d78ac"
+    },
+    {
+      "path": "plan-history/plan-r2.md",
+      "sha256": "sha256:1e18332ccc551eb283ae9b9a9f6713c7e329b582fd7fe9ede40fe28e47a49672"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:887a6cf948dba43268837babbddee85ae109e4ba3f7b8ca48aef186831ac7375"
+    },
+    {
+      "path": "plan-brief.md",
+      "sha256": "sha256:6f9fba4fb321aecf697ccc45e2ee277c07189ab658e6f30796b3572d1efb6b73"
+    },
+    {
+      "path": "plan-history/plan-r1.md",
+      "sha256": "sha256:c3df52181848d8dfa88649dee8851fa22a15384c3a7c6be80a4396bc2f5d78ac"
+    },
+    {
+      "path": "plan-history/plan-r2.md",
+      "sha256": "sha256:1e18332ccc551eb283ae9b9a9f6713c7e329b582fd7fe9ede40fe28e47a49672"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:056c0c7a76c46e6ceb42b0d0f02a276de0c6d9adbff1d45e715626bacea01b1e"
+    }
+  ],
+  "status": "completed",
+  "summary": "Revision 3 of the RUN-8 plan changes only P2's skill from tdd to implement, because its new DemoDataTests module needs a Package.swift edit before any test can run, so no red is possible (P2 attempt a1 needs-replan). P2's contracts, tests and verification commands are unchanged. P1 was committed at 5ce81cd and its rows are pending again per the replan rules. Steps: P1 tdd, P2 implement, P3 implement, P4 implement, P5 implement. No ledger questions. The reviewer should check that nothing else moved since revision 2 (plan-history/plan-r2.md). [AC mapping counted from plan.md: 9/9 mapped; automated 9, ui-qa 0, manual 0]",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

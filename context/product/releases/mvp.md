@@ -2,12 +2,18 @@
 doc: release
 release: mvp
 kind: mvp
-version: 2
+version: 8
 status: accepted
-accepted_revision: "sha256:7d28d796f71aaab4118f8d75628b945ab74be99af04c928c5d8f4c69c2da3639"
+accepted_revision: "sha256:b9b87c0ff673a13616cffd3ac6e198b6331d2647067734a05b5404b93dfde253"
 history:
   - { version: 1, date: 2026-12-13, change: "Migrated from the v1 PRD and roadmap", by_change: "migration", adrs: [] }
   - { version: 2, date: 2026-12-14, change: "Restructured from the v1 roadmap: epics follow milestones M-1 to M-5", by_change: "planning:mvp", adrs: [] }
+  - { version: 3, date: 2026-12-14, change: "Deliver the approved iPhone training loop before Watch and external imports.", by_change: "groom:RUN-8", adrs: [] }
+  - { version: 4, date: 2026-12-14, change: "Deliver the approved iPhone training loop before Watch and external imports.", by_change: "groom:RUN-8", adrs: [] }
+  - { version: 5, date: 2026-12-14, change: "Deliver the approved iPhone training loop before Watch and external imports.", by_change: "groom:RUN-8", adrs: [] }
+  - { version: 6, date: 2026-12-14, change: "Deliver the approved iPhone training loop before Watch and external imports.", by_change: "groom:RUN-8", adrs: [] }
+  - { version: 7, date: 2026-12-14, change: "Deliver the approved iPhone training loop before Watch and external imports.", by_change: "groom:RUN-8", adrs: [] }
+  - { version: 8, date: 2026-12-14, change: "iPhone MVP approved with Watch and external imports deferred", by_change: "planning:mvp", adrs: [] }
 ---
 
 # RunReady: mvp release
@@ -24,13 +30,12 @@ A runner with an Apple Watch gets, every morning, an adapted workout decision (k
 
 ## Epics
 
-### E-1 · Today's recommendation on iPhone and Apple Watch
-Outcome: Someone with no health data opens the app in Demo Mode and sees a readiness category, today's workout and a keep / reduce / rest suggestion with a rationale on iPhone and Apple Watch.
+### E-1 · Today's recommendation on iPhone
+Outcome: Someone with no health data opens the app in Demo Mode and sees a readiness category, today's workout and a keep / reduce / rest suggestion with a rationale on iPhone.
 Capabilities:
 - FR-008: daily readiness assessment as a category (not a numeric score), with data completeness and the factors behind it.
 - FR-009: today's planned workout with a keep / reduce / rest suggestion and a rationale naming at least one factor computed from the user's data.
 - The decision rule: rules compare the signals with the user's own baseline and produce the category, factors and a suggested option; the on-device AI makes the final call and must cite a factor, otherwise (or when unavailable) the rules' suggestion stands.
-- FR-013: see today's recommendation on Apple Watch.
 - FR-014: run the app in Demo Mode with synthetic data.
 Depends on: none
 Order: 1
@@ -57,21 +62,19 @@ Depends on: E-1
 Order: 3
 
 ### E-4 · Post-workout ratings shape the next recommendation
-Outcome: After a detected workout the runner gives a one-tap wellbeing rating once, on iPhone or Apple Watch, and the next day's recommendation reflects it.
+
+Outcome: After a detected workout the runner gives a one-tap wellbeing rating once on iPhone and the next day's recommendation reflects it.
 Capabilities:
-- FR-010: ask for a one-tap wellbeing rating after a completed workout is detected from any connected source.
-- FR-011: rate on iPhone or Apple Watch; each workout is rated once and both devices know it.
+- FR-010: ask for a one-tap wellbeing rating after a completed workout is detected from Apple Health.
 - FR-012: later recommendations take the ratings into account.
 - US-01: the next day's recommendation reflects the rating.
-Depends on: E-2
+Depends on: E-2, E-3
 Order: 4
 
-### E-5 · Activities from other services count once
-Outcome: A runner connects external services and their activities count toward training load once, even when the same workout also arrives through Apple Health.
+### E-5 · Activities from other services count once (deferred)
+Outcome: In a later release, a runner can import external activities without double-counting workouts.
 Capabilities:
-- FR-006: connect a Strava account to import activities; the same workout from several sources counts once.
-- FR-007 (nice-to-have): connect Garmin directly to import activities and health data without duplicates.
-- External sources are authorized with the user's own account at that service.
+- FR-006 and FR-007 are outside this iPhone release.
 Depends on: E-2
 Order: 5
 
@@ -82,22 +85,23 @@ Order: 5
 - Medical diagnosis or physiological validation; recommendations are experimental, not medical advice.
 - Sports other than running; a conversational coach chat.
 - Direct Garmin integration (FR-007, nice-to-have) is not committed: the fallback is Garmin data via Garmin Connect and Apple Health.
+- RunReady Watch companion and cross-device ratings (FR-013, FR-011) follow the iPhone release.
+- Strava import and multi-source deduplication (FR-006, E-5) follow the Watch release.
 
 ## Constraints and Assumptions
 
-- Time: one-week MVP, acknowledged by the user on 2026-11-30 against a 3-day budget in the original idea pitch; full scope kept (five must-have feature areas including Strava and the watch app).
-- Platform: iPhone with Apple Health and Apple Watch.
-- Privacy: the decision runs on the device; the public repository holds synthetic data only.
-- Assumption: Garmin developer approval is outside the user's control; until then Garmin data arrives through Garmin Connect's Apple Health sync (E-2).
-- The recorded Demo Mode demo becomes possible once the Demo Mode walking skeleton (E-1) is done.
-- Open: how the Strava app credential is kept out of the public repository (PRD open question 4).
+- Time: one week is the target for the iPhone pilot. Reassess after proving live morning readings.
+- Platform: iPhone with Apple Health. A Watch may supply data through Apple Health without a RunReady companion.
+- Privacy: the decision runs on the device. The public repository holds synthetic data only.
+- Record the synthetic walkthrough once the complete iPhone loop works.
+- Strava credentials and Garmin developer approval are later-release concerns.
 
 ## Exit Criteria
 
-- Every epic's outcome is demonstrable, and the six-step MVP flow runs end to end on a device.
-- Demo Mode runs the flow on synthetic data.
-- No real health data or credentials in the public repository.
-- Epics E-1 to E-5 are delivered through merged pull requests (FR-007 excepted).
+- Demonstrate E-1 through E-4 on iPhone with the six-step flow on a physical device.
+- Verify a signed TestFlight build and record the full synthetic Demo Mode journey.
+- No real health data or credentials in the public repository. Verify NFR-1 and NFR-2.
+- Merge the iPhone work for E-1 through E-4. FR-011, FR-013, FR-006 and FR-007 are deferred.
 
 ## Release History
 

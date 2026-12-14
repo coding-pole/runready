@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-8-today-recommendation-in-iphone-demo-mode",
+  "step": "P2",
+  "commitSha": "47f52a3c5eaf6b79edfe102174bd70c980456820",
+  "parentSha": "5ce81cd2e2372bc2c598552eec9c4a3634cafbd1",
+  "planHash": "sha256:887a6cf948dba43268837babbddee85ae109e4ba3f7b8ca48aef186831ac7375",
+  "requirementsHash": "sha256:0e70d3e41113fb775e1832aa6944fd1a0be5c7c8ff121f652363da9994f36c62",
+  "phaseHash": "sha256:9f07727148e336b9c2598dadadfea8e3d1c0cbb7d5fa5bd5953acad0ad0be0a5",
+  "codeTreeHash": "sha256:701ebbfb5a8722ee704ac3a48e6e2a13ed8393aa46807e1dcb7236029b4ae3d0",
+  "changedFiles": [
+    "Packages/RunReadyKit/Package.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoClock.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoFixture.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoRecommendationDecider.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoRecoveryHistory.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoRecoveryInputsRepository.swift",
+    "Packages/RunReadyKit/Tests/DemoDataTests/DemoFixtureTests.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": "Packages/RunReadyKit/Package.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "approved scope extension"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/DemoData/DemoClock.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/DemoData/DemoFixture.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/DemoData/DemoRecommendationDecider.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/DemoData/DemoRecoveryHistory.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/DemoData/DemoRecoveryInputsRepository.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DemoDataTests/DemoFixtureTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/P2-a2.json",
+    "sha256": "sha256:83f0a054a3b4b00cd7ad43a1dbb70ae84020bb966e4d825bd81cd3a979adb720"
+  },
+  "adopted": false,
+  "at": "2026-12-14T17:29:15.633Z"
+}

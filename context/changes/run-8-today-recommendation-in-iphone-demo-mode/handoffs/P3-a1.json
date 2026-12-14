@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-8-today-recommendation-in-iphone-demo-mode",
+  "step": "P3",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:887a6cf948dba43268837babbddee85ae109e4ba3f7b8ca48aef186831ac7375"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:0e70d3e41113fb775e1832aa6944fd1a0be5c7c8ff121f652363da9994f36c62"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:056c0c7a76c46e6ceb42b0d0f02a276de0c6d9adbff1d45e715626bacea01b1e"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:887a6cf948dba43268837babbddee85ae109e4ba3f7b8ca48aef186831ac7375"
+    },
+    {
+      "path": "evidence/targeted/P3-a1.json",
+      "sha256": "sha256:4fe2f5ba823ab8dfba9b1c225aebd5f8d9b8a74de67ed01059b6df5befc93625"
+    }
+  ],
+  "status": "completed",
+  "summary": "P3 brings in swift-dependencies at the edge. Packages/RunReadyKit/Package.swift adds the package (from 1.9.0; it resolved to 1.17.x) and links the Dependencies product to Data and DataTests only. Data/Dependencies registers appClock (live: LiveAppClock, which reads \\.date.now and \\.calendar), recommendationDecider (live: the existing LiveFoundationModelsDecider) and recoveryInputsRepository (live: UnavailableRecoveryInputsRepository, which throws .inputsUnavailable until RUN-9), each with a testValue that reports an unimplemented dependency. project.yml declares the remote package and links Dependencies to the RunReady app target only, never RunReadyTests (plan-review F1). DependencyKeysTests covers the placeholder repository, the overridden LiveAppClock and resolving a key. Rows 3.1 (package tests), 3.2 (xcodegen + xcodebuild test) and 3.3 (lint) passed. requires_approval: Package.swift, Package.resolved and project.yml, all needed to add the swift-dependencies package the plan names in P3. No ADAPT lines, no manual rows.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "Packages/RunReadyKit/Package.resolved",
+    "Packages/RunReadyKit/Package.swift",
+    "Packages/RunReadyKit/Sources/Data/Dependencies/AppClockKey.swift",
+    "Packages/RunReadyKit/Sources/Data/Dependencies/LiveAppClock.swift",
+    "Packages/RunReadyKit/Sources/Data/Dependencies/RecommendationDeciderKey.swift",
+    "Packages/RunReadyKit/Sources/Data/Dependencies/RecoveryInputsRepositoryKey.swift",
+    "Packages/RunReadyKit/Sources/Data/Dependencies/UnavailableRecoveryInputsRepository.swift",
+    "Packages/RunReadyKit/Tests/DataTests/DependencyKeysTests.swift",
+    "project.yml"
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.1",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P3-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.2",
+      "target": "xcodegen generate && xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P3-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.3",
+      "target": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P3-a1-r1.log"
+    }
+  ]
+}

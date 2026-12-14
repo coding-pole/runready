@@ -3,5 +3,5 @@ import Testing
 @testable import RunReady
 
 @Test func todayViewCanBeCreated() {
-    _ = TodayView()
+    _ = TodayView(viewModel: TodayViewModel(isDemo: true))
 }

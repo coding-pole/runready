@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-8-today-recommendation-in-iphone-demo-mode",
+  "step": "P2",
+  "attempt": 2,
+  "mode": "resume",
+  "parentSha": "5ce81cd2e2372bc2c598552eec9c4a3634cafbd1",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-14T17:28:46.162Z",
+      "worktreeTree": "cd6108a24064f5823a5782513c1222cde66cf8cb",
+      "log": "evidence/targeted/P2-a2-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "2.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DemoDataTests\\.'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 3137,
+          "result": "passed"
+        },
+        {
+          "row": "2.2",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 351,
+          "result": "passed"
+        },
+        {
+          "row": null,
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DemoDataTests\\.' 2>&1 | grep -E 'Test run with [1-9][0-9]* tests in .* passed'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 2430,
+          "result": "passed"
+        },
+        {
+          "row": null,
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 2863,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": [
+    {
+      "at": "2026-12-14T17:28:32.939Z",
+      "file": "Packages/RunReadyKit/Sources/DemoData/DemoRecoveryHistory.swift",
+      "test": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DemoDataTests\\.'",
+      "brokeFile": true,
+      "exitCode": 1,
+      "wentRed": true,
+      "restored": true
+    }
+  ]
+}

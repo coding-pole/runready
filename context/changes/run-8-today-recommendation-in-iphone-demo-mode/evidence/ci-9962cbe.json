@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-8-today-recommendation-in-iphone-demo-mode",
+  "headSha": "9962cbe232151d45818a1bfab2ad766a86993372",
+  "requiredChecks": [],
+  "checks": [],
+  "missing": [],
+  "ignoredForOtherHeads": 0,
+  "result": "passed",
+  "at": "2026-12-14T17:43:19.736Z"
+}

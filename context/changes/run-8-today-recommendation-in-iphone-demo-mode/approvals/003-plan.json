@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-8-today-recommendation-in-iphone-demo-mode",
+  "seq": 3,
+  "subject": "plan",
+  "decision": "approved",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:887a6cf948dba43268837babbddee85ae109e4ba3f7b8ca48aef186831ac7375"
+    },
+    {
+      "path": "reviews/plan-review-r3.md",
+      "sha256": "sha256:03e375c65dd1179f72cf99ff7ee24156dc05c15b4b3e4f3fc09c92b8c458b529"
+    }
+  ],
+  "note": null,
+  "at": "2026-12-14T17:27:28.204Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "4426a13e870cca12",
+    "kind": "plan"
+  }
+}

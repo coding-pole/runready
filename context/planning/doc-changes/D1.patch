@@ -1,0 +1,102 @@
+--- a/context/product/releases/mvp.md
++++ b/context/product/releases/mvp.md
+@@ -24,54 +24,51 @@
+ 
+ ## Epics
+ 
+-### E-1 · Today's recommendation on iPhone and Apple Watch
+-Outcome: Someone with no health data opens the app in Demo Mode and sees a readiness category, today's workout and a keep / reduce / rest suggestion with a rationale on iPhone and Apple Watch.
+-Capabilities:
+-- FR-008: daily readiness assessment as a category (not a numeric score), with data completeness and the factors behind it.
+-- FR-009: today's planned workout with a keep / reduce / rest suggestion and a rationale naming at least one factor computed from the user's data.
+-- The decision rule: rules compare the signals with the user's own baseline and produce the category, factors and a suggested option; the on-device AI makes the final call and must cite a factor, otherwise (or when unavailable) the rules' suggestion stands.
+-- FR-013: see today's recommendation on Apple Watch.
+-- FR-014: run the app in Demo Mode with synthetic data.
+-Depends on: none
+-Order: 1
+-
+-### E-2 · The recommendation reflects the runner's own Apple Health data
+-Outcome: With Apple Health access granted, the Today screen shows a recommendation computed from the runner's own HRV, resting heart rate, sleep and workouts, or a data-completeness message when the data is insufficient.
+-Capabilities:
+-- FR-005: grant Apple Health access so the app reads HRV, resting heart rate, sleep and workouts.
+-- FR-008: recovery signals are compared with the user's own baseline, and insufficient data shows a completeness message.
+-- Completed workouts are detected.
+-- Single user with no RunReady account or sign-in; data lives on the user's devices and Apple Health access uses the system permission.
+-Depends on: E-1
+-Order: 2
+-
+-### E-3 · The plan follows the runner's declared availability
+-Outcome: A runner states their goal and weekly availability, receives a weekly plan sketch, and sees the rest of the week adapt when availability changes.
+-Capabilities:
+-- FR-001: a short onboarding interview (goal, workouts per week, available days), capped at 3-4 questions.
+-- FR-002: a weekly interview about the coming week; without an answer the previous week's availability carries over.
+-- FR-003: a weekly plan sketch (which days, which workout type) that feeds today's planned workout.
+-- FR-004: edit availability on any day and the remaining days of the plan adapt.
+-- US-01: at the start of a week the user can answer the availability interview.
+-Depends on: E-1
+-Order: 3
+-
+-### E-4 · Post-workout ratings shape the next recommendation
+-Outcome: After a detected workout the runner gives a one-tap wellbeing rating once, on iPhone or Apple Watch, and the next day's recommendation reflects it.
+-Capabilities:
+-- FR-010: ask for a one-tap wellbeing rating after a completed workout is detected from any connected source.
+-- FR-011: rate on iPhone or Apple Watch; each workout is rated once and both devices know it.
+-- FR-012: later recommendations take the ratings into account.
+-- US-01: the next day's recommendation reflects the rating.
+-Depends on: E-2
+-Order: 4
+-
+-### E-5 · Activities from other services count once
+-Outcome: A runner connects external services and their activities count toward training load once, even when the same workout also arrives through Apple Health.
+-Capabilities:
+-- FR-006: connect a Strava account to import activities; the same workout from several sources counts once.
+-- FR-007 (nice-to-have): connect Garmin directly to import activities and health data without duplicates.
+-- External sources are authorized with the user's own account at that service.
++### E-1 · Today's recommendation on iPhone
++Outcome: Someone with no health data opens the app in Demo Mode and sees a readiness category, today's workout and a keep / reduce / rest suggestion with a rationale on iPhone.
++Capabilities:
++- FR-008: daily readiness assessment as a category (not a numeric score), with data completeness and the factors behind it.
++- FR-009: today's planned workout with a keep / reduce / rest suggestion and a rationale naming at least one factor computed from the user's data.
++- The decision rule: rules compare the signals with the user's own baseline and produce the category, factors and a suggested option; the on-device AI makes the final call and must cite a factor, otherwise (or when unavailable) the rules' suggestion stands.
++- FR-014: run the app in Demo Mode with synthetic data.
++Depends on: none
++Order: 1
++
++### E-2 · The recommendation reflects the runner's own Apple Health data
++Outcome: With Apple Health access granted, the Today screen shows a recommendation computed from the runner's own HRV, resting heart rate, sleep and workouts, or a data-completeness message when the data is insufficient.
++Capabilities:
++- FR-005: grant Apple Health access so the app reads HRV, resting heart rate, sleep and workouts.
++- FR-008: recovery signals are compared with the user's own baseline, and insufficient data shows a completeness message.
++- Completed workouts are detected.
++- Single user with no RunReady account or sign-in; data lives on the user's devices and Apple Health access uses the system permission.
++Depends on: E-1
++Order: 2
++
++### E-3 · The plan follows the runner's declared availability
++Outcome: A runner states their goal and weekly availability, receives a weekly plan sketch, and sees the rest of the week adapt when availability changes.
++Capabilities:
++- FR-001: a short onboarding interview (goal, workouts per week, available days), capped at 3-4 questions.
++- FR-002: a weekly interview about the coming week; without an answer the previous week's availability carries over.
++- FR-003: a weekly plan sketch (which days, which workout type) that feeds today's planned workout.
++- FR-004: edit availability on any day and the remaining days of the plan adapt.
++- US-01: at the start of a week the user can answer the availability interview.
++Depends on: E-1
++Order: 3
++
++### E-4 · Post-workout ratings shape the next recommendation
++Outcome: After a detected workout the runner gives a one-tap wellbeing rating once, on iPhone, and the next day's recommendation reflects it.
++Capabilities:
++- FR-010: ask for a one-tap wellbeing rating after a completed workout is detected from Apple Health.
++- FR-011: rate on iPhone; each workout is rated once and both devices know it.
++- FR-012: later recommendations take the ratings into account.
++- US-01: the next day's recommendation reflects the rating.
++Depends on: E-2
++Order: 4
++
++### E-5 · Activities from other services count once (deferred)
++Outcome: In a later release, a runner can import external activities without double-counting workouts.
++Capabilities:
++- FR-006 and FR-007 are outside this iPhone release.
+ Depends on: E-2
+ Order: 5
+ 

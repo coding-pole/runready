@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-8-today-recommendation-in-iphone-demo-mode",
+  "step": "P2",
+  "attempt": 2,
+  "skill": "cp-implement",
+  "skillHash": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+  "mode": "resume",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:887a6cf948dba43268837babbddee85ae109e4ba3f7b8ca48aef186831ac7375"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:0e70d3e41113fb775e1832aa6944fd1a0be5c7c8ff121f652363da9994f36c62"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:056c0c7a76c46e6ceb42b0d0f02a276de0c6d9adbff1d45e715626bacea01b1e"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:887a6cf948dba43268837babbddee85ae109e4ba3f7b8ca48aef186831ac7375"
+    },
+    {
+      "path": "evidence/targeted/P2-a2.json",
+      "sha256": "sha256:faf6a8ee32b64d7b01664c07e415481bea21daef7946442f62c29d8f7a53f357"
+    }
+  ],
+  "status": "completed",
+  "summary": "P2 adds Demo Mode's deterministic synthetic data in DemoData: DemoFixture (keep, reduce, rest, missingSleep, loading, retry), DemoClock (2026-12-01 07:00 GMT), DemoRecoveryHistory (14-day constant baselines; reduce = HRV 92 / tempo 30 min, rest = HRV 85 / intervals 45 min, missingSleep = no sleep today), DemoRecoveryInputsRepository (loading suspends until cancelled, retry fails once then returns keep) and DemoRecommendationDecider (agrees with the rules, cites the top factor), plus 8 DemoDataTests run through the real LoadTodayRecommendation. Rows 2.1 and 2.2 passed; extra commands passed: a guard that the DemoData run reports a non-zero test count (plan-review F7) and the full package suite. Deliberate break: setting the reduce fixture's HRV to baseline turned the DemoData tests red, and the file was restored. requires_approval: Packages/RunReadyKit/Package.swift, which adds the DemoDataTests test target the plan names in P2. Evidences the fixture side of AC-1, AC-2, AC-3, AC-6 and AC-7 (mapped to P4). No ADAPT lines, no manual rows.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "Packages/RunReadyKit/Package.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoClock.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoFixture.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoRecommendationDecider.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoRecoveryHistory.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoRecoveryInputsRepository.swift",
+    "Packages/RunReadyKit/Tests/DemoDataTests/DemoFixtureTests.swift"
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.1",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DemoDataTests\\.'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P2-a2-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.2",
+      "target": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P2-a2-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": null,
+      "target": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DemoDataTests\\.' 2>&1 | grep -E 'Test run with [1-9][0-9]* tests in .* passed'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P2-a2-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": null,
+      "target": "xcrun swift test --package-path Packages/RunReadyKit",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P2-a2-r1.log"
+    }
+  ]
+}

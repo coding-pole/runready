@@ -19,6 +19,9 @@ settings:
 packages:
   RunReadyKit:
     path: Packages/RunReadyKit
+  swift-dependencies:
+    url: https://github.com/pointfreeco/swift-dependencies
+    from: "1.9.0"
 targets:
   RunReady:
     type: application
@@ -37,6 +40,9 @@ targets:
         product: Data
       - package: RunReadyKit
         product: DemoData
+      # Only the app links package products; the hosted RunReadyTests bundle reaches them through the app (plan-review F1).
+      - package: swift-dependencies
+        product: Dependencies
       - target: RunReadyWatch
   RunReadyWatch:
     type: application

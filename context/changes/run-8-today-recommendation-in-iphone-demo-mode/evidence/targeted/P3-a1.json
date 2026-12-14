@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-8-today-recommendation-in-iphone-demo-mode",
+  "step": "P3",
+  "attempt": 1,
+  "mode": "initial",
+  "parentSha": "47f52a3c5eaf6b79edfe102174bd70c980456820",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-14T17:32:27.687Z",
+      "worktreeTree": "891195c6ec6e2991ed089dedcb65e7dce95c2ff3",
+      "log": "evidence/targeted/P3-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "3.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 5576,
+          "result": "passed"
+        },
+        {
+          "row": "3.2",
+          "command": "xcodegen generate && xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 107239,
+          "result": "passed"
+        },
+        {
+          "row": "3.3",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 661,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": []
+}

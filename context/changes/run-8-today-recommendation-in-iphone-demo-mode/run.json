@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 2,
+  "changeId": "run-8-today-recommendation-in-iphone-demo-mode",
+  "workflowVersion": "cp-workflow@2",
+  "title": "Today recommendation in iPhone Demo Mode",
+  "source": {
+    "kind": "ticket",
+    "ref": "linear:RUN-8",
+    "revision": "sha256:0e70d3e41113fb775e1832aa6944fd1a0be5c7c8ff121f652363da9994f36c62"
+  },
+  "lightRoute": null,
+  "repository": {
+    "id": "coding-pole/runready",
+    "profileHash": "sha256:d7bb8c8fe002314c3530e54b2faab78085405ceaf43a12b01521ab4fde5fb0fb",
+    "baseBranch": "main",
+    "baseSha": "0d1267d2331ab69dddcfb48924f8d66007f173a3"
+  },
+  "stage": "pr-checks",
+  "status": "active",
+  "currentStep": "impl-review",
+  "attempt": {
+    "startedAt": "2026-12-14T17:47:00.799Z",
+    "finishedAt": null,
+    "step": null,
+    "skill": null,
+    "mode": null,
+    "details": {
+      "parent": "9962cbe232151d45818a1bfab2ad766a86993372",
+      "tree": "sha256:166eed11ea539642ebc50374ef3b033ab97a7d45d9f049349d9dc7a8217c7743",
+      "reason": "readiness records"
+    },
+    "id": "context-ready-9962cbe",
+    "kind": "context-commit",
+    "intent": "final context-only commit"
+  },
+  "budgets": {
+    "checkRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "reviewRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "qaRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "repairTotal": {
+      "used": 0,
+      "max": 8
+    }
+  },
+  "repairCount": 0,
+  "lastApprovedPlan": "sha256:887a6cf948dba43268837babbddee85ae109e4ba3f7b8ca48aef186831ac7375",
+  "pins": {
+    "requirements": "sha256:0e70d3e41113fb775e1832aa6944fd1a0be5c7c8ff121f652363da9994f36c62",
+    "docs": {
+      "context/product/nfr.md": "sha256:815078d64f9dfef5ea07954f95a5d98be736136c859fbbf0b0627316422cba95",
+      "context/product/prd.md": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c",
+      "context/product/releases/mvp.md": "sha256:813e32b403525b8e22165cae7e6bff30bf5b8dc964ecc48e88a6fad227fb4072"
+    },
+    "plan": "sha256:887a6cf948dba43268837babbddee85ae109e4ba3f7b8ca48aef186831ac7375",
+    "planReview": "sha256:03e375c65dd1179f72cf99ff7ee24156dc05c15b4b3e4f3fc09c92b8c458b529"
+  },
+  "worktree": {
+    "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/run-8-today-recommendation-in-iphone-demo-mode",
+    "branch": "cp/run-8-today-recommendation-in-iphone-demo-mode",
+    "lastCheckpoint": "6b9439e6a0663fdc6bd75b09d477d89dabb39571",
+    "verifiedSha": "6b9439e6a0663fdc6bd75b09d477d89dabb39571",
+    "verifiedTree": "sha256:166eed11ea539642ebc50374ef3b033ab97a7d45d9f049349d9dc7a8217c7743"
+  },
+  "pr": {
+    "number": 4,
+    "headSha": "9962cbe232151d45818a1bfab2ad766a86993372",
+    "url": "https://github.com/coding-pole/runready/pull/4",
+    "finalSha": null
+  },
+  "repair": null,
+  "handoffRevision": 1,
+  "blocker": null,
+  "runner": {
+    "version": "0.6.0",
+    "hash": "sha256:dd4f60f70a50c0f35d4a50e154d546ee6172ba43fc3d53ae0c0c38766646ddf5"
+  },
+  "skillHashes": {
+    "cp-plan": "sha256:8b1f0a395c73a8412b99080efd2b9e8887248b8eda7df9f3680fdb92c2069f6b",
+    "cp-plan-review": "sha256:bfe73439a6830b66cd074fe04ee68e35ab9d2e0e6e112d6e18f976de879f5334",
+    "cp-tdd": "sha256:6c2ac698b39d4a17a807823d69db827d3349b66ed688e5b703259436e54dbb34",
+    "cp-implement": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+    "cp-impl-review": "sha256:b5b78969db8b81cc53a894204a173d47e2eb4727db450f7f79dfd02cec4bee55"
+  },
+  "createdAt": "2026-12-14T16:49:41.224Z",
+  "updatedAt": "2026-12-14T17:47:00.799Z"
+}

@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-8-today-recommendation-in-iphone-demo-mode",
+  "step": "P1",
+  "attempt": 1,
+  "skill": "cp-tdd",
+  "skillHash": "sha256:6c2ac698b39d4a17a807823d69db827d3349b66ed688e5b703259436e54dbb34",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:544a1bc3774ee2e9de143bf6e7b42bfda8206a47f9bfae6a4d28b201c9d0518c"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:0e70d3e41113fb775e1832aa6944fd1a0be5c7c8ff121f652363da9994f36c62"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:056c0c7a76c46e6ceb42b0d0f02a276de0c6d9adbff1d45e715626bacea01b1e"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:544a1bc3774ee2e9de143bf6e7b42bfda8206a47f9bfae6a4d28b201c9d0518c"
+    },
+    {
+      "path": "evidence/targeted/P1-a1.json",
+      "sha256": "sha256:8ecceac6c0b24153f75d19d40cb2c7360a7771492b1c3cbba228e80d88082f7d"
+    }
+  ],
+  "status": "completed",
+  "summary": "P1 adds the policy-neutral Domain pieces for Today: WorkoutAdjustment with PlannedWorkout.adjusted(for:) (Reduce -> easy at plannedMinutes*2/3 rounded down, Rest keeps the original, Keep unchanged), DomainError.inputsUnavailable, the RecoveryInputsRepository protocol, TodayRecommendation and the LoadTodayRecommendation use case wrapping the unchanged ComputeDailyRecommendation. Red: both new test files failed to compile because PlannedWorkout.adjusted and the use-case types did not exist; green followed after the minimal implementation. Rows 1.1 (DomainTests) and 1.2 (lint) passed. Supports AC-2 and AC-7 (the reduced and rest sessions) and AC-6 (error surfaced as DomainError); the ACs themselves are mapped to P4. No ADAPT lines, no requires_approval files, no manual rows.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Domain/DomainError.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/WorkoutAdjustment.swift",
+    "Packages/RunReadyKit/Sources/Domain/Today/LoadTodayRecommendation.swift",
+    "Packages/RunReadyKit/Sources/Domain/Today/RecoveryInputsRepository.swift",
+    "Packages/RunReadyKit/Sources/Domain/Today/TodayRecommendation.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/LoadTodayRecommendationTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/WorkoutAdjustmentTests.swift"
+  ],
+  "tdd": {
+    "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/WorkoutAdjustmentTests.swift Packages/RunReadyKit/Tests/DomainTests/LoadTodayRecommendationTests.swift",
+    "testFiles": [
+      "Packages/RunReadyKit/Tests/DomainTests/WorkoutAdjustmentTests.swift",
+      "Packages/RunReadyKit/Tests/DomainTests/LoadTodayRecommendationTests.swift"
+    ],
+    "evidence": "evidence/targeted/P1-a1.json",
+    "red": {
+      "run": 1,
+      "exitCode": 1,
+      "outputHash": "sha256:df6c34f0a4e76acb9f04393015005eba09a986f3c5bbf98d70ff96a1142cdf7f",
+      "log": "evidence/targeted/P1-a1-tdd-1-red.log"
+    },
+    "green": {
+      "run": 3,
+      "exitCode": 0,
+      "outputHash": "sha256:03ef7feeb40d5d6d11e9e5e05736722e450825c0773d66ae15c1ddb20a167a32",
+      "log": "evidence/targeted/P1-a1-tdd-3-green.log"
+    }
+  },
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "1.1",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DomainTests\\.'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P1-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "1.2",
+      "target": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P1-a1-r1.log"
+    }
+  ]
+}

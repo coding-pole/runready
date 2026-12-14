@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-8-today-recommendation-in-iphone-demo-mode",
+  "repository": "coding-pole/runready",
+  "remote": "origin",
+  "branch": "cp/run-8-today-recommendation-in-iphone-demo-mode",
+  "base": "main",
+  "prNumber": 4,
+  "prUrl": "https://github.com/coding-pole/runready/pull/4",
+  "headSha": "9962cbe232151d45818a1bfab2ad766a86993372",
+  "verifiedSha": "6b9439e6a0663fdc6bd75b09d477d89dabb39571",
+  "codeTreeHash": "sha256:166eed11ea539642ebc50374ef3b033ab97a7d45d9f049349d9dc7a8217c7743",
+  "adopted": false,
+  "at": "2026-12-14T17:43:13.527Z"
+}

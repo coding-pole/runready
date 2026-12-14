@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-8-today-recommendation-in-iphone-demo-mode",
+  "seq": 4,
+  "subject": "scope-extension",
+  "decision": "approved",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:887a6cf948dba43268837babbddee85ae109e4ba3f7b8ca48aef186831ac7375"
+    }
+  ],
+  "note": null,
+  "at": "2026-12-14T17:29:14.844Z",
+  "source": "cp decide",
+  "stage": "implementing",
+  "scope": [
+    "Packages/RunReadyKit/Package.swift"
+  ],
+  "relay": {
+    "via": "agent",
+    "key": "2e0003037e6ae1e7",
+    "kind": "scope-extension"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-8-today-recommendation-in-iphone-demo-mode",
+  "step": "P4",
+  "commitSha": "7c89f99e8f1985736ad479b6f48f73a8fb9ef9da",
+  "parentSha": "2ae612f82f88c35a93c0a491d382703a15491e1e",
+  "planHash": "sha256:887a6cf948dba43268837babbddee85ae109e4ba3f7b8ca48aef186831ac7375",
+  "requirementsHash": "sha256:0e70d3e41113fb775e1832aa6944fd1a0be5c7c8ff121f652363da9994f36c62",
+  "phaseHash": "sha256:9277deaf7b43fb53895ad68305091d162e8ef73b0e46b30f4b1b60933e1db89d",
+  "codeTreeHash": "sha256:4785078c8b6a3eb53c2cf2e9a45944cbf40c73cffe3a58644f5edf5bea257cc6",
+  "changedFiles": [
+    "RunReady/Composition/A11yID.swift",
+    "RunReady/Composition/DemoDependencies.swift",
+    "RunReady/Features/Today/TodayView.swift",
+    "RunReady/Features/Today/TodayViewModel.swift",
+    "RunReady/RunReadyApp.swift",
+    "RunReadyTests/AppSmokeTests.swift",
+    "RunReadyTests/TodayTestFakes.swift",
+    "RunReadyTests/TodayViewModelTests.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": "RunReady/Composition/A11yID.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Composition/DemoDependencies.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/TodayView.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/TodayViewModel.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/RunReadyApp.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/AppSmokeTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/TodayTestFakes.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/TodayViewModelTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/P4-a1.json",
+    "sha256": "sha256:4f4d42ac4abc7ce245f103f41a2bea7b5d0360d2c9499b15a2820b1e3e1a5a00"
+  },
+  "adopted": false,
+  "at": "2026-12-14T17:37:52.753Z"
+}

@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-8-today-recommendation-in-iphone-demo-mode",
+  "step": "P3",
+  "commitSha": "2ae612f82f88c35a93c0a491d382703a15491e1e",
+  "parentSha": "47f52a3c5eaf6b79edfe102174bd70c980456820",
+  "planHash": "sha256:887a6cf948dba43268837babbddee85ae109e4ba3f7b8ca48aef186831ac7375",
+  "requirementsHash": "sha256:0e70d3e41113fb775e1832aa6944fd1a0be5c7c8ff121f652363da9994f36c62",
+  "phaseHash": "sha256:6fc65973954a0fd3c357fed5ffe4d501193040327bff1b7a0aaf7dd4d7214cce",
+  "codeTreeHash": "sha256:2a2db34689012ad57d259cc0248b16be4313496873161e7390eafa0fac1314e8",
+  "changedFiles": [
+    "Packages/RunReadyKit/Package.resolved",
+    "Packages/RunReadyKit/Package.swift",
+    "Packages/RunReadyKit/Sources/Data/Dependencies/AppClockKey.swift",
+    "Packages/RunReadyKit/Sources/Data/Dependencies/LiveAppClock.swift",
+    "Packages/RunReadyKit/Sources/Data/Dependencies/RecommendationDeciderKey.swift",
+    "Packages/RunReadyKit/Sources/Data/Dependencies/RecoveryInputsRepositoryKey.swift",
+    "Packages/RunReadyKit/Sources/Data/Dependencies/UnavailableRecoveryInputsRepository.swift",
+    "Packages/RunReadyKit/Tests/DataTests/DependencyKeysTests.swift",
+    "project.yml"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": "Packages/RunReadyKit/Package.resolved",
+        "status": "A",
+        "cls": "allowed",
+        "why": "approved scope extension"
+      },
+      {
+        "path": "Packages/RunReadyKit/Package.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "approved scope extension"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Dependencies/AppClockKey.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Dependencies/LiveAppClock.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Dependencies/RecommendationDeciderKey.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Dependencies/RecoveryInputsRepositoryKey.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Dependencies/UnavailableRecoveryInputsRepository.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DataTests/DependencyKeysTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "project.yml",
+        "status": "M",
+        "cls": "allowed",
+        "why": "approved scope extension"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/P3-a1.json",
+    "sha256": "sha256:3ce668981b1f1421ba14b85a18ec60c55dfe0deba9834383cb510a5add1ad196"
+  },
+  "adopted": false,
+  "at": "2026-12-14T17:32:58.984Z"
+}

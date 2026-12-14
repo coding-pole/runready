@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 2,
+  "changeId": "run-8-today-recommendation-in-iphone-demo-mode",
+  "revision": 1,
+  "dir": "handoff",
+  "requirements": {
+    "path": "handoff/requirements.md",
+    "sha256": "sha256:0e70d3e41113fb775e1832aa6944fd1a0be5c7c8ff121f652363da9994f36c62"
+  },
+  "ticket": "linear:RUN-8",
+  "contentHash": "sha256:0e70d3e41113fb775e1832aa6944fd1a0be5c7c8ff121f652363da9994f36c62",
+  "readinessRecord": {
+    "path": "context/readiness/RUN-8.json",
+    "sha256": "sha256:d7a3c31718f4811d2ffeb8b7130624f036b60bd4ae3ae5bcbd9966642db87008"
+  },
+  "docs": {
+    "context/product/nfr.md": "sha256:815078d64f9dfef5ea07954f95a5d98be736136c859fbbf0b0627316422cba95",
+    "context/product/prd.md": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c",
+    "context/product/releases/mvp.md": "sha256:813e32b403525b8e22165cae7e6bff30bf5b8dc964ecc48e88a6fad227fb4072"
+  },
+  "approval": null,
+  "dependencies": [],
+  "adrs": [],
+  "frozenAt": "2026-12-14T16:49:44.290Z"
+}

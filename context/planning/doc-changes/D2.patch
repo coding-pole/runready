@@ -1,0 +1,11 @@
+--- a/context/product/releases/mvp.md
++++ b/context/product/releases/mvp.md
+@@ -80,6 +80,8 @@
+ - Medical diagnosis or physiological validation; recommendations are experimental, not medical advice.
+ - Sports other than running; a conversational coach chat.
+ - Direct Garmin integration (FR-007, nice-to-have) is not committed: the fallback is Garmin data via Garmin Connect and Apple Health.
++- RunReady Watch companion and cross-device ratings (FR-013, FR-011) follow the iPhone release.
++- Strava import and multi-source deduplication (FR-006, E-5) follow the Watch release.
+ 
+ ## Constraints and Assumptions
+ 

@@ -1,0 +1,17 @@
+--- a/context/product/releases/mvp.md
++++ b/context/product/releases/mvp.md
+@@ -95,10 +95,10 @@
+ 
+ ## Exit Criteria
+ 
+-- Every epic's outcome is demonstrable, and the six-step MVP flow runs end to end on a device.
+-- Demo Mode runs the flow on synthetic data.
+-- No real health data or credentials in the public repository.
+-- Epics E-1 to E-5 are delivered through merged pull requests (FR-007 excepted).
++- Demonstrate E-1 through E-4 on iPhone with the six-step flow on a physical device.
++- Verify a signed TestFlight build and record the full synthetic Demo Mode journey.
++- No real health data or credentials in the public repository. Verify NFR-1 and NFR-2.
++- Merge the iPhone work for E-1 through E-4. FR-011, FR-013, FR-006 and FR-007 are deferred.
+ 
+ ## Release History
+ 

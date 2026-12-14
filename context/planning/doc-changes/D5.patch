@@ -1,0 +1,23 @@
+--- a/context/product/releases/mvp.md
++++ b/context/product/releases/mvp.md
+@@ -60,13 +60,13 @@
+ Order: 3
+ 
+ ### E-4 · Post-workout ratings shape the next recommendation
+-Outcome: After a detected workout the runner gives a one-tap wellbeing rating once, on iPhone, and the next day's recommendation reflects it.
+-Capabilities:
+-- FR-010: ask for a one-tap wellbeing rating after a completed workout is detected from Apple Health.
+-- FR-011: rate on iPhone; each workout is rated once and both devices know it.
+-- FR-012: later recommendations take the ratings into account.
+-- US-01: the next day's recommendation reflects the rating.
+-Depends on: E-2
++
++Outcome: After a detected workout the runner gives a one-tap wellbeing rating once on iPhone and the next day's recommendation reflects it.
++Capabilities:
++- FR-010: ask for a one-tap wellbeing rating after a completed workout is detected from Apple Health.
++- FR-012: later recommendations take the ratings into account.
++- US-01: the next day's recommendation reflects the rating.
++Depends on: E-2, E-3
+ Order: 4
+ 
+ ### E-5 · Activities from other services count once (deferred)

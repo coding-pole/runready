@@ -1,0 +1,20 @@
+--- a/context/product/releases/mvp.md
++++ b/context/product/releases/mvp.md
+@@ -86,12 +86,11 @@
+ 
+ ## Constraints and Assumptions
+ 
+-- Time: one-week MVP, acknowledged by the user on 2026-11-30 against a 3-day budget in the original idea pitch; full scope kept (five must-have feature areas including Strava and the watch app).
+-- Platform: iPhone with Apple Health and Apple Watch.
+-- Privacy: the decision runs on the device; the public repository holds synthetic data only.
+-- Assumption: Garmin developer approval is outside the user's control; until then Garmin data arrives through Garmin Connect's Apple Health sync (E-2).
+-- The recorded Demo Mode demo becomes possible once the Demo Mode walking skeleton (E-1) is done.
+-- Open: how the Strava app credential is kept out of the public repository (PRD open question 4).
++- Time: one week is the target for the iPhone pilot. Reassess after proving live morning readings.
++- Platform: iPhone with Apple Health. A Watch may supply data through Apple Health without a RunReady companion.
++- Privacy: the decision runs on the device. The public repository holds synthetic data only.
++- Record the synthetic walkthrough once the complete iPhone loop works.
++- Strava credentials and Garmin developer approval are later-release concerns.
+ 
+ ## Exit Criteria
+ 

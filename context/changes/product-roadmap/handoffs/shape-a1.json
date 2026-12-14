@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "changeId": "product-roadmap",
+  "step": "shape",
+  "attempt": 1,
+  "skill": "cp-shape",
+  "skillHash": "sha256:f9c97a05ab6b484eab78701b11501d87bf9369cb11b1c315697595b5687ab25c",
+  "inputs": [
+    {
+      "path": "context/foundation/prd.md",
+      "sha256": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f"
+    },
+    {
+      "path": "context/changes/foundation-baseline/discovery/shape-notes.md",
+      "sha256": "sha256:67534b4dfdbec9fe64ec57854b4f2e7744762b15562b7607ce04e60c55a00520"
+    },
+    {
+      "path": "context/changes/foundation-baseline/requirements/ticket.md",
+      "sha256": "sha256:89dbd4188aef5f619741f037254f756629b76739783a67149c173f9009f9513f"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:367873d11d0f24b9add4673668fde503a5608ee100e5388f92cf4d0fe135f84a"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "discovery/shape-notes.md",
+      "sha256": "sha256:c2f89efa55f5096c2c3daecaa37c7ce1aa450de4aa1a5197c70be25dd307fb56"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:367873d11d0f24b9add4673668fde503a5608ee100e5388f92cf4d0fe135f84a"
+    }
+  ],
+  "status": "blocked",
+  "summary": "Idea entry (greenfield) against PRD v2. Product sections are settled by the pinned PRD and cited. Seven deliverables recorded; Q-1 resolved: this change carries DL-2, the walking skeleton (D-1). PRD impact: none. The work spans several dependent deliverables, so it goes to sequencing for cp-roadmap.",
+  "blockers": [
+    {
+      "code": "needs-sequencing",
+      "detail": "The PRD's must-haves form seven deliverables (DL-1 to DL-7) with dependencies; a roadmap must order them as milestones and slices before the selected DL-2 walking skeleton is ticketed"
+    }
+  ],
+  "questions": [],
+  "untrustedInstructions": []
+}

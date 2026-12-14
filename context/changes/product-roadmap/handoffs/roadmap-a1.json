@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "changeId": "product-roadmap",
+  "step": "roadmap",
+  "attempt": 1,
+  "skill": "cp-roadmap",
+  "skillHash": "sha256:bdc70049e1064b3fb170c89776da4e237bc75cbefaa4260868d324e593c4cd3c",
+  "inputs": [
+    {
+      "path": "context/foundation/prd.md",
+      "sha256": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f"
+    },
+    {
+      "path": "discovery/shape-notes.md",
+      "sha256": "sha256:c2f89efa55f5096c2c3daecaa37c7ce1aa450de4aa1a5197c70be25dd307fb56"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:367873d11d0f24b9add4673668fde503a5608ee100e5388f92cf4d0fe135f84a"
+    },
+    {
+      "path": "context/changes/product-roadmap/discovery/shape-notes.md",
+      "sha256": "sha256:c2f89efa55f5096c2c3daecaa37c7ce1aa450de4aa1a5197c70be25dd307fb56"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "context/foundation/roadmap.md",
+      "sha256": "sha256:319b83f38906ded78f89be5169e6145997685e2555558366ac41a2f80a8716e9"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:367873d11d0f24b9add4673668fde503a5608ee100e5388f92cf4d0fe135f84a"
+    }
+  ],
+  "status": "completed",
+  "summary": "Entry needs-sequencing from shaping. First roadmap, version 1, built from PRD v2: five outcome milestones (daily recommendation on iPhone and Watch, own Apple Health data, availability-driven plan, wellbeing ratings, external sources) and nine slices covering FR-001 to FR-014. Selected M-1/S-2, the walking skeleton in Demo Mode, per shape decision D-1 (Q-1). It is blocked by M-1/S-1, the decision core that the foundation-baseline change is building (planned, not done), so the gate is expected to wait on dependency-unmet. No roadmap questions asked; no untrusted instructions found.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "selection": {
+    "milestone": "M-1",
+    "slice": "M-1/S-2"
+  }
+}

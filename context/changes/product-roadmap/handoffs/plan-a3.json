@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "changeId": "product-roadmap",
+  "step": "plan",
+  "attempt": 3,
+  "skill": "cp-plan",
+  "skillHash": "sha256:2234ca3acf1383f50f0313bf69dc9d06e48d9a1f99e65c6ba914fb04e34103ae",
+  "inputs": [
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:f78e4fe9513056ce2c234b7bed23f089d228be99189825a4cba400489a1a18cd"
+    },
+    {
+      "path": "handoff/prd.md",
+      "sha256": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f"
+    },
+    {
+      "path": "handoff/roadmap.md",
+      "sha256": "sha256:9cfc6651a90f359b118eab05eb87b3bd25aa5be0b1ebb2ce5f8062392324843d"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:1df38b1fca37657a8201362e185bf4024931dc71d71d2f125c69fd41fbb2cbed"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:367873d11d0f24b9add4673668fde503a5608ee100e5388f92cf4d0fe135f84a"
+    },
+    {
+      "path": "reviews/plan-review-r2.md",
+      "sha256": "sha256:63bbfb376c747fb55702e05acc0f145daba93e2c3051766628ca6b6f7cfc076f"
+    },
+    {
+      "path": "plan-history/plan-r1.md",
+      "sha256": "sha256:015e33b1cc55e4db395bec51a17d78d1d138163e2748d5645e32b528da689aa8"
+    },
+    {
+      "path": "plan-history/plan-r2.md",
+      "sha256": "sha256:d99b3ac6dca1310adb1b1e9ec3a75a3ca4746a8cc5fdf7d32eec634c45594907"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:e23a475abd1a71fac1647f7c69af5a9b0ca0d5929e423ad20a7d7f04c498cd54"
+    },
+    {
+      "path": "plan-brief.md",
+      "sha256": "sha256:65732da42fbb91b7e48c07b1442e2d044cd7e5a7c9a6d8d7b07594ffc5dba33d"
+    },
+    {
+      "path": "plan-history/plan-r1.md",
+      "sha256": "sha256:015e33b1cc55e4db395bec51a17d78d1d138163e2748d5645e32b528da689aa8"
+    },
+    {
+      "path": "plan-history/plan-r2.md",
+      "sha256": "sha256:d99b3ac6dca1310adb1b1e9ec3a75a3ca4746a8cc5fdf7d32eec634c45594907"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:367873d11d0f24b9add4673668fde503a5608ee100e5388f92cf4d0fe135f84a"
+    }
+  ],
+  "status": "completed",
+  "summary": "Revision 3 addresses F3 and F7. It verifies Watch delivery from a clean pair and groups entitlement generation, Data linkage and the regenerated Watch build in P3. The implementation sequence and Q-1 scope are preserved. [AC mapping counted from plan.md: 5/5 mapped; automated 3, ui-qa 0, manual 2]",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "changeId": "product-roadmap",
+  "revision": 1,
+  "dir": "handoff",
+  "requirements": {
+    "path": "handoff/requirements.md",
+    "sha256": "sha256:f78e4fe9513056ce2c234b7bed23f089d228be99189825a4cba400489a1a18cd"
+  },
+  "prd": {
+    "path": "handoff/prd.md",
+    "sha256": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f"
+  },
+  "roadmap": {
+    "path": "handoff/roadmap.md",
+    "sha256": "sha256:9cfc6651a90f359b118eab05eb87b3bd25aa5be0b1ebb2ce5f8062392324843d"
+  },
+  "approval": {
+    "path": "approvals/001-requirements.json",
+    "sha256": "sha256:d9d951f836d058f6860dc789f960ffac1da419cdb612916e98bf414d2ac7ab41"
+  },
+  "milestone": "M-1",
+  "slice": "M-1/S-2",
+  "dependencies": [
+    {
+      "ref": "M-1/S-1",
+      "kind": "blocks",
+      "satisfied": false,
+      "evidence": null
+    }
+  ],
+  "adrs": [
+    "context/changes/foundation-baseline/discovery/adr/ADR-1-ai-decides-with-cited-rules-factors.md"
+  ],
+  "frozenAt": "2026-12-08T08:10:18.301Z"
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "changeId": "product-roadmap",
+  "step": "ticket",
+  "attempt": 1,
+  "skill": "cp-ticket",
+  "skillHash": "sha256:a5c3c9db854d00bc6b2a94dc5e4e41b8a50c0c00cd42a071fecf21da68c554eb",
+  "inputs": [
+    {
+      "path": "context/foundation/prd.md",
+      "sha256": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f"
+    },
+    {
+      "path": "context/foundation/roadmap.md",
+      "sha256": "sha256:9cfc6651a90f359b118eab05eb87b3bd25aa5be0b1ebb2ce5f8062392324843d"
+    },
+    {
+      "path": "discovery/shape-notes.md",
+      "sha256": "sha256:c2f89efa55f5096c2c3daecaa37c7ce1aa450de4aa1a5197c70be25dd307fb56"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:367873d11d0f24b9add4673668fde503a5608ee100e5388f92cf4d0fe135f84a"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "requirements/ticket.md",
+      "sha256": "sha256:f78e4fe9513056ce2c234b7bed23f089d228be99189825a4cba400489a1a18cd"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:367873d11d0f24b9add4673668fde503a5608ee100e5388f92cf4d0fe135f84a"
+    }
+  ],
+  "status": "completed",
+  "summary": "DL-2 gives runners a synthetic-data Today recommendation on iPhone and paired Apple Watch. Five acceptance criteria cover Demo Mode entry, the decision core's output, the rationale, Watch parity and incomplete inputs. M-1/S-1 is unmet in the pinned roadmap despite the decision core merge in PR #1. No split and no open questions.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "changeId": "product-roadmap",
+  "step": "plan-review",
+  "attempt": 1,
+  "skill": "cp-plan-review",
+  "skillHash": "sha256:119b08163b82611044445db08f1d34cfad3371ae8df20c1b70bb5008cf4f0cca",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:015e33b1cc55e4db395bec51a17d78d1d138163e2748d5645e32b528da689aa8"
+    },
+    {
+      "path": "plan-brief.md",
+      "sha256": "sha256:12be339c60c4633ee2062b76df180557ffb8808423337e11d90a128d975c4d67"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:f78e4fe9513056ce2c234b7bed23f089d228be99189825a4cba400489a1a18cd"
+    },
+    {
+      "path": "handoff/prd.md",
+      "sha256": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f"
+    },
+    {
+      "path": "handoff/roadmap.md",
+      "sha256": "sha256:9cfc6651a90f359b118eab05eb87b3bd25aa5be0b1ebb2ce5f8062392324843d"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:1df38b1fca37657a8201362e185bf4024931dc71d71d2f125c69fd41fbb2cbed"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:367873d11d0f24b9add4673668fde503a5608ee100e5388f92cf4d0fe135f84a"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reviews/plan-review-r1.md",
+      "sha256": "sha256:87c69f455400b55c6c1b82ff1e5c465743b6285f003ba454e6ab6a8ca65cb31e"
+    }
+  ],
+  "status": "completed",
+  "summary": "REVISE. The pinned plan has 0 critical findings, 4 pending warnings (blocking F1, F2, F3 and F4), and 2 observations. The deepest check confirmed the existing injected decision core can produce a cited deterministic recommendation and a separate incomplete result, while Watch startup needs a concrete D-9 restore and live-update ordering contract to keep an incomplete snapshot from reverting to the old recommendation. The other blocking findings cover proving no Apple Health access request, making the real paired test repeatable, and selecting a Java runtime for the planned Maestro command. First review round.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

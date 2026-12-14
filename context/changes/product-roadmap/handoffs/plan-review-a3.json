@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "changeId": "product-roadmap",
+  "step": "plan-review",
+  "attempt": 3,
+  "skill": "cp-plan-review",
+  "skillHash": "sha256:119b08163b82611044445db08f1d34cfad3371ae8df20c1b70bb5008cf4f0cca",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:e23a475abd1a71fac1647f7c69af5a9b0ca0d5929e423ad20a7d7f04c498cd54"
+    },
+    {
+      "path": "plan-brief.md",
+      "sha256": "sha256:65732da42fbb91b7e48c07b1442e2d044cd7e5a7c9a6d8d7b07594ffc5dba33d"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:f78e4fe9513056ce2c234b7bed23f089d228be99189825a4cba400489a1a18cd"
+    },
+    {
+      "path": "handoff/prd.md",
+      "sha256": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f"
+    },
+    {
+      "path": "handoff/roadmap.md",
+      "sha256": "sha256:9cfc6651a90f359b118eab05eb87b3bd25aa5be0b1ebb2ce5f8062392324843d"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:1df38b1fca37657a8201362e185bf4024931dc71d71d2f125c69fd41fbb2cbed"
+    },
+    {
+      "path": "discovery/questions.json",
+      "sha256": "sha256:367873d11d0f24b9add4673668fde503a5608ee100e5388f92cf4d0fe135f84a"
+    },
+    {
+      "path": "reviews/plan-review-r1.md",
+      "sha256": "sha256:87c69f455400b55c6c1b82ff1e5c465743b6285f003ba454e6ab6a8ca65cb31e"
+    },
+    {
+      "path": "reviews/plan-review-r2.md",
+      "sha256": "sha256:63bbfb376c747fb55702e05acc0f145daba93e2c3051766628ca6b6f7cfc076f"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reviews/plan-review-r3.md",
+      "sha256": "sha256:59a18e0a08c803608297202e87ac67500a464071c11e9c31419d954ca26fc515"
+    }
+  ],
+  "status": "completed",
+  "summary": "Revision 3 is SOUND with 0 critical findings, 0 warnings, 0 observations, and no blocking IDs. Both open prior findings, F3 and F7, are resolved. Neither persists or was accepted. The five resolutions from round 1 remain in place. The riskiest check now starts on a newly installed disposable pair, records Watch Today waiting before the phone launches, and observes its transition after the phone publishes. Watch Data linkage and entitlement generation are verified by the same regenerated Watch target build in P3.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

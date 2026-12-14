@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "product-roadmap",
+  "seq": 3,
+  "subject": "plan",
+  "decision": "rejected",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:d99b3ac6dca1310adb1b1e9ec3a75a3ca4746a8cc5fdf7d32eec634c45594907"
+    },
+    {
+      "path": "reviews/plan-review-r2.md",
+      "sha256": "sha256:63bbfb376c747fb55702e05acc0f145daba93e2c3051766628ca6b6f7cfc076f"
+    }
+  ],
+  "note": "Address F3 and F7: prove paired delivery from empty Watch sync state, and configure, regenerate and build the Watch entitlement and Data link together.",
+  "at": "2026-12-08T08:37:50.279Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "4cf39802323e6cf9",
+    "kind": "plan"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "changeId": "product-roadmap",
+  "workflowVersion": "cp-workflow@1",
+  "title": "Prepare the product roadmap from the approved PRD",
+  "source": {
+    "kind": "idea",
+    "ref": "Prepare the product roadmap (milestones and slices) from the approved PRD",
+    "revision": null
+  },
+  "lightRoute": null,
+  "repository": {
+    "id": "coding-pole/runready",
+    "profileHash": "sha256:c7def8ad6708e847df63e7fc97171c86460fd89dc2307d208fe99fe4237a7d20",
+    "baseBranch": "main",
+    "baseSha": "3a4cf337f424921a9c9ebb46f15bc70252050702"
+  },
+  "stage": "closed",
+  "status": "closed",
+  "currentStep": "P1",
+  "attempt": {
+    "startedAt": "2026-12-08T08:38:10.909Z",
+    "finishedAt": "2026-12-08T08:40:27.147Z",
+    "step": "plan-review",
+    "skill": "cp-plan-review",
+    "mode": null,
+    "details": {
+      "stepKey": "plan-review"
+    },
+    "id": "plan-review-plan-review-a3",
+    "kind": "skill",
+    "intent": "cp-plan-review",
+    "number": 3,
+    "handoffRepairs": 0
+  },
+  "budgets": {
+    "checkRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "reviewRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "qaRepairs": {
+      "used": 0,
+      "max": 2
+    }
+  },
+  "repairCount": 0,
+  "lastApprovedPlan": "sha256:e23a475abd1a71fac1647f7c69af5a9b0ca0d5929e423ad20a7d7f04c498cd54",
+  "pins": {
+    "requirements": "sha256:f78e4fe9513056ce2c234b7bed23f089d228be99189825a4cba400489a1a18cd",
+    "prd": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f",
+    "roadmap": "sha256:9cfc6651a90f359b118eab05eb87b3bd25aa5be0b1ebb2ce5f8062392324843d",
+    "plan": "sha256:e23a475abd1a71fac1647f7c69af5a9b0ca0d5929e423ad20a7d7f04c498cd54",
+    "planReview": "sha256:59a18e0a08c803608297202e87ac67500a464071c11e9c31419d954ca26fc515"
+  },
+  "worktree": {
+    "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/product-roadmap",
+    "branch": "cp/product-roadmap",
+    "lastCheckpoint": null,
+    "verifiedSha": null,
+    "verifiedTree": null
+  },
+  "pr": {
+    "number": null,
+    "headSha": null,
+    "url": null,
+    "finalSha": null
+  },
+  "repair": null,
+  "handoffRevision": 1,
+  "blocker": null,
+  "runner": {
+    "version": "0.2.0",
+    "hash": "sha256:7e9d4f856738efeac492bb7ba0398e194223e0ca54fbb295a2b347883531d2aa"
+  },
+  "skillHashes": {
+    "cp-shape": "sha256:f9c97a05ab6b484eab78701b11501d87bf9369cb11b1c315697595b5687ab25c",
+    "cp-roadmap": "sha256:bdc70049e1064b3fb170c89776da4e237bc75cbefaa4260868d324e593c4cd3c",
+    "cp-ticket": "sha256:a5c3c9db854d00bc6b2a94dc5e4e41b8a50c0c00cd42a071fecf21da68c554eb",
+    "cp-plan": "sha256:2234ca3acf1383f50f0313bf69dc9d06e48d9a1f99e65c6ba914fb04e34103ae",
+    "cp-plan-review": "sha256:119b08163b82611044445db08f1d34cfad3371ae8df20c1b70bb5008cf4f0cca"
+  },
+  "createdAt": "2026-12-02T17:21:40.310Z",
+  "updatedAt": "2026-12-14T14:45:51.897Z",
+  "retired": {
+    "by": "coding-pole",
+    "reason": "Superseded by v2 planning",
+    "at": "2026-12-14T14:45:51.897Z",
+    "fromStage": "implementing",
+    "fromStatus": "active"
+  }
+}

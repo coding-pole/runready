@@ -15,11 +15,11 @@
     "baseSha": "6146c22f8039317ed91e683e526394f1b83c55aa"
   },
   "stage": "closed",
-  "status": "active",
-  "currentStep": "impl-review",
+  "status": "closed",
+  "currentStep": null,
   "attempt": {
     "startedAt": "2026-12-07T15:32:33.084Z",
-    "finishedAt": "2026-12-12T16:00:00.000Z",
+    "finishedAt": "2026-12-07T16:00:19.180Z",
     "step": null,
     "skill": null,
     "mode": null,
@@ -91,7 +91,7 @@
     "cp-impl-review": "sha256:64c93d8ffeb8d0e12fcda20c87c8136ba99913976da0e06e14ca802664b535d6"
   },
   "createdAt": "2026-12-01T11:40:07.525Z",
-  "updatedAt": "2026-12-07T15:32:33.084Z",
+  "updatedAt": "2026-12-07T16:00:19.188Z",
   "lightRoute": null,
   "repairCount": 6,
   "lastApprovedPlan": "sha256:c8bf5ee91c39c7d327ec08a8c4e4300ea17ee9a47575509ed33e6d3800ca62da",

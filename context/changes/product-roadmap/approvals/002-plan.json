@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "product-roadmap",
+  "seq": 2,
+  "subject": "plan",
+  "decision": "rejected",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:015e33b1cc55e4db395bec51a17d78d1d138163e2748d5645e32b528da689aa8"
+    },
+    {
+      "path": "reviews/plan-review-r1.md",
+      "sha256": "sha256:87c69f455400b55c6c1b82ff1e5c465743b6285f003ba454e6ab6a8ca65cb31e"
+    }
+  ],
+  "note": "Revise F1–F4: verify no Apple Health request, define Watch snapshot restore and update ordering, make paired simulator verification reproducible, and configure Java for Maestro.",
+  "at": "2026-12-08T08:19:15.177Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "d0bdbb43dee53ad2",
+    "kind": "plan"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "changeId": "product-roadmap",
+  "questions": [
+    {
+      "id": "Q-1",
+      "text": "After the roadmap is sequenced, which deliverable should this change carry as its slice: DL-2 walking skeleton (iOS + Watch Today screen in Demo Mode on the DL-1 decision core), DL-3 Apple Health data, or DL-5 interviews and plan sketch?",
+      "recommendedAnswer": "DL-2 walking skeleton: it proves the primary success flow's Today step end to end on iPhone and Watch, delivers must-have Demo Mode (FR-014) and the Watch recommendation (FR-013), needs no real health data, and gives every later slice a UI to land in.",
+      "blocking": true,
+      "status": "resolved",
+      "owner": "approver",
+      "askedAt": "2026-12-02T17:22:12.207Z",
+      "answer": "DL-2 walking skeleton (recommended)",
+      "answeredBy": "polszacki",
+      "resolvedAt": "2026-12-02T17:22:43.280Z",
+      "relay": {
+        "via": "agent",
+        "key": "00225a072b59ee0f",
+        "kind": "question"
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "product-roadmap",
+  "seq": 4,
+  "subject": "plan",
+  "decision": "approved",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:e23a475abd1a71fac1647f7c69af5a9b0ca0d5929e423ad20a7d7f04c498cd54"
+    },
+    {
+      "path": "reviews/plan-review-r3.md",
+      "sha256": "sha256:59a18e0a08c803608297202e87ac67500a464071c11e9c31419d954ca26fc515"
+    }
+  ],
+  "note": null,
+  "at": "2026-12-08T08:41:23.750Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "01b699482cc8ee00",
+    "kind": "plan"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "changeId": "product-roadmap",
+  "seq": 1,
+  "subject": "requirements",
+  "decision": "approved",
+  "refs": [
+    {
+      "path": "requirements/ticket.md",
+      "sha256": "sha256:f78e4fe9513056ce2c234b7bed23f089d228be99189825a4cba400489a1a18cd"
+    },
+    {
+      "path": "context/foundation/prd.md",
+      "sha256": "sha256:b26d31916f9dd95e05bd78a142746821a9f85f11230bac504fc5855fde9aed8f"
+    },
+    {
+      "path": "context/foundation/roadmap.md",
+      "sha256": "sha256:9cfc6651a90f359b118eab05eb87b3bd25aa5be0b1ebb2ce5f8062392324843d"
+    }
+  ],
+  "note": "Approved in conversation. The decision core shipped in foundation-baseline PR #1, merge 5d1124a.",
+  "at": "2026-12-08T08:10:18.290Z",
+  "source": "cp approve",
+  "stage": "requirements-approval",
+  "overrides": [
+    {
+      "ref": "M-1/S-1",
+      "note": "Approved in conversation. The decision core shipped in foundation-baseline PR #1, merge 5d1124a."
+    }
+  ]
+}

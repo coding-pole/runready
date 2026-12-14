@@ -13,7 +13,7 @@
     "release": {
       "path": "context/product/releases/mvp.md",
       "status": "accepted",
-      "revision": "sha256:a8fa2b460ef8ffc8e0ed6eff43a92395d6c9d27c5b0aa0bdc4fc048ef0fc7d47"
+      "revision": "sha256:7d28d796f71aaab4118f8d75628b945ab74be99af04c928c5d8f4c69c2da3639"
     },
     "nfr": {
       "path": "context/product/nfr.md",
@@ -33,7 +33,7 @@
   },
   "backlog": {
     "drafted": "context/planning/mvp/backlog-draft.md",
-    "accepted": "sha256:8218f5099130d22dd1c09513482aa3095da936430aedb2f71aa60bc6c9e45099",
+    "accepted": "sha256:23a40d87990f2b1c362edabc3420cb0ccb025948f3d679ec28f3541ba56a15e4",
     "published": [
       {
         "clientId": "mvp-onboarding-profile",
@@ -50,5 +50,5 @@
     ]
   },
   "openQuestions": [],
-  "updatedAt": "2026-12-13T15:32:19.962Z"
+  "updatedAt": "2026-12-14T14:52:47.695Z"
 }

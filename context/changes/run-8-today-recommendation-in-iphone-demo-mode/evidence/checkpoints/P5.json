@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-8-today-recommendation-in-iphone-demo-mode",
+  "step": "P5",
+  "commitSha": "6b9439e6a0663fdc6bd75b09d477d89dabb39571",
+  "parentSha": "7c89f99e8f1985736ad479b6f48f73a8fb9ef9da",
+  "planHash": "sha256:887a6cf948dba43268837babbddee85ae109e4ba3f7b8ca48aef186831ac7375",
+  "requirementsHash": "sha256:0e70d3e41113fb775e1832aa6944fd1a0be5c7c8ff121f652363da9994f36c62",
+  "phaseHash": "sha256:9f1c9987c2a695cce2f797cf4c6d7b64986dfb4979092e4e4b6eb20108b9a719",
+  "codeTreeHash": "sha256:166eed11ea539642ebc50374ef3b033ab97a7d45d9f049349d9dc7a8217c7743",
+  "changedFiles": [
+    ".maestro/flows/launch.yaml",
+    ".maestro/flows/today-demo.yaml",
+    "RunReady/Composition/A11yID.swift",
+    "RunReady/Composition/DemoDependencies.swift",
+    "RunReady/Composition/LaunchConfiguration.swift",
+    "RunReady/Features/Today/TodayView.swift",
+    "RunReady/Features/Welcome/WelcomeView.swift",
+    "RunReady/Features/Welcome/WelcomeViewModel.swift",
+    "RunReady/Navigation/AppRouter.swift",
+    "RunReady/RunReadyApp.swift",
+    "RunReadyTests/DemoCompositionTests.swift",
+    "RunReadyTests/WelcomeFlowTests.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": ".maestro/flows/launch.yaml",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": ".maestro/flows/today-demo.yaml",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Composition/A11yID.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Composition/DemoDependencies.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Composition/LaunchConfiguration.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/TodayView.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Welcome/WelcomeView.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Welcome/WelcomeViewModel.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Navigation/AppRouter.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/RunReadyApp.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/DemoCompositionTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/WelcomeFlowTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/P5-a1.json",
+    "sha256": "sha256:d0062d792a4968b6fba70f5324f518f1c2eeddddba76dd6d62f2407b6e7825da"
+  },
+  "adopted": false,
+  "at": "2026-12-14T17:40:54.007Z"
+}

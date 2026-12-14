@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "runner": "cp",
+  "changeId": "run-8-today-recommendation-in-iphone-demo-mode",
+  "capability": "repository.full_check",
+  "commitSha": "6b9439e6a0663fdc6bd75b09d477d89dabb39571",
+  "codeTreeHash": "sha256:166eed11ea539642ebc50374ef3b033ab97a7d45d9f049349d9dc7a8217c7743",
+  "profileHash": "sha256:d7bb8c8fe002314c3530e54b2faab78085405ceaf43a12b01521ab4fde5fb0fb",
+  "resolvedCommand": "xcrun swift test --package-path Packages/RunReadyKit",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-14T17:40:54.157Z",
+  "finishedAt": "2026-12-14T17:40:58.476Z",
+  "logArtifact": "evidence/local-check-6b9439e.log",
+  "result": "passed",
+  "category": null
+}

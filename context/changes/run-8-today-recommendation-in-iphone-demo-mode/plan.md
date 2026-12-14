@@ -314,9 +314,9 @@ Add the Welcome screen and the Demo entry path, compose Demo Mode at the app roo
 
 #### Automated
 
-- [x] 5.1 App tests pass with Welcome and Demo composition tests
-- [x] 5.2 No HealthKit symbol in sources
-- [x] 5.3 Lint passes
+- [x] 5.1 App tests pass with Welcome and Demo composition tests — 6b9439e
+- [x] 5.2 No HealthKit symbol in sources — 6b9439e
+- [x] 5.3 Lint passes — 6b9439e
 
 #### Manual
 

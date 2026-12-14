@@ -15,130 +15,23 @@
     "baseBranch": "main",
     "baseSha": "0d1267d2331ab69dddcfb48924f8d66007f173a3"
   },
-  "stage": "implementing",
+  "stage": "verifying",
   "status": "active",
-  "currentStep": "P5",
+  "currentStep": null,
   "attempt": {
-    "startedAt": "2026-12-14T17:40:53.784Z",
+    "startedAt": "2026-12-14T17:40:58.501Z",
     "finishedAt": null,
-    "step": "P5",
+    "step": null,
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "7c89f99e8f1985736ad479b6f48f73a8fb9ef9da",
-      "handoff": {
-        "path": "handoffs/P5-a1.json",
-        "sha256": "sha256:d0062d792a4968b6fba70f5324f518f1c2eeddddba76dd6d62f2407b6e7825da"
-      },
-      "changedFiles": [
-        ".maestro/flows/launch.yaml",
-        ".maestro/flows/today-demo.yaml",
-        "RunReady/Composition/A11yID.swift",
-        "RunReady/Composition/DemoDependencies.swift",
-        "RunReady/Composition/LaunchConfiguration.swift",
-        "RunReady/Features/Today/TodayView.swift",
-        "RunReady/Features/Welcome/WelcomeView.swift",
-        "RunReady/Features/Welcome/WelcomeViewModel.swift",
-        "RunReady/Navigation/AppRouter.swift",
-        "RunReady/RunReadyApp.swift",
-        "RunReadyTests/DemoCompositionTests.swift",
-        "RunReadyTests/WelcomeFlowTests.swift"
-      ],
-      "scope": [
-        {
-          "path": ".maestro/flows/launch.yaml",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": ".maestro/flows/today-demo.yaml",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Composition/A11yID.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Composition/DemoDependencies.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Composition/LaunchConfiguration.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Today/TodayView.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Welcome/WelcomeView.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Welcome/WelcomeViewModel.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Navigation/AppRouter.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/RunReadyApp.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReadyTests/DemoCompositionTests.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReadyTests/WelcomeFlowTests.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        }
-      ],
-      "skillAttempt": {
-        "startedAt": "2026-12-14T17:38:26.859Z",
-        "finishedAt": null,
-        "step": "P5",
-        "skill": "cp-implement",
-        "mode": "initial",
-        "details": {
-          "stepKey": "P5",
-          "parent": "7c89f99e8f1985736ad479b6f48f73a8fb9ef9da"
-        },
-        "id": "implement-P5-a1",
-        "kind": "skill",
-        "intent": "cp-implement P5",
-        "number": 1,
-        "handoffRepairs": 0,
-        "repairBaseline": null
-      }
+      "parent": "6b9439e6a0663fdc6bd75b09d477d89dabb39571",
+      "tree": "sha256:166eed11ea539642ebc50374ef3b033ab97a7d45d9f049349d9dc7a8217c7743",
+      "reason": "local check record"
     },
-    "id": "checkpoint-P5-1",
-    "kind": "checkpoint",
-    "intent": "checkpoint commit P5"
+    "id": "context-verify-6b9439e",
+    "kind": "context-commit",
+    "intent": "context-only commit with the local check record"
   },
   "budgets": {
     "checkRepairs": {
@@ -173,9 +66,9 @@
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/run-8-today-recommendation-in-iphone-demo-mode",
     "branch": "cp/run-8-today-recommendation-in-iphone-demo-mode",
-    "lastCheckpoint": "7c89f99e8f1985736ad479b6f48f73a8fb9ef9da",
-    "verifiedSha": null,
-    "verifiedTree": null
+    "lastCheckpoint": "6b9439e6a0663fdc6bd75b09d477d89dabb39571",
+    "verifiedSha": "6b9439e6a0663fdc6bd75b09d477d89dabb39571",
+    "verifiedTree": "sha256:166eed11ea539642ebc50374ef3b033ab97a7d45d9f049349d9dc7a8217c7743"
   },
   "pr": {
     "number": null,
@@ -197,5 +90,5 @@
     "cp-implement": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94"
   },
   "createdAt": "2026-12-14T16:49:41.224Z",
-  "updatedAt": "2026-12-14T17:40:53.784Z"
+  "updatedAt": "2026-12-14T17:40:58.501Z"
 }

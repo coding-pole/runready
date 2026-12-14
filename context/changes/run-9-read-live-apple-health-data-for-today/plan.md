@@ -217,13 +217,13 @@ Not applicable beyond a normal revert: no persistence or schema change, and the 
 
 #### Automated
 
-- [x] 1.1 Domain tests pass for the history assembler
+- [x] 1.1 Domain tests pass for the history assembler — b660699
 
 ### Phase 2: Domain repositories and input assembly
 
 #### Automated
 
-- [ ] 2.1 Domain tests pass for input assembly and completeness
+- [x] 2.1 Domain tests pass for input assembly and completeness
 
 ### Phase 3: Live HealthKit adapter and HealthKit capability
 

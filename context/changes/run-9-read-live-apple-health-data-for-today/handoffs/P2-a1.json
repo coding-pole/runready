@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-9-read-live-apple-health-data-for-today",
+  "step": "P2",
+  "attempt": 1,
+  "skill": "cp-tdd",
+  "skillHash": "sha256:6c2ac698b39d4a17a807823d69db827d3349b66ed688e5b703259436e54dbb34",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:ca6cbff53c6b07520437ac1cd14b529fa1a8e5605e045446938175e5c2f924bb"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:0b32b6cf3c10be90f306687abed4a6859d950694832e3c450d217d53f5fa19f6"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:2e06ebf119f1fc7a184de328367f19b28d2d608d121acf5e208a4421ed53b9e9"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:ca6cbff53c6b07520437ac1cd14b529fa1a8e5605e045446938175e5c2f924bb"
+    },
+    {
+      "path": "evidence/targeted/P2-a1.json",
+      "sha256": "sha256:406a2bfe337e5f8a8fd9faf055bb19847d3a1f55a44e53937d9b0fe5d216e420"
+    }
+  ],
+  "status": "completed",
+  "summary": "Added Health repository protocols, HealthDataError, PlannedWorkoutSource, AssembleRecoveryInputs and three DomainError cases. Red failed on missing HealthDataRepository/HealthDataError types; green followed with 7 tests (AC-2, AC-5, AC-6, error mapping, no-plan before read). Row 2.1 passed (Domain tests). No manual rows.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Domain/DomainError.swift",
+    "Packages/RunReadyKit/Sources/Domain/Health/AssembleRecoveryInputs.swift",
+    "Packages/RunReadyKit/Sources/Domain/Health/HealthAccessRepository.swift",
+    "Packages/RunReadyKit/Sources/Domain/Health/HealthDataError.swift",
+    "Packages/RunReadyKit/Sources/Domain/Health/HealthDataRepository.swift",
+    "Packages/RunReadyKit/Sources/Domain/Today/PlannedWorkoutSource.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/AssembleRecoveryInputsTests.swift"
+  ],
+  "tdd": {
+    "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/AssembleRecoveryInputsTests.swift",
+    "testFiles": [
+      "Packages/RunReadyKit/Tests/DomainTests/AssembleRecoveryInputsTests.swift"
+    ],
+    "evidence": "evidence/targeted/P2-a1.json",
+    "red": {
+      "run": 1,
+      "exitCode": 1,
+      "outputHash": "sha256:4981bfe491e845fb8e2361791e59b3b15fb58044605fd92799ce9967efba2593",
+      "log": "evidence/targeted/P2-a1-tdd-1-red.log"
+    },
+    "green": {
+      "run": 2,
+      "exitCode": 0,
+      "outputHash": "sha256:3a369353591e5e4f68a800629a78913ade75c594fc0872ecd58270c772f7ec12",
+      "log": "evidence/targeted/P2-a1-tdd-2-green.log"
+    }
+  },
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.1",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DomainTests\\.'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P2-a1-r1.log"
+    }
+  ]
+}

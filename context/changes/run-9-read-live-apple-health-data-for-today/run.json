@@ -17,117 +17,124 @@
   },
   "stage": "implementing",
   "status": "active",
-  "currentStep": "P1",
+  "currentStep": "P2",
   "attempt": {
-    "startedAt": "2026-12-14T18:27:45.821Z",
+    "startedAt": "2026-12-14T18:29:16.019Z",
     "finishedAt": null,
-    "step": "P1",
+    "step": "P2",
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "86c26f297c39b5e21843e669a21ab33a6bf4705e",
+      "parent": "b660699bb3250569f02e05912c9731aadbb18016",
       "handoff": {
-        "path": "handoffs/P1-a1.json",
-        "sha256": "sha256:dc0611aa369d08f9c6f4387e7b13a565f710ba3dbae760a484376b10d17d817a"
+        "path": "handoffs/P2-a1.json",
+        "sha256": "sha256:e25c1a93f66e8c946234e6c015bf69de6d736d287b04a29a1a8c4eec02b4fb97"
       },
       "changedFiles": [
-        "Packages/RunReadyKit/Sources/Domain/Health/HealthReadings.swift",
-        "Packages/RunReadyKit/Sources/Domain/Health/HealthSample.swift",
-        "Packages/RunReadyKit/Sources/Domain/Health/HealthWorkout.swift",
-        "Packages/RunReadyKit/Sources/Domain/Health/RecoveryHistoryAssembler.swift",
-        "Packages/RunReadyKit/Sources/Domain/Health/SleepInterval.swift",
-        "Packages/RunReadyKit/Tests/DomainTests/RecoveryHistoryAssemblerTests.swift"
+        "Packages/RunReadyKit/Sources/Domain/DomainError.swift",
+        "Packages/RunReadyKit/Sources/Domain/Health/AssembleRecoveryInputs.swift",
+        "Packages/RunReadyKit/Sources/Domain/Health/HealthAccessRepository.swift",
+        "Packages/RunReadyKit/Sources/Domain/Health/HealthDataError.swift",
+        "Packages/RunReadyKit/Sources/Domain/Health/HealthDataRepository.swift",
+        "Packages/RunReadyKit/Sources/Domain/Today/PlannedWorkoutSource.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/AssembleRecoveryInputsTests.swift"
       ],
       "scope": [
         {
-          "path": "Packages/RunReadyKit/Sources/Domain/Health/HealthReadings.swift",
+          "path": "Packages/RunReadyKit/Sources/Domain/DomainError.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Health/AssembleRecoveryInputs.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Sources/Domain/Health/HealthSample.swift",
+          "path": "Packages/RunReadyKit/Sources/Domain/Health/HealthAccessRepository.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Sources/Domain/Health/HealthWorkout.swift",
+          "path": "Packages/RunReadyKit/Sources/Domain/Health/HealthDataError.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Sources/Domain/Health/RecoveryHistoryAssembler.swift",
+          "path": "Packages/RunReadyKit/Sources/Domain/Health/HealthDataRepository.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Sources/Domain/Health/SleepInterval.swift",
+          "path": "Packages/RunReadyKit/Sources/Domain/Today/PlannedWorkoutSource.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Tests/DomainTests/RecoveryHistoryAssemblerTests.swift",
+          "path": "Packages/RunReadyKit/Tests/DomainTests/AssembleRecoveryInputsTests.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         }
       ],
       "skillAttempt": {
-        "startedAt": "2026-12-14T18:24:17.426Z",
+        "startedAt": "2026-12-14T18:28:01.868Z",
         "finishedAt": null,
-        "step": "P1",
+        "step": "P2",
         "skill": "cp-tdd",
         "mode": "initial",
         "details": {
-          "stepKey": "P1",
-          "parent": "86c26f297c39b5e21843e669a21ab33a6bf4705e"
+          "stepKey": "P2",
+          "parent": "b660699bb3250569f02e05912c9731aadbb18016"
         },
-        "id": "tdd-P1-a1",
+        "id": "tdd-P2-a1",
         "kind": "skill",
-        "intent": "cp-tdd P1",
+        "intent": "cp-tdd P2",
         "number": 1,
         "handoffRepairs": 0,
         "repairBaseline": null
       },
       "tdd": {
-        "evidence": "evidence/targeted/P1-a1.json",
+        "evidence": "evidence/targeted/P2-a1.json",
         "red": {
           "run": 1,
-          "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/RecoveryHistoryAssemblerTests.swift",
+          "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/AssembleRecoveryInputsTests.swift",
           "exitCode": 1,
-          "outputHash": "sha256:eef7e33a3602bf5bb3f9b7c7ca63a90de3f545386f6ff1d07e3f212a62447572",
-          "log": "evidence/targeted/P1-a1-tdd-1-red.log",
+          "outputHash": "sha256:4981bfe491e845fb8e2361791e59b3b15fb58044605fd92799ce9967efba2593",
+          "log": "evidence/targeted/P2-a1-tdd-1-red.log",
           "testFiles": [
-            "Packages/RunReadyKit/Tests/DomainTests/RecoveryHistoryAssemblerTests.swift"
+            "Packages/RunReadyKit/Tests/DomainTests/AssembleRecoveryInputsTests.swift"
           ],
-          "redTree": "bb87349d08225b5e61f2c31e26e0e9de2a84b8ca"
+          "redTree": "85154faf3c54352d81de9a15bb7ed5c9d164cb62"
         },
         "green": {
-          "run": 8,
-          "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/RecoveryHistoryAssemblerTests.swift",
+          "run": 2,
+          "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/AssembleRecoveryInputsTests.swift",
           "exitCode": 0,
-          "outputHash": "sha256:2a52714f41fd20da4a3256e2dbd94470ae8a3e8c4e28f939bb06d085cee71da2",
-          "log": "evidence/targeted/P1-a1-tdd-8-green.log",
+          "outputHash": "sha256:3a369353591e5e4f68a800629a78913ade75c594fc0872ecd58270c772f7ec12",
+          "log": "evidence/targeted/P2-a1-tdd-2-green.log",
           "testFiles": [
-            "Packages/RunReadyKit/Tests/DomainTests/RecoveryHistoryAssemblerTests.swift"
+            "Packages/RunReadyKit/Tests/DomainTests/AssembleRecoveryInputsTests.swift"
           ]
         }
       },
       "runnerGreen": {
-        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/RecoveryHistoryAssemblerTests.swift",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/AssembleRecoveryInputsTests.swift",
         "exitCode": 0,
-        "outputHash": "sha256:01b8f696af6d5432aa3bf776ee3a8bb4ce92250c5f9a1a94806103271121437a",
-        "log": "evidence/checkpoints/P1-runner-green.log",
-        "at": "2026-12-14T18:27:45.786Z"
+        "outputHash": "sha256:5cb2ef46eaea9805b2908f1608d1135a9b1523db287be3a3a22c57f0a1c556cd",
+        "log": "evidence/checkpoints/P2-runner-green.log",
+        "at": "2026-12-14T18:29:15.992Z"
       }
     },
-    "id": "checkpoint-P1-1",
+    "id": "checkpoint-P2-1",
     "kind": "checkpoint",
-    "intent": "checkpoint commit P1"
+    "intent": "checkpoint commit P2"
   },
   "budgets": {
     "checkRepairs": {
@@ -162,7 +169,7 @@
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/run-9-read-live-apple-health-data-for-today",
     "branch": "cp/run-9-read-live-apple-health-data-for-today",
-    "lastCheckpoint": null,
+    "lastCheckpoint": "b660699bb3250569f02e05912c9731aadbb18016",
     "verifiedSha": null,
     "verifiedTree": null
   },
@@ -185,5 +192,5 @@
     "cp-tdd": "sha256:6c2ac698b39d4a17a807823d69db827d3349b66ed688e5b703259436e54dbb34"
   },
   "createdAt": "2026-12-14T18:14:23.717Z",
-  "updatedAt": "2026-12-14T18:27:45.821Z"
+  "updatedAt": "2026-12-14T18:29:16.019Z"
 }

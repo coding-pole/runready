@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-9-read-live-apple-health-data-for-today",
+  "step": "P2",
+  "attempt": 1,
+  "mode": "initial",
+  "parentSha": "b660699bb3250569f02e05912c9731aadbb18016",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-14T18:29:08.774Z",
+      "worktreeTree": "2190b6e3f0bfa1bcd1f93f41b10e056fb2e342d7",
+      "log": "evidence/targeted/P2-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "2.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DomainTests\\.'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 3607,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "planHash": "sha256:ca6cbff53c6b07520437ac1cd14b529fa1a8e5605e045446938175e5c2f924bb",
+  "tdd": {
+    "runs": [
+      {
+        "run": 1,
+        "kind": "red",
+        "at": "2026-12-14T18:28:37.239Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/AssembleRecoveryInputsTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/AssembleRecoveryInputsTests.swift"
+        ],
+        "exitCode": 1,
+        "timedOut": false,
+        "durationMs": 4225,
+        "valid": true,
+        "log": "evidence/targeted/P2-a1-tdd-1-red.log",
+        "outputHash": "sha256:4981bfe491e845fb8e2361791e59b3b15fb58044605fd92799ce9967efba2593",
+        "worktreeTree": "85154faf3c54352d81de9a15bb7ed5c9d164cb62",
+        "redTree": "85154faf3c54352d81de9a15bb7ed5c9d164cb62",
+        "nonTestChanges": [],
+        "createdByRun": []
+      },
+      {
+        "run": 2,
+        "kind": "green",
+        "at": "2026-12-14T18:29:02.499Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/AssembleRecoveryInputsTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/AssembleRecoveryInputsTests.swift"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 11157,
+        "valid": true,
+        "log": "evidence/targeted/P2-a1-tdd-2-green.log",
+        "outputHash": "sha256:3a369353591e5e4f68a800629a78913ade75c594fc0872ecd58270c772f7ec12",
+        "worktreeTree": "2190b6e3f0bfa1bcd1f93f41b10e056fb2e342d7",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Domain/DomainError.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/AssembleRecoveryInputs.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/HealthAccessRepository.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/HealthDataError.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/HealthDataRepository.swift",
+          "Packages/RunReadyKit/Sources/Domain/Today/PlannedWorkoutSource.swift"
+        ],
+        "createdByRun": []
+      }
+    ]
+  }
+}

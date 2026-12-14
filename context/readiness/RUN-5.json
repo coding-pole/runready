@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "ticket": "linear:RUN-5",
-  "contentHash": "sha256:48f60cb43d4e2320d6962847261db6ddb48fdc2f8d988d1442a435fe6d105e7a",
+  "contentHash": "sha256:3c8fe7f254d6b8ed59e8f61dc9551205aed4be5b685e875ded56b7999ce48013",
   "acIds": [
     "AC-1",
     "AC-2",
@@ -9,7 +9,7 @@
     "AC-4",
     "AC-5"
   ],
-  "approvedAt": "2026-12-13T15:34:03.959Z",
+  "approvedAt": "2026-12-14T14:54:05.327Z",
   "source": "cp ticket ready",
   "relay": "conversation",
   "snapshot": "readiness/RUN-5.md"

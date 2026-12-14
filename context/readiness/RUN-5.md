@@ -31,9 +31,9 @@ Goal is a small closed set of options (for example a Swift enum); the PRD names 
 None.
 
 ```cp-meta
-epic: E-1
+epic: E-3
 dependencies: []
-doc_refs: ["releases/mvp.md#e-1"]
+doc_refs: ["releases/mvp.md#e-3"]
 design_refs: []
 light_candidate: false
 ```

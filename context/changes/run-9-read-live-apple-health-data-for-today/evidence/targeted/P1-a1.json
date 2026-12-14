@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-9-read-live-apple-health-data-for-today",
+  "step": "P1",
+  "attempt": 1,
+  "mode": "initial",
+  "parentSha": "86c26f297c39b5e21843e669a21ab33a6bf4705e",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-14T18:25:55.285Z",
+      "worktreeTree": "ccd17febb6f0e1a8d89b0af31c7d01fcda3d77e1",
+      "log": "evidence/targeted/P1-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "1.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DomainTests\\.'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 5697,
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "at": "2026-12-14T18:26:13.908Z",
+      "worktreeTree": "5b6db3f1f7d7e6cdda82e0bd1b8cc8e7c352ebf3",
+      "log": "evidence/targeted/P1-a1-r2.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "1.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DomainTests\\.'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 3642,
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "at": "2026-12-14T18:27:06.248Z",
+      "worktreeTree": "5b6db3f1f7d7e6cdda82e0bd1b8cc8e7c352ebf3",
+      "log": "evidence/targeted/P1-a1-r3.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "1.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DomainTests\\.'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 3560,
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "at": "2026-12-14T18:27:39.608Z",
+      "worktreeTree": "5b6db3f1f7d7e6cdda82e0bd1b8cc8e7c352ebf3",
+      "log": "evidence/targeted/P1-a1-r4.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "1.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DomainTests\\.'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 3972,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "planHash": "sha256:ca6cbff53c6b07520437ac1cd14b529fa1a8e5605e045446938175e5c2f924bb",
+  "tdd": {
+    "runs": [
+      {
+        "run": 1,
+        "kind": "red",
+        "at": "2026-12-14T18:25:07.185Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/RecoveryHistoryAssemblerTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/RecoveryHistoryAssemblerTests.swift"
+        ],
+        "exitCode": 1,
+        "timedOut": false,
+        "durationMs": 18522,
+        "valid": true,
+        "log": "evidence/targeted/P1-a1-tdd-1-red.log",
+        "outputHash": "sha256:eef7e33a3602bf5bb3f9b7c7ca63a90de3f545386f6ff1d07e3f212a62447572",
+        "worktreeTree": "bb87349d08225b5e61f2c31e26e0e9de2a84b8ca",
+        "redTree": "bb87349d08225b5e61f2c31e26e0e9de2a84b8ca",
+        "nonTestChanges": [],
+        "createdByRun": []
+      },
+      {
+        "run": 2,
+        "kind": "green",
+        "at": "2026-12-14T18:25:32.970Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/RecoveryHistoryAssemblerTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/RecoveryHistoryAssemblerTests.swift"
+        ],
+        "exitCode": 1,
+        "timedOut": false,
+        "durationMs": 13104,
+        "valid": false,
+        "log": "evidence/targeted/P1-a1-tdd-2-green.log",
+        "outputHash": "sha256:ba1a018a1ec23d4d54cacee09b91466cf4d3c515f0f606ca92a168a0a12b5335",
+        "worktreeTree": "71a3ef3b53578cee9d586e4b8a0b595768c2480f",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Domain/Health/HealthReadings.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/HealthSample.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/HealthWorkout.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/RecoveryHistoryAssembler.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/SleepInterval.swift"
+        ],
+        "createdByRun": []
+      },
+      {
+        "run": 3,
+        "kind": "green",
+        "at": "2026-12-14T18:25:46.204Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/RecoveryHistoryAssemblerTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/RecoveryHistoryAssemblerTests.swift"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 6698,
+        "valid": true,
+        "log": "evidence/targeted/P1-a1-tdd-3-green.log",
+        "outputHash": "sha256:c6649a77d484c4d3c118d4e8f8f20c1a4feae34291235f152de718d585346184",
+        "worktreeTree": "ccd17febb6f0e1a8d89b0af31c7d01fcda3d77e1",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Domain/Health/HealthReadings.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/HealthSample.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/HealthWorkout.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/RecoveryHistoryAssembler.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/SleepInterval.swift"
+        ],
+        "createdByRun": []
+      },
+      {
+        "run": 4,
+        "kind": "green",
+        "at": "2026-12-14T18:26:09.743Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/RecoveryHistoryAssemblerTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/RecoveryHistoryAssemblerTests.swift"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 8163,
+        "valid": true,
+        "log": "evidence/targeted/P1-a1-tdd-4-green.log",
+        "outputHash": "sha256:685107456031d47176161fdf224d8f74b553845eea3921184505e4c31ef03b3d",
+        "worktreeTree": "5b6db3f1f7d7e6cdda82e0bd1b8cc8e7c352ebf3",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Domain/Health/HealthReadings.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/HealthSample.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/HealthWorkout.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/RecoveryHistoryAssembler.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/SleepInterval.swift"
+        ],
+        "createdByRun": []
+      },
+      {
+        "run": 5,
+        "kind": "red",
+        "at": "2026-12-14T18:26:57.986Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/RecoveryHistoryAssemblerTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/RecoveryHistoryAssemblerTests.swift"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 3713,
+        "valid": false,
+        "log": "evidence/targeted/P1-a1-tdd-5-red.log",
+        "outputHash": "sha256:dab007cffc1d57a95d4c3e4129ac39afe0244966a7565f415c6762047d02c322",
+        "worktreeTree": "5b6db3f1f7d7e6cdda82e0bd1b8cc8e7c352ebf3",
+        "redTree": "5b6db3f1f7d7e6cdda82e0bd1b8cc8e7c352ebf3",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Domain/Health/HealthReadings.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/HealthSample.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/HealthWorkout.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/RecoveryHistoryAssembler.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/SleepInterval.swift"
+        ],
+        "createdByRun": []
+      },
+      {
+        "run": 6,
+        "kind": "green",
+        "at": "2026-12-14T18:27:02.108Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/RecoveryHistoryAssemblerTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/RecoveryHistoryAssemblerTests.swift"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 3767,
+        "valid": true,
+        "log": "evidence/targeted/P1-a1-tdd-6-green.log",
+        "outputHash": "sha256:c56e560d25156bccb5a6b1fe1c33ee36de1ef2772739c90fee9f24fafe629671",
+        "worktreeTree": "5b6db3f1f7d7e6cdda82e0bd1b8cc8e7c352ebf3",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Domain/Health/HealthReadings.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/HealthSample.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/HealthWorkout.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/RecoveryHistoryAssembler.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/SleepInterval.swift"
+        ],
+        "createdByRun": []
+      },
+      {
+        "run": 7,
+        "kind": "red",
+        "at": "2026-12-14T18:27:20.894Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/RecoveryHistoryAssemblerTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/RecoveryHistoryAssemblerTests.swift"
+        ],
+        "exitCode": 1,
+        "timedOut": false,
+        "durationMs": 8791,
+        "valid": true,
+        "log": "evidence/targeted/P1-a1-tdd-7-red.log",
+        "outputHash": "sha256:022bf931f587c4904142f3ffba478d7214cfaa4acb00f608819108d2c0903aa2",
+        "worktreeTree": "e3d4ea6f270cdfdf772dd3699160b38d82f7ee27",
+        "redTree": "e3d4ea6f270cdfdf772dd3699160b38d82f7ee27",
+        "nonTestChanges": [],
+        "createdByRun": []
+      },
+      {
+        "run": 8,
+        "kind": "green",
+        "at": "2026-12-14T18:27:35.035Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/RecoveryHistoryAssemblerTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/RecoveryHistoryAssemblerTests.swift"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 10903,
+        "valid": true,
+        "log": "evidence/targeted/P1-a1-tdd-8-green.log",
+        "outputHash": "sha256:2a52714f41fd20da4a3256e2dbd94470ae8a3e8c4e28f939bb06d085cee71da2",
+        "worktreeTree": "5b6db3f1f7d7e6cdda82e0bd1b8cc8e7c352ebf3",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Domain/Health/HealthReadings.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/HealthSample.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/HealthWorkout.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/RecoveryHistoryAssembler.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/SleepInterval.swift"
+        ],
+        "createdByRun": []
+      }
+    ]
+  }
+}

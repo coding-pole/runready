@@ -1,5 +1,6 @@
 appId: dev.runready.app
 ---
-- launchApp
+- launchApp:
+    clearState: true
 - assertVisible:
-    id: "today.title"
+    id: "welcome.tryDemo"

@@ -9,4 +9,13 @@ enum DemoDependencies {
         values.recoveryInputsRepository = DemoRecoveryInputsRepository(fixture: fixture)
         values.recommendationDecider = DemoRecommendationDecider()
     }
+
+    /// The Today ViewModel for a Demo fixture, created inside the Demo override so its dependencies are captured.
+    static func todayViewModel(fixture: DemoFixture) -> TodayViewModel {
+        withDependencies {
+            apply(&$0, fixture: fixture)
+        } operation: {
+            TodayViewModel(isDemo: true)
+        }
+    }
 }

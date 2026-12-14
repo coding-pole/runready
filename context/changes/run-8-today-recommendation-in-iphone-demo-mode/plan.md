@@ -307,16 +307,16 @@ Add the Welcome screen and the Demo entry path, compose Demo Mode at the app roo
 
 #### Automated
 
-- [x] 4.1 Today ViewModel tests pass
-- [x] 4.2 Lint passes
+- [x] 4.1 Today ViewModel tests pass — 7c89f99
+- [x] 4.2 Lint passes — 7c89f99
 
 ### Phase 5: Welcome, AppRouter and the Demo entry
 
 #### Automated
 
-- [ ] 5.1 App tests pass with Welcome and Demo composition tests
-- [ ] 5.2 No HealthKit symbol in sources
-- [ ] 5.3 Lint passes
+- [x] 5.1 App tests pass with Welcome and Demo composition tests
+- [x] 5.2 No HealthKit symbol in sources
+- [x] 5.3 Lint passes
 
 #### Manual
 

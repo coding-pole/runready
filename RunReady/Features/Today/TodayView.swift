@@ -1,5 +1,4 @@
 import DemoData
-import Dependencies
 import SwiftUI
 
 struct TodayView: View {
@@ -110,12 +109,7 @@ private struct ReadyContent: View {
 }
 
 private func previewView(_ fixture: DemoFixture) -> TodayView {
-    let viewModel = withDependencies {
-        DemoDependencies.apply(&$0, fixture: fixture)
-    } operation: {
-        TodayViewModel(isDemo: true)
-    }
-    return TodayView(viewModel: viewModel)
+    TodayView(viewModel: DemoDependencies.todayViewModel(fixture: fixture))
 }
 
 #Preview("Keep") { previewView(.keep) }

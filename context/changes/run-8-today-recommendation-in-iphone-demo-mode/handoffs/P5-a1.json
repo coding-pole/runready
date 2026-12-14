@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-8-today-recommendation-in-iphone-demo-mode",
+  "step": "P5",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:887a6cf948dba43268837babbddee85ae109e4ba3f7b8ca48aef186831ac7375"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:0e70d3e41113fb775e1832aa6944fd1a0be5c7c8ff121f652363da9994f36c62"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:056c0c7a76c46e6ceb42b0d0f02a276de0c6d9adbff1d45e715626bacea01b1e"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:887a6cf948dba43268837babbddee85ae109e4ba3f7b8ca48aef186831ac7375"
+    },
+    {
+      "path": "evidence/targeted/P5-a1.json",
+      "sha256": "sha256:2b8fd51b0347ef6ef867e1ee07fbda4d4bcd42ccb37eb7aea311f2f2fbef0b92"
+    }
+  ],
+  "status": "completed",
+  "summary": "P5 adds the Demo entry path. AppRouter (@Observable, phase welcome | demo(fixture)) is the only navigation state. LaunchConfiguration maps -demoMode and -fixture <name> to the initial phase (an unknown fixture falls back to keep). WelcomeView and WelcomeViewModel show a Try Demo button with no sign-in or profile. RunReadyApp switches on the router phase and builds the Demo Today screen through DemoDependencies.todayViewModel(fixture:), which creates the ViewModel inside the Demo withDependencies override; the previews now use it too. A11yID.Welcome is added. Tests: WelcomeFlowTests covers AC-9 (starts on Welcome, Try Demo gives demo(.keep), a Demo-labelled Today that loads ready) and launch-argument parsing. DemoCompositionTests covers AC-5 (only DemoData repository, decider and clock are resolved, and Demo loads complete with no live dependency). Maestro: launch.yaml now asserts welcome.tryDemo, and the new today-demo.yaml taps Try Demo and asserts the badge, category, Keep suggestion, rationale and disclaimer. Rows 5.1 (xcodebuild test, 14 tests), 5.2 (no HealthKit symbol in sources) and 5.3 (lint) passed. Manual row 5.4 (AC-9 and AC-1 Maestro journey) is left for a human: an attempted run on the iPhone 18 Pro simulator could not start because this machine has no Java runtime, which Maestro needs. No requires_approval files and no ADAPT lines. Deliberate break not run: the new tests assert router and composition values directly.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    ".maestro/flows/launch.yaml",
+    ".maestro/flows/today-demo.yaml",
+    "RunReady/Composition/A11yID.swift",
+    "RunReady/Composition/DemoDependencies.swift",
+    "RunReady/Composition/LaunchConfiguration.swift",
+    "RunReady/Features/Today/TodayView.swift",
+    "RunReady/Features/Welcome/WelcomeView.swift",
+    "RunReady/Features/Welcome/WelcomeViewModel.swift",
+    "RunReady/Navigation/AppRouter.swift",
+    "RunReady/RunReadyApp.swift",
+    "RunReadyTests/DemoCompositionTests.swift",
+    "RunReadyTests/WelcomeFlowTests.swift"
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "5.1",
+      "target": "xcodegen generate && xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P5-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "5.2",
+      "target": "! git grep -nE '\\bHealthKit\\b|HKHealthStore|HKObjectType' -- RunReady Packages/RunReadyKit/Sources project.yml",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P5-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "5.3",
+      "target": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P5-a1-r1.log"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-8-today-recommendation-in-iphone-demo-mode",
+  "step": "P5",
+  "attempt": 1,
+  "mode": "initial",
+  "parentSha": "7c89f99e8f1985736ad479b6f48f73a8fb9ef9da",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-14T17:40:06.755Z",
+      "worktreeTree": "fea57f0fbb7edc528593c59ad36dd16dc3908904",
+      "log": "evidence/targeted/P5-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "5.1",
+          "command": "xcodegen generate && xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 45261,
+          "result": "passed"
+        },
+        {
+          "row": "5.2",
+          "command": "! git grep -nE '\\bHealthKit\\b|HKHealthStore|HKObjectType' -- RunReady Packages/RunReadyKit/Sources project.yml",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 69,
+          "result": "passed"
+        },
+        {
+          "row": "5.3",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 419,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": []
+}

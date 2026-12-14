@@ -1,0 +1,19 @@
+appId: dev.runready.app
+---
+# Welcome -> Try Demo -> labelled Demo Today with a Keep recommendation (AC-9, AC-1).
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "welcome.tryDemo"
+- assertVisible:
+    id: "today.demoBadge"
+- assertVisible:
+    id: "today.category"
+- assertVisible:
+    id: "today.suggestion"
+- assertVisible:
+    text: "Keep today's session"
+- assertVisible:
+    id: "today.rationale"
+- assertVisible:
+    id: "today.disclaimer"

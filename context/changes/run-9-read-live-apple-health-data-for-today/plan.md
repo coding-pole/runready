@@ -223,16 +223,16 @@ Not applicable beyond a normal revert: no persistence or schema change, and the 
 
 #### Automated
 
-- [x] 2.1 Domain tests pass for input assembly and completeness
+- [x] 2.1 Domain tests pass for input assembly and completeness — 8483855
 
 ### Phase 3: Live HealthKit adapter and HealthKit capability
 
 #### Automated
 
-- [ ] 3.1 Data tests pass for the HealthKit authorization set
-- [ ] 3.2 Full package tests pass
-- [ ] 3.3 Project regenerates
-- [ ] 3.4 iOS app builds
+- [x] 3.1 Data tests pass for the HealthKit authorization set
+- [x] 3.2 Full package tests pass
+- [x] 3.3 Project regenerates
+- [x] 3.4 iOS app builds
 
 ### Phase 4: Today live states, access screen and live composition
 

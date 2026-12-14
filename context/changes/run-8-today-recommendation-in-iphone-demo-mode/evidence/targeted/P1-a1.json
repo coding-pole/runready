@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-8-today-recommendation-in-iphone-demo-mode",
+  "step": "P1",
+  "attempt": 1,
+  "mode": "initial",
+  "parentSha": "0d1267d2331ab69dddcfb48924f8d66007f173a3",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-14T17:21:21.127Z",
+      "worktreeTree": "3e5943eba90ecf8d61191fdcff93c2492c83072c",
+      "log": "evidence/targeted/P1-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "1.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DomainTests\\.'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 2579,
+          "result": "passed"
+        },
+        {
+          "row": "1.2",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 297,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "planHash": "sha256:544a1bc3774ee2e9de143bf6e7b42bfda8206a47f9bfae6a4d28b201c9d0518c",
+  "tdd": {
+    "runs": [
+      {
+        "run": 1,
+        "kind": "red",
+        "at": "2026-12-14T17:20:45.679Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/WorkoutAdjustmentTests.swift Packages/RunReadyKit/Tests/DomainTests/LoadTodayRecommendationTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/WorkoutAdjustmentTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/LoadTodayRecommendationTests.swift"
+        ],
+        "exitCode": 1,
+        "timedOut": false,
+        "durationMs": 14157,
+        "valid": true,
+        "log": "evidence/targeted/P1-a1-tdd-1-red.log",
+        "outputHash": "sha256:df6c34f0a4e76acb9f04393015005eba09a986f3c5bbf98d70ff96a1142cdf7f",
+        "worktreeTree": "eac4cb689e92993192ac2b1455929ac875cf818a",
+        "redTree": "eac4cb689e92993192ac2b1455929ac875cf818a",
+        "nonTestChanges": [],
+        "createdByRun": []
+      },
+      {
+        "run": 2,
+        "kind": "green",
+        "at": "2026-12-14T17:21:07.207Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/WorkoutAdjustmentTests.swift Packages/RunReadyKit/Tests/DomainTests/LoadTodayRecommendationTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/WorkoutAdjustmentTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/LoadTodayRecommendationTests.swift"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 7654,
+        "valid": true,
+        "log": "evidence/targeted/P1-a1-tdd-2-green.log",
+        "outputHash": "sha256:b36215cb1464e62cd44cc7f75b5b4fc681313618bc4a320e250ed055644b3226",
+        "worktreeTree": "3e5943eba90ecf8d61191fdcff93c2492c83072c",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Domain/DomainError.swift",
+          "Packages/RunReadyKit/Sources/Domain/Plan/WorkoutAdjustment.swift",
+          "Packages/RunReadyKit/Sources/Domain/Today/LoadTodayRecommendation.swift",
+          "Packages/RunReadyKit/Sources/Domain/Today/RecoveryInputsRepository.swift",
+          "Packages/RunReadyKit/Sources/Domain/Today/TodayRecommendation.swift"
+        ],
+        "createdByRun": []
+      },
+      {
+        "run": 3,
+        "kind": "green",
+        "at": "2026-12-14T17:21:17.670Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/WorkoutAdjustmentTests.swift Packages/RunReadyKit/Tests/DomainTests/LoadTodayRecommendationTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/WorkoutAdjustmentTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/LoadTodayRecommendationTests.swift"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 2164,
+        "valid": true,
+        "log": "evidence/targeted/P1-a1-tdd-3-green.log",
+        "outputHash": "sha256:03ef7feeb40d5d6d11e9e5e05736722e450825c0773d66ae15c1ddb20a167a32",
+        "worktreeTree": "3e5943eba90ecf8d61191fdcff93c2492c83072c",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Domain/DomainError.swift",
+          "Packages/RunReadyKit/Sources/Domain/Plan/WorkoutAdjustment.swift",
+          "Packages/RunReadyKit/Sources/Domain/Today/LoadTodayRecommendation.swift",
+          "Packages/RunReadyKit/Sources/Domain/Today/RecoveryInputsRepository.swift",
+          "Packages/RunReadyKit/Sources/Domain/Today/TodayRecommendation.swift"
+        ],
+        "createdByRun": []
+      }
+    ]
+  }
+}

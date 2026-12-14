@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-8-today-recommendation-in-iphone-demo-mode",
+  "seq": 1,
+  "subject": "plan",
+  "decision": "rejected",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:c3df52181848d8dfa88649dee8851fa22a15384c3a7c6be80a4396bc2f5d78ac"
+    },
+    {
+      "path": "reviews/plan-review-r1.md",
+      "sha256": "sha256:2943a281d2c055014c2e8bc7d22800b6c96611fe345114f2f3f09cf3b7b860cf"
+    }
+  ],
+  "note": "Fix F1 only: link the package products only into the app target (not RunReadyTests), and make the first P4 test prove a dependency override reaches the ViewModel. Leave F2-F4 as they are.",
+  "at": "2026-12-14T17:00:01.124Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "1049cda90ea1046d",
+    "kind": "plan"
+  }
+}

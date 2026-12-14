@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-8-today-recommendation-in-iphone-demo-mode",
+  "step": "plan-review",
+  "attempt": 1,
+  "skill": "cp-plan-review",
+  "skillHash": "sha256:bfe73439a6830b66cd074fe04ee68e35ab9d2e0e6e112d6e18f976de879f5334",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:c3df52181848d8dfa88649dee8851fa22a15384c3a7c6be80a4396bc2f5d78ac"
+    },
+    {
+      "path": "plan-brief.md",
+      "sha256": "sha256:639ff2876e93808ffbcd73125a1a562222b494a9a208ee94d03478772be6eb6d"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:0e70d3e41113fb775e1832aa6944fd1a0be5c7c8ff121f652363da9994f36c62"
+    },
+    {
+      "path": "handoff/docs/product/nfr.md",
+      "sha256": "sha256:815078d64f9dfef5ea07954f95a5d98be736136c859fbbf0b0627316422cba95"
+    },
+    {
+      "path": "handoff/docs/product/prd.md",
+      "sha256": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c"
+    },
+    {
+      "path": "handoff/docs/product/releases/mvp.md",
+      "sha256": "sha256:813e32b403525b8e22165cae7e6bff30bf5b8dc964ecc48e88a6fad227fb4072"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:0baddd23081f44602348844e6364de8fc5dff46dbb9a1281b0baf9e0c0cb3d5b"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:056c0c7a76c46e6ceb42b0d0f02a276de0c6d9adbff1d45e715626bacea01b1e"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reviews/plan-review-r1.md",
+      "sha256": "sha256:2943a281d2c055014c2e8bc7d22800b6c96611fe345114f2f3f09cf3b7b860cf"
+    }
+  ],
+  "status": "completed",
+  "summary": "Round r1 verdict REVISE: 0 critical, 1 warning, 3 observations; blocking F1. F1 (WARNING): P3 links the Dependencies product (and possibly Domain/DemoData) into the app-hosted RunReadyTests bundle as well as the app; static SPM products linked twice can split swift-dependencies task-local state so test overrides miss the app's @Dependency; fix is to link products only into the app. Observations: F2 Demo TodayViewModel ownership across SwiftUI re-renders unspecified; F3 testValue/previewValue placement deviates from the AGENTS.md DemoData convention (justified, record as exception); F4 AC-8 uncited case should use a suggestion that differs from the rules. Riskiest claims verified: fixture math (constant baseline 100 gives half-width 5; HRV 92 non-strong negative -> reduce, HRV 85 strong -> rest, missing sleep -> .today(.sleep)), the AC-5 git grep check is non-vacuous and passes at base, blast radius of TodayView/today.title fully covered. Mechanical M1-M12 pass (M6 skipped). First round, no prior findings.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

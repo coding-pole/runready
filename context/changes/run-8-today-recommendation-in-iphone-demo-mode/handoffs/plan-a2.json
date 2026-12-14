@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-8-today-recommendation-in-iphone-demo-mode",
+  "step": "plan",
+  "attempt": 2,
+  "skill": "cp-plan",
+  "skillHash": "sha256:8b1f0a395c73a8412b99080efd2b9e8887248b8eda7df9f3680fdb92c2069f6b",
+  "inputs": [
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:0e70d3e41113fb775e1832aa6944fd1a0be5c7c8ff121f652363da9994f36c62"
+    },
+    {
+      "path": "handoff/docs/product/nfr.md",
+      "sha256": "sha256:815078d64f9dfef5ea07954f95a5d98be736136c859fbbf0b0627316422cba95"
+    },
+    {
+      "path": "handoff/docs/product/prd.md",
+      "sha256": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c"
+    },
+    {
+      "path": "handoff/docs/product/releases/mvp.md",
+      "sha256": "sha256:813e32b403525b8e22165cae7e6bff30bf5b8dc964ecc48e88a6fad227fb4072"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:0baddd23081f44602348844e6364de8fc5dff46dbb9a1281b0baf9e0c0cb3d5b"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:056c0c7a76c46e6ceb42b0d0f02a276de0c6d9adbff1d45e715626bacea01b1e"
+    },
+    {
+      "path": "reviews/plan-review-r1.md",
+      "sha256": "sha256:2943a281d2c055014c2e8bc7d22800b6c96611fe345114f2f3f09cf3b7b860cf"
+    },
+    {
+      "path": "plan-history/plan-r1.md",
+      "sha256": "sha256:c3df52181848d8dfa88649dee8851fa22a15384c3a7c6be80a4396bc2f5d78ac"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:544a1bc3774ee2e9de143bf6e7b42bfda8206a47f9bfae6a4d28b201c9d0518c"
+    },
+    {
+      "path": "plan-brief.md",
+      "sha256": "sha256:5fd1fd3640ffbecc23c9014337e424b6c339b070dae7eb6b45a74c497168afc1"
+    },
+    {
+      "path": "plan-history/plan-r1.md",
+      "sha256": "sha256:c3df52181848d8dfa88649dee8851fa22a15384c3a7c6be80a4396bc2f5d78ac"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:056c0c7a76c46e6ceb42b0d0f02a276de0c6d9adbff1d45e715626bacea01b1e"
+    }
+  ],
+  "status": "completed",
+  "summary": "Revision 2 of the RUN-8 plan addresses plan-review-r1 F1 per the approver's note (approvals/001-plan.json): package products, including swift-dependencies, are linked only into the RunReady app target and never into the hosted RunReadyTests bundle; P4's first ViewModel test proves a withDependencies override reaches a TodayViewModel created inside it. F2-F4 are deliberately left unchanged per the same note. Steps unchanged: P1 tdd, P2 tdd, P3 implement, P4 implement, P5 implement. No ledger questions. Reviewer should check that P3 and Technical Assumptions no longer link products into RunReadyTests. [AC mapping counted from plan.md: 9/9 mapped; automated 9, ui-qa 0, manual 0]",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

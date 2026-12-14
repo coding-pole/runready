@@ -16,6 +16,7 @@ let package = Package(
         .target(name: "DemoData", dependencies: ["Domain"]),
         .testTarget(name: "DomainTests", dependencies: ["Domain"]),
         .testTarget(name: "DataTests", dependencies: ["Data", "Domain"]),
+        .testTarget(name: "DemoDataTests", dependencies: ["DemoData", "Domain"]),
     ],
     swiftLanguageModes: [.v6]
 )

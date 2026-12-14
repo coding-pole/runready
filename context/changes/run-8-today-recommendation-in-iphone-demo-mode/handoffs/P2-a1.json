@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-8-today-recommendation-in-iphone-demo-mode",
+  "step": "P2",
+  "attempt": 1,
+  "skill": "cp-tdd",
+  "skillHash": "sha256:6c2ac698b39d4a17a807823d69db827d3349b66ed688e5b703259436e54dbb34",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:544a1bc3774ee2e9de143bf6e7b42bfda8206a47f9bfae6a4d28b201c9d0518c"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:0e70d3e41113fb775e1832aa6944fd1a0be5c7c8ff121f652363da9994f36c62"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:056c0c7a76c46e6ceb42b0d0f02a276de0c6d9adbff1d45e715626bacea01b1e"
+    }
+  ],
+  "outputs": [],
+  "status": "blocked",
+  "summary": "Stopped before writing any code: P2 cannot be run test-first because its test module must be created through a non-test manifest edit. No files changed in the worktree.",
+  "blockers": [
+    {
+      "code": "needs-replan",
+      "detail": "P2 is declared Skill: tdd but its tests live in a new DemoDataTests module that only exists after editing Packages/RunReadyKit/Package.swift (a non-test, requires_approval path). Without the target, the targeted_test filter '^DemoDataTests\\.' matches nothing and swift test exits 0 ('No matching test cases were run', checked in the worktree), so no red is possible; with the manifest edited first, red is refused as impl-before-red. Replan P2 as Skill: implement (fixture tests written alongside, verified by swift test --filter '^DemoDataTests\\.'), or move the target addition into an earlier implement step."
+    }
+  ],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [],
+  "targetedChecksReportedByAgent": []
+}

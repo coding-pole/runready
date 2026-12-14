@@ -4,7 +4,7 @@ base_sha: "0d1267d2331ab69dddcfb48924f8d66007f173a3"
 research_sha256: null
 ticket: "linear:RUN-8"
 docs: {"context/product/nfr.md": "sha256:815078d64f9dfef5ea07954f95a5d98be736136c859fbbf0b0627316422cba95", "context/product/prd.md": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c", "context/product/releases/mvp.md": "sha256:813e32b403525b8e22165cae7e6bff30bf5b8dc964ecc48e88a6fad227fb4072"}
-plan_revision: 2
+plan_revision: 3
 ---
 
 # Plan for the Today recommendation in iPhone Demo Mode
@@ -14,6 +14,8 @@ plan_revision: 2
 Deliver the first visible slice of E-1 (FR-008, FR-009, FR-014): a runner launches the iPhone app, taps **Try Demo** on a new Welcome screen, and sees a Today screen labelled Demo that shows a readiness category, the planned workout, a keep / reduce / rest suggestion with its alternative beside the original session, a rationale naming a computed factor, the supporting factors and an experimental-guidance disclaimer. The recommendation comes from the existing decision core (`ComputeDailyRecommendation` → `ReadinessEvaluator` → `DecisionPolicy`) fed by deterministic synthetic histories, a fixed clock and a demo decider. Missing data shows a data-completeness message (NFR-2); loading and failure states are explicit, with Retry. Demo Mode never touches HealthKit (there is no HealthKit code in this change).
 
 Revision 2 addresses plan-review-r1 F1 as the approver asked (`approvals/001-plan.json`): package products are linked only into the app target, and P4 opens with a test proving a dependency override reaches the ViewModel. F2–F4 are left as they are, per the same note.
+
+Revision 3 changes only P2's skill from `tdd` to `implement`. P2's tests live in a new `DemoDataTests` module that exists only after editing `Packages/RunReadyKit/Package.swift`, which is not a test path. Without that target, the targeted-test filter matches nothing and `swift test` exits 0, so no red run is possible. With the manifest edited first, the red run is refused as `impl-before-red` (P2 attempt a1, `handoffs/P2-a1.json`). P2 now writes the fixture tests alongside the code and is verified by the same commands. P1 is already committed at `5ce81cd` (Domain `WorkoutAdjustment`, `DomainError`, `RecoveryInputsRepository`, `TodayRecommendation`, `LoadTodayRecommendation` and their tests) and does not change.
 
 ## Current State Analysis
 
@@ -154,9 +156,9 @@ Add the policy-neutral Domain pieces the Today screen needs, test-first, without
 
 ## Phase 2: Deterministic Demo fixtures, repository and decider
 
-Skill: tdd
+Skill: implement
 
-Give Demo Mode its synthetic data, test-first, in a new `DemoDataTests` module.
+Give Demo Mode its synthetic data, with its tests written alongside in a new `DemoDataTests` module. The module needs a manifest edit first, so this phase cannot record a red run before production changes.
 
 ### Changes Required
 
@@ -266,7 +268,7 @@ Add the Welcome screen and the Demo entry path, compose Demo Mode at the app roo
 
 ## Testing Strategy
 
-- Domain (P1) and DemoData (P2) are test-first with `swift test`, a fixed clock and synthetic samples.
+- Domain (P1) is test-first with `swift test`; DemoData (P2) adds its fixture tests in the same step (it needs a manifest edit first); both use a fixed clock and synthetic samples.
 - Data keys (P3) get small Swift Testing checks with `withDependencies`.
 - ViewModels (P4, P5) are tested with Swift Testing in `RunReadyTests` through the profile's `xcodebuild … test`; no snapshot tests.
 - The visible journey is a Maestro flow in Demo Mode (manual, Maestro is not in the profile).
@@ -283,15 +285,15 @@ Add the Welcome screen and the Demo entry path, compose Demo Mode at the app roo
 
 #### Automated
 
-- [x] 1.1 Domain tests pass with the adjustment and use-case tests
-- [x] 1.2 Lint passes
+- [ ] 1.1 Domain tests pass with the adjustment and use-case tests
+- [ ] 1.2 Lint passes
 
 ### Phase 2: Deterministic Demo fixtures, repository and decider
 
 #### Automated
 
-- [ ] 2.1 DemoData fixture tests pass
-- [ ] 2.2 Lint passes
+- [x] 2.1 DemoData fixture tests pass
+- [x] 2.2 Lint passes
 
 ### Phase 3: swift-dependencies keys and live values in Data
 

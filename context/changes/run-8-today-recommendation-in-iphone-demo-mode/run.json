@@ -17,126 +17,93 @@
   },
   "stage": "implementing",
   "status": "active",
-  "currentStep": "P1",
+  "currentStep": "P2",
   "attempt": {
-    "startedAt": "2026-12-14T17:21:29.973Z",
+    "startedAt": "2026-12-14T17:29:15.395Z",
     "finishedAt": null,
-    "step": "P1",
+    "step": "P2",
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "0d1267d2331ab69dddcfb48924f8d66007f173a3",
+      "parent": "5ce81cd2e2372bc2c598552eec9c4a3634cafbd1",
       "handoff": {
-        "path": "handoffs/P1-a1.json",
-        "sha256": "sha256:08680701f98b67a75571905a1f1b7de2e7af7dc862c1d454fef44d529a014148"
+        "path": "handoffs/P2-a2.json",
+        "sha256": "sha256:83f0a054a3b4b00cd7ad43a1dbb70ae84020bb966e4d825bd81cd3a979adb720"
       },
       "changedFiles": [
-        "Packages/RunReadyKit/Sources/Domain/DomainError.swift",
-        "Packages/RunReadyKit/Sources/Domain/Plan/WorkoutAdjustment.swift",
-        "Packages/RunReadyKit/Sources/Domain/Today/LoadTodayRecommendation.swift",
-        "Packages/RunReadyKit/Sources/Domain/Today/RecoveryInputsRepository.swift",
-        "Packages/RunReadyKit/Sources/Domain/Today/TodayRecommendation.swift",
-        "Packages/RunReadyKit/Tests/DomainTests/LoadTodayRecommendationTests.swift",
-        "Packages/RunReadyKit/Tests/DomainTests/WorkoutAdjustmentTests.swift"
+        "Packages/RunReadyKit/Package.swift",
+        "Packages/RunReadyKit/Sources/DemoData/DemoClock.swift",
+        "Packages/RunReadyKit/Sources/DemoData/DemoFixture.swift",
+        "Packages/RunReadyKit/Sources/DemoData/DemoRecommendationDecider.swift",
+        "Packages/RunReadyKit/Sources/DemoData/DemoRecoveryHistory.swift",
+        "Packages/RunReadyKit/Sources/DemoData/DemoRecoveryInputsRepository.swift",
+        "Packages/RunReadyKit/Tests/DemoDataTests/DemoFixtureTests.swift"
       ],
       "scope": [
         {
-          "path": "Packages/RunReadyKit/Sources/Domain/DomainError.swift",
+          "path": "Packages/RunReadyKit/Package.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "approved scope extension"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/DemoData/DemoClock.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Sources/Domain/Plan/WorkoutAdjustment.swift",
+          "path": "Packages/RunReadyKit/Sources/DemoData/DemoFixture.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Sources/Domain/Today/LoadTodayRecommendation.swift",
+          "path": "Packages/RunReadyKit/Sources/DemoData/DemoRecommendationDecider.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Sources/Domain/Today/RecoveryInputsRepository.swift",
+          "path": "Packages/RunReadyKit/Sources/DemoData/DemoRecoveryHistory.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Sources/Domain/Today/TodayRecommendation.swift",
+          "path": "Packages/RunReadyKit/Sources/DemoData/DemoRecoveryInputsRepository.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Tests/DomainTests/LoadTodayRecommendationTests.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Tests/DomainTests/WorkoutAdjustmentTests.swift",
+          "path": "Packages/RunReadyKit/Tests/DemoDataTests/DemoFixtureTests.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         }
       ],
       "skillAttempt": {
-        "startedAt": "2026-12-14T17:20:08.543Z",
+        "startedAt": "2026-12-14T17:27:33.558Z",
         "finishedAt": null,
-        "step": "P1",
-        "skill": "cp-tdd",
-        "mode": "initial",
+        "step": "P2",
+        "skill": "cp-implement",
+        "mode": "resume",
         "details": {
-          "stepKey": "P1",
-          "parent": "0d1267d2331ab69dddcfb48924f8d66007f173a3"
+          "stepKey": "P2",
+          "parent": "5ce81cd2e2372bc2c598552eec9c4a3634cafbd1"
         },
-        "id": "tdd-P1-a1",
+        "id": "implement-P2-a2",
         "kind": "skill",
-        "intent": "cp-tdd P1",
-        "number": 1,
+        "intent": "cp-implement P2",
+        "number": 2,
         "handoffRepairs": 0,
         "repairBaseline": null
-      },
-      "tdd": {
-        "evidence": "evidence/targeted/P1-a1.json",
-        "red": {
-          "run": 1,
-          "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/WorkoutAdjustmentTests.swift Packages/RunReadyKit/Tests/DomainTests/LoadTodayRecommendationTests.swift",
-          "exitCode": 1,
-          "outputHash": "sha256:df6c34f0a4e76acb9f04393015005eba09a986f3c5bbf98d70ff96a1142cdf7f",
-          "log": "evidence/targeted/P1-a1-tdd-1-red.log",
-          "testFiles": [
-            "Packages/RunReadyKit/Tests/DomainTests/WorkoutAdjustmentTests.swift",
-            "Packages/RunReadyKit/Tests/DomainTests/LoadTodayRecommendationTests.swift"
-          ],
-          "redTree": "eac4cb689e92993192ac2b1455929ac875cf818a"
-        },
-        "green": {
-          "run": 3,
-          "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/WorkoutAdjustmentTests.swift Packages/RunReadyKit/Tests/DomainTests/LoadTodayRecommendationTests.swift",
-          "exitCode": 0,
-          "outputHash": "sha256:03ef7feeb40d5d6d11e9e5e05736722e450825c0773d66ae15c1ddb20a167a32",
-          "log": "evidence/targeted/P1-a1-tdd-3-green.log",
-          "testFiles": [
-            "Packages/RunReadyKit/Tests/DomainTests/WorkoutAdjustmentTests.swift",
-            "Packages/RunReadyKit/Tests/DomainTests/LoadTodayRecommendationTests.swift"
-          ]
-        }
-      },
-      "runnerGreen": {
-        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/WorkoutAdjustmentTests.swift Packages/RunReadyKit/Tests/DomainTests/LoadTodayRecommendationTests.swift",
-        "exitCode": 0,
-        "outputHash": "sha256:573cd3d4eb62f89493222456f7786c26a1010fdd6c44a9eb940f08adcc7c4819",
-        "log": "evidence/checkpoints/P1-runner-green.log",
-        "at": "2026-12-14T17:21:29.942Z"
       }
     },
-    "id": "checkpoint-P1-1",
+    "id": "checkpoint-P2-2",
     "kind": "checkpoint",
-    "intent": "checkpoint commit P1"
+    "intent": "checkpoint commit P2"
   },
   "budgets": {
     "checkRepairs": {
@@ -157,7 +124,7 @@
     }
   },
   "repairCount": 0,
-  "lastApprovedPlan": "sha256:544a1bc3774ee2e9de143bf6e7b42bfda8206a47f9bfae6a4d28b201c9d0518c",
+  "lastApprovedPlan": "sha256:887a6cf948dba43268837babbddee85ae109e4ba3f7b8ca48aef186831ac7375",
   "pins": {
     "requirements": "sha256:0e70d3e41113fb775e1832aa6944fd1a0be5c7c8ff121f652363da9994f36c62",
     "docs": {
@@ -165,13 +132,13 @@
       "context/product/prd.md": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c",
       "context/product/releases/mvp.md": "sha256:813e32b403525b8e22165cae7e6bff30bf5b8dc964ecc48e88a6fad227fb4072"
     },
-    "plan": "sha256:544a1bc3774ee2e9de143bf6e7b42bfda8206a47f9bfae6a4d28b201c9d0518c",
-    "planReview": "sha256:ecf4392651b5fe7c905e380981326f9909d33a5e4746e64f97a7351831fc0a88"
+    "plan": "sha256:887a6cf948dba43268837babbddee85ae109e4ba3f7b8ca48aef186831ac7375",
+    "planReview": "sha256:03e375c65dd1179f72cf99ff7ee24156dc05c15b4b3e4f3fc09c92b8c458b529"
   },
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/run-8-today-recommendation-in-iphone-demo-mode",
     "branch": "cp/run-8-today-recommendation-in-iphone-demo-mode",
-    "lastCheckpoint": null,
+    "lastCheckpoint": "5ce81cd2e2372bc2c598552eec9c4a3634cafbd1",
     "verifiedSha": null,
     "verifiedTree": null
   },
@@ -191,8 +158,9 @@
   "skillHashes": {
     "cp-plan": "sha256:8b1f0a395c73a8412b99080efd2b9e8887248b8eda7df9f3680fdb92c2069f6b",
     "cp-plan-review": "sha256:bfe73439a6830b66cd074fe04ee68e35ab9d2e0e6e112d6e18f976de879f5334",
-    "cp-tdd": "sha256:6c2ac698b39d4a17a807823d69db827d3349b66ed688e5b703259436e54dbb34"
+    "cp-tdd": "sha256:6c2ac698b39d4a17a807823d69db827d3349b66ed688e5b703259436e54dbb34",
+    "cp-implement": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94"
   },
   "createdAt": "2026-12-14T16:49:41.224Z",
-  "updatedAt": "2026-12-14T17:21:29.973Z"
+  "updatedAt": "2026-12-14T17:29:15.395Z"
 }

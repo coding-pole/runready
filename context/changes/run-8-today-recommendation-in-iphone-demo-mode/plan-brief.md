@@ -1,6 +1,6 @@
 # Plan brief: Today recommendation in iPhone Demo Mode
 
-> Full plan: `context/changes/run-8-today-recommendation-in-iphone-demo-mode/plan.md` (plan_revision 2, base `0d1267d`, ticket linear:RUN-8)
+> Full plan: `context/changes/run-8-today-recommendation-in-iphone-demo-mode/plan.md` (plan_revision 3, base `0d1267d`, ticket linear:RUN-8)
 
 ## What & Why
 
@@ -31,7 +31,7 @@ No ledger questions were needed: every decision follows from the code, AGENTS.md
 | Step | Name | Skill | Deliverable |
 | --- | --- | --- | --- |
 | P1 | Today use case and reduced session in Domain | tdd | `WorkoutAdjustment`, `DomainError`, `RecoveryInputsRepository`, `TodayRecommendation`, `LoadTodayRecommendation` + tests |
-| P2 | Deterministic Demo fixtures, repository and decider | tdd | `DemoFixture`, `DemoClock`, `DemoRecoveryHistory`, `DemoRecoveryInputsRepository`, `DemoRecommendationDecider`, `DemoDataTests` |
+| P2 | Deterministic Demo fixtures, repository and decider | implement | `DemoFixture`, `DemoClock`, `DemoRecoveryHistory`, `DemoRecoveryInputsRepository`, `DemoRecommendationDecider`, `DemoDataTests` |
 | P3 | swift-dependencies keys and live values in Data | implement | Package + project dependency, three keys, live values, key tests |
 | P4 | Today ViewModel and view | implement | `TodayViewModel`, `TodayView`, `DemoDependencies`, A11y IDs, previews, ViewModel tests (AC-1–4, 6–8) |
 | P5 | Welcome, AppRouter and the Demo entry | implement | `AppRouter`, `LaunchConfiguration`, Welcome screen, app root composition, tests (AC-5, AC-9), Maestro flows |
@@ -45,6 +45,8 @@ AC-1–4, 6–8 by ViewModel tests in P4; AC-5 and AC-9 by composition/router te
 Allowed: new Domain `Plan/`, `Today/`, `DomainError.swift`; `DemoData/**`; `Data/Dependencies/**`; package test modules; `RunReady/**`, `RunReadyTests/**`, `.maestro/flows/**`. **Requires approval:** `Packages/RunReadyKit/Package.swift`, `Package.resolved`, `project.yml` (new `swift-dependencies` package and the `DemoDataTests` target). Prohibited: `Domain/Readiness`, `Domain/Recommendation`, `Data/Decision`, the Watch targets, `Config/`.
 
 ## Open Risks & Assumptions
+
+- **Revision 3:** P2 is now `implement`, not `tdd`. Its new `DemoDataTests` module needs a `Package.swift` edit first, so a red run was impossible (P2 attempt a1, `needs-replan`). P1 is already committed at `5ce81cd` (Domain `WorkoutAdjustment`, `DomainError`, `RecoveryInputsRepository`, `TodayRecommendation`, `LoadTodayRecommendation`, and their tests) and is unchanged.
 
 - Resolving `swift-dependencies` needs network access during P3; the version floor is `1.9.0`.
 - **F1 (plan-review-r1), resolved in revision 2:** package products are linked only into the `RunReady` app target, never into the hosted `RunReadyTests` bundle; P4's first test proves a `withDependencies` override reaches the ViewModel. F2–F4 left as they are per the approver (`approvals/001-plan.json`).

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "runner": "cp",
+  "changeId": "run-9-read-live-apple-health-data-for-today",
+  "capability": "repository.full_check",
+  "commitSha": "a305fbe9b5be874cb6cf4da5d7339735b094385c",
+  "codeTreeHash": "sha256:fec89ca0eaf64f3fce1326e6e5b84160f2d1172367b18763ec7dc2045d84c537",
+  "profileHash": "sha256:d7bb8c8fe002314c3530e54b2faab78085405ceaf43a12b01521ab4fde5fb0fb",
+  "resolvedCommand": "xcrun swift test --package-path Packages/RunReadyKit",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-14T19:05:06.964Z",
+  "finishedAt": "2026-12-14T19:05:17.997Z",
+  "logArtifact": "evidence/local-check-a305fbe.log",
+  "result": "passed",
+  "category": null
+}

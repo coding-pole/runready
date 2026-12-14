@@ -238,9 +238,9 @@ Not applicable beyond a normal revert: no persistence or schema change, and the 
 
 #### Automated
 
-- [x] 4.1 iOS app and ViewModel tests pass
-- [x] 4.2 Lint and format pass
-- [x] 4.4 Project regenerates
+- [x] 4.1 iOS app and ViewModel tests pass — a305fbe
+- [x] 4.2 Lint and format pass — a305fbe
+- [x] 4.4 Project regenerates — a305fbe
 
 #### Manual
 

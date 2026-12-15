@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "step": "P3",
+  "attempt": 1,
+  "mode": "initial",
+  "parentSha": "ec5a56fdf1f763792b460e31fae56c0eba7ecd0f",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-15T12:34:53.773Z",
+      "worktreeTree": "cf9ee1914f7e433cde2622e990d6a54be2dad55e",
+      "log": "evidence/targeted/P3-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "3.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter ResolveTodaySessionTests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 5493,
+          "result": "passed"
+        },
+        {
+          "row": "3.2",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 3730,
+          "result": "passed"
+        },
+        {
+          "row": "3.3",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 43410,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "planHash": "sha256:3e22315095e6556429c6b5f69d0f0533f891b62459453d48db7c55bc8b9d2473",
+  "tdd": {
+    "runs": [
+      {
+        "run": 1,
+        "kind": "red",
+        "at": "2026-12-15T12:32:35.515Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/ResolveTodaySessionTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/ResolveTodaySessionTests.swift"
+        ],
+        "exitCode": 1,
+        "timedOut": false,
+        "durationMs": 6541,
+        "valid": true,
+        "log": "evidence/targeted/P3-a1-tdd-1-red.log",
+        "outputHash": "sha256:b4a4a0b9ab53a858bde362a553aa2c72a0a29458f7f740108224f5c23e89e596",
+        "worktreeTree": "6710f54b12ae5d5d729c2e386eff050f4cdaeed3",
+        "redTree": "6710f54b12ae5d5d729c2e386eff050f4cdaeed3",
+        "nonTestChanges": [],
+        "createdByRun": []
+      },
+      {
+        "run": 2,
+        "kind": "red",
+        "at": "2026-12-15T12:32:51.907Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/ResolveTodaySessionTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/ResolveTodaySessionTests.swift"
+        ],
+        "exitCode": 1,
+        "timedOut": false,
+        "durationMs": 6161,
+        "valid": true,
+        "log": "evidence/targeted/P3-a1-tdd-2-red.log",
+        "outputHash": "sha256:c080ecfe8a21dd2a0dcec6ab5f2fc397b131b0cf59f0080352cefe14ff84b983",
+        "worktreeTree": "d360d45e61cdf5124fb5113652cecad9fd95a923",
+        "redTree": "d360d45e61cdf5124fb5113652cecad9fd95a923",
+        "nonTestChanges": [],
+        "createdByRun": []
+      },
+      {
+        "run": 3,
+        "kind": "red",
+        "at": "2026-12-15T12:33:17.600Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/ResolveTodaySessionTests.swift Packages/RunReadyKit/Tests/DomainTests/AssembleRecoveryInputsTests.swift RunReadyTests/TodayLiveFakes.swift RunReadyTests/TodayLiveStatesTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/ResolveTodaySessionTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/AssembleRecoveryInputsTests.swift",
+          "RunReadyTests/TodayLiveFakes.swift",
+          "RunReadyTests/TodayLiveStatesTests.swift"
+        ],
+        "exitCode": 1,
+        "timedOut": false,
+        "durationMs": 6977,
+        "valid": true,
+        "log": "evidence/targeted/P3-a1-tdd-3-red.log",
+        "outputHash": "sha256:b7f5e19984e7a9e08c83984e3eae49940a7c5381bf2b69eedf4f34f619fbec42",
+        "worktreeTree": "354d0f1e035a95c9d4eaa16cbafc9edc46972d5d",
+        "redTree": "354d0f1e035a95c9d4eaa16cbafc9edc46972d5d",
+        "nonTestChanges": [],
+        "createdByRun": []
+      },
+      {
+        "run": 4,
+        "kind": "green",
+        "at": "2026-12-15T12:33:52.733Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/ResolveTodaySessionTests.swift Packages/RunReadyKit/Tests/DomainTests/AssembleRecoveryInputsTests.swift RunReadyTests/TodayLiveFakes.swift RunReadyTests/TodayLiveStatesTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/ResolveTodaySessionTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/AssembleRecoveryInputsTests.swift",
+          "RunReadyTests/TodayLiveFakes.swift",
+          "RunReadyTests/TodayLiveStatesTests.swift"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 13362,
+        "valid": true,
+        "log": "evidence/targeted/P3-a1-tdd-4-green.log",
+        "outputHash": "sha256:a4ee8b3cf3203a29a95f4c18c09196256928389f20994d01fae7c0ee33cf96e5",
+        "worktreeTree": "cf9ee1914f7e433cde2622e990d6a54be2dad55e",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Data/Dependencies/LivePlannedWorkoutSource.swift",
+          "Packages/RunReadyKit/Sources/Data/Dependencies/PlannedWorkoutSourceKey.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/AssembleRecoveryInputs.swift",
+          "Packages/RunReadyKit/Sources/Domain/Today/PlannedWorkoutSource.swift",
+          "Packages/RunReadyKit/Sources/Domain/Today/ResolveTodaySession.swift",
+          "Packages/RunReadyKit/Sources/Domain/Today/TodaySession.swift"
+        ],
+        "createdByRun": []
+      }
+    ]
+  }
+}

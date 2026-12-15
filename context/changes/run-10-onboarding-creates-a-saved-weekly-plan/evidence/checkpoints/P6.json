@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "step": "P6",
+  "commitSha": "07e0608a67d438e387867398b6c4cd04584bc010",
+  "parentSha": "4778ed65c8380af4454b23cfd059698f82d99abc",
+  "planHash": "sha256:3e22315095e6556429c6b5f69d0f0533f891b62459453d48db7c55bc8b9d2473",
+  "requirementsHash": "sha256:29b9895435136417bb258df833ca18d2394039e06a5e9e5f666e73e68cb09570",
+  "phaseHash": "sha256:f9b82940b219a60230e050f04eab366fea78273639908c006cce13fdc0bdc9ac",
+  "codeTreeHash": "sha256:0e7a2494a05b396ae46ec620ebe764dcb2a78b5afd01e57006ef592381da8b41",
+  "changedFiles": [
+    "RunReady/Composition/DemoDependencies.swift",
+    "RunReady/Composition/LiveDependencies.swift",
+    "RunReady/Features/Onboarding/OnboardingViewModel.swift",
+    "RunReadyTests/DemoCompositionTests.swift",
+    "RunReadyTests/OnboardingViewModelTests.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": "RunReady/Composition/DemoDependencies.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Composition/LiveDependencies.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Onboarding/OnboardingViewModel.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/DemoCompositionTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/OnboardingViewModelTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/P6-a1.json",
+    "sha256": "sha256:c7614c8034c9d1ab1480ab7cfbd6ce7a485253700350c92e4589e2f4b25b3d8f"
+  },
+  "adopted": false,
+  "at": "2026-12-15T13:47:25.233Z"
+}

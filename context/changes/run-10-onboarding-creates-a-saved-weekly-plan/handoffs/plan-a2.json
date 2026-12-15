@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "step": "plan",
+  "attempt": 2,
+  "skill": "cp-plan",
+  "skillHash": "sha256:8b1f0a395c73a8412b99080efd2b9e8887248b8eda7df9f3680fdb92c2069f6b",
+  "inputs": [
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:5cb9078cce74f3eccf72900a352426eef5ec5f583dd197a9be614ad43a304a3b"
+    },
+    {
+      "path": "handoff/docs/product/nfr.md",
+      "sha256": "sha256:815078d64f9dfef5ea07954f95a5d98be736136c859fbbf0b0627316422cba95"
+    },
+    {
+      "path": "handoff/docs/product/prd.md",
+      "sha256": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c"
+    },
+    {
+      "path": "handoff/docs/product/releases/mvp.md",
+      "sha256": "sha256:813e32b403525b8e22165cae7e6bff30bf5b8dc964ecc48e88a6fad227fb4072"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:20a9602cfa598f58fe531fc794a80f4d46d4bbc44fd0f21a535b44915fe52d29"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f4f4f6fb424ed4a70e522063bbe5a7ff1ddd6692aa8313e6cd80bf85b0118000"
+    },
+    {
+      "path": "reviews/plan-review-r1.md",
+      "sha256": "sha256:d0b355c4757048a06f79242198d75fc6b97b8b1a0c179e06303beefc6378e2e5"
+    },
+    {
+      "path": "plan-history/plan-r1.md",
+      "sha256": "sha256:f5ee70bfda5c19310515cce35ebee6fff335ece3eced14b3fde77b68312f8d69"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:286fa8a64869b69c262abf964182cf0d36e9e9adf6eb28c15c2db64f99786c08"
+    },
+    {
+      "path": "plan-brief.md",
+      "sha256": "sha256:e8baa0c4f8eaa8fc6603d49f87f086e6f4dfab4a2dedc3398761d5d9a81bb0a4"
+    },
+    {
+      "path": "plan-history/plan-r1.md",
+      "sha256": "sha256:f5ee70bfda5c19310515cce35ebee6fff335ece3eced14b3fde77b68312f8d69"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f4f4f6fb424ed4a70e522063bbe5a7ff1ddd6692aa8313e6cd80bf85b0118000"
+    }
+  ],
+  "status": "completed",
+  "summary": "Revision 2 of the RUN-10 plan, 9 steps (P1-P4 tdd, P5-P9 implement; step IDs unchanged), addressing plan-review r1 F1-F8 with the approver's decisions. F1 Demo keeps fixture workouts via a demo source; F2 one demo repository per Demo session owned by the app root; F3 launch gate ViewModel in P7; F4 AC-5 mapped to TodayViewModelTests plus the P9 manual relaunch; F5 AC-8 mapped to demo-save-then-live-load-nil test; F6 minimal DeepLink; F7 kept as is and recorded; F8 lazy container with typed PersistenceError and an unusable-URL test. No planning questions (no Q-n). Assumption to check: the hand-written lazy actor replaces the @ModelActor macro. [AC mapping counted from plan.md: 9/9 mapped; automated 9, ui-qa 0, manual 0]",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

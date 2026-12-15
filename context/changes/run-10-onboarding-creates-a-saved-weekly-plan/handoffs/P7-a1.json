@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "step": "P7",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:3e22315095e6556429c6b5f69d0f0533f891b62459453d48db7c55bc8b9d2473"
+    },
+    {
+      "path": "handoff-r2/requirements.md",
+      "sha256": "sha256:29b9895435136417bb258df833ca18d2394039e06a5e9e5f666e73e68cb09570"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f4f4f6fb424ed4a70e522063bbe5a7ff1ddd6692aa8313e6cd80bf85b0118000"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:3e22315095e6556429c6b5f69d0f0533f891b62459453d48db7c55bc8b9d2473"
+    },
+    {
+      "path": "evidence/targeted/P7-a1.json",
+      "sha256": "sha256:cee7d7620ce4c55ef59222fe4b0732aae242432669222eb473b4de75a77e3eba"
+    }
+  ],
+  "status": "completed",
+  "summary": "P7 done: shared design tokens (RunReady/Design), onboarding goal/week/preview/saving/save-failed screens (S-03..S-06, S-28..S-30) with DemoData previews per state, launch gate (VM+view, neutral S-10/S-12 roles), AppRouter phases launchGate/onboarding(Mode) with apply(DeepLink), DeepLink, LaunchConfiguration (-route; no -demoMode now starts at the launch gate), root wiring, A11yID Onboarding/Launch. Rows 7.1-7.4 passed (11, 61, 12 tests ran). ADAPT: OnboardingViewModel copy aligned to frames (questions, 'Save my plan', corrections 'Pick at least one day.' / 'Pick N more day(s), or plan M run(s).', shortfall text), tests updated to the new copy; live correction on the week step as answers change, canPreview, DaySlot list of remaining days, answerSummary, isDemo added; changingAnAnswerClearsTheCorrection input changed to 1 run so the fix clears the correction. Pre-existing intended uncommitted fixes to DemoCompositionTests and OnboardingViewModelTests (suite wrappers, one corrected input) are included in this checkpoint. WelcomeFlowTests wrapped in a suite. Token gap: 15pt radius for compact choices is not in tokens.json; control radius used. No frame for going back from week step to goal; none added.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "RunReady/Composition/A11yID.swift",
+    "RunReady/Composition/DemoDependencies.swift",
+    "RunReady/Composition/LaunchConfiguration.swift",
+    "RunReady/Design/DemoBadge.swift",
+    "RunReady/Design/DesignButtonStyle.swift",
+    "RunReady/Design/DesignChoiceStyle.swift",
+    "RunReady/Design/DesignNotice.swift",
+    "RunReady/Design/DesignTokens.swift",
+    "RunReady/Design/DesignType.swift",
+    "RunReady/Design/ProgressSegments.swift",
+    "RunReady/Features/Launch/LaunchGateView.swift",
+    "RunReady/Features/Launch/LaunchGateViewModel.swift",
+    "RunReady/Features/Onboarding/OnboardingPreviewSupport.swift",
+    "RunReady/Features/Onboarding/OnboardingView.swift",
+    "RunReady/Features/Onboarding/OnboardingViewModel.swift",
+    "RunReady/Features/Onboarding/PlanPreviewView.swift",
+    "RunReady/Features/Onboarding/PlanPreviewViewModel.swift",
+    "RunReady/Navigation/AppRouter.swift",
+    "RunReady/Navigation/DeepLink.swift",
+    "RunReady/RunReadyApp.swift",
+    "RunReadyTests/AppRouterTests.swift",
+    "RunReadyTests/DeepLinkTests.swift",
+    "RunReadyTests/DemoCompositionTests.swift",
+    "RunReadyTests/LaunchGateViewModelTests.swift",
+    "RunReadyTests/OnboardingViewModelTests.swift",
+    "RunReadyTests/WelcomeFlowTests.swift"
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "7.1",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test -only-testing:RunReadyTests/WelcomeFlowTests -only-testing:RunReadyTests/AppRouterTests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P7-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "7.2",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P7-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "7.3",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test -only-testing:RunReadyTests/LaunchGateViewModelTests -only-testing:RunReadyTests/DeepLinkTests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P7-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "7.4",
+      "target": "xcodegen generate",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P7-a1-r2.log"
+    }
+  ]
+}

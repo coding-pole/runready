@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "seq": 2,
+  "subject": "plan",
+  "decision": "rejected",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:286fa8a64869b69c262abf964182cf0d36e9e9adf6eb28c15c2db64f99786c08"
+    },
+    {
+      "path": "reviews/plan-review-r2.md",
+      "sha256": "sha256:c4b76227152d97d687fe642e749a693aed18d78bf923869a1f087cd1fed516e8"
+    }
+  ],
+  "note": "Decided by the coordinating agent under the user's explicit delegation. Revise: F9 reword P9 so today-demo.yaml launches with -demoMode and keeps the fixture expectations (no seeded plan); if a Try Demo flow step now enters onboarding, add/adjust a separate onboarding flow accordingly. F10 add the iOS xcodebuild build/test command to P2's automated checks. F11 take the fix: leave LoadTodayRecommendation unchanged; the async PlannedWorkoutSource feeds inputs.plannedWorkout via AssembleRecoveryInputs (Demo source returns the fixture workout). F7 stays accepted.",
+  "at": "2026-12-15T10:24:39.135Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "1ccde8ae22254519",
+    "kind": "plan"
+  }
+}

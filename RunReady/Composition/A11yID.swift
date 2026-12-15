@@ -27,8 +27,49 @@ enum A11yID {
         static let completeness = "today.completeness"
         static let error = "today.error"
         static let retry = "today.retry"
-        static let testSessionBadge = "today.testSessionBadge"
         static let healthGuidance = "today.healthGuidance"
         static let noPlan = "today.noPlan"
+        static let unscheduled = "today.unscheduled"
+        static let nextSession = "today.nextSession"
+        static let weekLink = "today.weekLink"
+    }
+
+    enum Onboarding {
+        static let title = "onboarding.title"
+        static let demoBadge = "onboarding.demoBadge"
+        static let next = "onboarding.next"
+        static let `continue` = "onboarding.continue"
+        static let error = "onboarding.error"
+        static let preview = "onboarding.preview"
+        static let back = "onboarding.back"
+        static let backToGoal = "onboarding.backToGoal"
+        static let save = "onboarding.save"
+        static let saveError = "onboarding.saveError"
+        static let retry = "onboarding.retry"
+
+        static func goal(_ id: String) -> String { "onboarding.goal.\(id)" }
+        /// `number` uses Calendar numbering (Sunday = 1).
+        static func weekday(_ number: Int) -> String { "onboarding.weekday.\(number)" }
+        static func runs(_ count: Int) -> String { "onboarding.runs.\(count)" }
+        static func session(_ index: Int) -> String { "onboarding.session.\(index)" }
+    }
+
+    enum Week {
+        static let title = "week.title"
+        static let demoBadge = "week.demoBadge"
+        static let loading = "week.loading"
+        static let empty = "week.empty"
+        static let error = "week.error"
+        static let retry = "week.retry"
+        static let list = "week.list"
+        static let shortfall = "week.shortfall"
+
+        static func session(_ index: Int) -> String { "week.session.\(index)" }
+    }
+
+    enum Launch {
+        static let loading = "launch.loading"
+        static let error = "launch.error"
+        static let retry = "launch.retry"
     }
 }

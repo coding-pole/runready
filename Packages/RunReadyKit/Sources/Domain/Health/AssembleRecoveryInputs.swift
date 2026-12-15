@@ -16,7 +16,7 @@ public struct AssembleRecoveryInputs: Sendable {
     }
 
     public func callAsFunction(for day: LocalDay) async throws(DomainError) -> RecommendationInputs {
-        guard let workout = plannedWorkouts.workout(for: day) else { throw .noTrainingPlan }
+        guard let workout = try await plannedWorkouts.workout(for: day) else { throw .noTrainingPlan }
         let calendar = clock.calendar
         let first = day.adding(days: -RecoveryHistoryAssembler.windowDays, in: calendar)
         let start =

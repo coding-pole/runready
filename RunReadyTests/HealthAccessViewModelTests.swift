@@ -12,37 +12,41 @@ private func viewModel(access: CountingHealthAccessRepository) -> HealthAccessVi
     }
 }
 
-// AC-1
-@Test func accessScreenListsTheFourReadOnlyTypesBeforeAnyAuthorizationCall() async {
-    let access = CountingHealthAccessRepository()
-    let model = viewModel(access: access)
+@Suite struct HealthAccessViewModelTests {}
 
-    #expect(
-        model.readTypeLabels == ["Heart rate variability", "Resting heart rate", "Sleep", "Running workouts"])
-    #expect(model.state == .ready)
-    #expect(await access.requestCount == 0)
-}
+extension HealthAccessViewModelTests {
+    // AC-1
+    @Test func accessScreenListsTheFourReadOnlyTypesBeforeAnyAuthorizationCall() async {
+        let access = CountingHealthAccessRepository()
+        let model = viewModel(access: access)
 
-// AC-1
-@Test func requestingAccessCallsTheDependencyOnceAndContinues() async {
-    let access = CountingHealthAccessRepository()
-    let model = viewModel(access: access)
+        #expect(
+            model.readTypeLabels == ["Heart rate variability", "Resting heart rate", "Sleep", "Running workouts"])
+        #expect(model.state == .ready)
+        #expect(await access.requestCount == 0)
+    }
 
-    let proceed = await model.requestAccess()
+    // AC-1
+    @Test func requestingAccessCallsTheDependencyOnceAndContinues() async {
+        let access = CountingHealthAccessRepository()
+        let model = viewModel(access: access)
 
-    #expect(proceed)
-    #expect(await access.requestCount == 1)
-}
+        let proceed = await model.requestAccess()
 
-@Test(arguments: [HealthDataError.unavailable, .readFailed])
-func aFailedRequestStaysOnTheScreenWithAMessage(error: HealthDataError) async {
-    let model = viewModel(access: CountingHealthAccessRepository(error: error))
+        #expect(proceed)
+        #expect(await access.requestCount == 1)
+    }
 
-    let proceed = await model.requestAccess()
+    @Test(arguments: [HealthDataError.unavailable, .readFailed])
+    func aFailedRequestStaysOnTheScreenWithAMessage(error: HealthDataError) async {
+        let model = viewModel(access: CountingHealthAccessRepository(error: error))
 
-    #expect(!proceed)
-    guard case .failed = model.state else {
-        Issue.record("Expected a failed state, got \(model.state)")
-        return
+        let proceed = await model.requestAccess()
+
+        #expect(!proceed)
+        guard case .failed = model.state else {
+            Issue.record("Expected a failed state, got \(model.state)")
+            return
+        }
     }
 }

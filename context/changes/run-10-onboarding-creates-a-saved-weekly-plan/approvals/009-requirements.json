@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "seq": 9,
+  "subject": "requirements",
+  "decision": "approved",
+  "refs": [
+    {
+      "path": "readiness/RUN-10.md",
+      "sha256": "sha256:29b9895435136417bb258df833ca18d2394039e06a5e9e5f666e73e68cb09570"
+    }
+  ],
+  "note": "Yes",
+  "at": "2026-12-15T12:17:36.362Z",
+  "source": "cp decide",
+  "stage": "requirements-approval",
+  "relay": {
+    "via": "agent",
+    "key": "e1f5f3ae2b828bfd",
+    "kind": "requirements"
+  }
+}

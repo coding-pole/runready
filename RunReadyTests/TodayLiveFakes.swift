@@ -46,7 +46,9 @@ struct EmptyHealthDataRepository: HealthDataRepository {
 struct FixedPlannedWorkoutSource: PlannedWorkoutSource {
     let workout: PlannedWorkout?
 
-    func workout(for day: LocalDay) -> PlannedWorkout? { workout }
+    func workout(for day: LocalDay) async throws(DomainError) -> PlannedWorkout? { workout }
+    func nextWorkout(after day: LocalDay) async throws(PersistenceError) -> PlannedWorkout? { nil }
+    func hasPlan() async throws(PersistenceError) -> Bool { workout != nil }
 }
 
 actor CountingHealthAccessRepository: HealthAccessRepository {

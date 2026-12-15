@@ -1,0 +1,58 @@
+appId: dev.runready.app
+---
+# The Demo clock is a Tuesday, so the week runs Wed, Thu, Fri here.
+# Welcome -> Try Demo -> onboarding -> preview -> back -> change -> save -> Week shows the saved Demo plan (AC-1, AC-2, AC-6, AC-9).
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "welcome.tryDemo"
+- tapOn:
+    id: "onboarding.goal.generalFitness"
+- tapOn:
+    id: "onboarding.next"
+# The week question opens with its correction, and a back control returns to the goal (AC-2, AC-7).
+- assertVisible:
+    id: "onboarding.error"
+- tapOn:
+    id: "onboarding.backToGoal"
+- assertVisible:
+    id: "onboarding.goal.raceTraining"
+- tapOn:
+    id: "onboarding.next"
+- tapOn:
+    id: "onboarding.runs.3"
+- tapOn:
+    id: "onboarding.weekday.4"
+- tapOn:
+    id: "onboarding.weekday.5"
+- tapOn:
+    id: "onboarding.weekday.6"
+- tapOn:
+    id: "onboarding.continue"
+- assertVisible:
+    id: "onboarding.session.0"
+- assertVisible:
+    id: "onboarding.session.1"
+- assertVisible:
+    id: "onboarding.session.2"
+- tapOn:
+    id: "onboarding.back"
+- tapOn:
+    id: "onboarding.runs.2"
+- tapOn:
+    id: "onboarding.continue"
+- assertVisible:
+    id: "onboarding.session.1"
+- assertNotVisible:
+    id: "onboarding.session.2"
+- tapOn:
+    id: "onboarding.save"
+- tapOn: "Week"
+- assertVisible:
+    id: "week.list"
+- assertVisible:
+    id: "week.session.0"
+- assertVisible:
+    id: "week.session.1"
+- assertNotVisible:
+    id: "week.session.2"

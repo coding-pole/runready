@@ -4,13 +4,34 @@ import SwiftUI
 
 struct TodayView: View {
     @State private var viewModel: TodayViewModel
+    let onShowWeek: () -> Void
     @Environment(\.scenePhase) private var scenePhase
 
-    init(viewModel: TodayViewModel) {
+    init(viewModel: TodayViewModel, onShowWeek: @escaping () -> Void) {
         _viewModel = State(initialValue: viewModel)
+        self.onShowWeek = onShowWeek
     }
 
     var body: some View {
+        Group {
+            if viewModel.usesQuietStyle {
+                QuietTodayContent(viewModel: viewModel, onShowWeek: onShowWeek)
+            } else {
+                recommendationScreen
+            }
+        }
+        .task { await viewModel.load() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active, viewModel.loadedDay != nil {
+                Task { await viewModel.refresh() }
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
+            Task { await viewModel.refreshIfDayChanged() }
+        }
+    }
+
+    private var recommendationScreen: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 header
@@ -21,15 +42,6 @@ struct TodayView: View {
                     .accessibilityIdentifier(A11yID.Today.disclaimer)
             }
             .padding()
-        }
-        .task { await viewModel.load() }
-        .onChange(of: scenePhase) { _, phase in
-            if phase == .active, viewModel.loadedDay != nil {
-                Task { await viewModel.refresh() }
-            }
-        }
-        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
-            Task { await viewModel.refreshIfDayChanged() }
         }
     }
 
@@ -46,13 +58,6 @@ struct TodayView: View {
                     .padding(.vertical, 4)
                     .background(.orange.opacity(0.2), in: Capsule())
                     .accessibilityIdentifier(A11yID.Today.demoBadge)
-            } else if viewModel.isTestSession {
-                Text(viewModel.testSessionLabel)
-                    .font(.caption.bold())
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(.yellow.opacity(0.3), in: Capsule())
-                    .accessibilityIdentifier(A11yID.Today.testSessionBadge)
             }
         }
     }
@@ -69,7 +74,7 @@ struct TodayView: View {
                     .accessibilityIdentifier(A11yID.Today.plannedWorkout)
                 Text(completeness.message)
                     .font(.headline)
-                ForEach(completeness.missingItems, id: \.self) { Text("• \($0)") }
+                ForEach(completeness.missingItems, id: \.self) { Text("\u{2022} \($0)") }
             }
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier(A11yID.Today.completeness)
@@ -77,18 +82,8 @@ struct TodayView: View {
             ReadyContent(display: display)
         case let .healthAccessGuidance(display):
             MessageContent(display: display, identifier: A11yID.Today.healthGuidance)
-        case let .noTrainingPlan(display):
-            MessageContent(display: display, identifier: A11yID.Today.noPlan)
-        case let .failed(message):
-            VStack(alignment: .leading, spacing: 8) {
-                Text(message)
-                    .accessibilityIdentifier(A11yID.Today.error)
-                Button(viewModel.retryLabel) {
-                    Task { await viewModel.retry() }
-                }
-                .buttonStyle(.borderedProminent)
-                .accessibilityIdentifier(A11yID.Today.retry)
-            }
+        case .noTrainingPlan, .unscheduled, .failed:
+            EmptyView()
         }
     }
 }
@@ -145,11 +140,15 @@ private struct ReadyContent: View {
 }
 
 private func previewView(_ fixture: DemoFixture) -> TodayView {
-    TodayView(viewModel: DemoDependencies.todayViewModel(fixture: fixture))
+    TodayView(
+        viewModel: DemoDependencies.todayViewModel(fixture: fixture, repository: DemoTrainingPlanRepository()),
+        onShowWeek: {})
 }
 
-private func previewView(error: DomainError, isTestSession: Bool = false) -> TodayView {
-    TodayView(viewModel: DemoDependencies.todayViewModel(error: error, isTestSession: isTestSession))
+private func previewView(error: DomainError) -> TodayView {
+    TodayView(
+        viewModel: DemoDependencies.todayViewModel(error: error, repository: DemoTrainingPlanRepository()),
+        onShowWeek: {})
 }
 
 #Preview("Keep") { previewView(.keep) }
@@ -158,9 +157,9 @@ private func previewView(error: DomainError, isTestSession: Bool = false) -> Tod
 #Preview("Missing sleep") { previewView(.missingSleep) }
 #Preview("Loading") { previewView(.loading) }
 #Preview("Failed") { previewView(.retry) }
-#Preview("Test session") {
-    TodayView(viewModel: DemoDependencies.todayViewModel(fixture: .keep, isDemo: false, isTestSession: true))
-}
 #Preview("Health access guidance") { previewView(error: .healthUnavailable) }
 #Preview("No training plan") { previewView(error: .noTrainingPlan) }
 #Preview("Read failed") { previewView(error: .healthReadFailed) }
+#Preview("Unscheduled with next session") { TodayPreviewScenario.unscheduled(next: true) }
+#Preview("Unscheduled, none left") { TodayPreviewScenario.unscheduled(next: false) }
+#Preview("Plan read failed") { TodayPreviewScenario.planReadFailed() }

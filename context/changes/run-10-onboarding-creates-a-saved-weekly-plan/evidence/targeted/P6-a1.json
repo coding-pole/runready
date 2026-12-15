@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "step": "P6",
+  "attempt": 1,
+  "mode": "initial",
+  "parentSha": "4778ed65c8380af4454b23cfd059698f82d99abc",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-15T13:47:19.501Z",
+      "worktreeTree": "daf8476e3fe404bd92cec53e605cd90cc906c066",
+      "log": "evidence/targeted/P6-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "6.1",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test -only-testing:RunReadyTests/OnboardingViewModelTests -only-testing:RunReadyTests/DemoCompositionTests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 9859,
+          "result": "passed"
+        },
+        {
+          "row": "6.2",
+          "command": "xcodegen generate",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 76,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": []
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "step": "plan-review",
+  "attempt": 7,
+  "skill": "cp-plan-review",
+  "skillHash": "sha256:bfe73439a6830b66cd074fe04ee68e35ab9d2e0e6e112d6e18f976de879f5334",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:0ca62be644ce3073d4ec650e2bc9ece1154adcfd8a3ea79ea73e2c8174f50dfa"
+    },
+    {
+      "path": "plan-brief.md",
+      "sha256": "sha256:a7ce86ed0cc5d999996dd5052c878b72d9bee736b9ecbc4130ccd02627683a95"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:5cb9078cce74f3eccf72900a352426eef5ec5f583dd197a9be614ad43a304a3b"
+    },
+    {
+      "path": "handoff/docs/product/nfr.md",
+      "sha256": "sha256:815078d64f9dfef5ea07954f95a5d98be736136c859fbbf0b0627316422cba95"
+    },
+    {
+      "path": "handoff/docs/product/prd.md",
+      "sha256": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c"
+    },
+    {
+      "path": "handoff/docs/product/releases/mvp.md",
+      "sha256": "sha256:813e32b403525b8e22165cae7e6bff30bf5b8dc964ecc48e88a6fad227fb4072"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:20a9602cfa598f58fe531fc794a80f4d46d4bbc44fd0f21a535b44915fe52d29"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f4f4f6fb424ed4a70e522063bbe5a7ff1ddd6692aa8313e6cd80bf85b0118000"
+    },
+    {
+      "path": "reviews/plan-review-r1.md",
+      "sha256": "sha256:d0b355c4757048a06f79242198d75fc6b97b8b1a0c179e06303beefc6378e2e5"
+    },
+    {
+      "path": "reviews/plan-review-r2.md",
+      "sha256": "sha256:c4b76227152d97d687fe642e749a693aed18d78bf923869a1f087cd1fed516e8"
+    },
+    {
+      "path": "reviews/plan-review-r3.md",
+      "sha256": "sha256:6ac102bc9fbecc4a836da306a52918a2292e6c4c4ff0c7ecd73e1baac76fc79e"
+    },
+    {
+      "path": "reviews/plan-review-r4.md",
+      "sha256": "sha256:ad60a6adcf85ec0059ca40c970c538b9efb900de93696ba3603dc94f94c9411b"
+    },
+    {
+      "path": "reviews/plan-review-r5.md",
+      "sha256": "sha256:8e4cba62c813e48bd4fa44ff4c5339a69441123bcfd44c1e95bfe1e448e9a414"
+    },
+    {
+      "path": "reviews/plan-review-r6.md",
+      "sha256": "sha256:8903133657a38893c9dc2ed9b2f6cf7f6f25a9d5d366ae42ac0ad2d31432989e"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reviews/plan-review-r7.md",
+      "sha256": "sha256:e3b18a7fbbba2d08061b79c7936a517fd351665371078c66ab010b61e926706f"
+    }
+  ],
+  "status": "completed",
+  "summary": "Round 7 on plan revision 7: verdict REVISE, 0 critical, 1 warning, 3 observations; blocking F20. Riskiest claim verified: the P8 plannedWorkoutSource audit covers every Today setup (live helper, error factory, three withDependencies blocks, line 98) against the callers grep, and LiveTrainingPlanRepository.init(storeURL:) is public. New finding F20: P6 to P8 add app and test files but no step runs xcodegen generate, so -only-testing checks cannot see them. F21 observation: throws of nextWorkout/hasPlan undecided. Prior: F18 and F19 resolved, F16 and F7 accepted (approvals/006-plan.json), none persist.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

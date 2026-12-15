@@ -8,7 +8,8 @@
         public init(
             clock: any AppClock,
             health: any HealthDataRepository = LiveHealthDataRepository(),
-            plannedWorkouts: any PlannedWorkoutSource = LivePlannedWorkoutSource()
+            plannedWorkouts: any PlannedWorkoutSource = SavedPlanWorkoutSource(
+                repository: LiveTrainingPlanRepository())
         ) {
             assemble = AssembleRecoveryInputs(clock: clock, health: health, plannedWorkouts: plannedWorkouts)
         }

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "step": "P8",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:3e22315095e6556429c6b5f69d0f0533f891b62459453d48db7c55bc8b9d2473"
+    },
+    {
+      "path": "handoff-r2/requirements.md",
+      "sha256": "sha256:29b9895435136417bb258df833ca18d2394039e06a5e9e5f666e73e68cb09570"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f4f4f6fb424ed4a70e522063bbe5a7ff1ddd6692aa8313e6cd80bf85b0118000"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:3e22315095e6556429c6b5f69d0f0533f891b62459453d48db7c55bc8b9d2473"
+    },
+    {
+      "path": "evidence/targeted/P8-a1.json",
+      "sha256": "sha256:3afbb867dfb36d554f83fbeda731ab62a0b3be7a90b71cb672549e9666e3cfb2"
+    }
+  ],
+  "status": "completed",
+  "summary": "P8 done: Today resolves the session through ResolveTodaySession (scheduled continues to the recommendation, unscheduled shows next session + See my week with no decision, plan read failure maps to failed with retry, no plan keeps noTrainingPlan); quiet neutral Today states (S-14/S-15/S-25/S-12) in QuietTodayContent; read-only WeekView/WeekViewModel (S-18 neutral roles, Demo badge); native Today/Week TabView with router-owned tab, week deep link, initialTab; A11yID Today/Week additions; isTestSession and the DEBUG badge removed; LivePlannedWorkoutSource.swift deleted together with the obsolete test-session test in TodayLiveStatesTests; Demo/Live factories updated (weekViewModel). Rows 8.1-8.3 passed (17, 75 tests). ADAPT: DesignTokens.swift carries a swiftlint identifier_name disable/enable pair because token names mirror tokens.json (bg, xs, m...); TodayViewModelTests wrapped in a suite; TodayTestFakes gained shared fakes. Week lists the whole calendar week of the first saved session. No frames for Week loading/empty/failed, used neutral roles. Manual rows: none.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Data/Dependencies/LivePlannedWorkoutSource.swift",
+    "RunReady/Composition/A11yID.swift",
+    "RunReady/Composition/DemoDependencies.swift",
+    "RunReady/Composition/LaunchConfiguration.swift",
+    "RunReady/Composition/LiveDependencies.swift",
+    "RunReady/Design/DesignChoiceStyle.swift",
+    "RunReady/Design/DesignTokens.swift",
+    "RunReady/Features/Launch/LaunchGateView.swift",
+    "RunReady/Features/Today/QuietTodayContent.swift",
+    "RunReady/Features/Today/TodayPreviewScenario.swift",
+    "RunReady/Features/Today/TodayView.swift",
+    "RunReady/Features/Today/TodayViewModel.swift",
+    "RunReady/Features/Week/WeekView.swift",
+    "RunReady/Features/Week/WeekViewModel.swift",
+    "RunReady/Navigation/AppRouter.swift",
+    "RunReady/Navigation/DeepLink.swift",
+    "RunReady/RunReadyApp.swift",
+    "RunReadyTests/AppRouterTests.swift",
+    "RunReadyTests/AppSmokeTests.swift",
+    "RunReadyTests/DeepLinkTests.swift",
+    "RunReadyTests/DemoCompositionTests.swift",
+    "RunReadyTests/TodayLiveStatesTests.swift",
+    "RunReadyTests/TodayTestFakes.swift",
+    "RunReadyTests/TodayViewModelTests.swift",
+    "RunReadyTests/WeekViewModelTests.swift"
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "8.1",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test -only-testing:RunReadyTests/TodayViewModelTests -only-testing:RunReadyTests/WeekViewModelTests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P8-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "8.2",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P8-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "8.3",
+      "target": "xcodegen generate",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P8-a1-r1.log"
+    }
+  ]
+}

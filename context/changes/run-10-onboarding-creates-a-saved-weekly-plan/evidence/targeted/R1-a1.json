@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "step": "R1",
+  "attempt": 1,
+  "mode": "fix-feedback",
+  "parentSha": "cbf9e013ed676909f1805b20349519d0ac13e9e1",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-15T14:45:38.556Z",
+      "worktreeTree": "96bdac486f173791c7bd63236f32d29fe8cb033f",
+      "log": "evidence/targeted/R1-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": null,
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "profile full_check",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 3989,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": []
+}

@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "step": "P4",
+  "attempt": 1,
+  "skill": "cp-tdd",
+  "skillHash": "sha256:6c2ac698b39d4a17a807823d69db827d3349b66ed688e5b703259436e54dbb34",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:3e22315095e6556429c6b5f69d0f0533f891b62459453d48db7c55bc8b9d2473"
+    },
+    {
+      "path": "handoff-r2/requirements.md",
+      "sha256": "sha256:29b9895435136417bb258df833ca18d2394039e06a5e9e5f666e73e68cb09570"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f4f4f6fb424ed4a70e522063bbe5a7ff1ddd6692aa8313e6cd80bf85b0118000"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:3e22315095e6556429c6b5f69d0f0533f891b62459453d48db7c55bc8b9d2473"
+    },
+    {
+      "path": "evidence/targeted/P4-a1.json",
+      "sha256": "sha256:f3c9a7a39412a84e06d836842da2572b10872f72bd8b94b4cc7fdc2846479a5e"
+    }
+  ],
+  "status": "completed",
+  "summary": "P4 persists the saved plan with SwiftData: hand-written lazy-container LiveTrainingPlanRepository actor (typed PersistenceError), PlanStore, TrainingPlanRecord, SavedPlanWorkoutSource, trainingPlanRepository key (lazy liveValue, testValue reports issue and throws), plannedWorkoutSource liveValue now the saved-plan source. Red: tests failed before code; green followed. ADAPT: PlanStore.open creates Application Support only for the default store URL so a fresh install can save. ADAPT: LivePlannedWorkoutSource.swift and the TodayLiveStatesTests expectation are NOT removed at P4 (a test-first step cannot change a test file without a red run, and removing the expectation has no assertion path); the placeholder is now unused and P8 removes it with the Today badge. Rows 4.1-4.3 passed. AC-5 at Data level.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Data/Dependencies/LiveRecoveryInputsRepository.swift",
+    "Packages/RunReadyKit/Sources/Data/Dependencies/PlannedWorkoutSourceKey.swift",
+    "Packages/RunReadyKit/Sources/Data/Dependencies/TrainingPlanRepositoryKey.swift",
+    "Packages/RunReadyKit/Sources/Data/Persistence/LiveTrainingPlanRepository.swift",
+    "Packages/RunReadyKit/Sources/Data/Persistence/PlanStore.swift",
+    "Packages/RunReadyKit/Sources/Data/Persistence/SavedPlanWorkoutSource.swift",
+    "Packages/RunReadyKit/Sources/Data/Persistence/TrainingPlanRecord.swift",
+    "Packages/RunReadyKit/Tests/DataTests/DependencyKeysTests.swift",
+    "Packages/RunReadyKit/Tests/DataTests/TrainingPlanRepositoryTests.swift",
+    "RunReady/Composition/LiveDependencies.swift"
+  ],
+  "tdd": {
+    "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DataTests/TrainingPlanRepositoryTests.swift Packages/RunReadyKit/Tests/DataTests/DependencyKeysTests.swift",
+    "testFiles": [
+      "Packages/RunReadyKit/Tests/DataTests/TrainingPlanRepositoryTests.swift",
+      "Packages/RunReadyKit/Tests/DataTests/DependencyKeysTests.swift"
+    ],
+    "evidence": "evidence/targeted/P4-a1.json",
+    "red": {
+      "run": 1,
+      "exitCode": 1,
+      "outputHash": "sha256:ac9b3f10303e2845fbf29a9438005cc27de90c74ca3736586634c7b82ea7f1f1",
+      "log": "evidence/targeted/P4-a1-tdd-1-red.log"
+    },
+    "green": {
+      "run": 7,
+      "exitCode": 0,
+      "outputHash": "sha256:5df78bcb8214c746c0553bf23fe323e9620b25a62f7e1a359d746fd8f198838d",
+      "log": "evidence/targeted/P4-a1-tdd-7-green.log"
+    }
+  },
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "4.1",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit --filter TrainingPlanRepositoryTests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P4-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "4.2",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P4-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "4.3",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P4-a1-r2.log"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "step": "R1",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+  "mode": "fix-feedback",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:3e22315095e6556429c6b5f69d0f0533f891b62459453d48db7c55bc8b9d2473"
+    },
+    {
+      "path": "handoff-r2/requirements.md",
+      "sha256": "sha256:29b9895435136417bb258df833ca18d2394039e06a5e9e5f666e73e68cb09570"
+    },
+    {
+      "path": "feedback/rev-1.json",
+      "sha256": "sha256:2de11dfd342e6386ac2343e9c159144619e889a4bcf52243518dc5c8b4f2fe4d"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f4f4f6fb424ed4a70e522063bbe5a7ff1ddd6692aa8313e6cd80bf85b0118000"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:3e22315095e6556429c6b5f69d0f0533f891b62459453d48db7c55bc8b9d2473"
+    },
+    {
+      "path": "evidence/targeted/R1-a1.json",
+      "sha256": "sha256:4e0c4a9c4874772bd8b529999d1a6a4552dc942f6b06a14ed6bc0b3770cb9b86"
+    }
+  ],
+  "status": "completed",
+  "summary": "R1 fix-feedback: all six items fixed. Package tests 127 pass, app tests 85 pass, lint clean, 3 Maestro flows pass on a fresh install. Week's shortfall notice also appears for non-empty plans with a shortfall.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    ".maestro/flows/onboarding-demo.yaml",
+    "Packages/RunReadyKit/Sources/Data/Persistence/TrainingPlanRecord.swift",
+    "Packages/RunReadyKit/Tests/DataTests/TrainingPlanRepositoryTests.swift",
+    "RunReady/Composition/A11yID.swift",
+    "RunReady/Features/Onboarding/OnboardingView.swift",
+    "RunReady/Features/Onboarding/OnboardingViewModel.swift",
+    "RunReady/Features/Week/WeekView.swift",
+    "RunReady/Features/Week/WeekViewModel.swift",
+    "RunReadyTests/DemoCompositionTests.swift",
+    "RunReadyTests/OnboardingViewModelTests.swift",
+    "RunReadyTests/WeekViewModelTests.swift"
+  ],
+  "feedbackOutcomes": [
+    {
+      "item": "FB1.1",
+      "outcome": "fixed",
+      "detail": "OnboardingViewModel.continueToWeek() sets the correction from the current validation error; tested right after continueToWeek()"
+    },
+    {
+      "item": "FB1.2",
+      "outcome": "fixed",
+      "detail": "Back control (chevron, Back, label 'Back to the goal question', A11yID.Onboarding.backToGoal, 44pt target from tokens) on the week question calls back(); answers kept and correction cleared; ViewModel tests and Maestro onboarding flow cover it. No frame draws this control (S-04, S-05, S-28 show none): report for design"
+    },
+    {
+      "item": "FB1.3",
+      "outcome": "fixed",
+      "detail": "WeekViewModel shows a saved plan with zero sessions as ready (current week's empty days, 0 runs planned) with a shortfall notice reusing the preview wording (week.shortfall); a Saturday save in a Monday-first week is tested"
+    },
+    {
+      "item": "FB1.4",
+      "outcome": "fixed",
+      "detail": "OnboardingViewModel records the preview's LocalDay; save() on a later day (first save or retry) rebuilds and shows the preview and does not save; tests cross midnight both ways"
+    },
+    {
+      "item": "FB1.5",
+      "outcome": "fixed",
+      "detail": "DemoCompositionTests drives the Demo onboarding and Week factories with a counting live repository registered underneath and asserts zero calls (breaks red if the factory override is removed)"
+    },
+    {
+      "item": "FB1.6",
+      "outcome": "fixed",
+      "detail": "PlanPayload carries version (currentVersion 1); an unknown version throws PersistenceError.loadFailed; round-trip and unknown-version tests in TrainingPlanRepositoryTests"
+    }
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": null,
+      "target": "xcrun swift test --package-path Packages/RunReadyKit",
+      "source": "profile full_check",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/R1-a1-r1.log"
+    }
+  ]
+}

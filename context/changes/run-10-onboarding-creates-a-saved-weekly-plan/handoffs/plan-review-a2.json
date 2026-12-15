@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "step": "plan-review",
+  "attempt": 2,
+  "skill": "cp-plan-review",
+  "skillHash": "sha256:bfe73439a6830b66cd074fe04ee68e35ab9d2e0e6e112d6e18f976de879f5334",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:286fa8a64869b69c262abf964182cf0d36e9e9adf6eb28c15c2db64f99786c08"
+    },
+    {
+      "path": "plan-brief.md",
+      "sha256": "sha256:e8baa0c4f8eaa8fc6603d49f87f086e6f4dfab4a2dedc3398761d5d9a81bb0a4"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:5cb9078cce74f3eccf72900a352426eef5ec5f583dd197a9be614ad43a304a3b"
+    },
+    {
+      "path": "handoff/docs/product/nfr.md",
+      "sha256": "sha256:815078d64f9dfef5ea07954f95a5d98be736136c859fbbf0b0627316422cba95"
+    },
+    {
+      "path": "handoff/docs/product/prd.md",
+      "sha256": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c"
+    },
+    {
+      "path": "handoff/docs/product/releases/mvp.md",
+      "sha256": "sha256:813e32b403525b8e22165cae7e6bff30bf5b8dc964ecc48e88a6fad227fb4072"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:20a9602cfa598f58fe531fc794a80f4d46d4bbc44fd0f21a535b44915fe52d29"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f4f4f6fb424ed4a70e522063bbe5a7ff1ddd6692aa8313e6cd80bf85b0118000"
+    },
+    {
+      "path": "reviews/plan-review-r1.md",
+      "sha256": "sha256:d0b355c4757048a06f79242198d75fc6b97b8b1a0c179e06303beefc6378e2e5"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reviews/plan-review-r2.md",
+      "sha256": "sha256:c4b76227152d97d687fe642e749a693aed18d78bf923869a1f087cd1fed516e8"
+    }
+  ],
+  "status": "completed",
+  "summary": "Verdict REVISE: 0 critical, 1 warning, 3 observations; blocking F9. Riskiest claim verified: Demo fixture workouts survive via DemoFixtureWorkoutSource (DemoRecoveryHistory.swift:34). Prior: F1-F6, F8 resolved, F7 accepted, none persist.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

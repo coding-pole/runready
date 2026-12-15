@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "step": "P7",
+  "attempt": 1,
+  "mode": "initial",
+  "parentSha": "07e0608a67d438e387867398b6c4cd04584bc010",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-15T13:59:30.167Z",
+      "worktreeTree": "37bbc1225941498ccc06e5357635958bd009a9c3",
+      "log": "evidence/targeted/P7-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "7.1",
+          "command": "xcodegen generate >/dev/null; xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test -only-testing:RunReadyTests/WelcomeFlowTests -only-testing:RunReadyTests/AppRouterTests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 20857,
+          "result": "passed"
+        },
+        {
+          "row": "7.2",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 9888,
+          "result": "passed"
+        },
+        {
+          "row": "7.3",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test -only-testing:RunReadyTests/LaunchGateViewModelTests -only-testing:RunReadyTests/DeepLinkTests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 14913,
+          "result": "passed"
+        },
+        {
+          "row": "7.4",
+          "command": "xcodegen generate",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 136,
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "at": "2026-12-15T14:00:02.983Z",
+      "worktreeTree": "f14ffea5433972f94e9d7b4532ad5b447fb5c8f4",
+      "log": "evidence/targeted/P7-a1-r2.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "7.1",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test -only-testing:RunReadyTests/WelcomeFlowTests -only-testing:RunReadyTests/AppRouterTests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 10053,
+          "result": "passed"
+        },
+        {
+          "row": "7.2",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 6486,
+          "result": "passed"
+        },
+        {
+          "row": "7.3",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test -only-testing:RunReadyTests/LaunchGateViewModelTests -only-testing:RunReadyTests/DeepLinkTests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 6890,
+          "result": "passed"
+        },
+        {
+          "row": "7.4",
+          "command": "xcodegen generate",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 82,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": []
+}

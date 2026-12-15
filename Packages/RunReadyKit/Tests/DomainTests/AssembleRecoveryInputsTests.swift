@@ -22,9 +22,12 @@ private actor FakeHealthDataRepository: HealthDataRepository {
 private struct FakePlannedWorkoutSource: PlannedWorkoutSource {
     let planned: PlannedWorkout?
 
-    func workout(for day: LocalDay) -> PlannedWorkout? {
+    func workout(for day: LocalDay) async throws(DomainError) -> PlannedWorkout? {
         planned
     }
+
+    func nextWorkout(after day: LocalDay) async throws(PersistenceError) -> PlannedWorkout? { nil }
+    func hasPlan() async throws(PersistenceError) -> Bool { planned != nil }
 }
 
 private struct HealthBackedInputs: RecoveryInputsRepository {

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "revision": 1,
+  "dir": "handoff",
+  "requirements": {
+    "path": "handoff/requirements.md",
+    "sha256": "sha256:5cb9078cce74f3eccf72900a352426eef5ec5f583dd197a9be614ad43a304a3b"
+  },
+  "ticket": "linear:RUN-10",
+  "contentHash": "sha256:5cb9078cce74f3eccf72900a352426eef5ec5f583dd197a9be614ad43a304a3b",
+  "readinessRecord": {
+    "path": "context/readiness/RUN-10.json",
+    "sha256": "sha256:f68385e8a453d2dbd7da945d424bcf4745f0962657d84a1fa7c99300c870bcbd"
+  },
+  "docs": {
+    "context/product/nfr.md": "sha256:815078d64f9dfef5ea07954f95a5d98be736136c859fbbf0b0627316422cba95",
+    "context/product/prd.md": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c",
+    "context/product/releases/mvp.md": "sha256:813e32b403525b8e22165cae7e6bff30bf5b8dc964ecc48e88a6fad227fb4072"
+  },
+  "approval": null,
+  "dependencies": [
+    "RUN-5",
+    "RUN-8"
+  ],
+  "adrs": [],
+  "frozenAt": "2026-12-15T10:15:06.670Z"
+}

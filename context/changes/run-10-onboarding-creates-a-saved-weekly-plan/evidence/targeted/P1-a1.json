@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "step": "P1",
+  "attempt": 1,
+  "mode": "initial",
+  "parentSha": "26a2dff40869c85576034bec597101a8fa476250",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-15T12:25:38.160Z",
+      "worktreeTree": "a54cd8906f412175adf397673d79d40c04ee9e6a",
+      "log": "evidence/targeted/P1-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "1.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter PlanSketcherTests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 5394,
+          "result": "passed"
+        },
+        {
+          "row": "1.2",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 3917,
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "at": "2026-12-15T12:26:44.100Z",
+      "worktreeTree": "a54cd8906f412175adf397673d79d40c04ee9e6a",
+      "log": "evidence/targeted/P1-a1-r2.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "1.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter PlanSketcherTests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 4955,
+          "result": "passed"
+        },
+        {
+          "row": "1.2",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 3568,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "planHash": "sha256:3e22315095e6556429c6b5f69d0f0533f891b62459453d48db7c55bc8b9d2473",
+  "tdd": {
+    "runs": [
+      {
+        "run": 1,
+        "kind": "red",
+        "at": "2026-12-15T12:24:44.510Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/PlanSketcherTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/PlanSketcherTests.swift"
+        ],
+        "exitCode": 1,
+        "timedOut": false,
+        "durationMs": 24081,
+        "valid": true,
+        "log": "evidence/targeted/P1-a1-tdd-1-red.log",
+        "outputHash": "sha256:839ed42e35144969a9d3a2449674bf4d88fa8fa669ae8b28a90ef79e7b8d4824",
+        "worktreeTree": "5b6f7d6d4be7ba5f02bc2fedcdd3a96290c16b1c",
+        "redTree": "5b6f7d6d4be7ba5f02bc2fedcdd3a96290c16b1c",
+        "nonTestChanges": [],
+        "createdByRun": []
+      },
+      {
+        "run": 2,
+        "kind": "green",
+        "at": "2026-12-15T12:25:23.167Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/PlanSketcherTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/PlanSketcherTests.swift"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 18506,
+        "valid": true,
+        "log": "evidence/targeted/P1-a1-tdd-2-green.log",
+        "outputHash": "sha256:a206d2f743892c757d16feed522b79deb0a0e5547b427dc58499a31669a37f0c",
+        "worktreeTree": "a54cd8906f412175adf397673d79d40c04ee9e6a",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Domain/Plan/PlanSketcher.swift",
+          "Packages/RunReadyKit/Sources/Domain/Plan/WeeklyPlan.swift"
+        ],
+        "createdByRun": []
+      },
+      {
+        "run": 3,
+        "kind": "red",
+        "at": "2026-12-15T12:26:10.480Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/PlanSketcherTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/PlanSketcherTests.swift"
+        ],
+        "exitCode": 1,
+        "timedOut": false,
+        "durationMs": 9862,
+        "valid": true,
+        "log": "evidence/targeted/P1-a1-tdd-3-red.log",
+        "outputHash": "sha256:d5d7e3248522777a89b436314c805a7176a71bebb56bdf91ba6331ec655a0d80",
+        "worktreeTree": "aebb5efd5ac2af78bd59a56dc8506a7cde9b3ec1",
+        "redTree": "aebb5efd5ac2af78bd59a56dc8506a7cde9b3ec1",
+        "nonTestChanges": [],
+        "createdByRun": []
+      },
+      {
+        "run": 4,
+        "kind": "green",
+        "at": "2026-12-15T12:26:30.125Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/PlanSketcherTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/PlanSketcherTests.swift"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 11042,
+        "valid": true,
+        "log": "evidence/targeted/P1-a1-tdd-4-green.log",
+        "outputHash": "sha256:6fdb9b299f1ca37aceb252c8587839a0565d8ca1aeeaaab8b0fba0a47dcc0044",
+        "worktreeTree": "a54cd8906f412175adf397673d79d40c04ee9e6a",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Domain/Plan/PlanSketcher.swift",
+          "Packages/RunReadyKit/Sources/Domain/Plan/WeeklyPlan.swift"
+        ],
+        "createdByRun": []
+      }
+    ]
+  }
+}

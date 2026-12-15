@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "seq": 3,
+  "subject": "plan",
+  "decision": "rejected",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:ff8d8858217eab5ed692d22a7123017be0c75165fcb1b9d161dc3b6b7583d236"
+    },
+    {
+      "path": "reviews/plan-review-r3.md",
+      "sha256": "sha256:6ac102bc9fbecc4a836da306a52918a2292e6c4c4ff0c7ecd73e1baac76fc79e"
+    }
+  ],
+  "note": "Decided by the coordinating agent under the user's explicit delegation. F12: AC-5 evidence is the automated TodayViewModelTests case on a temporary on-disk store plus the P4 round trip; drop the Demo-Mode relaunch from Maestro. Reword manual step 9.3 as an optional live-mode relaunch check on a simulator (not Demo), not a gating AC check. onboarding-demo.yaml must assert the preview sessions and the Week screen after save (which read the saved Demo plan), not the Today workout (Demo Today keeps the fixture workout per F1). F7 stays accepted.",
+  "at": "2026-12-15T10:26:48.328Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "109556c406b939b4",
+    "kind": "plan"
+  }
+}

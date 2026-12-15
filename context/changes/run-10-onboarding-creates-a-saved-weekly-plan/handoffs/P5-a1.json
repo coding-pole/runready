@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "step": "P5",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:3e22315095e6556429c6b5f69d0f0533f891b62459453d48db7c55bc8b9d2473"
+    },
+    {
+      "path": "handoff-r2/requirements.md",
+      "sha256": "sha256:29b9895435136417bb258df833ca18d2394039e06a5e9e5f666e73e68cb09570"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f4f4f6fb424ed4a70e522063bbe5a7ff1ddd6692aa8313e6cd80bf85b0118000"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:3e22315095e6556429c6b5f69d0f0533f891b62459453d48db7c55bc8b9d2473"
+    },
+    {
+      "path": "evidence/targeted/P5-a1.json",
+      "sha256": "sha256:ea54777cf3b30cd1e459c65979a341f2c9296da46b4a3d98810591ba054a6565"
+    }
+  ],
+  "status": "completed",
+  "summary": "P5 adds DemoTrainingPlanRepository (in-memory actor), DemoFailingTrainingPlanRepository(error:), DemoFixtureWorkoutSource(fixture:), and threads one shared demo repository through DemoDependencies.apply(_:fixture:repository:) and both todayViewModel factories; RunReadyApp holds it as @State root state. Composition tests cover demo-only resolution, shared repository across two apply scopes, and AC-8 (demo save leaves a live temp store nil). Rows 5.1-5.3 passed; AC-8 evidenced. No deliberate-break run.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/DemoData/DemoFailingTrainingPlanRepository.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoFixtureWorkoutSource.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoTrainingPlanRepository.swift",
+    "Packages/RunReadyKit/Tests/DemoDataTests/DemoTrainingPlanRepositoryTests.swift",
+    "RunReady/Composition/DemoDependencies.swift",
+    "RunReady/Composition/LiveDependencies.swift",
+    "RunReady/Features/Today/TodayView.swift",
+    "RunReady/RunReadyApp.swift",
+    "RunReadyTests/DemoCompositionTests.swift",
+    "RunReadyTests/TodayLiveStatesTests.swift",
+    "RunReadyTests/TodayViewModelTests.swift",
+    "RunReadyTests/WelcomeFlowTests.swift"
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "5.1",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit --filter DemoTrainingPlanRepositoryTests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P5-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "5.2",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test -only-testing:RunReadyTests/DemoCompositionTests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P5-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "5.3",
+      "target": "xcodegen generate",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P5-a1-r1.log"
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "step": "P4",
+  "attempt": 1,
+  "mode": "initial",
+  "parentSha": "b4b24fc03f7f0039e8be29fefa00859be4ef596b",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-15T13:43:33.441Z",
+      "worktreeTree": "27362cddeda602f8e54e02ea1a45fc43cd380c11",
+      "log": "evidence/targeted/P4-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "4.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter TrainingPlanRepositoryTests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 5520,
+          "result": "passed"
+        },
+        {
+          "row": "4.2",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 3950,
+          "result": "passed"
+        },
+        {
+          "row": "4.3",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 19605,
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "at": "2026-12-15T13:44:39.669Z",
+      "worktreeTree": "b5dca9c2f84218f3f16036c1b43e0ee4f362d5fb",
+      "log": "evidence/targeted/P4-a1-r2.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "4.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter TrainingPlanRepositoryTests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 3291,
+          "result": "passed"
+        },
+        {
+          "row": "4.2",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 3948,
+          "result": "passed"
+        },
+        {
+          "row": "4.3",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 10685,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "planHash": "sha256:3e22315095e6556429c6b5f69d0f0533f891b62459453d48db7c55bc8b9d2473",
+  "tdd": {
+    "runs": [
+      {
+        "run": 1,
+        "kind": "red",
+        "at": "2026-12-15T12:36:40.504Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DataTests/TrainingPlanRepositoryTests.swift Packages/RunReadyKit/Tests/DataTests/DependencyKeysTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DataTests/TrainingPlanRepositoryTests.swift",
+          "Packages/RunReadyKit/Tests/DataTests/DependencyKeysTests.swift"
+        ],
+        "exitCode": 1,
+        "timedOut": false,
+        "durationMs": 7354,
+        "valid": true,
+        "log": "evidence/targeted/P4-a1-tdd-1-red.log",
+        "outputHash": "sha256:ac9b3f10303e2845fbf29a9438005cc27de90c74ca3736586634c7b82ea7f1f1",
+        "worktreeTree": "ce979c3a1bd56315e0026e93bb0ecedbbaed8343",
+        "redTree": "ce979c3a1bd56315e0026e93bb0ecedbbaed8343",
+        "nonTestChanges": [],
+        "createdByRun": []
+      },
+      {
+        "run": 2,
+        "kind": "green",
+        "at": "2026-12-15T12:37:43.859Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DataTests/TrainingPlanRepositoryTests.swift Packages/RunReadyKit/Tests/DataTests/DependencyKeysTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DataTests/TrainingPlanRepositoryTests.swift",
+          "Packages/RunReadyKit/Tests/DataTests/DependencyKeysTests.swift"
+        ],
+        "exitCode": 1,
+        "timedOut": false,
+        "durationMs": 7227,
+        "valid": false,
+        "log": "evidence/targeted/P4-a1-tdd-2-green.log",
+        "outputHash": "sha256:526f54e025380ab72995dd75a912150adf0a2bdd1aa275b1b89174399eda3d0a",
+        "worktreeTree": "9ae34e83d564d6c03819d40a77abfdece2d6911a",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Data/Dependencies/LivePlannedWorkoutSource.swift",
+          "Packages/RunReadyKit/Sources/Data/Dependencies/LiveRecoveryInputsRepository.swift",
+          "Packages/RunReadyKit/Sources/Data/Dependencies/PlannedWorkoutSourceKey.swift",
+          "Packages/RunReadyKit/Sources/Data/Dependencies/TrainingPlanRepositoryKey.swift",
+          "Packages/RunReadyKit/Sources/Data/Persistence/LiveTrainingPlanRepository.swift",
+          "Packages/RunReadyKit/Sources/Data/Persistence/PlanStore.swift",
+          "Packages/RunReadyKit/Sources/Data/Persistence/SavedPlanWorkoutSource.swift",
+          "Packages/RunReadyKit/Sources/Data/Persistence/TrainingPlanRecord.swift",
+          "RunReady/Composition/LiveDependencies.swift"
+        ],
+        "createdByRun": []
+      },
+      {
+        "run": 3,
+        "kind": "green",
+        "at": "2026-12-15T12:38:09.995Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DataTests/TrainingPlanRepositoryTests.swift Packages/RunReadyKit/Tests/DataTests/DependencyKeysTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DataTests/TrainingPlanRepositoryTests.swift",
+          "Packages/RunReadyKit/Tests/DataTests/DependencyKeysTests.swift"
+        ],
+        "exitCode": 1,
+        "timedOut": false,
+        "durationMs": 10527,
+        "valid": false,
+        "log": "evidence/targeted/P4-a1-tdd-3-green.log",
+        "outputHash": "sha256:111e0481ca0b77f03a0b4983d720021ec3dc022ea1f392056bd0d7e9283ac95a",
+        "worktreeTree": "4e75288783403588f0344a407c1c5520ec7ccfe2",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Data/Dependencies/LivePlannedWorkoutSource.swift",
+          "Packages/RunReadyKit/Sources/Data/Dependencies/LiveRecoveryInputsRepository.swift",
+          "Packages/RunReadyKit/Sources/Data/Dependencies/PlannedWorkoutSourceKey.swift",
+          "Packages/RunReadyKit/Sources/Data/Dependencies/TrainingPlanRepositoryKey.swift",
+          "Packages/RunReadyKit/Sources/Data/Persistence/LiveTrainingPlanRepository.swift",
+          "Packages/RunReadyKit/Sources/Data/Persistence/PlanStore.swift",
+          "Packages/RunReadyKit/Sources/Data/Persistence/SavedPlanWorkoutSource.swift",
+          "Packages/RunReadyKit/Sources/Data/Persistence/TrainingPlanRecord.swift",
+          "RunReady/Composition/LiveDependencies.swift"
+        ],
+        "createdByRun": []
+      },
+      {
+        "run": 4,
+        "kind": "green",
+        "at": "2026-12-15T12:38:26.644Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DataTests/TrainingPlanRepositoryTests.swift Packages/RunReadyKit/Tests/DataTests/DependencyKeysTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DataTests/TrainingPlanRepositoryTests.swift",
+          "Packages/RunReadyKit/Tests/DataTests/DependencyKeysTests.swift"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 7186,
+        "valid": true,
+        "log": "evidence/targeted/P4-a1-tdd-4-green.log",
+        "outputHash": "sha256:61be98a6f41c8bfd43f3ffb0bea32c9e7fba2a2cbe4d9f1a69fae486bcca1f0c",
+        "worktreeTree": "d733d31f4b262303b5f01490b364ea1bab8a4129",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Data/Dependencies/LivePlannedWorkoutSource.swift",
+          "Packages/RunReadyKit/Sources/Data/Dependencies/LiveRecoveryInputsRepository.swift",
+          "Packages/RunReadyKit/Sources/Data/Dependencies/PlannedWorkoutSourceKey.swift",
+          "Packages/RunReadyKit/Sources/Data/Dependencies/TrainingPlanRepositoryKey.swift",
+          "Packages/RunReadyKit/Sources/Data/Persistence/LiveTrainingPlanRepository.swift",
+          "Packages/RunReadyKit/Sources/Data/Persistence/PlanStore.swift",
+          "Packages/RunReadyKit/Sources/Data/Persistence/SavedPlanWorkoutSource.swift",
+          "Packages/RunReadyKit/Sources/Data/Persistence/TrainingPlanRecord.swift",
+          "RunReady/Composition/LiveDependencies.swift"
+        ],
+        "createdByRun": []
+      },
+      {
+        "run": 5,
+        "kind": "green",
+        "at": "2026-12-15T13:42:56.685Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DataTests/TrainingPlanRepositoryTests.swift Packages/RunReadyKit/Tests/DataTests/DependencyKeysTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DataTests/TrainingPlanRepositoryTests.swift",
+          "Packages/RunReadyKit/Tests/DataTests/DependencyKeysTests.swift"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 20124,
+        "valid": true,
+        "log": "evidence/targeted/P4-a1-tdd-5-green.log",
+        "outputHash": "sha256:56f9fdac068d40b898c3181a5e15400119bce2344a17da8d43ac37307cd5c3b2",
+        "worktreeTree": "27362cddeda602f8e54e02ea1a45fc43cd380c11",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Data/Dependencies/LivePlannedWorkoutSource.swift",
+          "Packages/RunReadyKit/Sources/Data/Dependencies/LiveRecoveryInputsRepository.swift",
+          "Packages/RunReadyKit/Sources/Data/Dependencies/PlannedWorkoutSourceKey.swift",
+          "Packages/RunReadyKit/Sources/Data/Dependencies/TrainingPlanRepositoryKey.swift",
+          "Packages/RunReadyKit/Sources/Data/Persistence/LiveTrainingPlanRepository.swift",
+          "Packages/RunReadyKit/Sources/Data/Persistence/PlanStore.swift",
+          "Packages/RunReadyKit/Sources/Data/Persistence/SavedPlanWorkoutSource.swift",
+          "Packages/RunReadyKit/Sources/Data/Persistence/TrainingPlanRecord.swift",
+          "RunReady/Composition/LiveDependencies.swift"
+        ],
+        "createdByRun": []
+      },
+      {
+        "run": 6,
+        "kind": "red",
+        "at": "2026-12-15T13:43:58.423Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ RunReadyTests/TodayLiveStatesTests.swift",
+        "testFiles": [
+          "RunReadyTests/TodayLiveStatesTests.swift"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 3637,
+        "valid": false,
+        "log": "evidence/targeted/P4-a1-tdd-6-red.log",
+        "outputHash": "sha256:d2ef37799688d90946cb1149c437f3ce416daa8ba6dd93cd0dada4e4ac6ac746",
+        "worktreeTree": "27362cddeda602f8e54e02ea1a45fc43cd380c11",
+        "redTree": "27362cddeda602f8e54e02ea1a45fc43cd380c11",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Data/Dependencies/LivePlannedWorkoutSource.swift",
+          "Packages/RunReadyKit/Sources/Data/Dependencies/LiveRecoveryInputsRepository.swift",
+          "Packages/RunReadyKit/Sources/Data/Dependencies/PlannedWorkoutSourceKey.swift",
+          "Packages/RunReadyKit/Sources/Data/Dependencies/TrainingPlanRepositoryKey.swift",
+          "Packages/RunReadyKit/Sources/Data/Persistence/LiveTrainingPlanRepository.swift",
+          "Packages/RunReadyKit/Sources/Data/Persistence/PlanStore.swift",
+          "Packages/RunReadyKit/Sources/Data/Persistence/SavedPlanWorkoutSource.swift",
+          "Packages/RunReadyKit/Sources/Data/Persistence/TrainingPlanRecord.swift",
+          "RunReady/Composition/LiveDependencies.swift"
+        ],
+        "createdByRun": []
+      },
+      {
+        "run": 7,
+        "kind": "green",
+        "at": "2026-12-15T13:44:16.059Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DataTests/TrainingPlanRepositoryTests.swift Packages/RunReadyKit/Tests/DataTests/DependencyKeysTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DataTests/TrainingPlanRepositoryTests.swift",
+          "Packages/RunReadyKit/Tests/DataTests/DependencyKeysTests.swift"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 6550,
+        "valid": true,
+        "log": "evidence/targeted/P4-a1-tdd-7-green.log",
+        "outputHash": "sha256:5df78bcb8214c746c0553bf23fe323e9620b25a62f7e1a359d746fd8f198838d",
+        "worktreeTree": "b5dca9c2f84218f3f16036c1b43e0ee4f362d5fb",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Data/Dependencies/LiveRecoveryInputsRepository.swift",
+          "Packages/RunReadyKit/Sources/Data/Dependencies/PlannedWorkoutSourceKey.swift",
+          "Packages/RunReadyKit/Sources/Data/Dependencies/TrainingPlanRepositoryKey.swift",
+          "Packages/RunReadyKit/Sources/Data/Persistence/LiveTrainingPlanRepository.swift",
+          "Packages/RunReadyKit/Sources/Data/Persistence/PlanStore.swift",
+          "Packages/RunReadyKit/Sources/Data/Persistence/SavedPlanWorkoutSource.swift",
+          "Packages/RunReadyKit/Sources/Data/Persistence/TrainingPlanRecord.swift",
+          "RunReady/Composition/LiveDependencies.swift"
+        ],
+        "createdByRun": []
+      }
+    ]
+  }
+}

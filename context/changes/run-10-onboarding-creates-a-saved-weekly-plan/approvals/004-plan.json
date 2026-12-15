@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "seq": 4,
+  "subject": "plan",
+  "decision": "rejected",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:5cb94daa1b6745e9031329bdc32babd10ad445c0c057437889b8dc2788ae1a0d"
+    },
+    {
+      "path": "reviews/plan-review-r4.md",
+      "sha256": "sha256:ad60a6adcf85ec0059ca40c970c538b9efb900de93696ba3603dc94f94c9411b"
+    }
+  ],
+  "note": "Decided by the coordinating agent under the user's explicit delegation. F13: P5 builds only what compiles at P5: the per-session demo repository owned by the app root, the Today factory wiring, and an AC-8 DemoCompositionTests case at the repository level (save through the demo-composed repository instance, load from a live repository on a temporary on-disk store, assert nil). Add the onboarding factory in P6 and the week factory in P8, each extending the composition test (save via onboarding, read via Today/Week) in the step where the type exists. F14: list DemoDependencies.swift, LiveDependencies.swift and the TodayView previews in P8's files. F15: a launch-gate load failure must not count as a new runner; show a failed state with retry, and never overwrite a stored plan after a failed load; add a test. F16: accept; the row title is fixed by the checker, and the phase text governs. F7 stays accepted.",
+  "at": "2026-12-15T10:29:14.514Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "c00f62b311af4a27",
+    "kind": "plan"
+  }
+}

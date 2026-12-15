@@ -39,3 +39,15 @@ import Testing
 
     #expect(resolved is UnavailableRecoveryInputsRepository)
 }
+
+@Test func trainingPlanRepositoryOverrideIsReturned() {
+    let repository = LiveTrainingPlanRepository(
+        storeURL: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString))
+    let resolved = withDependencies {
+        $0.trainingPlanRepository = repository
+    } operation: {
+        @Dependency(\.trainingPlanRepository) var resolved
+        return resolved
+    }
+    #expect(resolved is LiveTrainingPlanRepository)
+}

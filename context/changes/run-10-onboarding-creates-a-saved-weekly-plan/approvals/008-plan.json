@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "seq": 8,
+  "subject": "plan",
+  "decision": "rejected",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:cb9837591c9f47b59881541e2a7b366b0f32b732351ca21962e2b3e108a03a3f"
+    },
+    {
+      "path": "reviews/plan-review-r8.md",
+      "sha256": "sha256:5e8d4f4ba4d112d42d9f189d4e0e5c369ebc37b47dd68ec885c4e3a4b8145a06"
+    }
+  ],
+  "note": "User approved rejecting revision 8 for F22 and asked to rebase on the newest main before revising. The next revision must follow the approved onboarding and iPhone designs from main, with the applicable screen IDs, shared SwiftUI tokens, and gaps or conflicts called out.",
+  "at": "2026-12-15T12:14:38.720Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "7f1cacc707418e10",
+    "kind": "plan"
+  }
+}

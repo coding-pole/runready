@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "step": "P5",
+  "commitSha": "4778ed65c8380af4454b23cfd059698f82d99abc",
+  "parentSha": "49981b60a34c23e020c1dddd04fc07c7b771f0e8",
+  "planHash": "sha256:3e22315095e6556429c6b5f69d0f0533f891b62459453d48db7c55bc8b9d2473",
+  "requirementsHash": "sha256:29b9895435136417bb258df833ca18d2394039e06a5e9e5f666e73e68cb09570",
+  "phaseHash": "sha256:1ba83eeef24084ee5c0d11729f809039d191844d5b2481f414bc07fae03a1601",
+  "codeTreeHash": "sha256:040231d6cbb4b4992a625e2d32d5c19eb58ef046097d24ce595db90d1a3353e3",
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/DemoData/DemoFailingTrainingPlanRepository.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoFixtureWorkoutSource.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoTrainingPlanRepository.swift",
+    "Packages/RunReadyKit/Tests/DemoDataTests/DemoTrainingPlanRepositoryTests.swift",
+    "RunReady/Composition/DemoDependencies.swift",
+    "RunReady/Composition/LiveDependencies.swift",
+    "RunReady/Features/Today/TodayView.swift",
+    "RunReady/RunReadyApp.swift",
+    "RunReadyTests/DemoCompositionTests.swift",
+    "RunReadyTests/TodayLiveStatesTests.swift",
+    "RunReadyTests/TodayViewModelTests.swift",
+    "RunReadyTests/WelcomeFlowTests.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": "Packages/RunReadyKit/Sources/DemoData/DemoFailingTrainingPlanRepository.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/DemoData/DemoFixtureWorkoutSource.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/DemoData/DemoTrainingPlanRepository.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DemoDataTests/DemoTrainingPlanRepositoryTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Composition/DemoDependencies.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Composition/LiveDependencies.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/TodayView.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/RunReadyApp.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/DemoCompositionTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/TodayLiveStatesTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/TodayViewModelTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/WelcomeFlowTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/P5-a1.json",
+    "sha256": "sha256:e7566ad7b01a68dee91fe7ef338d6a129f6ddf0693766763e10664c928a11992"
+  },
+  "adopted": false,
+  "at": "2026-12-15T13:46:02.073Z"
+}

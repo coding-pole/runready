@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "revision": 1,
+  "initiatedBy": "agent",
+  "source": "code-review",
+  "reason": "Fix six verified code-review findings in onboarding, Week and plan storage",
+  "items": [
+    {
+      "id": "FB1.1",
+      "title": "Week question opens without its correction (AC-2, S-28)",
+      "detail": "After Next on the goal question the week question has 3 runs, no days, a disabled See my plan and no correction. S-28 shows the correction in exactly this state. Set the correction from the current validation error in continueToWeek(). Test the state right after continueToWeek(), not through showPreview().",
+      "location": "RunReady/Features/Onboarding/OnboardingViewModel.swift:178",
+      "status": "verified",
+      "step": "R1",
+      "commit": "252e56e4ac0a46189b554f3e64a08101d98e92fd",
+      "outcomeDetail": "OnboardingViewModel.continueToWeek() sets the correction from the current validation error; tested right after continueToWeek()",
+      "verifiedTree": "sha256:7c226dc41c6380878f238b927c490ed5c6b6c9a815526bf81762cac07657dba0",
+      "report": "reviews/impl-review-7d077ed.md"
+    },
+    {
+      "id": "FB1.2",
+      "title": "No way back to the goal question (AC-7)",
+      "detail": "back() handles week to goal, but no control calls it, so the goal cannot be corrected from the preview. Add a small back control with an A11yID.Onboarding identifier and an accessibility label on the week question, built from existing tokens. Answers must be kept. Report the missing frame in the handoff. Cover it in the ViewModel tests and the Maestro onboarding flow.",
+      "location": "RunReady/Features/Onboarding/OnboardingView.swift:110",
+      "status": "verified",
+      "step": "R1",
+      "commit": "252e56e4ac0a46189b554f3e64a08101d98e92fd",
+      "outcomeDetail": "Back control (chevron, Back, label 'Back to the goal question', A11yID.Onboarding.backToGoal, 44pt target from tokens) on the week question calls back(); answers kept and correction cleared; ViewModel tests and Maestro onboarding flow cover it. No frame draws this control (S-04, S-05, S-28 show none): report for design",
+      "verifiedTree": "sha256:7c226dc41c6380878f238b927c490ed5c6b6c9a815526bf81762cac07657dba0",
+      "report": "reviews/impl-review-7d077ed.md"
+    },
+    {
+      "id": "FB1.3",
+      "title": "A saved plan with zero sessions is shown as no plan",
+      "detail": "Late in the week the saved plan can have no sessions and a shortfall. Week then says No plan yet, which is false. Show an empty saved plan as ready with its empty days and the shortfall explanation, distinct from no plan. Keep saving allowed. Test a Saturday save in a Monday-first week.",
+      "location": "RunReady/Features/Week/WeekViewModel.swift:52",
+      "status": "verified",
+      "step": "R1",
+      "commit": "252e56e4ac0a46189b554f3e64a08101d98e92fd",
+      "outcomeDetail": "WeekViewModel shows a saved plan with zero sessions as ready (current week's empty days, 0 runs planned) with a shortfall notice reusing the preview wording (week.shortfall); a Saturday save in a Monday-first week is tested",
+      "verifiedTree": "sha256:7c226dc41c6380878f238b927c490ed5c6b6c9a815526bf81762cac07657dba0",
+      "report": "reviews/impl-review-7d077ed.md"
+    },
+    {
+      "id": "FB1.4",
+      "title": "The saved plan can differ from the confirmed preview",
+      "detail": "save() sketches again from the clock, so a save or retry after midnight can store another plan than the one shown. In the ViewModel, when the LocalDay changed since the preview was built, rebuild and show the preview and do not save; the runner confirms again. Keep the SaveOnboardingPlan contract. Test with a clock that crosses midnight, for a first save and for a retry.",
+      "location": "RunReady/Features/Onboarding/OnboardingViewModel.swift:197",
+      "status": "verified",
+      "step": "R1",
+      "commit": "252e56e4ac0a46189b554f3e64a08101d98e92fd",
+      "outcomeDetail": "OnboardingViewModel records the preview's LocalDay; save() on a later day (first save or retry) rebuilds and shows the preview and does not save; tests cross midnight both ways",
+      "verifiedTree": "sha256:7c226dc41c6380878f238b927c490ed5c6b6c9a815526bf81762cac07657dba0",
+      "report": "reviews/impl-review-7d077ed.md"
+    },
+    {
+      "id": "FB1.5",
+      "title": "The AC-8 test cannot fail",
+      "detail": "It loads from a fresh store nothing could have written to. Drive the Demo onboarding factory with a counting or recording live repository underneath and assert that it is never called, keeping the existing coverage.",
+      "location": "RunReadyTests/DemoCompositionTests.swift:76",
+      "status": "verified",
+      "step": "R1",
+      "commit": "252e56e4ac0a46189b554f3e64a08101d98e92fd",
+      "outcomeDetail": "DemoCompositionTests drives the Demo onboarding and Week factories with a counting live repository registered underneath and asserts zero calls (breaks red if the factory override is removed)",
+      "verifiedTree": "sha256:7c226dc41c6380878f238b927c490ed5c6b6c9a815526bf81762cac07657dba0",
+      "report": "reviews/impl-review-7d077ed.md"
+    },
+    {
+      "id": "FB1.6",
+      "title": "The stored plan payload has no version",
+      "detail": "Add a version field to PlanPayload before any TestFlight build (also impl-review F2). An unknown version fails with the existing typed persistence error. Test both the round trip and an unknown version.",
+      "location": "Packages/RunReadyKit/Sources/Data/Persistence/TrainingPlanRecord.swift:31",
+      "status": "verified",
+      "step": "R1",
+      "commit": "252e56e4ac0a46189b554f3e64a08101d98e92fd",
+      "outcomeDetail": "PlanPayload carries version (currentVersion 1); an unknown version throws PersistenceError.loadFailed; round-trip and unknown-version tests in TrainingPlanRepositoryTests",
+      "verifiedTree": "sha256:7c226dc41c6380878f238b927c490ed5c6b6c9a815526bf81762cac07657dba0",
+      "report": "reviews/impl-review-7d077ed.md"
+    }
+  ],
+  "prNumber": 6,
+  "prHead": "cbf9e013ed676909f1805b20349519d0ac13e9e1",
+  "codeTree": "sha256:81ae59f6bad66039398a7ab495326c1e0851c0723734c8a09de931ee3c8588b2",
+  "planHash": "sha256:3e22315095e6556429c6b5f69d0f0533f891b62459453d48db7c55bc8b9d2473",
+  "withdrewReadiness": true,
+  "at": "2026-12-15T14:39:01.511Z",
+  "repairStep": "R1"
+}

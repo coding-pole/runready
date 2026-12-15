@@ -15,23 +15,23 @@
     "baseBranch": "main",
     "baseSha": "86c26f297c39b5e21843e669a21ab33a6bf4705e"
   },
-  "stage": "verifying",
+  "stage": "pr-checks",
   "status": "active",
-  "currentStep": null,
+  "currentStep": "impl-review",
   "attempt": {
-    "startedAt": "2026-12-14T19:05:18.032Z",
+    "startedAt": "2026-12-15T09:29:57.676Z",
     "finishedAt": null,
     "step": null,
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "a305fbe9b5be874cb6cf4da5d7339735b094385c",
+      "parent": "a35c432c9ff5c1210e41bebce155817c7301bade",
       "tree": "sha256:fec89ca0eaf64f3fce1326e6e5b84160f2d1172367b18763ec7dc2045d84c537",
-      "reason": "local check record"
+      "reason": "readiness records"
     },
-    "id": "context-verify-a305fbe",
+    "id": "context-ready-a35c432",
     "kind": "context-commit",
-    "intent": "context-only commit with the local check record"
+    "intent": "final context-only commit"
   },
   "budgets": {
     "checkRepairs": {
@@ -71,9 +71,9 @@
     "verifiedTree": "sha256:fec89ca0eaf64f3fce1326e6e5b84160f2d1172367b18763ec7dc2045d84c537"
   },
   "pr": {
-    "number": null,
-    "headSha": null,
-    "url": null,
+    "number": 5,
+    "headSha": "a35c432c9ff5c1210e41bebce155817c7301bade",
+    "url": "https://github.com/coding-pole/runready/pull/5",
     "finalSha": null
   },
   "repair": null,
@@ -87,8 +87,9 @@
     "cp-plan": "sha256:8b1f0a395c73a8412b99080efd2b9e8887248b8eda7df9f3680fdb92c2069f6b",
     "cp-plan-review": "sha256:bfe73439a6830b66cd074fe04ee68e35ab9d2e0e6e112d6e18f976de879f5334",
     "cp-tdd": "sha256:6c2ac698b39d4a17a807823d69db827d3349b66ed688e5b703259436e54dbb34",
-    "cp-implement": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94"
+    "cp-implement": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+    "cp-impl-review": "sha256:b5b78969db8b81cc53a894204a173d47e2eb4727db450f7f79dfd02cec4bee55"
   },
   "createdAt": "2026-12-14T18:14:23.717Z",
-  "updatedAt": "2026-12-14T19:05:18.032Z"
+  "updatedAt": "2026-12-15T09:29:57.676Z"
 }

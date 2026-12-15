@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
-  "reviewedHead": "43aab9be43ed2f4c498e9cd2a6ed393fe0123c9f",
-  "codeTreeHash": "sha256:81ae59f6bad66039398a7ab495326c1e0851c0723734c8a09de931ee3c8588b2",
+  "reviewedHead": "7d077edf3522eb5084f0fe0bbdda49b55b3d0ba9",
+  "codeTreeHash": "sha256:7c226dc41c6380878f238b927c490ed5c6b6c9a815526bf81762cac07657dba0",
   "budgets": {
     "checkRepairs": {
       "used": 0,
@@ -17,9 +17,9 @@
       "max": 2
     },
     "repairTotal": {
-      "used": 0,
+      "used": 1,
       "max": 8
     }
   },
-  "at": "2026-12-15T14:34:33.687Z"
+  "at": "2026-12-15T14:47:33.206Z"
 }

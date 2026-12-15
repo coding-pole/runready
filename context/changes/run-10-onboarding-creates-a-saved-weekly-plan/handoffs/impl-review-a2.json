@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "step": "impl-review",
+  "attempt": 2,
+  "skill": "cp-impl-review",
+  "skillHash": "sha256:b5b78969db8b81cc53a894204a173d47e2eb4727db450f7f79dfd02cec4bee55",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:3e22315095e6556429c6b5f69d0f0533f891b62459453d48db7c55bc8b9d2473"
+    },
+    {
+      "path": "handoff-r2/requirements.md",
+      "sha256": "sha256:29b9895435136417bb258df833ca18d2394039e06a5e9e5f666e73e68cb09570"
+    },
+    {
+      "path": "handoff-r2/handoff.json",
+      "sha256": "sha256:69a7592f74f673d1f05694c5b61dd8e95bd1c291d1949a8e2a1e90bc6dd5e411"
+    },
+    {
+      "path": "evidence/publication.json",
+      "sha256": "sha256:8b1487d0b413ce4b7e4e42a5ad4aa79fc6abcc4aecbd642bd2859aa2e93d6788"
+    },
+    {
+      "path": "evidence/local-check-252e56e.json",
+      "sha256": "sha256:5423e905b824f5d20e22818a7445a0353df9481878dadd948accec77b0134f67"
+    },
+    {
+      "path": "evidence/ci-7d077ed.json",
+      "sha256": "sha256:f9611f4e86cf47594fae657a2a9683b0ec788cc3acb6f898db5010ab2094bd06"
+    },
+    {
+      "path": "evidence/checkpoints/P1.json",
+      "sha256": "sha256:8374b545ef25e192205123a3917b093e347fcddc77b429fa656978a095cbf9d4"
+    },
+    {
+      "path": "evidence/checkpoints/P2.json",
+      "sha256": "sha256:f712b97c63fd2563ad46486acff1d9215f382553f89d29f83883ca544d46af8b"
+    },
+    {
+      "path": "evidence/checkpoints/P3.json",
+      "sha256": "sha256:045937a0931281051a905bc72fe72b0ae7f949a241b2573b02a46b70ee83f76f"
+    },
+    {
+      "path": "evidence/checkpoints/P4.json",
+      "sha256": "sha256:0676516a43f90fad88c8651757db02458a9195cc1d741ec38481b3c19b69e8e6"
+    },
+    {
+      "path": "evidence/checkpoints/P5.json",
+      "sha256": "sha256:2918b841cd016e440c0d225cb2d2ef6a11402c5ceeeb3155d67d2263ff790f18"
+    },
+    {
+      "path": "evidence/checkpoints/P6.json",
+      "sha256": "sha256:5454552f933a2bd79bf50a71465c3a8419688440c2a4c5978161cac4986cfb44"
+    },
+    {
+      "path": "evidence/checkpoints/P7.json",
+      "sha256": "sha256:44f0fd4f2f096801aab01c18ace7fb794e5ef853fcc4ccc5b9671d0fbf7ef876"
+    },
+    {
+      "path": "evidence/checkpoints/P8.json",
+      "sha256": "sha256:bffbeb0aae33e1e5a8ce1afa4988a1320207abc5fefd06b7a6ecb4dc2f0800b0"
+    },
+    {
+      "path": "evidence/checkpoints/P9.json",
+      "sha256": "sha256:5a327c02119cba2b95cd2280c4b626d915f783e7937c8ccb872faba379e7183f"
+    },
+    {
+      "path": "evidence/targeted/P1-a1.json",
+      "sha256": "sha256:10c86139bc63d3fecb935b18edd76e7092ef311dc1ee361c2e90c73b715e9379"
+    },
+    {
+      "path": "evidence/targeted/P2-a1.json",
+      "sha256": "sha256:819202b86a3bc5174925a6890abb401a0ad1e67440dd3023ad5a47c3cb05b30e"
+    },
+    {
+      "path": "evidence/targeted/P3-a1.json",
+      "sha256": "sha256:ad5220d11f428ae181d7316564eb0bd7b90d87e4da9119e88e34f8afcb23de99"
+    },
+    {
+      "path": "evidence/targeted/P4-a1.json",
+      "sha256": "sha256:f3c9a7a39412a84e06d836842da2572b10872f72bd8b94b4cc7fdc2846479a5e"
+    },
+    {
+      "path": "evidence/targeted/P5-a1.json",
+      "sha256": "sha256:ea54777cf3b30cd1e459c65979a341f2c9296da46b4a3d98810591ba054a6565"
+    },
+    {
+      "path": "evidence/targeted/P6-a1.json",
+      "sha256": "sha256:05720df75446b3fcc9d27881ab5bfc0e560d2869de1e4ae8f37817e5d140c78a"
+    },
+    {
+      "path": "evidence/targeted/P7-a1.json",
+      "sha256": "sha256:cee7d7620ce4c55ef59222fe4b0732aae242432669222eb473b4de75a77e3eba"
+    },
+    {
+      "path": "evidence/targeted/P8-a1.json",
+      "sha256": "sha256:3afbb867dfb36d554f83fbeda731ab62a0b3be7a90b71cb672549e9666e3cfb2"
+    },
+    {
+      "path": "evidence/targeted/P9-a1.json",
+      "sha256": "sha256:33402db079966a3efc825504999a0f36acc70a40a28c8f7b7592ba95dd5e5aae"
+    },
+    {
+      "path": "evidence/targeted/R1-a1.json",
+      "sha256": "sha256:4e0c4a9c4874772bd8b529999d1a6a4552dc942f6b06a14ed6bc0b3770cb9b86"
+    },
+    {
+      "path": "reviews/impl-review-43aab9b.md",
+      "sha256": "sha256:8d79b1b5f38665ed101411075fb23da410827a03880738c6f0adc61b07bce70f"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f4f4f6fb424ed4a70e522063bbe5a7ff1ddd6692aa8313e6cd80bf85b0118000"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reviews/impl-review-7d077ed.md",
+      "sha256": "sha256:627d8c8c8a923b79b6babaead770e7d9c2de3d3d037f5be227dcca2489c479fe"
+    }
+  ],
+  "status": "completed",
+  "summary": "APPROVED, 0 critical, 0 warnings, 1 observation, no blocking IDs. Spec axis: clean; the AC-2 correction on entry, the AC-7 back route and the AC-8 test now hold. Standards axis: clean. Riskiest claim verified: a save or retry after midnight rebuilds the preview and writes nothing (OnboardingViewModel.swift:203), with tests for both. Re-review: F2 resolved, F1 persists as an observation (no human decision names it). All six feedback items FB1.1 to FB1.6 verified at this head. No lesson candidate. Note: the new ViewModel tests run in the app target, not in the profile full_check; CI passed at this head.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

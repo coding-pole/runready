@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-18-apply-the-approved-design-to-welcome-health-access-an",
+  "step": "plan",
+  "attempt": 3,
+  "skill": "cp-plan",
+  "skillHash": "sha256:8b1f0a395c73a8412b99080efd2b9e8887248b8eda7df9f3680fdb92c2069f6b",
+  "inputs": [
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:75701d45b061e13c358b9606cac8d9b34023c723fa4ca700b278c45e65694e52"
+    },
+    {
+      "path": "handoff/docs/product/nfr.md",
+      "sha256": "sha256:815078d64f9dfef5ea07954f95a5d98be736136c859fbbf0b0627316422cba95"
+    },
+    {
+      "path": "handoff/docs/product/prd.md",
+      "sha256": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c"
+    },
+    {
+      "path": "handoff/docs/product/releases/mvp.md",
+      "sha256": "sha256:813e32b403525b8e22165cae7e6bff30bf5b8dc964ecc48e88a6fad227fb4072"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:b9d054978a73fbaae681048bc4eadb4ff0b8deb301567c7b693a3d07856a3997"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:10dd502a08fb8835321a939995126f5e8f7b663453d86f009d8ea7febaa66c27"
+    },
+    {
+      "path": "reviews/plan-review-r2.md",
+      "sha256": "sha256:5c3b139770ad0dd3fbe56f9f3b7c80bd41dd94b06e5108457ed13922f486db0e"
+    },
+    {
+      "path": "plan-history/plan-r1.md",
+      "sha256": "sha256:75ec2e6866f387591476af7af1834c6555da8c17eca8f4bca7a486a74b943f38"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:5ace7f67d34a07fc28de68c0d6c380ae705ba5524c7585b5410a20a4c5a8daaf"
+    },
+    {
+      "path": "plan-brief.md",
+      "sha256": "sha256:e805dc3a66119c3a4cf5eaad8fdc3ff3558e6a792c52fceff19555a1d1d3342f"
+    },
+    {
+      "path": "plan-history/plan-r1.md",
+      "sha256": "sha256:75ec2e6866f387591476af7af1834c6555da8c17eca8f4bca7a486a74b943f38"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:10dd502a08fb8835321a939995126f5e8f7b663453d86f009d8ea7febaa66c27"
+    }
+  ],
+  "status": "completed",
+  "summary": "Revision 3 fixes review r2 F6 and F7 only. F6: TodayViewModelTests.swift:276 (escaped \\u{00B7} form) added to the edited expectations, count corrected to five workout-format lines (67, 83, 85, 156, 276), with a recorded search for both · and \\u{00B7} across RunReady, RunReadyTests, Packages and .maestro proving completeness. F7: AC-1 evidence allows a different number of missing-data chips. Nothing else changed. [AC mapping counted from plan.md: 8/8 mapped; automated 3, ui-qa 0, manual 5]",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

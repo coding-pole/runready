@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-18-apply-the-approved-design-to-welcome-health-access-an",
+  "step": "P1",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:5ace7f67d34a07fc28de68c0d6c380ae705ba5524c7585b5410a20a4c5a8daaf"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:75701d45b061e13c358b9606cac8d9b34023c723fa4ca700b278c45e65694e52"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:10dd502a08fb8835321a939995126f5e8f7b663453d86f009d8ea7febaa66c27"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:5ace7f67d34a07fc28de68c0d6c380ae705ba5524c7585b5410a20a4c5a8daaf"
+    },
+    {
+      "path": "evidence/targeted/P1-a1.json",
+      "sha256": "sha256:df4c48f0033ad923dac25e1b8f7af04142f53e23b1b29971d8653eaaf3c30e31"
+    }
+  ],
+  "status": "completed",
+  "summary": "P1 done: Welcome (S-01) and Health access (S-02, S-21, S-22, S-23) restyled with the go theme and a new DesignCard; DemoHealthAccessRepository, -healthAccess launch argument and DemoDependencies.healthAccessViewModel added. Rows 1.1-1.7 passed in round 3 (tests: package DemoData 16, app targeted 20 in 5 suites, full app 98 in 13 suites). Covers AC-7 partly. ADAPT: A11yIDTests is split into per-namespace non-parameterized tests (A11yID is MainActor-isolated so it cannot be read in @Test arguments, and one function exceeded SwiftLint function_body_length). ADAPT: Welcome title is rendered one word per line (WelcomeViewModel.titleLines) with dynamicTypeSize capped at large, because the 112 pt headline already fills the width. ADAPT: HealthAccess card is 8 pt wider than the text column, as in the frames. Manual rows 3.7-3.11 left for P3.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/DemoData/DemoHealthAccessRepository.swift",
+    "Packages/RunReadyKit/Tests/DemoDataTests/DemoHealthAccessRepositoryTests.swift",
+    "RunReady/Composition/DemoDependencies.swift",
+    "RunReady/Composition/LaunchConfiguration.swift",
+    "RunReady/Design/DesignCard.swift",
+    "RunReady/Features/HealthAccess/HealthAccessView.swift",
+    "RunReady/Features/HealthAccess/HealthAccessViewModel.swift",
+    "RunReady/Features/Welcome/WelcomeView.swift",
+    "RunReady/Features/Welcome/WelcomeViewModel.swift",
+    "RunReady/RunReadyApp.swift",
+    "RunReadyTests/A11yIDTests.swift",
+    "RunReadyTests/HealthAccessViewModelTests.swift",
+    "RunReadyTests/LaunchConfigurationTests.swift",
+    "RunReadyTests/WelcomeViewModelTests.swift"
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "1.1",
+      "target": "xcodegen generate",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 3,
+      "log": "evidence/targeted/P1-a1-r3.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "1.2",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 3,
+      "log": "evidence/targeted/P1-a1-r3.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "1.3",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DemoDataTests\\.'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 3,
+      "log": "evidence/targeted/P1-a1-r3.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "1.4",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/WelcomeViewModelTests -only-testing:RunReadyTests/HealthAccessViewModelTests -only-testing:RunReadyTests/LaunchConfigurationTests -only-testing:RunReadyTests/A11yIDTests -only-testing:RunReadyTests/WelcomeFlowTests test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 3,
+      "log": "evidence/targeted/P1-a1-r3.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "1.5",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 3,
+      "log": "evidence/targeted/P1-a1-r3.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "1.6",
+      "target": "sh -c '! grep -rnE \"Color\\(|UIColor\\(|#[0-9A-Fa-f]{6}|\\.(red|orange|blue|green|gray|white|black|primary|secondary)([^A-Za-z]|$)\" RunReady/Features/Welcome RunReady/Features/HealthAccess'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 3,
+      "log": "evidence/targeted/P1-a1-r3.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "1.7",
+      "target": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 3,
+      "log": "evidence/targeted/P1-a1-r3.log"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-18-apply-the-approved-design-to-welcome-health-access-an",
+  "seq": 3,
+  "subject": "plan",
+  "decision": "approved",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:5ace7f67d34a07fc28de68c0d6c380ae705ba5524c7585b5410a20a4c5a8daaf"
+    },
+    {
+      "path": "reviews/plan-review-r3.md",
+      "sha256": "sha256:56f93bba49fbf7e5bb2f77efa7cd8edbd24ce8e406599998eaf95fcf9ecfdfb1"
+    }
+  ],
+  "note": "Approved by the orchestrating agent under the user's delegation ('You are making decisions'). F8 is wording only; accepted.",
+  "at": "2026-12-15T16:37:40.826Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "cb7b0521d5c96e90",
+    "kind": "plan"
+  }
+}

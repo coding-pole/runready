@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-9-read-live-apple-health-data-for-today",
+  "step": "P4",
+  "commitSha": "a305fbe9b5be874cb6cf4da5d7339735b094385c",
+  "parentSha": "b6b9bc04d26f997a936eb641dfcd3cc6d6adc84e",
+  "planHash": "sha256:ca6cbff53c6b07520437ac1cd14b529fa1a8e5605e045446938175e5c2f924bb",
+  "requirementsHash": "sha256:0b32b6cf3c10be90f306687abed4a6859d950694832e3c450d217d53f5fa19f6",
+  "phaseHash": "sha256:477f8fdb7b5c86d5405f51383297eeb8b72ecd336566c0b425fb6088e3f996a8",
+  "codeTreeHash": "sha256:fec89ca0eaf64f3fce1326e6e5b84160f2d1172367b18763ec7dc2045d84c537",
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Data/Dependencies/LivePlannedWorkoutSource.swift",
+    "Packages/RunReadyKit/Sources/Data/Dependencies/PlannedWorkoutSourceKey.swift",
+    "Packages/RunReadyKit/Sources/Data/Dependencies/RecoveryInputsRepositoryKey.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoFailingRecoveryInputsRepository.swift",
+    "RunReady/Composition/A11yID.swift",
+    "RunReady/Composition/DemoDependencies.swift",
+    "RunReady/Composition/LiveDependencies.swift",
+    "RunReady/Features/HealthAccess/HealthAccessView.swift",
+    "RunReady/Features/HealthAccess/HealthAccessViewModel.swift",
+    "RunReady/Features/Today/TodayView.swift",
+    "RunReady/Features/Today/TodayViewModel.swift",
+    "RunReady/Features/Welcome/WelcomeView.swift",
+    "RunReady/Features/Welcome/WelcomeViewModel.swift",
+    "RunReady/Navigation/AppRouter.swift",
+    "RunReady/RunReadyApp.swift",
+    "RunReadyTests/DemoCompositionTests.swift",
+    "RunReadyTests/HealthAccessViewModelTests.swift",
+    "RunReadyTests/TodayLiveFakes.swift",
+    "RunReadyTests/TodayLiveStatesTests.swift",
+    "RunReadyTests/WelcomeFlowTests.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Dependencies/LivePlannedWorkoutSource.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Dependencies/PlannedWorkoutSourceKey.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Dependencies/RecoveryInputsRepositoryKey.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/DemoData/DemoFailingRecoveryInputsRepository.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Composition/A11yID.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Composition/DemoDependencies.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Composition/LiveDependencies.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/HealthAccess/HealthAccessView.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/HealthAccess/HealthAccessViewModel.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/TodayView.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/TodayViewModel.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Welcome/WelcomeView.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Welcome/WelcomeViewModel.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Navigation/AppRouter.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/RunReadyApp.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/DemoCompositionTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/HealthAccessViewModelTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/TodayLiveFakes.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/TodayLiveStatesTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/WelcomeFlowTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/P4-a1.json",
+    "sha256": "sha256:0be9f8c346a85379cb381bae007866e88629953cb68bcf746519d5de524beda0"
+  },
+  "adopted": false,
+  "at": "2026-12-14T19:05:06.789Z"
+}

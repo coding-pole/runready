@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-9-read-live-apple-health-data-for-today",
+  "reviewedHead": "a35c432c9ff5c1210e41bebce155817c7301bade",
+  "codeTreeHash": "sha256:fec89ca0eaf64f3fce1326e6e5b84160f2d1172367b18763ec7dc2045d84c537",
+  "budgets": {
+    "checkRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "reviewRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "qaRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "repairTotal": {
+      "used": 0,
+      "max": 8
+    }
+  },
+  "at": "2026-12-15T09:29:57.666Z"
+}

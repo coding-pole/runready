@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-9-read-live-apple-health-data-for-today",
+  "seq": 2,
+  "subject": "plan",
+  "decision": "approved",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:ca6cbff53c6b07520437ac1cd14b529fa1a8e5605e045446938175e5c2f924bb"
+    },
+    {
+      "path": "reviews/plan-review-r2.md",
+      "sha256": "sha256:b9610442f1396d4814ba6c1673cfe7922e27c6b5467d5d5b7cce1b91fb1f8449"
+    }
+  ],
+  "note": "Approved (user delegated decisions to the agent). F6: implementer sorts candidate runs by start time, then by duration descending, so de-duplication is deterministic. F7: P4 adds a Today ViewModel test for AC-6 (empty history shows the incomplete-data state, no sample values).",
+  "at": "2026-12-14T18:24:07.541Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "56115c27bc602d71",
+    "kind": "plan"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-9-read-live-apple-health-data-for-today",
+  "headSha": "a35c432c9ff5c1210e41bebce155817c7301bade",
+  "codeTreeHash": "sha256:fec89ca0eaf64f3fce1326e6e5b84160f2d1172367b18763ec7dc2045d84c537",
+  "entries": [
+    {
+      "ac": "AC-12",
+      "result": "pass",
+      "note": "User approved checking AC-12 on the iOS Simulator instead of a signed iPhone (Apple services down, no provisioning profile). iPhone 18 Pro sim, iOS 27.2, Debug build of a35c432; 14 prior days + today of HRV, resting HR and sleep entered by hand in the Health app; read access granted via system sheet. Today showed High readiness, 'Keep today's session', rationale 'HRV and sleep are within your normal range.', labelled test session. Not verified: signed-device entitlement/provisioning and real Watch-synced history timing.",
+      "at": "2026-12-15T09:29:55.043Z",
+      "relay": {
+        "via": "agent",
+        "key": "a5cfe84bf46190bb",
+        "kind": "manual-qa"
+      }
+    }
+  ]
+}

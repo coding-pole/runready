@@ -2,7 +2,15 @@ import Dependencies
 import Domain
 
 private enum RecoveryInputsRepositoryKey: DependencyKey {
-    static let liveValue: any RecoveryInputsRepository = UnavailableRecoveryInputsRepository()
+    static var liveValue: any RecoveryInputsRepository {
+        #if canImport(HealthKit)
+            @Dependency(\.appClock) var clock
+            @Dependency(\.plannedWorkoutSource) var plannedWorkouts
+            return LiveRecoveryInputsRepository(clock: clock, plannedWorkouts: plannedWorkouts)
+        #else
+            return UnavailableRecoveryInputsRepository()
+        #endif
+    }
     static let testValue: any RecoveryInputsRepository = UnimplementedRecoveryInputsRepository()
 }
 

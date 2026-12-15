@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-9-read-live-apple-health-data-for-today",
+  "step": "P2",
+  "commitSha": "8483855ae5c34c7fc6ac320825831029aadb7ac3",
+  "parentSha": "b660699bb3250569f02e05912c9731aadbb18016",
+  "planHash": "sha256:ca6cbff53c6b07520437ac1cd14b529fa1a8e5605e045446938175e5c2f924bb",
+  "requirementsHash": "sha256:0b32b6cf3c10be90f306687abed4a6859d950694832e3c450d217d53f5fa19f6",
+  "phaseHash": "sha256:43de315058f0d7b3c2435e8f7f86b1976d301682520eec27105bdeb8f64317cd",
+  "codeTreeHash": "sha256:b688fd995b0f86dae9af775f7c8ba98b4c811f2bf782baa91ba51852dd469383",
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Domain/DomainError.swift",
+    "Packages/RunReadyKit/Sources/Domain/Health/AssembleRecoveryInputs.swift",
+    "Packages/RunReadyKit/Sources/Domain/Health/HealthAccessRepository.swift",
+    "Packages/RunReadyKit/Sources/Domain/Health/HealthDataError.swift",
+    "Packages/RunReadyKit/Sources/Domain/Health/HealthDataRepository.swift",
+    "Packages/RunReadyKit/Sources/Domain/Today/PlannedWorkoutSource.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/AssembleRecoveryInputsTests.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/DomainError.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Health/AssembleRecoveryInputs.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Health/HealthAccessRepository.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Health/HealthDataError.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Health/HealthDataRepository.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Today/PlannedWorkoutSource.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/AssembleRecoveryInputsTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/P2-a1.json",
+    "sha256": "sha256:e25c1a93f66e8c946234e6c015bf69de6d736d287b04a29a1a8c4eec02b4fb97"
+  },
+  "tdd": {
+    "evidence": "evidence/targeted/P2-a1.json",
+    "red": {
+      "run": 1,
+      "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/AssembleRecoveryInputsTests.swift",
+      "exitCode": 1,
+      "outputHash": "sha256:4981bfe491e845fb8e2361791e59b3b15fb58044605fd92799ce9967efba2593",
+      "log": "evidence/targeted/P2-a1-tdd-1-red.log",
+      "testFiles": [
+        "Packages/RunReadyKit/Tests/DomainTests/AssembleRecoveryInputsTests.swift"
+      ],
+      "redTree": "85154faf3c54352d81de9a15bb7ed5c9d164cb62"
+    },
+    "green": {
+      "run": 2,
+      "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/AssembleRecoveryInputsTests.swift",
+      "exitCode": 0,
+      "outputHash": "sha256:3a369353591e5e4f68a800629a78913ade75c594fc0872ecd58270c772f7ec12",
+      "log": "evidence/targeted/P2-a1-tdd-2-green.log",
+      "testFiles": [
+        "Packages/RunReadyKit/Tests/DomainTests/AssembleRecoveryInputsTests.swift"
+      ]
+    }
+  },
+  "runnerGreen": {
+    "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/AssembleRecoveryInputsTests.swift",
+    "exitCode": 0,
+    "outputHash": "sha256:5cb2ef46eaea9805b2908f1608d1135a9b1523db287be3a3a22c57f0a1c556cd",
+    "log": "evidence/checkpoints/P2-runner-green.log",
+    "at": "2026-12-14T18:29:15.992Z"
+  },
+  "adopted": false,
+  "at": "2026-12-14T18:29:16.268Z"
+}

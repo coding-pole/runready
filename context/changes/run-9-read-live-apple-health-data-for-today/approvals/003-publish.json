@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-9-read-live-apple-health-data-for-today",
+  "seq": 3,
+  "subject": "publish",
+  "decision": "approved",
+  "repository": "coding-pole/runready",
+  "base": "main",
+  "branch": "cp/run-9-read-live-apple-health-data-for-today",
+  "refs": [],
+  "note": "Approved: user delegated decisions and asked for a PR to review before merge.",
+  "at": "2026-12-14T19:05:32.080Z",
+  "source": "cp decide",
+  "stage": "publishing",
+  "relay": {
+    "via": "agent",
+    "key": "cfc1c8c2445e94bc",
+    "kind": "publish"
+  }
+}

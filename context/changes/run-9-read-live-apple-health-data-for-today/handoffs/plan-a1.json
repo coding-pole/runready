@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-9-read-live-apple-health-data-for-today",
+  "step": "plan",
+  "attempt": 1,
+  "skill": "cp-plan",
+  "skillHash": "sha256:8b1f0a395c73a8412b99080efd2b9e8887248b8eda7df9f3680fdb92c2069f6b",
+  "inputs": [
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:0b32b6cf3c10be90f306687abed4a6859d950694832e3c450d217d53f5fa19f6"
+    },
+    {
+      "path": "handoff/docs/product/nfr.md",
+      "sha256": "sha256:815078d64f9dfef5ea07954f95a5d98be736136c859fbbf0b0627316422cba95"
+    },
+    {
+      "path": "handoff/docs/product/prd.md",
+      "sha256": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c"
+    },
+    {
+      "path": "handoff/docs/product/releases/mvp.md",
+      "sha256": "sha256:813e32b403525b8e22165cae7e6bff30bf5b8dc964ecc48e88a6fad227fb4072"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:878071f0380fa196f4a081bfaf76ef8d9668b98d8bd65078ae13ef77b7765c06"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:2e06ebf119f1fc7a184de328367f19b28d2d608d121acf5e208a4421ed53b9e9"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:108d2382313549d1d056258bc52544ba910edf9ee53c45fbbbb261d1665b38be"
+    },
+    {
+      "path": "plan-brief.md",
+      "sha256": "sha256:15e726504c18e6181e9ad08e64585f86cbb04213c03605152f30236b0619d78f"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:2e06ebf119f1fc7a184de328367f19b28d2d608d121acf5e208a4421ed53b9e9"
+    }
+  ],
+  "status": "completed",
+  "summary": "Plan ready: 4 steps (P1 tdd, P2 tdd, P3 implement, P4 implement). Pure Domain assembler and use case, a read-only HealthKit adapter in Data, and live Today states with an access screen. No ledger questions. Reviewer should check: the DEBUG-only test-session workout, treating empty reads as unavailable rather than denied, and sleep stage handling. [AC mapping counted from plan.md: 12/12 mapped; automated 11, ui-qa 0, manual 1]",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

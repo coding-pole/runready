@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-9-read-live-apple-health-data-for-today",
+  "step": "impl-review",
+  "attempt": 1,
+  "skill": "cp-impl-review",
+  "skillHash": "sha256:b5b78969db8b81cc53a894204a173d47e2eb4727db450f7f79dfd02cec4bee55",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:ca6cbff53c6b07520437ac1cd14b529fa1a8e5605e045446938175e5c2f924bb"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:0b32b6cf3c10be90f306687abed4a6859d950694832e3c450d217d53f5fa19f6"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:878071f0380fa196f4a081bfaf76ef8d9668b98d8bd65078ae13ef77b7765c06"
+    },
+    {
+      "path": "evidence/publication.json",
+      "sha256": "sha256:899e1a89c2811a670edf66803efb5549525b2d4682810664a1916edbe32ece50"
+    },
+    {
+      "path": "evidence/local-check-a305fbe.json",
+      "sha256": "sha256:6851aefedead808fc7078acf3455fad444ded7bb5358c04dcf4df626da45e7d2"
+    },
+    {
+      "path": "evidence/ci-a35c432.json",
+      "sha256": "sha256:c9a5f05777998b538924c98ce337111f7d35c1c906fd2de6b4a51e1ac6021cac"
+    },
+    {
+      "path": "evidence/checkpoints/P1.json",
+      "sha256": "sha256:ebb1db14000ee24a31c38448d6118e864ca2b2fede012cf080682ec5d373a857"
+    },
+    {
+      "path": "evidence/checkpoints/P2.json",
+      "sha256": "sha256:0139fdd99f27e70617ca05ab84259447d88a75e24edff493df7612f1bd92d405"
+    },
+    {
+      "path": "evidence/checkpoints/P3.json",
+      "sha256": "sha256:c269c1fa002fee3b18d7a18fa9f93291f4636c7109cd48e694486c4558f09dc7"
+    },
+    {
+      "path": "evidence/checkpoints/P4.json",
+      "sha256": "sha256:8965f930ece2ed7f646ea33b882c47a788956771b66abfd69080ead513812d65"
+    },
+    {
+      "path": "evidence/targeted/P1-a1.json",
+      "sha256": "sha256:753a2d4d291ad5e350875eea143bd40df2f905fb75db20efcd9ff114aa1c2dde"
+    },
+    {
+      "path": "evidence/targeted/P2-a1.json",
+      "sha256": "sha256:406a2bfe337e5f8a8fd9faf055bb19847d3a1f55a44e53937d9b0fe5d216e420"
+    },
+    {
+      "path": "evidence/targeted/P3-a1.json",
+      "sha256": "sha256:a69d7cedf528078be1a7fda39ab88372d0bdb9af3a27204080a302d1a69f3f4b"
+    },
+    {
+      "path": "evidence/targeted/P4-a1.json",
+      "sha256": "sha256:6d7f3a82b35f4130c6371a9dea793c2fea8a5c1504ac1f008cf2ee67cfb42f60"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:2e06ebf119f1fc7a184de328367f19b28d2d608d121acf5e208a4421ed53b9e9"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reviews/impl-review-a35c432.md",
+      "sha256": "sha256:a6e2cb6f54468c0c43331128be1a5e622c4a0723c4faafa11da00349f1fe6a61"
+    }
+  ],
+  "status": "completed",
+  "summary": "APPROVED: 0 critical, 0 warnings, 2 observations (F1 foreground refresh flicker, F2 cancellation mapped to readFailed); no blocking IDs. Spec axis clean (AC-1 to AC-11 traced and tested, AC-12 manual still open); standards axis clean. Riskiest claim verified: read-only authorization (empty share set, four read types) and empty history never shown as sample data. No lesson candidate. First review.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

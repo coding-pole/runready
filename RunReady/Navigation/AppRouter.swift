@@ -7,6 +7,8 @@ final class AppRouter {
     enum Phase: Hashable, Codable {
         case welcome
         case demo(DemoFixture)
+        case healthAccess
+        case live
     }
 
     private(set) var phase: Phase
@@ -17,5 +19,13 @@ final class AppRouter {
 
     func enterDemo(fixture: DemoFixture = .defaultFixture) {
         phase = .demo(fixture)
+    }
+
+    func enterHealthAccess() {
+        phase = .healthAccess
+    }
+
+    func enterLive() {
+        phase = .live
     }
 }

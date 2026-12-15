@@ -10,6 +10,14 @@ final class TodayViewModel {
         case incompleteData(CompletenessDisplay)
         case ready(TodayDisplay)
         case failed(message: String)
+        /// Nothing could be read from Health. Worded as "check access", never "denied" (HealthKit hides read denial).
+        case healthAccessGuidance(MessageDisplay)
+        case noTrainingPlan(MessageDisplay)
+    }
+
+    struct MessageDisplay: Equatable {
+        let title: String
+        let message: String
     }
 
     struct TodayDisplay: Equatable {
@@ -36,31 +44,76 @@ final class TodayViewModel {
 
     private(set) var state: State = .loading
     let isDemo: Bool
+    /// True when the planned workout is the fixed DEBUG test session rather than the runner's own plan.
+    let isTestSession: Bool
     let title = "Today"
     let demoLabel = "Demo"
-    let disclaimer = "Experimental guidance from synthetic data. It is not medical advice."
+    let testSessionLabel = "Test session: a fixed 30 min easy run, not your plan"
     let retryLabel = "Retry"
+    private(set) var loadedDay: LocalDay?
 
     @ObservationIgnored @Dependency(\.appClock) private var clock
     @ObservationIgnored @Dependency(\.recoveryInputsRepository) private var repository
     @ObservationIgnored @Dependency(\.recommendationDecider) private var decider
 
-    init(isDemo: Bool) {
+    init(isDemo: Bool, isTestSession: Bool = false) {
         self.isDemo = isDemo
+        self.isTestSession = isTestSession
+    }
+
+    var disclaimer: String {
+        isDemo
+            ? "Experimental guidance from synthetic data. It is not medical advice."
+            : "Experimental guidance from your Apple Health data. It is not medical advice."
+    }
+
+    private var currentDay: LocalDay {
+        LocalDay(date: clock.now, calendar: clock.calendar)
     }
 
     func load() async {
         state = .loading
+        loadedDay = currentDay
         do {
             let today = try await LoadTodayRecommendation(clock: clock, repository: repository, decider: decider)()
             state = Self.state(for: today)
         } catch {
-            state = .failed(message: "Today's data couldn't be loaded.")
+            state = Self.state(for: error)
         }
+    }
+
+    /// Reloads when the app returns to the foreground, so new Health data is picked up.
+    func refresh() async {
+        await load()
+    }
+
+    /// Reloads only when the local day has moved on since the last load (midnight rollover).
+    func refreshIfDayChanged() async {
+        guard loadedDay != currentDay else { return }
+        await load()
     }
 
     func retry() async {
         await load()
+    }
+
+    private static func state(for error: DomainError) -> State {
+        switch error {
+        case .healthUnavailable:
+            return .healthAccessGuidance(
+                MessageDisplay(
+                    title: "Check Health access",
+                    message:
+                        "RunReady found no heart rate variability, resting heart rate, sleep or running data to read. "
+                        + "Check in the Health app that RunReady can read them, then try again."))
+        case .noTrainingPlan:
+            return .noTrainingPlan(
+                MessageDisplay(
+                    title: "No training plan yet",
+                    message: "Today's call compares your recovery with a planned run. Add a plan to get one."))
+        case .healthReadFailed, .inputsUnavailable:
+            return .failed(message: "Today's data couldn't be loaded.")
+        }
     }
 
     private static func state(for today: TodayRecommendation) -> State {

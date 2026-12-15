@@ -33,6 +33,12 @@ targets:
         SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_CFBundleDisplayName: RunReady
+        INFOPLIST_KEY_NSHealthShareUsageDescription: RunReady reads your heart rate variability, resting heart rate, sleep and running workouts from Apple Health to recommend today's training. It only reads this data, never writes it, and it stays on your device.
+        CODE_SIGN_ENTITLEMENTS: RunReady/RunReady.entitlements
+    entitlements:
+      path: RunReady/RunReady.entitlements
+      properties:
+        com.apple.developer.healthkit: true
     dependencies:
       - package: RunReadyKit
         product: Domain

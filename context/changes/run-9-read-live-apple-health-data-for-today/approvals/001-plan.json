@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-9-read-live-apple-health-data-for-today",
+  "seq": 1,
+  "subject": "plan",
+  "decision": "rejected",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:108d2382313549d1d056258bc52544ba910edf9ee53c45fbbbb261d1665b38be"
+    },
+    {
+      "path": "reviews/plan-review-r1.md",
+      "sha256": "sha256:26ec3dfd83b81f649379dad95278ccc67704c62f6160f8d81098c0a1f75cb850"
+    }
+  ],
+  "note": "F1: de-duplicate running workouts by time overlap: two runs whose intervals overlap by more than half of the shorter one count once (keep the longer); keep the workout-ID check as a secondary guard. The AC-9 test uses two different IDs over the same 30 minutes. F2: the planned workout comes from an optional source in Domain/Today. DEBUG builds supply the fixed, UI-labeled 30-minute easy test session; non-DEBUG builds supply none and Today shows a clear 'no training plan yet' state (no category or suggestion), with a ViewModel test and a preview. AC-12 is checked on a signed Debug build. F3: define the HealthKit entitlement through project.yml (no hand-written entitlements file outside it), and add xcodegen generate plus an iOS build to P3's checks; P4's check runs xcodegen generate first. F4: keep the four read types in an adapter-independent constant that AC-8 tests compare; use #if canImport(HealthKit) and note in the plan that it keeps the macOS package test run compiling. F5: per day, keep the existing DailySeries rule (last sample by recordedAt) for HRV and resting HR, with no rule changes; HealthDataError.unavailable maps to the Health access guidance state (AC-3), not to failed.",
+  "at": "2026-12-14T18:20:37.313Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "7396d6d5ab5ba28c",
+    "kind": "plan"
+  }
+}

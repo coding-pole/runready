@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-9-read-live-apple-health-data-for-today",
+  "repository": "coding-pole/runready",
+  "remote": "origin",
+  "branch": "cp/run-9-read-live-apple-health-data-for-today",
+  "base": "main",
+  "prNumber": 5,
+  "prUrl": "https://github.com/coding-pole/runready/pull/5",
+  "headSha": "a35c432c9ff5c1210e41bebce155817c7301bade",
+  "verifiedSha": "a305fbe9b5be874cb6cf4da5d7339735b094385c",
+  "codeTreeHash": "sha256:fec89ca0eaf64f3fce1326e6e5b84160f2d1172367b18763ec7dc2045d84c537",
+  "adopted": false,
+  "at": "2026-12-14T19:05:41.520Z"
+}

@@ -32,7 +32,7 @@ func demoLoadCompletesWithoutAnyLiveDependency(fixture: DemoFixture) async {
     switch viewModel.state {
     case .ready, .incompleteData:
         break
-    case .loading, .failed:
+    case .loading, .failed, .healthAccessGuidance, .noTrainingPlan:
         Issue.record("Expected a Demo result, got \(viewModel.state)")
     }
 }

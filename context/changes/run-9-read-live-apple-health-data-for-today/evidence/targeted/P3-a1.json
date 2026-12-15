@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-9-read-live-apple-health-data-for-today",
+  "step": "P3",
+  "attempt": 1,
+  "mode": "initial",
+  "parentSha": "8483855ae5c34c7fc6ac320825831029aadb7ac3",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-14T18:31:54.270Z",
+      "worktreeTree": "1249591a24ed647dee1f8571bf0228222a2cc744",
+      "log": "evidence/targeted/P3-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "3.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DataTests\\.'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 3931,
+          "result": "passed"
+        },
+        {
+          "row": "3.2",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 3770,
+          "result": "passed"
+        },
+        {
+          "row": "3.3",
+          "command": "xcodegen generate",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 74,
+          "result": "passed"
+        },
+        {
+          "row": "3.4",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData build",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 7672,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": []
+}

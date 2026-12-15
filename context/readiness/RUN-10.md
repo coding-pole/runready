@@ -25,16 +25,11 @@ A new runner answers the onboarding questions, reviews a one-week plan, and save
 
 * **AC-1** A runner can choose a supported goal, select weekdays, and choose a weekly run count, then reach a preview showing exactly that many sessions on eligible days *(verify: test)*
 * **AC-2** Selecting no weekdays or selecting more runs than available weekdays keeps the runner in setup and shows a correction message *(verify: test)*
-
 * **AC-3** With Monday, Wednesday and Friday available from Monday and two runs requested, the sketch schedules Monday and Friday. *(verify: test)*
-
 * **AC-4** General fitness sessions are 30 minutes easy, returning sessions are 20 minutes easy, and race training uses a 30-minute easy session plus a 40-minute long final session when the plan has at least two sessions *(verify: test)*
 * **AC-5** Confirming the preview persists the profile and plan locally. After relaunch Today displays the saved plan’s session for a scheduled day *(verify: test)*
-
 * **AC-6** On an unscheduled day Today links to Week and omits the decision, showing the next session if one exists. *(verify: test)*
-
 * **AC-7** Returning from the preview to change an answer updates the preview, and saving persists the corrected plan *(verify: test)*
-
 * **AC-8** Saving a demo profile does not change the live profile on relaunch. *(verify: test)*
 * **AC-9** A failed local save keeps the corrected answers visible for retry. *(verify: test)*
 
@@ -50,6 +45,6 @@ None.
 epic: E-3
 dependencies: ["RUN-5","RUN-8"]
 doc_refs: ["nfr.md#requirements","releases/mvp.md#e-3"]
-design_refs: []
+design_refs: ["context/design/README.md","context/design/design-system/tokens.json","context/design/screens/SCREENS.md"]
 light_candidate: false
 ```

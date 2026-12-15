@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "ticket": "linear:RUN-10",
-  "contentHash": "sha256:5cb9078cce74f3eccf72900a352426eef5ec5f583dd197a9be614ad43a304a3b",
+  "contentHash": "sha256:29b9895435136417bb258df833ca18d2394039e06a5e9e5f666e73e68cb09570",
   "acIds": [
     "AC-1",
     "AC-2",
@@ -13,8 +13,8 @@
     "AC-8",
     "AC-9"
   ],
-  "approvedAt": "2026-12-14T15:34:25.803Z",
-  "source": "cp ticket ready",
+  "approvedAt": "2026-12-15T12:17:38.457Z",
+  "source": "cp decide",
   "relay": "conversation",
   "snapshot": "readiness/RUN-10.md"
 }

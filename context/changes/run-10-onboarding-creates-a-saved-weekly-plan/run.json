@@ -15,123 +15,23 @@
     "baseBranch": "main",
     "baseSha": "26a2dff40869c85576034bec597101a8fa476250"
   },
-  "stage": "implementing",
+  "stage": "verifying",
   "status": "active",
-  "currentStep": "P9",
+  "currentStep": null,
   "attempt": {
-    "startedAt": "2026-12-15T14:32:43.751Z",
+    "startedAt": "2026-12-15T14:32:47.714Z",
     "finishedAt": null,
-    "step": "P9",
+    "step": null,
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "5097dc7d1bf2e8a136df44db97440e3dd2f8055d",
-      "handoff": {
-        "path": "handoffs/P9-a1.json",
-        "sha256": "sha256:250839be461da781c19c5e7df45319fa073bfa233fc6bc4071d93db26c25edf1"
-      },
-      "changedFiles": [
-        ".maestro/flows/onboarding-demo.yaml",
-        ".maestro/flows/today-demo.yaml",
-        "Packages/RunReadyKit/Tests/DomainTests/ResolveTodaySessionTests.swift",
-        "Packages/RunReadyKit/Tests/DomainTests/SaveOnboardingPlanTests.swift",
-        "RunReady/Features/Onboarding/OnboardingView.swift",
-        "RunReady/Features/Onboarding/PlanPreviewView.swift",
-        "RunReady/Features/Today/TodayViewModel.swift",
-        "RunReady/Features/Week/WeekView.swift",
-        "RunReadyTests/HealthAccessViewModelTests.swift",
-        "RunReadyTests/TodayLiveStatesTests.swift",
-        "RunReadyTests/TodayViewModelTests.swift"
-      ],
-      "scope": [
-        {
-          "path": ".maestro/flows/onboarding-demo.yaml",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": ".maestro/flows/today-demo.yaml",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Tests/DomainTests/ResolveTodaySessionTests.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Tests/DomainTests/SaveOnboardingPlanTests.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Onboarding/OnboardingView.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Onboarding/PlanPreviewView.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Today/TodayViewModel.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Week/WeekView.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReadyTests/HealthAccessViewModelTests.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReadyTests/TodayLiveStatesTests.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReadyTests/TodayViewModelTests.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        }
-      ],
-      "skillAttempt": {
-        "startedAt": "2026-12-15T14:08:51.252Z",
-        "finishedAt": null,
-        "step": "P9",
-        "skill": "cp-implement",
-        "mode": "initial",
-        "details": {
-          "stepKey": "P9",
-          "parent": "5097dc7d1bf2e8a136df44db97440e3dd2f8055d"
-        },
-        "id": "implement-P9-a1",
-        "kind": "skill",
-        "intent": "cp-implement P9",
-        "number": 1,
-        "handoffRepairs": 0,
-        "repairBaseline": null
-      }
+      "parent": "d780209a192f7273cf5dd982b19cbd6cbf141799",
+      "tree": "sha256:81ae59f6bad66039398a7ab495326c1e0851c0723734c8a09de931ee3c8588b2",
+      "reason": "local check record"
     },
-    "id": "checkpoint-P9-1",
-    "kind": "checkpoint",
-    "intent": "checkpoint commit P9"
+    "id": "context-verify-d780209",
+    "kind": "context-commit",
+    "intent": "context-only commit with the local check record"
   },
   "budgets": {
     "checkRepairs": {
@@ -166,9 +66,9 @@
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/run-10-onboarding-creates-a-saved-weekly-plan",
     "branch": "cp/run-10-onboarding-creates-a-saved-weekly-plan",
-    "lastCheckpoint": "5097dc7d1bf2e8a136df44db97440e3dd2f8055d",
-    "verifiedSha": null,
-    "verifiedTree": null
+    "lastCheckpoint": "d780209a192f7273cf5dd982b19cbd6cbf141799",
+    "verifiedSha": "d780209a192f7273cf5dd982b19cbd6cbf141799",
+    "verifiedTree": "sha256:81ae59f6bad66039398a7ab495326c1e0851c0723734c8a09de931ee3c8588b2"
   },
   "pr": {
     "number": null,
@@ -190,5 +90,5 @@
     "cp-implement": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94"
   },
   "createdAt": "2026-12-15T10:11:13.726Z",
-  "updatedAt": "2026-12-15T14:32:43.751Z"
+  "updatedAt": "2026-12-15T14:32:47.714Z"
 }

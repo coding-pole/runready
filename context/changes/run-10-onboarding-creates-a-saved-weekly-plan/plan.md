@@ -629,8 +629,8 @@ Not applicable beyond a normal merge: there is no TestFlight build, backend or s
 
 #### Automated
 
-- [x] 9.1 Format and lint pass
-- [x] 9.2 Package suite passes
+- [x] 9.1 Format and lint pass — d780209
+- [x] 9.2 Package suite passes — d780209
 
 #### Manual
 

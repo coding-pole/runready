@@ -111,7 +111,7 @@ final class TodayViewModel {
                 MessageDisplay(
                     title: "No training plan yet",
                     message: "Today's call compares your recovery with a planned run. Add a plan to get one."))
-        case .healthReadFailed, .inputsUnavailable:
+        case .healthReadFailed, .inputsUnavailable, .planSaveFailed, .planLoadFailed:
             return .failed(message: "Today's data couldn't be loaded.")
         }
     }

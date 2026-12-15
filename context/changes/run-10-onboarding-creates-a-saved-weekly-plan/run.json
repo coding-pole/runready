@@ -17,96 +17,124 @@
   },
   "stage": "implementing",
   "status": "active",
-  "currentStep": "P1",
+  "currentStep": "P2",
   "attempt": {
-    "startedAt": "2026-12-15T12:26:57.909Z",
+    "startedAt": "2026-12-15T12:31:22.874Z",
     "finishedAt": null,
-    "step": "P1",
+    "step": "P2",
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "26a2dff40869c85576034bec597101a8fa476250",
+      "parent": "5d475f53c0ef2077fb9c6d65227a3153619d2a7e",
       "handoff": {
-        "path": "handoffs/P1-a1.json",
-        "sha256": "sha256:880c4ecf54286541d8266f2466091c74d7a7a20ecca66f370a63f4e00880ca10"
+        "path": "handoffs/P2-a1.json",
+        "sha256": "sha256:66b02ea2043928de991e8881aa7d61732e08abbfef5e73d3af6b57ad4c1d3021"
       },
       "changedFiles": [
-        "Packages/RunReadyKit/Sources/Domain/Plan/PlanSketcher.swift",
-        "Packages/RunReadyKit/Sources/Domain/Plan/WeeklyPlan.swift",
-        "Packages/RunReadyKit/Tests/DomainTests/PlanSketcherTests.swift"
+        "Packages/RunReadyKit/Sources/Domain/DomainError.swift",
+        "Packages/RunReadyKit/Sources/Domain/Plan/PersistenceError.swift",
+        "Packages/RunReadyKit/Sources/Domain/Plan/SaveOnboardingPlan.swift",
+        "Packages/RunReadyKit/Sources/Domain/Plan/SavedTrainingPlan.swift",
+        "Packages/RunReadyKit/Sources/Domain/Plan/TrainingPlanRepository.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/SaveOnboardingPlanTests.swift",
+        "RunReady/Features/Today/TodayViewModel.swift"
       ],
       "scope": [
         {
-          "path": "Packages/RunReadyKit/Sources/Domain/Plan/PlanSketcher.swift",
+          "path": "Packages/RunReadyKit/Sources/Domain/DomainError.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Plan/PersistenceError.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Sources/Domain/Plan/WeeklyPlan.swift",
+          "path": "Packages/RunReadyKit/Sources/Domain/Plan/SaveOnboardingPlan.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Tests/DomainTests/PlanSketcherTests.swift",
+          "path": "Packages/RunReadyKit/Sources/Domain/Plan/SavedTrainingPlan.swift",
           "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Plan/TrainingPlanRepository.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Tests/DomainTests/SaveOnboardingPlanTests.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Features/Today/TodayViewModel.swift",
+          "status": "M",
           "cls": "allowed",
           "why": "plan scope"
         }
       ],
       "skillAttempt": {
-        "startedAt": "2026-12-15T12:23:46.602Z",
+        "startedAt": "2026-12-15T12:27:25.266Z",
         "finishedAt": null,
-        "step": "P1",
+        "step": "P2",
         "skill": "cp-tdd",
         "mode": "initial",
         "details": {
-          "stepKey": "P1",
-          "parent": "26a2dff40869c85576034bec597101a8fa476250"
+          "stepKey": "P2",
+          "parent": "5d475f53c0ef2077fb9c6d65227a3153619d2a7e"
         },
-        "id": "tdd-P1-a1",
+        "id": "tdd-P2-a1",
         "kind": "skill",
-        "intent": "cp-tdd P1",
+        "intent": "cp-tdd P2",
         "number": 1,
         "handoffRepairs": 0,
         "repairBaseline": null
       },
       "tdd": {
-        "evidence": "evidence/targeted/P1-a1.json",
+        "evidence": "evidence/targeted/P2-a1.json",
         "red": {
           "run": 1,
-          "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/PlanSketcherTests.swift",
+          "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/SaveOnboardingPlanTests.swift",
           "exitCode": 1,
-          "outputHash": "sha256:839ed42e35144969a9d3a2449674bf4d88fa8fa669ae8b28a90ef79e7b8d4824",
-          "log": "evidence/targeted/P1-a1-tdd-1-red.log",
+          "outputHash": "sha256:f5ba5223dbe8987898cdd0ae0b9a8ad13db1c71f892e9c2287fe622d775ed5e1",
+          "log": "evidence/targeted/P2-a1-tdd-1-red.log",
           "testFiles": [
-            "Packages/RunReadyKit/Tests/DomainTests/PlanSketcherTests.swift"
+            "Packages/RunReadyKit/Tests/DomainTests/SaveOnboardingPlanTests.swift"
           ],
-          "redTree": "5b6f7d6d4be7ba5f02bc2fedcdd3a96290c16b1c"
+          "redTree": "d1fd8e64dd33d27cf5c3f61e4920458c5ad0938c"
         },
         "green": {
-          "run": 4,
-          "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/PlanSketcherTests.swift",
+          "run": 3,
+          "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/SaveOnboardingPlanTests.swift",
           "exitCode": 0,
-          "outputHash": "sha256:6fdb9b299f1ca37aceb252c8587839a0565d8ca1aeeaaab8b0fba0a47dcc0044",
-          "log": "evidence/targeted/P1-a1-tdd-4-green.log",
+          "outputHash": "sha256:b9526520994d75c173bc2a413fe5ea94ab96f3baa78a5e279ef6cd36c27369e5",
+          "log": "evidence/targeted/P2-a1-tdd-3-green.log",
           "testFiles": [
-            "Packages/RunReadyKit/Tests/DomainTests/PlanSketcherTests.swift"
+            "Packages/RunReadyKit/Tests/DomainTests/SaveOnboardingPlanTests.swift"
           ]
         }
       },
       "runnerGreen": {
-        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/PlanSketcherTests.swift",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/SaveOnboardingPlanTests.swift",
         "exitCode": 0,
-        "outputHash": "sha256:b056fed638a813c7ee147055debd55a5f19ee432a17769e0531c3d136693b393",
-        "log": "evidence/checkpoints/P1-runner-green.log",
-        "at": "2026-12-15T12:26:57.873Z"
+        "outputHash": "sha256:04e37c04d02ddaebde21e32a2280ea682336f7a9a89a97c1759ea15b578e1c34",
+        "log": "evidence/checkpoints/P2-runner-green.log",
+        "at": "2026-12-15T12:31:22.840Z"
       }
     },
-    "id": "checkpoint-P1-1",
+    "id": "checkpoint-P2-1",
     "kind": "checkpoint",
-    "intent": "checkpoint commit P1"
+    "intent": "checkpoint commit P2"
   },
   "budgets": {
     "checkRepairs": {
@@ -141,7 +169,7 @@
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/run-10-onboarding-creates-a-saved-weekly-plan",
     "branch": "cp/run-10-onboarding-creates-a-saved-weekly-plan",
-    "lastCheckpoint": null,
+    "lastCheckpoint": "5d475f53c0ef2077fb9c6d65227a3153619d2a7e",
     "verifiedSha": null,
     "verifiedTree": null
   },
@@ -164,5 +192,5 @@
     "cp-tdd": "sha256:6c2ac698b39d4a17a807823d69db827d3349b66ed688e5b703259436e54dbb34"
   },
   "createdAt": "2026-12-15T10:11:13.726Z",
-  "updatedAt": "2026-12-15T12:26:57.909Z"
+  "updatedAt": "2026-12-15T12:31:22.874Z"
 }

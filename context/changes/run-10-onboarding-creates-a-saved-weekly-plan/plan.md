@@ -566,16 +566,16 @@ Not applicable beyond a normal merge: there is no TestFlight build, backend or s
 
 #### Automated
 
-- [x] 1.1 Sketch and template tests pass
-- [x] 1.2 Whole package stays green
+- [x] 1.1 Sketch and template tests pass — 5d475f5
+- [x] 1.2 Whole package stays green — 5d475f5
 
 ### Phase 2: Save the plan behind a repository
 
 #### Automated
 
-- [ ] 2.1 Use-case tests pass
-- [ ] 2.2 Whole package stays green
-- [ ] 2.3 App target still builds and tests pass
+- [x] 2.1 Use-case tests pass
+- [x] 2.2 Whole package stays green
+- [x] 2.3 App target still builds and tests pass
 
 ### Phase 3: Resolve today's session from the saved plan
 

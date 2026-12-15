@@ -6,4 +6,6 @@ public enum DomainError: Error, Sendable, Equatable {
     case noTrainingPlan
     case healthReadFailed
     case healthUnavailable
+    case planSaveFailed
+    case planLoadFailed
 }

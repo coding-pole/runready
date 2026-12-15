@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "step": "P1",
+  "commitSha": "5d475f53c0ef2077fb9c6d65227a3153619d2a7e",
+  "parentSha": "26a2dff40869c85576034bec597101a8fa476250",
+  "planHash": "sha256:3e22315095e6556429c6b5f69d0f0533f891b62459453d48db7c55bc8b9d2473",
+  "requirementsHash": "sha256:29b9895435136417bb258df833ca18d2394039e06a5e9e5f666e73e68cb09570",
+  "phaseHash": "sha256:b0d688b1ac45b23d676d9d1a503f88ea71fded14dc06ed5f0103875ad03078d8",
+  "codeTreeHash": "sha256:b40a384db0d4778d7fca3b9553240e1b4749e282f02c93224dcb9c47116a2f2c",
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Domain/Plan/PlanSketcher.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/WeeklyPlan.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/PlanSketcherTests.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Plan/PlanSketcher.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Plan/WeeklyPlan.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/PlanSketcherTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/P1-a1.json",
+    "sha256": "sha256:880c4ecf54286541d8266f2466091c74d7a7a20ecca66f370a63f4e00880ca10"
+  },
+  "tdd": {
+    "evidence": "evidence/targeted/P1-a1.json",
+    "red": {
+      "run": 1,
+      "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/PlanSketcherTests.swift",
+      "exitCode": 1,
+      "outputHash": "sha256:839ed42e35144969a9d3a2449674bf4d88fa8fa669ae8b28a90ef79e7b8d4824",
+      "log": "evidence/targeted/P1-a1-tdd-1-red.log",
+      "testFiles": [
+        "Packages/RunReadyKit/Tests/DomainTests/PlanSketcherTests.swift"
+      ],
+      "redTree": "5b6f7d6d4be7ba5f02bc2fedcdd3a96290c16b1c"
+    },
+    "green": {
+      "run": 4,
+      "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/PlanSketcherTests.swift",
+      "exitCode": 0,
+      "outputHash": "sha256:6fdb9b299f1ca37aceb252c8587839a0565d8ca1aeeaaab8b0fba0a47dcc0044",
+      "log": "evidence/targeted/P1-a1-tdd-4-green.log",
+      "testFiles": [
+        "Packages/RunReadyKit/Tests/DomainTests/PlanSketcherTests.swift"
+      ]
+    }
+  },
+  "runnerGreen": {
+    "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/PlanSketcherTests.swift",
+    "exitCode": 0,
+    "outputHash": "sha256:b056fed638a813c7ee147055debd55a5f19ee432a17769e0531c3d136693b393",
+    "log": "evidence/checkpoints/P1-runner-green.log",
+    "at": "2026-12-15T12:26:57.873Z"
+  },
+  "adopted": false,
+  "at": "2026-12-15T12:26:58.133Z"
+}

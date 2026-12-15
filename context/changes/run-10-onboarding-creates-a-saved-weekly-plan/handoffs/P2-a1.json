@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "step": "P2",
+  "attempt": 1,
+  "skill": "cp-tdd",
+  "skillHash": "sha256:6c2ac698b39d4a17a807823d69db827d3349b66ed688e5b703259436e54dbb34",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:3e22315095e6556429c6b5f69d0f0533f891b62459453d48db7c55bc8b9d2473"
+    },
+    {
+      "path": "handoff-r2/requirements.md",
+      "sha256": "sha256:29b9895435136417bb258df833ca18d2394039e06a5e9e5f666e73e68cb09570"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f4f4f6fb424ed4a70e522063bbe5a7ff1ddd6692aa8313e6cd80bf85b0118000"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:3e22315095e6556429c6b5f69d0f0533f891b62459453d48db7c55bc8b9d2473"
+    },
+    {
+      "path": "evidence/targeted/P2-a1.json",
+      "sha256": "sha256:819202b86a3bc5174925a6890abb401a0ad1e67440dd3023ad5a47c3cb05b30e"
+    }
+  ],
+  "status": "completed",
+  "summary": "Added the validated-profile save use case and atomic replacement repository contract, with temporary Today error mapping. Red run 1 failed on the missing P2 types; green run 3 passed. Rows 2.1, 2.2 and 2.3 passed, providing Domain-level evidence for AC-7 and AC-9. ADAPT: regenerated the absent ignored Xcode project and selected the installed iOS 27.2 simulator by ID. No manual rows for P2; test formatting deferred to P9 to preserve red evidence.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Domain/DomainError.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/PersistenceError.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/SaveOnboardingPlan.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/SavedTrainingPlan.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/TrainingPlanRepository.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/SaveOnboardingPlanTests.swift",
+    "RunReady/Features/Today/TodayViewModel.swift"
+  ],
+  "tdd": {
+    "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/SaveOnboardingPlanTests.swift",
+    "testFiles": [
+      "Packages/RunReadyKit/Tests/DomainTests/SaveOnboardingPlanTests.swift"
+    ],
+    "evidence": "evidence/targeted/P2-a1.json",
+    "red": {
+      "run": 1,
+      "exitCode": 1,
+      "outputHash": "sha256:f5ba5223dbe8987898cdd0ae0b9a8ad13db1c71f892e9c2287fe622d775ed5e1",
+      "log": "evidence/targeted/P2-a1-tdd-1-red.log"
+    },
+    "green": {
+      "run": 3,
+      "exitCode": 0,
+      "outputHash": "sha256:b9526520994d75c173bc2a413fe5ea94ab96f3baa78a5e279ef6cd36c27369e5",
+      "log": "evidence/targeted/P2-a1-tdd-3-green.log"
+    }
+  },
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.1",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit --filter SaveOnboardingPlanTests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P2-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.2",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P2-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.3",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,id=2F04CF67-07C8-41C3-897B-D4A2D9E6AC72' -derivedDataPath .build/DerivedData test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P2-a1-r2.log"
+    }
+  ]
+}

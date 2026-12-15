@@ -81,3 +81,20 @@ private func resolvedPlans(_ shared: DemoTrainingPlanRepository) -> any Training
 
     #expect(try await live.load() == nil)
 }
+
+// The onboarding factory saves into the shared demo repository that the Today factory scope reads.
+@Test func aSaveThroughTheOnboardingFactoryIsVisibleInTheTodayScope() async throws {
+    let shared = DemoTrainingPlanRepository()
+    let onboarding = DemoDependencies.onboardingViewModel(repository: shared)
+    onboarding.chooseGoal(.generalFitness)
+    onboarding.continueToWeek()
+    onboarding.setWorkoutsPerWeek(1)
+    onboarding.toggleWeekday(.monday)
+    onboarding.showPreview()
+
+    await onboarding.save()
+
+    let saved = try await resolvedPlans(shared).load()
+    #expect(saved?.profile.workoutsPerWeek == 1)
+    #expect(saved?.plan.sessions.count == 1)
+}

@@ -42,4 +42,16 @@ enum DemoDependencies {
             TodayViewModel(isDemo: false, isTestSession: isTestSession)
         }
     }
+
+    /// The onboarding ViewModel for Demo Mode. It saves into the shared demo repository, never the live store.
+    static func onboardingViewModel(
+        repository: any TrainingPlanRepository, onSaved: @escaping () -> Void = {}
+    ) -> OnboardingViewModel {
+        withDependencies {
+            $0.appClock = DemoClock.clock
+            $0.trainingPlanRepository = repository
+        } operation: {
+            OnboardingViewModel(onSaved: onSaved)
+        }
+    }
 }

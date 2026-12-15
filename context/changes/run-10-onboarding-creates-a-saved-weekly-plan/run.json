@@ -17,58 +17,27 @@
   },
   "stage": "implementing",
   "status": "active",
-  "currentStep": "P5",
+  "currentStep": "P6",
   "attempt": {
-    "startedAt": "2026-12-15T13:46:01.816Z",
+    "startedAt": "2026-12-15T13:47:24.984Z",
     "finishedAt": null,
-    "step": "P5",
+    "step": "P6",
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "49981b60a34c23e020c1dddd04fc07c7b771f0e8",
+      "parent": "4778ed65c8380af4454b23cfd059698f82d99abc",
       "handoff": {
-        "path": "handoffs/P5-a1.json",
-        "sha256": "sha256:e7566ad7b01a68dee91fe7ef338d6a129f6ddf0693766763e10664c928a11992"
+        "path": "handoffs/P6-a1.json",
+        "sha256": "sha256:c7614c8034c9d1ab1480ab7cfbd6ce7a485253700350c92e4589e2f4b25b3d8f"
       },
       "changedFiles": [
-        "Packages/RunReadyKit/Sources/DemoData/DemoFailingTrainingPlanRepository.swift",
-        "Packages/RunReadyKit/Sources/DemoData/DemoFixtureWorkoutSource.swift",
-        "Packages/RunReadyKit/Sources/DemoData/DemoTrainingPlanRepository.swift",
-        "Packages/RunReadyKit/Tests/DemoDataTests/DemoTrainingPlanRepositoryTests.swift",
         "RunReady/Composition/DemoDependencies.swift",
         "RunReady/Composition/LiveDependencies.swift",
-        "RunReady/Features/Today/TodayView.swift",
-        "RunReady/RunReadyApp.swift",
+        "RunReady/Features/Onboarding/OnboardingViewModel.swift",
         "RunReadyTests/DemoCompositionTests.swift",
-        "RunReadyTests/TodayLiveStatesTests.swift",
-        "RunReadyTests/TodayViewModelTests.swift",
-        "RunReadyTests/WelcomeFlowTests.swift"
+        "RunReadyTests/OnboardingViewModelTests.swift"
       ],
       "scope": [
-        {
-          "path": "Packages/RunReadyKit/Sources/DemoData/DemoFailingTrainingPlanRepository.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/DemoData/DemoFixtureWorkoutSource.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/DemoData/DemoTrainingPlanRepository.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Tests/DemoDataTests/DemoTrainingPlanRepositoryTests.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
         {
           "path": "RunReady/Composition/DemoDependencies.swift",
           "status": "M",
@@ -82,14 +51,8 @@
           "why": "plan scope"
         },
         {
-          "path": "RunReady/Features/Today/TodayView.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/RunReadyApp.swift",
-          "status": "M",
+          "path": "RunReady/Features/Onboarding/OnboardingViewModel.swift",
+          "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
@@ -100,45 +63,33 @@
           "why": "plan scope"
         },
         {
-          "path": "RunReadyTests/TodayLiveStatesTests.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReadyTests/TodayViewModelTests.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReadyTests/WelcomeFlowTests.swift",
-          "status": "M",
+          "path": "RunReadyTests/OnboardingViewModelTests.swift",
+          "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         }
       ],
       "skillAttempt": {
-        "startedAt": "2026-12-15T13:44:47.839Z",
+        "startedAt": "2026-12-15T13:46:05.775Z",
         "finishedAt": null,
-        "step": "P5",
+        "step": "P6",
         "skill": "cp-implement",
         "mode": "initial",
         "details": {
-          "stepKey": "P5",
-          "parent": "49981b60a34c23e020c1dddd04fc07c7b771f0e8"
+          "stepKey": "P6",
+          "parent": "4778ed65c8380af4454b23cfd059698f82d99abc"
         },
-        "id": "implement-P5-a1",
+        "id": "implement-P6-a1",
         "kind": "skill",
-        "intent": "cp-implement P5",
+        "intent": "cp-implement P6",
         "number": 1,
         "handoffRepairs": 0,
         "repairBaseline": null
       }
     },
-    "id": "checkpoint-P5-1",
+    "id": "checkpoint-P6-1",
     "kind": "checkpoint",
-    "intent": "checkpoint commit P5"
+    "intent": "checkpoint commit P6"
   },
   "budgets": {
     "checkRepairs": {
@@ -173,7 +124,7 @@
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/run-10-onboarding-creates-a-saved-weekly-plan",
     "branch": "cp/run-10-onboarding-creates-a-saved-weekly-plan",
-    "lastCheckpoint": "49981b60a34c23e020c1dddd04fc07c7b771f0e8",
+    "lastCheckpoint": "4778ed65c8380af4454b23cfd059698f82d99abc",
     "verifiedSha": null,
     "verifiedTree": null
   },
@@ -197,5 +148,5 @@
     "cp-implement": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94"
   },
   "createdAt": "2026-12-15T10:11:13.726Z",
-  "updatedAt": "2026-12-15T13:46:01.816Z"
+  "updatedAt": "2026-12-15T13:47:24.984Z"
 }

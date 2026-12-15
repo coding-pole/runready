@@ -597,16 +597,16 @@ Not applicable beyond a normal merge: there is no TestFlight build, backend or s
 
 #### Automated
 
-- [x] 5.1 Demo store tests pass
-- [x] 5.2 Composition tests pass
-- [x] 5.3 Project regenerated
+- [x] 5.1 Demo store tests pass — 4778ed6
+- [x] 5.2 Composition tests pass — 4778ed6
+- [x] 5.3 Project regenerated — 4778ed6
 
 ### Phase 6: Onboarding ViewModel
 
 #### Automated
 
-- [ ] 6.1 ViewModel tests pass
-- [ ] 6.2 Project regenerated
+- [x] 6.1 ViewModel tests pass
+- [x] 6.2 Project regenerated
 
 ### Phase 7: Onboarding screens and routing
 

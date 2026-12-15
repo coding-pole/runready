@@ -5,4 +5,9 @@ enum LiveDependencies {
     static func todayViewModel() -> TodayViewModel {
         TodayViewModel(isDemo: false, isTestSession: false)
     }
+
+    /// Onboarding resolves the live clock and the on-disk plan store.
+    static func onboardingViewModel(onSaved: @escaping () -> Void = {}) -> OnboardingViewModel {
+        OnboardingViewModel(onSaved: onSaved)
+    }
 }

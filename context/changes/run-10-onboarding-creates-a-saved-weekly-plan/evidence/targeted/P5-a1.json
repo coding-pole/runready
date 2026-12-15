@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "step": "P5",
+  "attempt": 1,
+  "mode": "initial",
+  "parentSha": "49981b60a34c23e020c1dddd04fc07c7b771f0e8",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-15T13:45:57.123Z",
+      "worktreeTree": "78af99d1e6f024294fdab84cfe8a3c3738b9022b",
+      "log": "evidence/targeted/P5-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "5.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter DemoTrainingPlanRepositoryTests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 3499,
+          "result": "passed"
+        },
+        {
+          "row": "5.2",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test -only-testing:RunReadyTests/DemoCompositionTests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 10010,
+          "result": "passed"
+        },
+        {
+          "row": "5.3",
+          "command": "xcodegen generate",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 77,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": []
+}

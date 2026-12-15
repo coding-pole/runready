@@ -87,7 +87,8 @@ func unavailableHealthShowsGuidanceThatNeverSaysDenied(error: DomainError) async
     let model = liveViewModel(repository: DemoFailingRecoveryInputsRepository(error: .healthUnavailable))
 
     #expect(!model.disclaimer.localizedCaseInsensitiveContains("synthetic"))
-    #expect(DemoDependencies.todayViewModel(fixture: .keep).disclaimer.contains("synthetic"))
+    let demo = DemoDependencies.todayViewModel(fixture: .keep, repository: DemoTrainingPlanRepository())
+    #expect(demo.disclaimer.contains("synthetic"))
 }
 
 // Non-DEBUG builds have no planned workout, so Today says there is no training plan yet.

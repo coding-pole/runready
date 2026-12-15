@@ -145,11 +145,13 @@ private struct ReadyContent: View {
 }
 
 private func previewView(_ fixture: DemoFixture) -> TodayView {
-    TodayView(viewModel: DemoDependencies.todayViewModel(fixture: fixture))
+    TodayView(viewModel: DemoDependencies.todayViewModel(fixture: fixture, repository: DemoTrainingPlanRepository()))
 }
 
 private func previewView(error: DomainError, isTestSession: Bool = false) -> TodayView {
-    TodayView(viewModel: DemoDependencies.todayViewModel(error: error, isTestSession: isTestSession))
+    TodayView(
+        viewModel: DemoDependencies.todayViewModel(
+            error: error, repository: DemoTrainingPlanRepository(), isTestSession: isTestSession))
 }
 
 #Preview("Keep") { previewView(.keep) }
@@ -159,7 +161,9 @@ private func previewView(error: DomainError, isTestSession: Bool = false) -> Tod
 #Preview("Loading") { previewView(.loading) }
 #Preview("Failed") { previewView(.retry) }
 #Preview("Test session") {
-    TodayView(viewModel: DemoDependencies.todayViewModel(fixture: .keep, isDemo: false, isTestSession: true))
+    TodayView(
+        viewModel: DemoDependencies.todayViewModel(
+            fixture: .keep, repository: DemoTrainingPlanRepository(), isDemo: false, isTestSession: true))
 }
 #Preview("Health access guidance") { previewView(error: .healthUnavailable) }
 #Preview("No training plan") { previewView(error: .noTrainingPlan) }

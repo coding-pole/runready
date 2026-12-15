@@ -589,17 +589,17 @@ Not applicable beyond a normal merge: there is no TestFlight build, backend or s
 
 #### Automated
 
-- [x] 4.1 Persistence tests pass
-- [x] 4.2 Whole package stays green
-- [x] 4.3 App target still builds and tests pass
+- [x] 4.1 Persistence tests pass — 49981b6
+- [x] 4.2 Whole package stays green — 49981b6
+- [x] 4.3 App target still builds and tests pass — 49981b6
 
 ### Phase 5: Demo store and composition
 
 #### Automated
 
-- [ ] 5.1 Demo store tests pass
-- [ ] 5.2 Composition tests pass
-- [ ] 5.3 Project regenerated
+- [x] 5.1 Demo store tests pass
+- [x] 5.2 Composition tests pass
+- [x] 5.3 Project regenerated
 
 ### Phase 6: Onboarding ViewModel
 

@@ -8,7 +8,7 @@ import Testing
 
 private func demoViewModel(_ fixture: DemoFixture) -> TodayViewModel {
     withDependencies {
-        DemoDependencies.apply(&$0, fixture: fixture)
+        DemoDependencies.apply(&$0, fixture: fixture, repository: DemoTrainingPlanRepository())
     } operation: {
         TodayViewModel(isDemo: true)
     }

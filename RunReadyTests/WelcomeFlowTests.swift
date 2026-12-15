@@ -18,7 +18,7 @@ import Testing
 
     #expect(router.phase == .demo(.keep))
     guard case let .demo(fixture) = router.phase else { return }
-    let today = DemoDependencies.todayViewModel(fixture: fixture)
+    let today = DemoDependencies.todayViewModel(fixture: fixture, repository: DemoTrainingPlanRepository())
     #expect(today.isDemo)
     #expect(today.demoLabel == "Demo")
     await today.load()

@@ -2,22 +2,28 @@ import Data
 import DemoData
 import Dependencies
 import Domain
+import Foundation
 import Testing
 
 @testable import RunReady
 
 // AC-5: Demo Mode resolves only synthetic DemoData implementations, never a live source.
 @Test func demoModeResolvesOnlySyntheticDependencies() {
-    let (repository, decider, clock) = withDependencies {
-        DemoDependencies.apply(&$0, fixture: .keep)
+    let shared = DemoTrainingPlanRepository()
+    let (repository, decider, clock, plans, source) = withDependencies {
+        DemoDependencies.apply(&$0, fixture: .keep, repository: shared)
     } operation: {
         @Dependency(\.recoveryInputsRepository) var repository
         @Dependency(\.recommendationDecider) var decider
         @Dependency(\.appClock) var clock
-        return (repository, decider, clock)
+        @Dependency(\.trainingPlanRepository) var plans
+        @Dependency(\.plannedWorkoutSource) var source
+        return (repository, decider, clock, plans, source)
     }
 
     #expect(repository is DemoRecoveryInputsRepository)
+    #expect((plans as? DemoTrainingPlanRepository) === shared)
+    #expect(source is DemoFixtureWorkoutSource)
     #expect(decider is DemoRecommendationDecider)
     #expect(clock.now == DemoClock.clock.now)
 }
@@ -25,7 +31,7 @@ import Testing
 // AC-5
 @Test(arguments: [DemoFixture.keep, .reduce, .rest, .missingSleep])
 func demoLoadCompletesWithoutAnyLiveDependency(fixture: DemoFixture) async {
-    let viewModel = DemoDependencies.todayViewModel(fixture: fixture)
+    let viewModel = DemoDependencies.todayViewModel(fixture: fixture, repository: DemoTrainingPlanRepository())
 
     await viewModel.load()
 
@@ -35,4 +41,43 @@ func demoLoadCompletesWithoutAnyLiveDependency(fixture: DemoFixture) async {
     case .loading, .failed, .healthAccessGuidance, .noTrainingPlan:
         Issue.record("Expected a Demo result, got \(viewModel.state)")
     }
+}
+
+private func samplePlan() throws -> SavedTrainingPlan {
+    let profile = try OnboardingProfile(goal: .generalFitness, workoutsPerWeek: 1, availableWeekdays: [.tuesday])
+    let day = LocalDay(year: 2026, month: 12, day: 1)
+    return SavedTrainingPlan(
+        profile: profile,
+        plan: WeeklyPlan(sessions: [PlannedWorkout(kind: .easy, plannedMinutes: 30, day: day)], shortfall: 0))
+}
+
+private func resolvedPlans(_ shared: DemoTrainingPlanRepository) -> any TrainingPlanRepository {
+    withDependencies {
+        DemoDependencies.apply(&$0, fixture: .keep, repository: shared)
+    } operation: {
+        @Dependency(\.trainingPlanRepository) var plans
+        return plans
+    }
+}
+
+// A save through one `apply` is visible through a second `apply` that shares the instance.
+@Test func aSaveIsVisibleThroughASecondCompositionWithTheSameRepository() async throws {
+    let shared = DemoTrainingPlanRepository()
+    let plan = try samplePlan()
+
+    try await resolvedPlans(shared).save(plan)
+
+    #expect(try await resolvedPlans(shared).load() == plan)
+}
+
+// AC-8: Demo Mode never writes to the live store.
+@Test func demoSaveLeavesALiveRepositoryOnATemporaryStoreEmpty() async throws {
+    let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: directory) }
+    let live = LiveTrainingPlanRepository(storeURL: directory.appendingPathComponent("plan.store"))
+
+    try await resolvedPlans(DemoTrainingPlanRepository()).save(try samplePlan())
+
+    #expect(try await live.load() == nil)
 }

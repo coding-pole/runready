@@ -14,6 +14,7 @@ Read these before you change anything. When they disagree with this file, they w
 | `context/tech/stack.md` | Stack choice and the reasons for it |
 | `context/tech/architecture.md` | Current architecture: layers, recommendation flow, Watch sync, testing |
 | `context/.v1-archive/foundation/architecture.md` | The full text of decisions D-1…D-19 (archived, read only) |
+| `context/design/README.md` | Visual design: design system, tokens, and a frame for every iPhone screen and state |
 | `context/foundation/lessons.md` (when it exists) | Recurring rules and pitfalls. Every lesson is a hard constraint. |
 | `.cp/repository-profile.yaml` | The verified commands (`bootstrap`, `full_check`, `targeted_test`, `build`) and the allowed paths. |
 | `context/changes/<id>/` | The ticket, plan, research, reviews and evidence of one change |
@@ -95,6 +96,11 @@ See `context/.v1-archive/foundation/architecture.md` for the reasons (D-n). Thes
 - Navigation state lives only in `AppRouter` (phase, tab, a typed `Hashable & Codable` path per tab, `sheet`). Every external entry point (URL, notification tap, `-route` launch argument) goes through `DeepLink` → `AppRouter.apply`. Views push with `NavigationLink(value:)`. ViewModels never hold the router.
 - Every element that is interactive or asserted in a test gets an `.accessibilityIdentifier` from the `A11yID` namespace (`"feature.element"`). Every view has a `#Preview` per state, built on DemoData. Launch arguments: `-demoMode`, `-fixture <name>`, `-route <deeplink>`, `-resetState`.
 
+**UI design**
+- Before you plan, build, change or review any iPhone view or UI component, read `context/design/README.md`. It leads to the design system, the exact tokens and the frames (`S-nn`, light and dark).
+- Find the frame for each state in your ticket in `context/design/screens/SCREENS.md` and look at its images. Cite the `S-nn` IDs in plans, handoffs and reviews.
+- Use only values from `context/design/design-system/tokens.json`. If a state has no frame, or a frame conflicts with the ticket, report it in the handoff. Accepted requirements win over frames.
+
 **Concurrency (D-10, D-11)**
 - Swift 6 language mode with complete checking. The app targets set `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor` and approachable concurrency, so don't add a redundant `@MainActor` there. The package stays nonisolated by default and does its I/O in actors.
 - Use `async/await` and actors, not completion handlers, Combine or `DispatchQueue`. Don't silence concurrency errors with `@unchecked Sendable` or `nonisolated(unsafe)` without a comment that says why.
@@ -130,7 +136,7 @@ See `context/.v1-archive/foundation/architecture.md` for the reasons (D-n). Thes
 
 ## Documentation conventions
 
-- Every documentation artifact lives under `context/`. Product docs (`context/product/`) and tech docs (`context/tech/`) are versioned and accepted: change them through the `cp-*` skills, because an edit invalidates the acceptance. Change-scoped docs go in `context/changes/<id>/`.
+- Every documentation artifact lives under `context/`. Product docs (`context/product/`) and tech docs (`context/tech/`) are versioned and accepted: change them through the `cp-*` skills, because an edit invalidates the acceptance. Change-scoped docs go in `context/changes/<id>/`. The design system and screen frames live in `context/design/`: edit their sources and rebuild, never the generated files.
 - Never write to `context/archive/`. It is immutable.
 - Cite code as `path:line` and requirements by stable ID (`FR-nnn`, `NFR-n`, `E-n`, `AC-n`). Never renumber an ID.
 - Hard-to-reverse decisions get an ADR (written by `cp-architecture` in `context/tech/adr/`).

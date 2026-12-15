@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "seq": 5,
+  "subject": "plan",
+  "decision": "rejected",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:5c800662a7969a51ace9c04c835ca4f95d246b5cd50e1f8e7b8e8c55580b204c"
+    },
+    {
+      "path": "reviews/plan-review-r5.md",
+      "sha256": "sha256:8e4cba62c813e48bd4fa44ff4c5339a69441123bcfd44c1e95bfe1e448e9a414"
+    }
+  ],
+  "note": "Decided by the coordinating agent under the user's explicit delegation. F17: add RunReadyTests/WelcomeFlowTests.swift and RunReadyTests/TodayLiveStatesTests.swift (and any other caller of the changed factories found by grep) to P5's files and update their calls. Grep for every caller of each signature you change in every step. F16 and F7 stay accepted.",
+  "at": "2026-12-15T10:31:47.222Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "961020fd765de0c3",
+    "kind": "plan"
+  }
+}

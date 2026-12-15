@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 2,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "revision": 2,
+  "dir": "handoff-r2",
+  "requirements": {
+    "path": "handoff-r2/requirements.md",
+    "sha256": "sha256:29b9895435136417bb258df833ca18d2394039e06a5e9e5f666e73e68cb09570"
+  },
+  "ticket": "linear:RUN-10",
+  "contentHash": "sha256:29b9895435136417bb258df833ca18d2394039e06a5e9e5f666e73e68cb09570",
+  "readinessRecord": {
+    "path": "context/readiness/RUN-10.json",
+    "sha256": "sha256:4db26013792ee0fbc9e008785a1741b239fb2f6763958b7d7d3ec2f82224cf5b"
+  },
+  "docs": {
+    "context/product/nfr.md": "sha256:815078d64f9dfef5ea07954f95a5d98be736136c859fbbf0b0627316422cba95",
+    "context/product/prd.md": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c",
+    "context/product/releases/mvp.md": "sha256:813e32b403525b8e22165cae7e6bff30bf5b8dc964ecc48e88a6fad227fb4072"
+  },
+  "approval": {
+    "path": "approvals/009-requirements.json",
+    "sha256": "sha256:dfbc11399a7af83e33d8b61a4833622200aed36c2f28ff9e5b79bc16eea46e0f"
+  },
+  "dependencies": [
+    "RUN-5",
+    "RUN-8"
+  ],
+  "adrs": [],
+  "frozenAt": "2026-12-15T12:17:43.927Z"
+}

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "step": "plan",
+  "attempt": 9,
+  "skill": "cp-plan",
+  "skillHash": "sha256:8b1f0a395c73a8412b99080efd2b9e8887248b8eda7df9f3680fdb92c2069f6b",
+  "inputs": [
+    {
+      "path": "handoff-r2/requirements.md",
+      "sha256": "sha256:29b9895435136417bb258df833ca18d2394039e06a5e9e5f666e73e68cb09570"
+    },
+    {
+      "path": "handoff-r2/docs/product/nfr.md",
+      "sha256": "sha256:815078d64f9dfef5ea07954f95a5d98be736136c859fbbf0b0627316422cba95"
+    },
+    {
+      "path": "handoff-r2/docs/product/prd.md",
+      "sha256": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c"
+    },
+    {
+      "path": "handoff-r2/docs/product/releases/mvp.md",
+      "sha256": "sha256:813e32b403525b8e22165cae7e6bff30bf5b8dc964ecc48e88a6fad227fb4072"
+    },
+    {
+      "path": "handoff-r2/handoff.json",
+      "sha256": "sha256:69a7592f74f673d1f05694c5b61dd8e95bd1c291d1949a8e2a1e90bc6dd5e411"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f4f4f6fb424ed4a70e522063bbe5a7ff1ddd6692aa8313e6cd80bf85b0118000"
+    },
+    {
+      "path": "reviews/plan-review-r8.md",
+      "sha256": "sha256:5e8d4f4ba4d112d42d9f189d4e0e5c369ebc37b47dd68ec885c4e3a4b8145a06"
+    },
+    {
+      "path": "plan-history/plan-r1.md",
+      "sha256": "sha256:f5ee70bfda5c19310515cce35ebee6fff335ece3eced14b3fde77b68312f8d69"
+    },
+    {
+      "path": "plan-history/plan-r8.md",
+      "sha256": "sha256:cb9837591c9f47b59881541e2a7b366b0f32b732351ca21962e2b3e108a03a3f"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:3e22315095e6556429c6b5f69d0f0533f891b62459453d48db7c55bc8b9d2473"
+    },
+    {
+      "path": "plan-brief.md",
+      "sha256": "sha256:e99619bcb9411b84dac6e33c5aa0b8ac13b226fa8bbcaf888daa08dbff5446e9"
+    },
+    {
+      "path": "plan-history/plan-r1.md",
+      "sha256": "sha256:f5ee70bfda5c19310515cce35ebee6fff335ece3eced14b3fde77b68312f8d69"
+    },
+    {
+      "path": "plan-history/plan-r8.md",
+      "sha256": "sha256:cb9837591c9f47b59881541e2a7b366b0f32b732351ca21962e2b3e108a03a3f"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f4f4f6fb424ed4a70e522063bbe5a7ff1ddd6692aa8313e6cd80bf85b0118000"
+    }
+  ],
+  "status": "completed",
+  "summary": "Revision 9 uses the refreshed main baseline and frozen ticket with approved design references. P1–P4 remain test-first and P5–P9 remain implementation steps. F22: onboarding and Today/Week states cite approved light and dark frames, shared SwiftUI tokens are introduced in P7 and reused in P8, and frame gaps and scope differences are documented. P8 uses a router-owned native Today/Week tab bar for the read-only Week view. P9 checks the framed states in light and dark appearance and the largest accessibility text size. F20 and F21 fixes carry forward. No planning questions. [AC mapping counted from plan.md: 9/9 mapped; automated 9, ui-qa 0, manual 0]",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

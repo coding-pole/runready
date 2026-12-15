@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "seq": 10,
+  "subject": "plan",
+  "decision": "approved",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:3e22315095e6556429c6b5f69d0f0533f891b62459453d48db7c55bc8b9d2473"
+    },
+    {
+      "path": "reviews/plan-review-r9.md",
+      "sha256": "sha256:30a7c253d728ed0d18ad9407bfea5ba6a5e155b6d4e33749698b273711e68ee9"
+    }
+  ],
+  "note": "y",
+  "at": "2026-12-15T12:23:19.014Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "c029a62862751a69",
+    "kind": "plan"
+  }
+}

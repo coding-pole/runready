@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "seq": 1,
+  "subject": "plan",
+  "decision": "rejected",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:f5ee70bfda5c19310515cce35ebee6fff335ece3eced14b3fde77b68312f8d69"
+    },
+    {
+      "path": "reviews/plan-review-r1.md",
+      "sha256": "sha256:d0b355c4757048a06f79242198d75fc6b97b8b1a0c179e06303beefc6378e2e5"
+    }
+  ],
+  "note": "Decided by the coordinating agent under the user's explicit delegation ('The decisions are yours'). Revise: F1 take fix A (Demo keeps fixture workout via a demo PlannedWorkoutSource; saved Demo plan drives onboarding and Week only). F2 app root/router owns one demo repository per Demo session, passed into every withDependencies factory; add the composition test. F3 add a launch-gate (ViewModel/app-root load of trainingPlanRepository) that sends a returning live runner with a saved plan straight to Today, skipping Welcome; test it; router stays dependency-free. F4 map AC-5 also to TodayViewModelTests (scheduled day shows saved session from a real saved-plan source on a temp store) and cite the P9 manual relaunch step. F5 map AC-8 to a test saving through the demo-composed repository then loading from a live repository on a temporary on-disk store asserting nil, plus the composition test. F6 add a minimal DeepLink type so -route goes through DeepLink -> AppRouter.apply. F7 keep as is (RUN-11 scope). F8 take the fix: lazy container inside the actor, failures surface as PersistenceError from load/save, with a test. Also drop the stray 'Q-1 and others' sentence.",
+  "at": "2026-12-15T10:21:07.143Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "e55c3bac06f348a1",
+    "kind": "plan"
+  }
+}

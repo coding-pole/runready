@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "step": "plan",
+  "attempt": 8,
+  "skill": "cp-plan",
+  "skillHash": "sha256:8b1f0a395c73a8412b99080efd2b9e8887248b8eda7df9f3680fdb92c2069f6b",
+  "inputs": [
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:5cb9078cce74f3eccf72900a352426eef5ec5f583dd197a9be614ad43a304a3b"
+    },
+    {
+      "path": "handoff/docs/product/nfr.md",
+      "sha256": "sha256:815078d64f9dfef5ea07954f95a5d98be736136c859fbbf0b0627316422cba95"
+    },
+    {
+      "path": "handoff/docs/product/prd.md",
+      "sha256": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c"
+    },
+    {
+      "path": "handoff/docs/product/releases/mvp.md",
+      "sha256": "sha256:813e32b403525b8e22165cae7e6bff30bf5b8dc964ecc48e88a6fad227fb4072"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:20a9602cfa598f58fe531fc794a80f4d46d4bbc44fd0f21a535b44915fe52d29"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f4f4f6fb424ed4a70e522063bbe5a7ff1ddd6692aa8313e6cd80bf85b0118000"
+    },
+    {
+      "path": "reviews/plan-review-r7.md",
+      "sha256": "sha256:e3b18a7fbbba2d08061b79c7936a517fd351665371078c66ab010b61e926706f"
+    },
+    {
+      "path": "plan-history/plan-r1.md",
+      "sha256": "sha256:f5ee70bfda5c19310515cce35ebee6fff335ece3eced14b3fde77b68312f8d69"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:cb9837591c9f47b59881541e2a7b366b0f32b732351ca21962e2b3e108a03a3f"
+    },
+    {
+      "path": "plan-brief.md",
+      "sha256": "sha256:70f1a3a0af87a5cb9ec12f3af5363e73bd808670087f17dbae6616dee812f591"
+    },
+    {
+      "path": "plan-history/plan-r1.md",
+      "sha256": "sha256:f5ee70bfda5c19310515cce35ebee6fff335ece3eced14b3fde77b68312f8d69"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f4f4f6fb424ed4a70e522063bbe5a7ff1ddd6692aa8313e6cd80bf85b0118000"
+    }
+  ],
+  "status": "completed",
+  "summary": "Revision 8 plans nine steps, P1–P4 test-first and P5–P9 implementation. F20: P5–P8 regenerate the Xcode project before other verification. F21: hasPlan and nextWorkout report typed persistence failures, the Domain use case maps them, and Today exposes a retryable failure, with Domain and ViewModel checks. F7 and F16 carry forward as previously recorded. No planning questions. [AC mapping counted from plan.md: 9/9 mapped; automated 9, ui-qa 0, manual 0]",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

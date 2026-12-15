@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 2,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "workflowVersion": "cp-workflow@2",
+  "title": "Onboarding creates a saved weekly plan",
+  "source": {
+    "kind": "ticket",
+    "ref": "linear:RUN-10",
+    "revision": "sha256:29b9895435136417bb258df833ca18d2394039e06a5e9e5f666e73e68cb09570"
+  },
+  "lightRoute": null,
+  "repository": {
+    "id": "coding-pole/runready",
+    "profileHash": "sha256:d7bb8c8fe002314c3530e54b2faab78085405ceaf43a12b01521ab4fde5fb0fb",
+    "baseBranch": "main",
+    "baseSha": "26a2dff40869c85576034bec597101a8fa476250"
+  },
+  "stage": "implementing",
+  "status": "active",
+  "currentStep": "P1",
+  "attempt": {
+    "startedAt": "2026-12-15T12:26:57.909Z",
+    "finishedAt": null,
+    "step": "P1",
+    "skill": null,
+    "mode": null,
+    "details": {
+      "parent": "26a2dff40869c85576034bec597101a8fa476250",
+      "handoff": {
+        "path": "handoffs/P1-a1.json",
+        "sha256": "sha256:880c4ecf54286541d8266f2466091c74d7a7a20ecca66f370a63f4e00880ca10"
+      },
+      "changedFiles": [
+        "Packages/RunReadyKit/Sources/Domain/Plan/PlanSketcher.swift",
+        "Packages/RunReadyKit/Sources/Domain/Plan/WeeklyPlan.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/PlanSketcherTests.swift"
+      ],
+      "scope": [
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Plan/PlanSketcher.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Plan/WeeklyPlan.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Tests/DomainTests/PlanSketcherTests.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        }
+      ],
+      "skillAttempt": {
+        "startedAt": "2026-12-15T12:23:46.602Z",
+        "finishedAt": null,
+        "step": "P1",
+        "skill": "cp-tdd",
+        "mode": "initial",
+        "details": {
+          "stepKey": "P1",
+          "parent": "26a2dff40869c85576034bec597101a8fa476250"
+        },
+        "id": "tdd-P1-a1",
+        "kind": "skill",
+        "intent": "cp-tdd P1",
+        "number": 1,
+        "handoffRepairs": 0,
+        "repairBaseline": null
+      },
+      "tdd": {
+        "evidence": "evidence/targeted/P1-a1.json",
+        "red": {
+          "run": 1,
+          "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/PlanSketcherTests.swift",
+          "exitCode": 1,
+          "outputHash": "sha256:839ed42e35144969a9d3a2449674bf4d88fa8fa669ae8b28a90ef79e7b8d4824",
+          "log": "evidence/targeted/P1-a1-tdd-1-red.log",
+          "testFiles": [
+            "Packages/RunReadyKit/Tests/DomainTests/PlanSketcherTests.swift"
+          ],
+          "redTree": "5b6f7d6d4be7ba5f02bc2fedcdd3a96290c16b1c"
+        },
+        "green": {
+          "run": 4,
+          "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/PlanSketcherTests.swift",
+          "exitCode": 0,
+          "outputHash": "sha256:6fdb9b299f1ca37aceb252c8587839a0565d8ca1aeeaaab8b0fba0a47dcc0044",
+          "log": "evidence/targeted/P1-a1-tdd-4-green.log",
+          "testFiles": [
+            "Packages/RunReadyKit/Tests/DomainTests/PlanSketcherTests.swift"
+          ]
+        }
+      },
+      "runnerGreen": {
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/PlanSketcherTests.swift",
+        "exitCode": 0,
+        "outputHash": "sha256:b056fed638a813c7ee147055debd55a5f19ee432a17769e0531c3d136693b393",
+        "log": "evidence/checkpoints/P1-runner-green.log",
+        "at": "2026-12-15T12:26:57.873Z"
+      }
+    },
+    "id": "checkpoint-P1-1",
+    "kind": "checkpoint",
+    "intent": "checkpoint commit P1"
+  },
+  "budgets": {
+    "checkRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "reviewRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "qaRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "repairTotal": {
+      "used": 0,
+      "max": 8
+    }
+  },
+  "repairCount": 0,
+  "lastApprovedPlan": "sha256:3e22315095e6556429c6b5f69d0f0533f891b62459453d48db7c55bc8b9d2473",
+  "pins": {
+    "requirements": "sha256:29b9895435136417bb258df833ca18d2394039e06a5e9e5f666e73e68cb09570",
+    "docs": {
+      "context/product/nfr.md": "sha256:815078d64f9dfef5ea07954f95a5d98be736136c859fbbf0b0627316422cba95",
+      "context/product/prd.md": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c",
+      "context/product/releases/mvp.md": "sha256:813e32b403525b8e22165cae7e6bff30bf5b8dc964ecc48e88a6fad227fb4072"
+    },
+    "plan": "sha256:3e22315095e6556429c6b5f69d0f0533f891b62459453d48db7c55bc8b9d2473",
+    "planReview": "sha256:30a7c253d728ed0d18ad9407bfea5ba6a5e155b6d4e33749698b273711e68ee9"
+  },
+  "worktree": {
+    "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/run-10-onboarding-creates-a-saved-weekly-plan",
+    "branch": "cp/run-10-onboarding-creates-a-saved-weekly-plan",
+    "lastCheckpoint": null,
+    "verifiedSha": null,
+    "verifiedTree": null
+  },
+  "pr": {
+    "number": null,
+    "headSha": null,
+    "url": null,
+    "finalSha": null
+  },
+  "repair": null,
+  "handoffRevision": 2,
+  "blocker": null,
+  "runner": {
+    "version": "0.6.0",
+    "hash": "sha256:dd4f60f70a50c0f35d4a50e154d546ee6172ba43fc3d53ae0c0c38766646ddf5"
+  },
+  "skillHashes": {
+    "cp-plan": "sha256:8b1f0a395c73a8412b99080efd2b9e8887248b8eda7df9f3680fdb92c2069f6b",
+    "cp-plan-review": "sha256:bfe73439a6830b66cd074fe04ee68e35ab9d2e0e6e112d6e18f976de879f5334",
+    "cp-tdd": "sha256:6c2ac698b39d4a17a807823d69db827d3349b66ed688e5b703259436e54dbb34"
+  },
+  "createdAt": "2026-12-15T10:11:13.726Z",
+  "updatedAt": "2026-12-15T12:26:57.909Z"
+}

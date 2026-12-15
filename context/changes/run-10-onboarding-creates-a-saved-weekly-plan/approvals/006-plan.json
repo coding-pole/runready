@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "seq": 6,
+  "subject": "plan",
+  "decision": "rejected",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:70af1f9f3bc6eb32638c99a03df3ed9619eb74b30fad89935f12434ca9317e6c"
+    },
+    {
+      "path": "reviews/plan-review-r6.md",
+      "sha256": "sha256:8903133657a38893c9dc2ed9b2f6cf7f6f25a9d5d366ae42ac0ad2d31432989e"
+    }
+  ],
+  "note": "Decided by the coordinating agent under the user's explicit delegation. F18: in P8, every Today factory and test helper (live helper, error factory, demo factory) sets plannedWorkoutSource explicitly so those cases reach the recovery repository; list the files. F19: P4 declares a public init(storeURL:) on LiveTrainingPlanRepository (default live URL in liveValue) for the temp-store tests. F16 and F7 stay accepted.",
+  "at": "2026-12-15T10:34:28.765Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "e164444963ed2116",
+    "kind": "plan"
+  }
+}

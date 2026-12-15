@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "seq": 7,
+  "subject": "plan",
+  "decision": "rejected",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:0ca62be644ce3073d4ec650e2bc9ece1154adcfd8a3ea79ea73e2c8174f50dfa"
+    },
+    {
+      "path": "reviews/plan-review-r7.md",
+      "sha256": "sha256:e3b18a7fbbba2d08061b79c7936a517fd351665371078c66ab010b61e926706f"
+    }
+  ],
+  "note": "Decided by the coordinating agent under the user's explicit delegation. F20: every step that adds files under RunReady/ or RunReadyTests/ (P5-P8 and any other) runs 'xcodegen generate' as the first automated check before xcodebuild. F21: nextWorkout(after:) and hasPlan() throw PersistenceError (mapped to DomainError in the use case); Today maps a thrown load error to its failed state, never to 'no plan'; add a test. F16 and F7 stay accepted.",
+  "at": "2026-12-15T10:38:19.926Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "3c5d9a7a08460955",
+    "kind": "plan"
+  }
+}

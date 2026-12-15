@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "step": "plan",
+  "attempt": 3,
+  "skill": "cp-plan",
+  "skillHash": "sha256:8b1f0a395c73a8412b99080efd2b9e8887248b8eda7df9f3680fdb92c2069f6b",
+  "inputs": [
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:5cb9078cce74f3eccf72900a352426eef5ec5f583dd197a9be614ad43a304a3b"
+    },
+    {
+      "path": "handoff/docs/product/nfr.md",
+      "sha256": "sha256:815078d64f9dfef5ea07954f95a5d98be736136c859fbbf0b0627316422cba95"
+    },
+    {
+      "path": "handoff/docs/product/prd.md",
+      "sha256": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c"
+    },
+    {
+      "path": "handoff/docs/product/releases/mvp.md",
+      "sha256": "sha256:813e32b403525b8e22165cae7e6bff30bf5b8dc964ecc48e88a6fad227fb4072"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:20a9602cfa598f58fe531fc794a80f4d46d4bbc44fd0f21a535b44915fe52d29"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f4f4f6fb424ed4a70e522063bbe5a7ff1ddd6692aa8313e6cd80bf85b0118000"
+    },
+    {
+      "path": "reviews/plan-review-r2.md",
+      "sha256": "sha256:c4b76227152d97d687fe642e749a693aed18d78bf923869a1f087cd1fed516e8"
+    },
+    {
+      "path": "plan-history/plan-r1.md",
+      "sha256": "sha256:f5ee70bfda5c19310515cce35ebee6fff335ece3eced14b3fde77b68312f8d69"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:ff8d8858217eab5ed692d22a7123017be0c75165fcb1b9d161dc3b6b7583d236"
+    },
+    {
+      "path": "plan-brief.md",
+      "sha256": "sha256:7c1c7c201fd9a105c56fb647b6339e3a28c20b2ed932adb0176b4ed1c5f5ffc2"
+    },
+    {
+      "path": "plan-history/plan-r1.md",
+      "sha256": "sha256:f5ee70bfda5c19310515cce35ebee6fff335ece3eced14b3fde77b68312f8d69"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f4f4f6fb424ed4a70e522063bbe5a7ff1ddd6692aa8313e6cd80bf85b0118000"
+    }
+  ],
+  "status": "completed",
+  "summary": "Revision 3 of the RUN-10 plan, 9 steps, IDs unchanged; addresses r2: F9 today-demo.yaml launches with -demoMode and keeps fixture assertions, onboarding flow separate; F10 P2 gets the app xcodebuild check (row 2.3); F11 LoadTodayRecommendation unchanged, async source feeds inputs.plannedWorkout via AssembleRecoveryInputs. F7 stays accepted. No Q-n. [AC mapping counted from plan.md: 9/9 mapped; automated 9, ui-qa 0, manual 0]",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

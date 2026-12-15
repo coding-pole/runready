@@ -612,18 +612,18 @@ Not applicable beyond a normal merge: there is no TestFlight build, backend or s
 
 #### Automated
 
-- [x] 7.1 Router and Welcome tests pass
-- [x] 7.2 Full app suite passes
-- [x] 7.3 Launch gate and DeepLink tests pass
-- [x] 7.4 Project regenerated
+- [x] 7.1 Router and Welcome tests pass — e397698
+- [x] 7.2 Full app suite passes — e397698
+- [x] 7.3 Launch gate and DeepLink tests pass — e397698
+- [x] 7.4 Project regenerated — e397698
 
 ### Phase 8: Today reads the saved plan, and Week
 
 #### Automated
 
-- [ ] 8.1 Today and Week tests pass
-- [ ] 8.2 Full app suite passes
-- [ ] 8.3 Project regenerated
+- [x] 8.1 Today and Week tests pass
+- [x] 8.2 Full app suite passes
+- [x] 8.3 Project regenerated
 
 ### Phase 9: Flows, format and lint
 

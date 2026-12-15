@@ -9,6 +9,7 @@ extension DeepLinkTests {
     @Test(arguments: [
         (["RunReady", "-route", "onboarding"], DeepLink.onboarding),
         (["RunReady", "-route", "today"], .today),
+        (["RunReady", "-route", "week"], .week),
     ])
     func routeArgumentsParseIntoALink(arguments: [String], expected: DeepLink) {
         #expect(DeepLink(arguments: arguments) == expected)
@@ -53,5 +54,16 @@ extension DeepLinkTests {
         router.apply(.today)
 
         #expect(router.phase == .demo(.keep))
+    }
+
+    @Test func routeWeekLandsOnTheWeekTab() {
+        let configuration = LaunchConfiguration(arguments: ["RunReady", "-route", "week"])
+
+        #expect(configuration.initialPhase == .demo(.keep))
+        #expect(configuration.initialTab == .week)
+    }
+
+    @Test func otherLaunchesStartOnToday() {
+        #expect(LaunchConfiguration(arguments: ["RunReady", "-demoMode"]).initialTab == .today)
     }
 }

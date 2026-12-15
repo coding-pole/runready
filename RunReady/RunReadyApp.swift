@@ -5,7 +5,8 @@ import SwiftUI
 @main
 struct RunReadyApp: App {
     @State private var router = AppRouter(
-        phase: LaunchConfiguration(arguments: ProcessInfo.processInfo.arguments).initialPhase)
+        phase: LaunchConfiguration(arguments: ProcessInfo.processInfo.arguments).initialPhase,
+        tab: LaunchConfiguration(arguments: ProcessInfo.processInfo.arguments).initialTab)
 
     /// One in-memory plan store per Demo session. It is root state, not router state (FR-014).
     @State private var demoRepository = DemoTrainingPlanRepository()
@@ -27,13 +28,35 @@ struct RunReadyApp: App {
                 onboarding(mode)
             case .live:
                 // Live Today resolves the live dependency values: Apple Health reads, the on-device decider.
-                TodayView(viewModel: LiveDependencies.todayViewModel())
+                mainTabs(
+                    today: TodayView(viewModel: LiveDependencies.todayViewModel(), onShowWeek: showWeek),
+                    week: WeekView(viewModel: LiveDependencies.weekViewModel()))
             case let .demo(fixture):
                 // Demo Mode is a dependency override at the app root (FR-014).
-                TodayView(viewModel: DemoDependencies.todayViewModel(fixture: fixture, repository: demoRepository))
-                    .id(fixture)
+                mainTabs(
+                    today: TodayView(
+                        viewModel: DemoDependencies.todayViewModel(fixture: fixture, repository: demoRepository),
+                        onShowWeek: showWeek),
+                    week: WeekView(viewModel: DemoDependencies.weekViewModel(repository: demoRepository))
+                )
+                .id(fixture)
             }
         }
+    }
+
+    private func showWeek() {
+        router.select(.week)
+    }
+
+    /// The native Today and Week tabs, with the selection owned by the router.
+    private func mainTabs(today: some View, week: some View) -> some View {
+        TabView(
+            selection: Binding(get: { router.tab }, set: { router.select($0) })
+        ) {
+            Tab("Today", systemImage: "figure.run", value: AppRouter.Tab.today) { today }
+            Tab("Week", systemImage: "calendar", value: AppRouter.Tab.week) { week }
+        }
+        .tint(DesignTheme.neutral.colors.text)
     }
 
     @ViewBuilder private func onboarding(_ mode: AppRouter.Mode) -> some View {

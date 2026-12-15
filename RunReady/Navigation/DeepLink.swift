@@ -3,6 +3,7 @@
 enum DeepLink: String, Hashable, Codable {
     case onboarding
     case today
+    case week
 
     /// The link named by `-route <name>`, or `nil` when the argument is absent or unknown.
     init?(arguments: [String]) {

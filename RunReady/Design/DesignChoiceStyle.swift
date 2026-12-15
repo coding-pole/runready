@@ -17,7 +17,10 @@ struct DesignChoiceStyle: ButtonStyle {
             .foregroundStyle(isSelected ? colors.onButton : colors.text)
             .padding(.horizontal, isCompact ? DesignSpace.xs : DesignSpace.l)
             .padding(.vertical, DesignSpace.s)
-            .frame(minWidth: minHeight, maxWidth: .infinity, minHeight: minHeight, alignment: isCompact ? .center : .leading)
+            .frame(
+                minWidth: minHeight, maxWidth: .infinity, minHeight: minHeight,
+                alignment: isCompact ? .center : .leading
+            )
             .background { shape.fill(isSelected ? colors.button : colors.panel) }
             .overlay { shape.strokeBorder(colors.line, lineWidth: isSelected ? 0 : 1.5) }
             .background { shape.fill(colors.buttonEdge).offset(y: isSelected ? depth : 0).opacity(isSelected ? 1 : 0) }

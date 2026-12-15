@@ -27,9 +27,11 @@ enum A11yID {
         static let completeness = "today.completeness"
         static let error = "today.error"
         static let retry = "today.retry"
-        static let testSessionBadge = "today.testSessionBadge"
         static let healthGuidance = "today.healthGuidance"
         static let noPlan = "today.noPlan"
+        static let unscheduled = "today.unscheduled"
+        static let nextSession = "today.nextSession"
+        static let weekLink = "today.weekLink"
     }
 
     enum Onboarding {
@@ -49,6 +51,18 @@ enum A11yID {
         static func weekday(_ number: Int) -> String { "onboarding.weekday.\(number)" }
         static func runs(_ count: Int) -> String { "onboarding.runs.\(count)" }
         static func session(_ index: Int) -> String { "onboarding.session.\(index)" }
+    }
+
+    enum Week {
+        static let title = "week.title"
+        static let demoBadge = "week.demoBadge"
+        static let loading = "week.loading"
+        static let empty = "week.empty"
+        static let error = "week.error"
+        static let retry = "week.retry"
+        static let list = "week.list"
+
+        static func session(_ index: Int) -> String { "week.session.\(index)" }
     }
 
     enum Launch {

@@ -1,6 +1,7 @@
 import Data
 import Dependencies
 import Domain
+import Foundation
 import Observation
 
 @Observable
@@ -13,6 +14,16 @@ final class TodayViewModel {
         /// Nothing could be read from Health. Worded as "check access", never "denied" (HealthKit hides read denial).
         case healthAccessGuidance(MessageDisplay)
         case noTrainingPlan(MessageDisplay)
+        /// A day with no session: a message and the next session, never a decision.
+        case unscheduled(UnscheduledDisplay)
+    }
+
+    struct UnscheduledDisplay: Equatable {
+        let title: String
+        let message: String
+        let weekLinkLabel: String
+        /// `false` when no session is left this week, so the message names no next run.
+        let hasNextSession: Bool
     }
 
     struct MessageDisplay: Equatable {
@@ -44,21 +55,44 @@ final class TodayViewModel {
 
     private(set) var state: State = .loading
     let isDemo: Bool
-    /// True when the planned workout is the fixed DEBUG test session rather than the runner's own plan.
-    let isTestSession: Bool
     let title = "Today"
     let demoLabel = "Demo"
-    let testSessionLabel = "Test session: a fixed 30 min easy run, not your plan"
-    let retryLabel = "Retry"
+    let retryLabel = "Try again"
+    let failedTitle = "That didn\u{2019}t load."
     private(set) var loadedDay: LocalDay?
 
     @ObservationIgnored @Dependency(\.appClock) private var clock
+    @ObservationIgnored @Dependency(\.plannedWorkoutSource) private var plannedWorkouts
     @ObservationIgnored @Dependency(\.recoveryInputsRepository) private var repository
     @ObservationIgnored @Dependency(\.recommendationDecider) private var decider
 
-    init(isDemo: Bool, isTestSession: Bool = false) {
+    init(isDemo: Bool) {
         self.isDemo = isDemo
-        self.isTestSession = isTestSession
+    }
+
+    /// The unscheduled, no-plan and failed states use the quiet neutral style; recommendations keep theirs.
+    var usesQuietStyle: Bool {
+        switch state {
+        case .unscheduled, .noTrainingPlan, .failed: true
+        case .loading, .incompleteData, .ready, .healthAccessGuidance: false
+        }
+    }
+
+    /// The date line above the headline, in the runner's calendar and language.
+    var dateText: String {
+        let formatter = DateFormatter()
+        formatter.locale = localizedCalendar.locale
+        formatter.calendar = localizedCalendar
+        formatter.timeZone = localizedCalendar.timeZone
+        formatter.setLocalizedDateFormatFromTemplate("EEEEdMMMM")
+        return formatter.string(from: clock.now)
+    }
+
+    /// The clock's calendar, with the runner's language when the clock sets none (as the fixed Demo clock does).
+    private var localizedCalendar: Calendar {
+        var calendar = clock.calendar
+        if calendar.locale == nil { calendar.locale = .autoupdatingCurrent }
+        return calendar
     }
 
     var disclaimer: String {
@@ -75,8 +109,15 @@ final class TodayViewModel {
         state = .loading
         loadedDay = currentDay
         do {
-            let today = try await LoadTodayRecommendation(clock: clock, repository: repository, decider: decider)()
-            state = Self.state(for: today)
+            switch try await ResolveTodaySession(clock: clock, source: plannedWorkouts)() {
+            case .scheduled:
+                let today = try await LoadTodayRecommendation(clock: clock, repository: repository, decider: decider)()
+                state = Self.state(for: today)
+            case let .unscheduled(next):
+                state = .unscheduled(Self.unscheduledDisplay(next: next, calendar: localizedCalendar))
+            case .noPlan:
+                state = Self.state(for: .noTrainingPlan)
+            }
         } catch {
             state = Self.state(for: error)
         }
@@ -111,9 +152,24 @@ final class TodayViewModel {
                 MessageDisplay(
                     title: "No training plan yet",
                     message: "Today's call compares your recovery with a planned run. Add a plan to get one."))
-        case .healthReadFailed, .inputsUnavailable, .planSaveFailed, .planLoadFailed:
-            return .failed(message: "Today's data couldn't be loaded.")
+        case .planLoadFailed:
+            return .failed(message: "Your saved plan couldn\u{2019}t be read.")
+        case .healthReadFailed, .inputsUnavailable, .planSaveFailed:
+            return .failed(message: "Today\u{2019}s data couldn\u{2019}t be loaded.")
         }
+    }
+
+    private static func unscheduledDisplay(next: PlannedWorkout?, calendar: Calendar) -> UnscheduledDisplay {
+        let message: String
+        if let next {
+            let weekday = calendar.weekdaySymbols[max(next.day.weekday(in: calendar) - 1, 0)]
+            message = "Next up is your \(runText(next.kind)) on \(weekday), \(next.plannedMinutes) min."
+        } else {
+            message = "There are no more runs planned this week."
+        }
+        return UnscheduledDisplay(
+            title: "No run planned today", message: message, weekLinkLabel: "See my week",
+            hasNextSession: next != nil)
     }
 
     private static func state(for today: TodayRecommendation) -> State {
@@ -159,6 +215,16 @@ final class TodayViewModel {
 
     private static func workoutText(_ workout: PlannedWorkout) -> String {
         "\(kindText(workout.kind)) · \(workout.plannedMinutes) min"
+    }
+
+    private static func runText(_ kind: WorkoutKind) -> String {
+        switch kind {
+        case .easy: "easy run"
+        case .recovery: "recovery run"
+        case .long: "long run"
+        case .tempo: "tempo run"
+        case .intervals: "intervals session"
+        }
     }
 
     private static func kindText(_ kind: WorkoutKind) -> String {

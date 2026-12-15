@@ -63,7 +63,11 @@ private struct PreviewHost: View {
 
     var body: some View {
         LaunchGateView(
-            viewModel: withDependencies { $0.trainingPlanRepository = repository } operation: { LaunchGateViewModel() },
+            viewModel: withDependencies {
+                $0.trainingPlanRepository = repository
+            } operation: {
+                LaunchGateViewModel()
+            },
             onReturningRunner: {}, onNewRunner: {})
     }
 }

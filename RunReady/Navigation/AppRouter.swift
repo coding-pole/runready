@@ -20,10 +20,23 @@ final class AppRouter {
         case live
     }
 
-    private(set) var phase: Phase
+    /// The two tabs of the main screen, once setup is done.
+    enum Tab: Hashable, Codable {
+        case today
+        case week
+    }
 
-    init(phase: Phase = .welcome) {
+    private(set) var phase: Phase
+    private(set) var tab: Tab
+
+    init(phase: Phase = .welcome, tab: Tab = .today) {
         self.phase = phase
+        self.tab = tab
+    }
+
+    /// Selects a tab. The current live or Demo mode stays as it is.
+    func select(_ tab: Tab) {
+        self.tab = tab
     }
 
     /// The mode the current phase runs in, or `nil` before a mode is chosen.
@@ -69,15 +82,27 @@ final class AppRouter {
         case let .demo(fixture): phase = .demo(fixture)
         case .live: phase = .live
         }
+        tab = .today
     }
 
     /// Applies an external entry point. Links keep the current mode, and default to Demo before one is chosen.
     func apply(_ link: DeepLink) {
         let current = mode ?? .demo(.defaultFixture)
         switch (link, current) {
-        case let (.onboarding, mode): phase = .onboarding(mode)
-        case let (.today, .demo(fixture)): phase = .demo(fixture)
-        case (.today, .live): phase = .live
+        case let (.onboarding, mode):
+            phase = .onboarding(mode)
+        case let (.today, .demo(fixture)):
+            phase = .demo(fixture)
+            tab = .today
+        case (.today, .live):
+            phase = .live
+            tab = .today
+        case let (.week, .demo(fixture)):
+            phase = .demo(fixture)
+            tab = .week
+        case (.week, .live):
+            phase = .live
+            tab = .week
         }
     }
 }

@@ -41,7 +41,7 @@ extension DemoCompositionTests {
         switch viewModel.state {
         case .ready, .incompleteData:
             break
-        case .loading, .failed, .healthAccessGuidance, .noTrainingPlan:
+        case .loading, .failed, .healthAccessGuidance, .noTrainingPlan, .unscheduled:
             Issue.record("Expected a Demo result, got \(viewModel.state)")
         }
     }
@@ -100,5 +100,27 @@ extension DemoCompositionTests {
         let saved = try await resolvedPlans(shared).load()
         #expect(saved?.profile.workoutsPerWeek == 1)
         #expect(saved?.plan.sessions.count == 1)
+    }
+
+    // The Week factory reads the plan the onboarding factory saved into the same demo repository.
+    @Test func aSaveThroughTheOnboardingFactoryIsVisibleThroughTheWeekFactory() async throws {
+        let shared = DemoTrainingPlanRepository()
+        let onboarding = DemoDependencies.onboardingViewModel(repository: shared)
+        onboarding.chooseGoal(.generalFitness)
+        onboarding.continueToWeek()
+        onboarding.setWorkoutsPerWeek(1)
+        onboarding.toggleWeekday(.wednesday)
+        onboarding.showPreview()
+        await onboarding.save()
+        let week = DemoDependencies.weekViewModel(repository: shared)
+
+        await week.load()
+
+        guard case let .ready(display) = week.state else {
+            Issue.record("Expected a ready Week, got \(week.state)")
+            return
+        }
+        #expect(display.rows.compactMap(\.session).count == 1)
+        #expect(week.isDemo)
     }
 }

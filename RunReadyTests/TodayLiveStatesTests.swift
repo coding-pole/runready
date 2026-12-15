@@ -10,14 +10,18 @@ import Testing
 private func liveViewModel(
     repository: any RecoveryInputsRepository,
     clock: any AppClock = DemoClock.clock,
-    isTestSession: Bool = false
+    plannedWorkouts: (any PlannedWorkoutSource)? = nil
 ) -> TodayViewModel {
     withDependencies {
         $0.appClock = clock
+        $0.plannedWorkoutSource =
+            plannedWorkouts
+            ?? FixedPlannedWorkoutSource(
+                workout: easyWorkout(on: LocalDay(date: clock.now, calendar: clock.calendar)))
         $0.recoveryInputsRepository = repository
         $0.recommendationDecider = DemoRecommendationDecider()
     } operation: {
-        TodayViewModel(isDemo: false, isTestSession: isTestSession)
+        TodayViewModel(isDemo: false)
     }
 }
 
@@ -49,7 +53,7 @@ func unavailableHealthShowsGuidanceThatNeverSaysDenied(error: DomainError) async
         clock: clock,
         health: EmptyHealthDataRepository(),
         plannedWorkouts: FixedPlannedWorkoutSource(workout: easyWorkout(on: today)))
-    let model = liveViewModel(repository: repository, isTestSession: true)
+    let model = liveViewModel(repository: repository)
 
     await model.load()
 
@@ -91,13 +95,13 @@ func unavailableHealthShowsGuidanceThatNeverSaysDenied(error: DomainError) async
     #expect(demo.disclaimer.contains("synthetic"))
 }
 
-// Non-DEBUG builds have no planned workout, so Today says there is no training plan yet.
+// With no planned workout, so Today says there is no training plan yet.
 @Test func withoutAPlannedWorkoutTodayShowsNoTrainingPlanAndNoCategory() async {
     let repository = LiveRecoveryInputsRepository(
         clock: DemoClock.clock,
         health: EmptyHealthDataRepository(),
         plannedWorkouts: FixedPlannedWorkoutSource(workout: nil))
-    let model = liveViewModel(repository: repository)
+    let model = liveViewModel(repository: repository, plannedWorkouts: FixedPlannedWorkoutSource(workout: nil))
 
     await model.load()
 
@@ -106,19 +110,6 @@ func unavailableHealthShowsGuidanceThatNeverSaysDenied(error: DomainError) async
         return
     }
     #expect(display.title == "No training plan yet")
-    #expect(!model.isTestSession)
-}
-
-// The DEBUG test session is labeled in the UI; it is never the runner's own plan.
-@Test func testSessionFlagReachesTheViewModelWithALabel() async throws {
-    let model = liveViewModel(
-        repository: DemoFailingRecoveryInputsRepository(error: .noTrainingPlan), isTestSession: true)
-
-    #expect(model.isTestSession)
-    #expect(model.testSessionLabel.localizedCaseInsensitiveContains("test session"))
-    #expect(
-        LivePlannedWorkoutSource.suppliesTestSession
-            == (try await LivePlannedWorkoutSource().workout(for: today) != nil))
 }
 
 // AC-11

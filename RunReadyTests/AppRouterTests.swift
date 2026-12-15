@@ -73,4 +73,42 @@ extension AppRouterTests {
 
         #expect(router.phase == .onboarding(.demo(.keep)))
     }
+
+    @Test func todayIsSelectedAfterOnboarding() {
+        let router = AppRouter(phase: .onboarding(.demo(.keep)), tab: .week)
+
+        router.finishOnboarding()
+
+        #expect(router.tab == .today)
+    }
+
+    @Test func tabSelectionWorksBothWaysAndKeepsTheMode() {
+        let live = AppRouter(phase: .live)
+        live.select(.week)
+        #expect(live.tab == .week)
+        #expect(live.phase == .live)
+        live.select(.today)
+        #expect(live.tab == .today)
+
+        let demo = AppRouter(phase: .demo(.reduce))
+        demo.select(.week)
+        #expect(demo.phase == .demo(.reduce))
+        demo.select(.today)
+        #expect(demo.tab == .today)
+    }
+
+    @Test func theWeekLinkSelectsWeekInTheCurrentMode() {
+        let live = AppRouter(phase: .live)
+        live.apply(.week)
+        #expect(live.phase == .live)
+        #expect(live.tab == .week)
+
+        let demo = AppRouter(phase: .demo(.rest))
+        demo.apply(.week)
+        #expect(demo.phase == .demo(.rest))
+        #expect(demo.tab == .week)
+
+        demo.apply(.today)
+        #expect(demo.tab == .today)
+    }
 }

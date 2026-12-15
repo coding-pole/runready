@@ -1,3 +1,5 @@
+// swiftlint:disable identifier_name
+// The short names (bg, xs, s, m, l, xl, go) mirror the keys of tokens.json one to one.
 import SwiftUI
 
 /// Shared design tokens, sourced from `context/design/design-system/tokens.json`. Views read roles from here and
@@ -115,3 +117,4 @@ extension View {
             .foregroundStyle(theme.colors.text)
     }
 }
+// swiftlint:enable identifier_name

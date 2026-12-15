@@ -36,7 +36,7 @@ After a new completed run is detected, the runner can rate how it felt once on i
 
 ## Technical Notes
 
-Dependencies: RUN-9 and RUN-10. Release capability references: FR-010 and FR-012. E-4. Use the existing Health workout ID for deduplication. Use the fixed AppClock and synthetic fixtures for day rollover and attribution tests. Keep all rating state device-local.
+Dependencies: RUN-9 and RUN-10. Release capability references: FR-010 and FR-012. E-4. Use the existing Health workout ID for deduplication. Use the fixed AppClock and synthetic fixtures for day rollover and attribution tests. Keep all rating state device-local. Design reference: `context/design/README.md`, frames S-16, S-17, S-27 and S-36 to S-39.
 
 ## Open Questions
 
@@ -46,6 +46,6 @@ None.
 epic: E-4
 dependencies: ["RUN-10","RUN-9"]
 doc_refs: ["nfr.md#requirements","releases/mvp.md#e-4"]
-design_refs: []
+design_refs: ["context/design/README.md","context/design/screens/SCREENS.md"]
 light_candidate: false
 ```

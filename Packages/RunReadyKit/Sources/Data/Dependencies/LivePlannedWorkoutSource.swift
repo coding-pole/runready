@@ -13,11 +13,14 @@ public struct LivePlannedWorkoutSource: PlannedWorkoutSource {
         #endif
     }()
 
-    public func workout(for day: LocalDay) -> PlannedWorkout? {
+    public func workout(for day: LocalDay) async throws(DomainError) -> PlannedWorkout? {
         #if DEBUG
             PlannedWorkout(kind: .easy, plannedMinutes: 30, day: day)
         #else
             nil
         #endif
     }
+    public func nextWorkout(after day: LocalDay) async throws(PersistenceError) -> PlannedWorkout? { nil }
+
+    public func hasPlan() async throws(PersistenceError) -> Bool { Self.suppliesTestSession }
 }

@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "step": "P2",
+  "commitSha": "ec5a56fdf1f763792b460e31fae56c0eba7ecd0f",
+  "parentSha": "5d475f53c0ef2077fb9c6d65227a3153619d2a7e",
+  "planHash": "sha256:3e22315095e6556429c6b5f69d0f0533f891b62459453d48db7c55bc8b9d2473",
+  "requirementsHash": "sha256:29b9895435136417bb258df833ca18d2394039e06a5e9e5f666e73e68cb09570",
+  "phaseHash": "sha256:46ef96313e94e21c4201bee410fd33b0ce5b6f6b51c84d5f08e66aba60984954",
+  "codeTreeHash": "sha256:c8f11ffb5025e961c711c600d62ca4bd0abff153eae77d2016d8f9b41ad4a32c",
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Domain/DomainError.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/PersistenceError.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/SaveOnboardingPlan.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/SavedTrainingPlan.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/TrainingPlanRepository.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/SaveOnboardingPlanTests.swift",
+    "RunReady/Features/Today/TodayViewModel.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/DomainError.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Plan/PersistenceError.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Plan/SaveOnboardingPlan.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Plan/SavedTrainingPlan.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Plan/TrainingPlanRepository.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/SaveOnboardingPlanTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/TodayViewModel.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/P2-a1.json",
+    "sha256": "sha256:66b02ea2043928de991e8881aa7d61732e08abbfef5e73d3af6b57ad4c1d3021"
+  },
+  "tdd": {
+    "evidence": "evidence/targeted/P2-a1.json",
+    "red": {
+      "run": 1,
+      "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/SaveOnboardingPlanTests.swift",
+      "exitCode": 1,
+      "outputHash": "sha256:f5ba5223dbe8987898cdd0ae0b9a8ad13db1c71f892e9c2287fe622d775ed5e1",
+      "log": "evidence/targeted/P2-a1-tdd-1-red.log",
+      "testFiles": [
+        "Packages/RunReadyKit/Tests/DomainTests/SaveOnboardingPlanTests.swift"
+      ],
+      "redTree": "d1fd8e64dd33d27cf5c3f61e4920458c5ad0938c"
+    },
+    "green": {
+      "run": 3,
+      "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/SaveOnboardingPlanTests.swift",
+      "exitCode": 0,
+      "outputHash": "sha256:b9526520994d75c173bc2a413fe5ea94ab96f3baa78a5e279ef6cd36c27369e5",
+      "log": "evidence/targeted/P2-a1-tdd-3-green.log",
+      "testFiles": [
+        "Packages/RunReadyKit/Tests/DomainTests/SaveOnboardingPlanTests.swift"
+      ]
+    }
+  },
+  "runnerGreen": {
+    "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/SaveOnboardingPlanTests.swift",
+    "exitCode": 0,
+    "outputHash": "sha256:04e37c04d02ddaebde21e32a2280ea682336f7a9a89a97c1759ea15b578e1c34",
+    "log": "evidence/checkpoints/P2-runner-green.log",
+    "at": "2026-12-15T12:31:22.840Z"
+  },
+  "adopted": false,
+  "at": "2026-12-15T12:31:23.114Z"
+}

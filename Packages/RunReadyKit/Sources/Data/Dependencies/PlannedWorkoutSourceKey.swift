@@ -15,5 +15,7 @@ extension DependencyValues {
 }
 
 private struct NoPlannedWorkoutSource: PlannedWorkoutSource {
-    func workout(for day: LocalDay) -> PlannedWorkout? { nil }
+    func workout(for day: LocalDay) async throws(DomainError) -> PlannedWorkout? { nil }
+    func nextWorkout(after day: LocalDay) async throws(PersistenceError) -> PlannedWorkout? { nil }
+    func hasPlan() async throws(PersistenceError) -> Bool { false }
 }

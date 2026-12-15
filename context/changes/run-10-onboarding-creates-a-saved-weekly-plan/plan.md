@@ -573,17 +573,17 @@ Not applicable beyond a normal merge: there is no TestFlight build, backend or s
 
 #### Automated
 
-- [x] 2.1 Use-case tests pass
-- [x] 2.2 Whole package stays green
-- [x] 2.3 App target still builds and tests pass
+- [x] 2.1 Use-case tests pass — ec5a56f
+- [x] 2.2 Whole package stays green — ec5a56f
+- [x] 2.3 App target still builds and tests pass — ec5a56f
 
 ### Phase 3: Resolve today's session from the saved plan
 
 #### Automated
 
-- [ ] 3.1 Resolution tests pass
-- [ ] 3.2 Whole package stays green
-- [ ] 3.3 App target and tests still pass
+- [x] 3.1 Resolution tests pass
+- [x] 3.2 Whole package stays green
+- [x] 3.3 App target and tests still pass
 
 ### Phase 4: Persist the plan with SwiftData
 

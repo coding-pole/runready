@@ -109,13 +109,15 @@ func unavailableHealthShowsGuidanceThatNeverSaysDenied(error: DomainError) async
 }
 
 // The DEBUG test session is labeled in the UI; it is never the runner's own plan.
-@Test func testSessionFlagReachesTheViewModelWithALabel() {
+@Test func testSessionFlagReachesTheViewModelWithALabel() async throws {
     let model = liveViewModel(
         repository: DemoFailingRecoveryInputsRepository(error: .noTrainingPlan), isTestSession: true)
 
     #expect(model.isTestSession)
     #expect(model.testSessionLabel.localizedCaseInsensitiveContains("test session"))
-    #expect(LivePlannedWorkoutSource.suppliesTestSession == (LivePlannedWorkoutSource().workout(for: today) != nil))
+    #expect(
+        LivePlannedWorkoutSource.suppliesTestSession
+            == (try await LivePlannedWorkoutSource().workout(for: today) != nil))
 }
 
 // AC-11

@@ -15,123 +15,23 @@
     "baseBranch": "main",
     "baseSha": "26a2dff40869c85576034bec597101a8fa476250"
   },
-  "stage": "implementing",
+  "stage": "verifying",
   "status": "active",
-  "currentStep": "R1",
+  "currentStep": null,
   "attempt": {
-    "startedAt": "2026-12-15T14:45:46.300Z",
+    "startedAt": "2026-12-15T14:45:50.187Z",
     "finishedAt": null,
-    "step": "R1",
+    "step": null,
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "cbf9e013ed676909f1805b20349519d0ac13e9e1",
-      "handoff": {
-        "path": "handoffs/R1-a1.json",
-        "sha256": "sha256:ca7a5485395305e6071f8387faffeee9bcb24c0ef98d956753f8644fbfeadbaa"
-      },
-      "changedFiles": [
-        ".maestro/flows/onboarding-demo.yaml",
-        "Packages/RunReadyKit/Sources/Data/Persistence/TrainingPlanRecord.swift",
-        "Packages/RunReadyKit/Tests/DataTests/TrainingPlanRepositoryTests.swift",
-        "RunReady/Composition/A11yID.swift",
-        "RunReady/Features/Onboarding/OnboardingView.swift",
-        "RunReady/Features/Onboarding/OnboardingViewModel.swift",
-        "RunReady/Features/Week/WeekView.swift",
-        "RunReady/Features/Week/WeekViewModel.swift",
-        "RunReadyTests/DemoCompositionTests.swift",
-        "RunReadyTests/OnboardingViewModelTests.swift",
-        "RunReadyTests/WeekViewModelTests.swift"
-      ],
-      "scope": [
-        {
-          "path": ".maestro/flows/onboarding-demo.yaml",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/Data/Persistence/TrainingPlanRecord.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Tests/DataTests/TrainingPlanRepositoryTests.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Composition/A11yID.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Onboarding/OnboardingView.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Onboarding/OnboardingViewModel.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Week/WeekView.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Week/WeekViewModel.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReadyTests/DemoCompositionTests.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReadyTests/OnboardingViewModelTests.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReadyTests/WeekViewModelTests.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        }
-      ],
-      "skillAttempt": {
-        "startedAt": "2026-12-15T14:39:24.011Z",
-        "finishedAt": null,
-        "step": "R1",
-        "skill": "cp-implement",
-        "mode": "fix-feedback",
-        "details": {
-          "stepKey": "R1",
-          "parent": "cbf9e013ed676909f1805b20349519d0ac13e9e1"
-        },
-        "id": "implement-R1-a1",
-        "kind": "skill",
-        "intent": "cp-implement R1",
-        "number": 1,
-        "handoffRepairs": 0,
-        "repairBaseline": null
-      }
+      "parent": "252e56e4ac0a46189b554f3e64a08101d98e92fd",
+      "tree": "sha256:7c226dc41c6380878f238b927c490ed5c6b6c9a815526bf81762cac07657dba0",
+      "reason": "local check record"
     },
-    "id": "checkpoint-R1-1",
-    "kind": "checkpoint",
-    "intent": "checkpoint commit R1"
+    "id": "context-verify-252e56e",
+    "kind": "context-commit",
+    "intent": "context-only commit with the local check record"
   },
   "budgets": {
     "checkRepairs": {
@@ -166,9 +66,9 @@
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/run-10-onboarding-creates-a-saved-weekly-plan",
     "branch": "cp/run-10-onboarding-creates-a-saved-weekly-plan",
-    "lastCheckpoint": "d780209a192f7273cf5dd982b19cbd6cbf141799",
-    "verifiedSha": "d780209a192f7273cf5dd982b19cbd6cbf141799",
-    "verifiedTree": "sha256:81ae59f6bad66039398a7ab495326c1e0851c0723734c8a09de931ee3c8588b2"
+    "lastCheckpoint": "252e56e4ac0a46189b554f3e64a08101d98e92fd",
+    "verifiedSha": "252e56e4ac0a46189b554f3e64a08101d98e92fd",
+    "verifiedTree": "sha256:7c226dc41c6380878f238b927c490ed5c6b6c9a815526bf81762cac07657dba0"
   },
   "pr": {
     "number": 6,
@@ -176,17 +76,7 @@
     "url": "https://github.com/coding-pole/runready/pull/6",
     "finalSha": null
   },
-  "repair": {
-    "kind": "feedback",
-    "n": 1,
-    "step": "R1",
-    "mode": "fix-feedback",
-    "reason": "Fix six verified code-review findings in onboarding, Week and plan storage",
-    "evidence": [
-      "feedback/rev-1.json"
-    ],
-    "revision": 1
-  },
+  "repair": null,
   "handoffRevision": 2,
   "blocker": null,
   "runner": {
@@ -201,5 +91,5 @@
     "cp-impl-review": "sha256:b5b78969db8b81cc53a894204a173d47e2eb4727db450f7f79dfd02cec4bee55"
   },
   "createdAt": "2026-12-15T10:11:13.726Z",
-  "updatedAt": "2026-12-15T14:45:46.301Z"
+  "updatedAt": "2026-12-15T14:45:50.187Z"
 }

@@ -1,7 +1,7 @@
 ---
 change_id: run-10-onboarding-creates-a-saved-weekly-plan
 title: "Onboarding creates a saved weekly plan"
-status: implementing
+status: verifying
 created: 2026-12-15
 updated: 2026-12-15
 archived_at: null

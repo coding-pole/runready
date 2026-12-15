@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "runner": "cp",
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "capability": "repository.full_check",
+  "commitSha": "252e56e4ac0a46189b554f3e64a08101d98e92fd",
+  "codeTreeHash": "sha256:7c226dc41c6380878f238b927c490ed5c6b6c9a815526bf81762cac07657dba0",
+  "profileHash": "sha256:d7bb8c8fe002314c3530e54b2faab78085405ceaf43a12b01521ab4fde5fb0fb",
+  "resolvedCommand": "xcrun swift test --package-path Packages/RunReadyKit",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-15T14:45:46.697Z",
+  "finishedAt": "2026-12-15T14:45:50.167Z",
+  "logArtifact": "evidence/local-check-252e56e.log",
+  "result": "passed",
+  "category": null
+}

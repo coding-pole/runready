@@ -3,6 +3,7 @@ import DemoData
 import Dependencies
 import Domain
 import Foundation
+import Synchronization
 import Testing
 
 @testable import RunReady
@@ -122,5 +123,49 @@ extension DemoCompositionTests {
         }
         #expect(display.rows.compactMap(\.session).count == 1)
         #expect(week.isDemo)
+    }
+
+    /// A stand-in for the live store that counts every call, so a test can prove Demo Mode never reaches it.
+    private final class CountingLiveTrainingPlanRepository: TrainingPlanRepository {
+        private let counts = Mutex((saves: 0, loads: 0))
+        var calls: Int { counts.withLock { $0.saves + $0.loads } }
+
+        func save(_ plan: SavedTrainingPlan) async throws(PersistenceError) {
+            counts.withLock { $0.saves += 1 }
+        }
+
+        func load() async throws(PersistenceError) -> SavedTrainingPlan? {
+            counts.withLock { $0.loads += 1 }
+            return nil
+        }
+    }
+
+    // AC-8: with a live repository registered underneath, the Demo factories never call it.
+    @Test func theDemoFactoriesNeverCallALiveRepositoryRegisteredUnderneath() async throws {
+        let live = CountingLiveTrainingPlanRepository()
+        let shared = DemoTrainingPlanRepository()
+        let (onboarding, week) = withDependencies {
+            $0.trainingPlanRepository = live
+        } operation: {
+            (
+                DemoDependencies.onboardingViewModel(repository: shared),
+                DemoDependencies.weekViewModel(repository: shared)
+            )
+        }
+        onboarding.chooseGoal(.generalFitness)
+        onboarding.continueToWeek()
+        onboarding.setWorkoutsPerWeek(1)
+        onboarding.toggleWeekday(.wednesday)
+        onboarding.showPreview()
+
+        await onboarding.save()
+        await week.load()
+
+        #expect(live.calls == 0)
+        #expect(try await shared.load()?.plan.sessions.count == 1)
+        guard case .ready = week.state else {
+            Issue.record("Expected a ready Week, got \(week.state)")
+            return
+        }
     }
 }

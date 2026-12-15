@@ -42,6 +42,7 @@ enum A11yID {
         static let error = "onboarding.error"
         static let preview = "onboarding.preview"
         static let back = "onboarding.back"
+        static let backToGoal = "onboarding.backToGoal"
         static let save = "onboarding.save"
         static let saveError = "onboarding.saveError"
         static let retry = "onboarding.retry"
@@ -61,6 +62,7 @@ enum A11yID {
         static let error = "week.error"
         static let retry = "week.retry"
         static let list = "week.list"
+        static let shortfall = "week.shortfall"
 
         static func session(_ index: Int) -> String { "week.session.\(index)" }
     }

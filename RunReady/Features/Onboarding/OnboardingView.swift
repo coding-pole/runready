@@ -27,6 +27,11 @@ struct OnboardingView: View {
     private var questions: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DesignSpace.l) {
+                if viewModel.step == .week {
+                    BackControl(
+                        title: viewModel.backLabel, accessibilityLabel: viewModel.backAccessibilityLabel,
+                        action: { viewModel.back() })
+                }
                 HStack(spacing: DesignSpace.l) {
                     ProgressSegments(total: 3, reached: viewModel.progressStep)
                     if viewModel.isDemo {
@@ -118,6 +123,34 @@ struct OnboardingView: View {
         .padding(.horizontal, DesignSpace.xxl)
         .padding(.bottom, DesignSpace.s)
         .background(DesignTheme.go.colors.bg)
+    }
+}
+
+/// A quiet way back to the goal question. No frame draws it; it uses the label type, the soft text colour and the
+/// 44 pt target from the design tokens.
+private struct BackControl: View {
+    let title: String
+    let accessibilityLabel: String
+    let action: () -> Void
+    @Environment(\.designTheme) private var theme
+    @ScaledMetric(relativeTo: .body) private var target = DesignSize.target
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: DesignSpace.xs) {
+                Image(systemName: "chevron.left")
+                    .imageScale(.small)
+                    .accessibilityHidden(true)
+                Text(title)
+            }
+            .designFont(.label)
+            .foregroundStyle(theme.colors.textSoft)
+            .frame(minWidth: target, minHeight: target, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(accessibilityLabel)
+        .accessibilityIdentifier(A11yID.Onboarding.backToGoal)
     }
 }
 

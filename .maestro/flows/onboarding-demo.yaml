@@ -10,6 +10,15 @@ appId: dev.runready.app
     id: "onboarding.goal.generalFitness"
 - tapOn:
     id: "onboarding.next"
+# The week question opens with its correction, and a back control returns to the goal (AC-2, AC-7).
+- assertVisible:
+    id: "onboarding.error"
+- tapOn:
+    id: "onboarding.backToGoal"
+- assertVisible:
+    id: "onboarding.goal.raceTraining"
+- tapOn:
+    id: "onboarding.next"
 - tapOn:
     id: "onboarding.runs.3"
 - tapOn:

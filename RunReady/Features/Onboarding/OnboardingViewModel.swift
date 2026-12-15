@@ -66,6 +66,8 @@ final class OnboardingViewModel {
     private(set) var workoutsPerWeek = 3
     private(set) var selectedWeekdays: Set<Locale.Weekday> = []
     private var previewedProfile: OnboardingProfile?
+    /// The day the shown preview was sketched for. A save on a later day shows a new preview first.
+    private var previewedDay: LocalDay?
     /// The last preview shown, kept so the saving and save-failed screens still list the week.
     private(set) var lastPreview: PreviewDisplay?
 
@@ -76,6 +78,8 @@ final class OnboardingViewModel {
     let workoutsQuestion = "How many runs?"
     let daysQuestion = "Which days work?"
     let nextLabel = "Next"
+    let backLabel = "Back"
+    let backAccessibilityLabel = "Back to the goal question"
     let continueLabel = "See my plan"
     let previewTitle = "Here\u{2019}s your week."
     let saveLabel = "Save my plan"
@@ -164,7 +168,7 @@ final class OnboardingViewModel {
 
     func continueToWeek() {
         step = .week
-        state = .editing(correction: nil)
+        state = .editing(correction: validationError.map(Self.correction(for:)))
     }
 
     /// Validates the answers and shows the preview, or stays in editing with a correction message.
@@ -172,12 +176,10 @@ final class OnboardingViewModel {
         do {
             let profile = try OnboardingProfile(
                 goal: goal, workoutsPerWeek: workoutsPerWeek, availableWeekdays: selectedWeekdays)
-            previewedProfile = profile
-            let preview = display(for: profile)
-            lastPreview = preview
-            state = .preview(preview)
+            presentPreview(for: profile)
         } catch {
             previewedProfile = nil
+            previewedDay = nil
             state = .editing(correction: Self.correction(for: error))
         }
     }
@@ -189,6 +191,7 @@ final class OnboardingViewModel {
             state = .editing(correction: nil)
         case (.editing, .week):
             step = .goal
+            state = .editing(correction: nil)
         default:
             break
         }
@@ -196,6 +199,11 @@ final class OnboardingViewModel {
 
     func save() async {
         guard let profile = previewedProfile else { return }
+        // The runner confirmed the plan shown. When the day changed since, that plan is stale: show the new one.
+        guard previewedDay == currentDay else {
+            presentPreview(for: profile)
+            return
+        }
         state = .saving
         do {
             _ = try await SaveOnboardingPlan(clock: clock, repository: repository)(profile: profile)
@@ -203,6 +211,18 @@ final class OnboardingViewModel {
         } catch {
             state = .saveFailed(message: saveFailedMessage)
         }
+    }
+
+    private var currentDay: LocalDay {
+        LocalDay(date: clock.now, calendar: clock.calendar)
+    }
+
+    private func presentPreview(for profile: OnboardingProfile) {
+        previewedProfile = profile
+        previewedDay = currentDay
+        let preview = display(for: profile)
+        lastPreview = preview
+        state = .preview(preview)
     }
 
     /// Shows the correction as soon as an answer makes the week impossible, and removes it once it is fixed.
@@ -239,7 +259,8 @@ final class OnboardingViewModel {
         return (0..<(7 - elapsed)).map { today.adding(days: $0, in: calendar) }
     }
 
-    private static func shortfallMessage(plan: WeeklyPlan, requested: Int) -> String {
+    /// Also used by Week, so a saved plan explains its shortfall in the preview's words.
+    static func shortfallMessage(plan: WeeklyPlan, requested: Int) -> String {
         "Only \(plan.sessions.count) of your \(requested) runs fit in the days left this week."
     }
 

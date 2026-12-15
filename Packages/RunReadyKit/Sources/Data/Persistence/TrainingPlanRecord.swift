@@ -14,6 +14,10 @@
             let minutes: Int
             let day: LocalDay
         }
+        /// The stored layout. Bump it with a migration when the payload changes; an unknown version fails to load.
+        static let currentVersion = 1
+
+        let version: Int
         let goal: OnboardingGoal
         let workoutsPerWeek: Int
         let weekdays: [Int]
@@ -21,6 +25,7 @@
         let shortfall: Int
 
         init(_ saved: SavedTrainingPlan) {
+            version = Self.currentVersion
             goal = saved.profile.goal
             workoutsPerWeek = saved.profile.workoutsPerWeek
             weekdays = Array(saved.profile.availability.availableWeekdays).sorted()
@@ -30,6 +35,7 @@
 
         func domain() throws -> SavedTrainingPlan {
             let weekdays: [Locale.Weekday] = [.sunday, .monday, .tuesday, .wednesday, .thursday, .friday, .saturday]
+            guard version == Self.currentVersion else { throw PersistenceError.loadFailed }
             guard self.weekdays.allSatisfy({ (1...7).contains($0) }) else { throw PersistenceError.loadFailed }
             let profile = try OnboardingProfile(
                 goal: goal, workoutsPerWeek: workoutsPerWeek,

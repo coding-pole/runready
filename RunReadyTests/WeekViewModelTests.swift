@@ -72,4 +72,57 @@ extension WeekViewModelTests {
 
         #expect(model.state == .failed(message: model.failedMessage))
     }
+
+    // A save late in the week can hold no sessions. It is a saved plan with its empty days, not "no plan".
+    @Test func aSaturdaySaveWithNoSessionsLeftShowsTheEmptyWeekWithItsShortfall() async throws {
+        var calendar = mondayClock.calendar
+        calendar.firstWeekday = 2
+        let saturday = calendar.date(from: DateComponents(year: 2026, month: 12, day: 12, hour: 9)) ?? Date()
+        let repository = DemoTrainingPlanRepository()
+        let onboarding = withDependencies {
+            $0.appClock = FixedClock(now: saturday, calendar: calendar)
+            $0.trainingPlanRepository = repository
+        } operation: {
+            OnboardingViewModel()
+        }
+        onboarding.chooseGoal(.generalFitness)
+        onboarding.continueToWeek()
+        onboarding.setWorkoutsPerWeek(2)
+        onboarding.toggleWeekday(.monday)
+        onboarding.toggleWeekday(.tuesday)
+        onboarding.showPreview()
+        await onboarding.save()
+        let model = withDependencies {
+            $0.appClock = FixedClock(now: saturday, calendar: calendar)
+            $0.trainingPlanRepository = repository
+        } operation: {
+            WeekViewModel()
+        }
+
+        await model.load()
+
+        guard case let .ready(display) = model.state else {
+            Issue.record("Expected a ready Week, got \(model.state)")
+            return
+        }
+        #expect(display.rows.map(\.dayTitle) == ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"])
+        #expect(display.rows.allSatisfy { $0.session == nil })
+        #expect(display.rows.filter(\.isToday).map(\.dayTitle) == ["Sat"])
+        #expect(display.subtitle == "0 runs planned")
+        #expect(display.shortfallMessage == "Only 0 of your 2 runs fit in the days left this week.")
+    }
+
+    @Test func aFullPlanHasNoShortfallMessage() async throws {
+        let repository = DemoTrainingPlanRepository()
+        try await repository.save(try savedPlan())
+        let model = makeViewModel(repository)
+
+        await model.load()
+
+        guard case let .ready(display) = model.state else {
+            Issue.record("Expected a ready Week, got \(model.state)")
+            return
+        }
+        #expect(display.shortfallMessage == nil)
+    }
 }

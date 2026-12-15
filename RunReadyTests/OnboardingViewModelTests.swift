@@ -2,6 +2,7 @@ import DemoData
 import Dependencies
 import Domain
 import Foundation
+import Synchronization
 import Testing
 
 @testable import RunReady
@@ -58,6 +59,38 @@ private func answer(
 private func previewDisplay(_ model: OnboardingViewModel) -> OnboardingViewModel.PreviewDisplay? {
     guard case let .preview(display) = model.state else { return nil }
     return display
+}
+
+/// A clock a test can move across midnight.
+private final class MovableClock: AppClock {
+    private let current: Mutex<Date>
+    let calendar: Calendar
+
+    init(now: Date, calendar: Calendar) {
+        current = Mutex(now)
+        self.calendar = calendar
+    }
+
+    var now: Date { current.withLock { $0 } }
+    func advance(by seconds: TimeInterval) { current.withLock { $0 = $0.addingTimeInterval(seconds) } }
+}
+
+/// Monday 2026-12-07, 23:50 in the Monday-first calendar, ten minutes before midnight.
+private func lateMondayClock() -> MovableClock {
+    let calendar = mondayClock.calendar
+    let date = calendar.date(from: DateComponents(year: 2026, month: 12, day: 7, hour: 23, minute: 50)) ?? Date()
+    return MovableClock(now: date, calendar: calendar)
+}
+
+private func makeViewModel(
+    clock: MovableClock, repository: any TrainingPlanRepository, onSaved: @escaping () -> Void = {}
+) -> OnboardingViewModel {
+    withDependencies {
+        $0.appClock = clock
+        $0.trainingPlanRepository = repository
+    } operation: {
+        OnboardingViewModel(onSaved: onSaved)
+    }
 }
 
 @Suite struct OnboardingViewModelTests {}
@@ -235,5 +268,113 @@ extension OnboardingViewModelTests {
         await model.save()
 
         #expect(model.answerSummary == ["Race training", "2 runs a week", "Monday, Wednesday"])
+    }
+
+    // AC-2, S-28: the week question opens with its correction, before any answer is changed.
+    @Test func theWeekQuestionOpensWithTheCorrectionForTheCurrentAnswers() {
+        let model = makeViewModel(repository: FakeTrainingPlanRepository())
+        model.chooseGoal(.generalFitness)
+
+        model.continueToWeek()
+
+        #expect(model.step == .week)
+        #expect(model.workoutsPerWeek == 3)
+        #expect(model.state == .editing(correction: "Pick at least one day."))
+        #expect(!model.canPreview)
+    }
+
+    // AC-7: the week question goes back to the goal question and keeps every answer.
+    @Test func backFromTheWeekQuestionReturnsToTheGoalWithAllAnswersKept() {
+        let model = makeViewModel(repository: FakeTrainingPlanRepository())
+        answer(model, goal: .raceTraining, runs: 2, days: [.monday, .friday])
+
+        model.back()
+
+        #expect(model.step == .goal)
+        #expect(model.progressStep == 1)
+        #expect(model.state == .editing(correction: nil))
+        #expect(model.goal == .raceTraining)
+        #expect(model.workoutsPerWeek == 2)
+        #expect(model.selectedWeekdays == [.monday, .friday])
+        #expect(model.backLabel == "Back")
+        #expect(model.backAccessibilityLabel == "Back to the goal question")
+
+        model.chooseGoal(.returnToRunning)
+        model.continueToWeek()
+        model.showPreview()
+
+        #expect(previewDisplay(model)?.sessions.count == 2)
+    }
+
+    @Test func backFromAnInvalidWeekQuestionClearsTheCorrectionOnTheGoalQuestion() {
+        let model = makeViewModel(repository: FakeTrainingPlanRepository())
+        answer(model, runs: 3, days: [.monday])
+        #expect(model.state == .editing(correction: "Pick 2 more days, or plan 1 run."))
+
+        model.back()
+
+        #expect(model.state == .editing(correction: nil))
+        #expect(model.selectedWeekdays == [.monday])
+    }
+
+    @Test func backOnTheGoalQuestionDoesNothing() {
+        let model = makeViewModel(repository: FakeTrainingPlanRepository())
+
+        model.back()
+
+        #expect(model.step == .goal)
+        #expect(model.state == .editing(correction: nil))
+    }
+
+    // The saved plan is the confirmed preview: a first save after midnight shows a new preview and saves nothing.
+    @Test func aFirstSaveAfterMidnightRebuildsThePreviewInsteadOfSaving() async throws {
+        let clock = lateMondayClock()
+        let repository = FakeTrainingPlanRepository()
+        var savedCount = 0
+        let model = makeViewModel(clock: clock, repository: repository, onSaved: { savedCount += 1 })
+        answer(model, runs: 2, days: [.monday, .tuesday, .wednesday])
+        model.showPreview()
+        let before = try #require(previewDisplay(model))
+        #expect(before.sessions.map(\.dayTitle) == ["Monday", "Wednesday"])
+        clock.advance(by: 20 * 60)
+
+        await model.save()
+
+        let after = try #require(previewDisplay(model))
+        #expect(await repository.saved == nil)
+        #expect(savedCount == 0)
+        #expect(after.sessions.map(\.dayTitle) == ["Tuesday", "Wednesday"])
+        #expect(after.slots.first?.shortDayTitle == "Tue")
+
+        await model.save()
+
+        let saved = try #require(await repository.saved)
+        #expect(saved.plan.sessions.map(\.day) == after.sessions.map(\.id))
+        #expect(savedCount == 1)
+    }
+
+    @Test func aRetryAfterMidnightRebuildsThePreviewInsteadOfSaving() async throws {
+        let clock = lateMondayClock()
+        let repository = FakeTrainingPlanRepository(failures: 1)
+        var savedCount = 0
+        let model = makeViewModel(clock: clock, repository: repository, onSaved: { savedCount += 1 })
+        answer(model, runs: 2, days: [.monday, .tuesday, .wednesday])
+        model.showPreview()
+        await model.save()
+        #expect(model.state == .saveFailed(message: model.saveFailedMessage))
+        clock.advance(by: 20 * 60)
+
+        await model.save()
+
+        let after = try #require(previewDisplay(model))
+        #expect(await repository.saved == nil)
+        #expect(savedCount == 0)
+        #expect(after.sessions.map(\.dayTitle) == ["Tuesday", "Wednesday"])
+
+        await model.save()
+
+        let saved = try #require(await repository.saved)
+        #expect(saved.plan.sessions.map(\.day) == after.sessions.map(\.id))
+        #expect(savedCount == 1)
     }
 }

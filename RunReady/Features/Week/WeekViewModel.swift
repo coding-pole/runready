@@ -16,6 +16,8 @@ final class WeekViewModel {
     struct WeekDisplay: Equatable {
         let subtitle: String
         let rows: [DayRow]
+        /// Set when fewer sessions fit in the saved week than the runner asked for.
+        let shortfallMessage: String?
     }
 
     struct DayRow: Equatable, Identifiable {
@@ -53,11 +55,11 @@ final class WeekViewModel {
 
     func load() async {
         do {
-            guard let saved = try await repository.load(), !saved.plan.sessions.isEmpty else {
+            guard let saved = try await repository.load() else {
                 state = .empty
                 return
             }
-            state = .ready(display(for: saved.plan))
+            state = .ready(display(for: saved))
         } catch {
             state = .failed(message: failedMessage)
         }
@@ -68,11 +70,13 @@ final class WeekViewModel {
         await load()
     }
 
-    private func display(for plan: WeeklyPlan) -> WeekDisplay {
+    private func display(for saved: SavedTrainingPlan) -> WeekDisplay {
+        let plan = saved.plan
         let calendar = clock.calendar
         let today = LocalDay(date: clock.now, calendar: calendar)
         let sessions = plan.sessions.sorted { $0.day < $1.day }
-        let first = sessions[0].day
+        // A plan saved late in the week can hold no sessions; its week is then the current one.
+        let first = sessions.first?.day ?? today
         let elapsed = (first.weekday(in: calendar) - calendar.firstWeekday + 7) % 7
         let weekStart = first.adding(days: -elapsed, in: calendar)
         let rows = (0..<7).map { offset -> DayRow in
@@ -88,7 +92,11 @@ final class WeekViewModel {
                 })
         }
         let count = sessions.count
-        return WeekDisplay(subtitle: "\(count) \(count == 1 ? "run" : "runs") planned", rows: rows)
+        let shortfall =
+            plan.shortfall > 0
+            ? OnboardingViewModel.shortfallMessage(plan: plan, requested: saved.profile.workoutsPerWeek) : nil
+        return WeekDisplay(
+            subtitle: "\(count) \(count == 1 ? "run" : "runs") planned", rows: rows, shortfallMessage: shortfall)
     }
 
     private static func kindTitle(_ kind: WorkoutKind) -> String {

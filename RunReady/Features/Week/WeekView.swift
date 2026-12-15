@@ -64,6 +64,10 @@ struct WeekView: View {
             }
         case let .ready(display):
             VStack(alignment: .leading, spacing: DesignSpace.m) {
+                if let note = display.shortfallMessage {
+                    DesignNotice(message: note)
+                        .accessibilityIdentifier(A11yID.Week.shortfall)
+                }
                 ForEach(display.rows) { row in
                     WeekDayRow(row: row, todayLabel: viewModel.todayLabel)
                 }

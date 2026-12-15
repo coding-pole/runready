@@ -1,7 +1,9 @@
-import Data
 import Domain
 import Foundation
+import SwiftData
 import Testing
+
+@testable import Data
 
 @Suite struct TrainingPlanRepositoryTests {
     private func plan(_ goal: OnboardingGoal = .generalFitness) throws -> SavedTrainingPlan {
@@ -50,5 +52,33 @@ import Testing
         defer { try? FileManager.default.removeItem(at: directory) }
         try await repository.save(try plan())
         #expect(try await repository.load() == plan())
+    }
+
+    @Test func payloadCarriesTheCurrentVersionAndRoundTrips() throws {
+        let saved = try plan()
+        let payload = try JSONDecoder().decode(PlanPayload.self, from: JSONEncoder().encode(PlanPayload(saved)))
+
+        #expect(payload.version == PlanPayload.currentVersion)
+        #expect(try payload.domain() == saved)
+    }
+
+    @Test func aStoredPayloadWithAnUnknownVersionFailsToLoad() async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let url = directory.appendingPathComponent("plan.store")
+        var json = try #require(
+            try JSONSerialization.jsonObject(with: JSONEncoder().encode(PlanPayload(plan()))) as? [String: Any])
+        json["version"] = PlanPayload.currentVersion + 1
+        let payload = try JSONSerialization.data(withJSONObject: json)
+        do {
+            let container = try PlanStore.open(url: url)
+            let context = ModelContext(container)
+            context.insert(TrainingPlanRecord(payload: payload))
+            try context.save()
+        }
+        let repository = LiveTrainingPlanRepository(storeURL: url)
+
+        await #expect(throws: PersistenceError.loadFailed) { try await repository.load() }
     }
 }

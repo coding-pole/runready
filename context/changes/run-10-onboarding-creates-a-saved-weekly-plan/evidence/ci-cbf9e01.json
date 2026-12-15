@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "headSha": "cbf9e013ed676909f1805b20349519d0ac13e9e1",
+  "requiredChecks": [],
+  "checks": [],
+  "missing": [],
+  "ignoredForOtherHeads": 0,
+  "result": "passed",
+  "at": "2026-12-15T14:34:42.774Z"
+}

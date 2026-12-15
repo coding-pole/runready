@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "ticket": "linear:RUN-17",
-  "contentHash": "sha256:33600e34cbd641855de46a5f6498d4e314ef298e409f7638e7517749068df7f8",
+  "contentHash": "sha256:6482958d6a2fab3e2f73ffd4c76560a207affc5847b85b7d7b4bd5af9ca88b1c",
   "acIds": [
     "AC-1",
     "AC-2",
@@ -11,9 +11,17 @@
     "AC-6",
     "AC-7",
     "AC-8",
-    "AC-9"
+    "AC-9",
+    "AC-10",
+    "AC-11",
+    "AC-12",
+    "AC-13",
+    "AC-14",
+    "AC-15",
+    "AC-16",
+    "AC-17"
   ],
-  "approvedAt": "2026-12-14T20:17:20.034Z",
+  "approvedAt": "2026-12-15T11:55:59.797Z",
   "source": "cp ticket ready",
   "relay": "conversation",
   "snapshot": "readiness/RUN-17.md"

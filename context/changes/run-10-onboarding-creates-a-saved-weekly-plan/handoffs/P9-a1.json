@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "step": "P9",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:3e22315095e6556429c6b5f69d0f0533f891b62459453d48db7c55bc8b9d2473"
+    },
+    {
+      "path": "handoff-r2/requirements.md",
+      "sha256": "sha256:29b9895435136417bb258df833ca18d2394039e06a5e9e5f666e73e68cb09570"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f4f4f6fb424ed4a70e522063bbe5a7ff1ddd6692aa8313e6cd80bf85b0118000"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:3e22315095e6556429c6b5f69d0f0533f891b62459453d48db7c55bc8b9d2473"
+    },
+    {
+      "path": "evidence/targeted/P9-a1.json",
+      "sha256": "sha256:33402db079966a3efc825504999a0f36acc70a40a28c8f7b7592ba95dd5e5aae"
+    }
+  ],
+  "status": "completed",
+  "summary": "P9 done: Maestro onboarding-demo.yaml added, today-demo.yaml launches with -demoMode, launch.yaml unchanged. Rows 9.1, 9.2 passed. Fixed dateText (Demo clock calendar has an empty, non-nil root locale; fallback now also covers an empty identifier; regression test dateLineUsesNamedWeekdayAndMonthOnTheDemoClock fails without it). Week tab tint could not be reproduced: RunReadyApp already tints the TabView with the neutral text colour and the selected tab renders dark (light) and cream (dark); no code change. Clipped AX fixes: onboarding choice rows wrap in a grid instead of scrolling horizontally, preview/Week day labels no longer wrap per letter, preview actions scroll with content at accessibility sizes. Lint errors cleared; TodayLiveStatesTests and HealthAccessViewModelTests wrapped in @Suite. Manual row 9.3 left for humans (Maestro 3/3 passed here). ADAPT: plan lists OnboardingView.swift format-only; also changed it and PlanPreviewView/WeekView (all inside RunReady/**) for AX layout.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    ".maestro/flows/onboarding-demo.yaml",
+    ".maestro/flows/today-demo.yaml",
+    "Packages/RunReadyKit/Tests/DomainTests/ResolveTodaySessionTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/SaveOnboardingPlanTests.swift",
+    "RunReady/Features/Onboarding/OnboardingView.swift",
+    "RunReady/Features/Onboarding/PlanPreviewView.swift",
+    "RunReady/Features/Today/TodayViewModel.swift",
+    "RunReady/Features/Week/WeekView.swift",
+    "RunReadyTests/HealthAccessViewModelTests.swift",
+    "RunReadyTests/TodayLiveStatesTests.swift",
+    "RunReadyTests/TodayViewModelTests.swift"
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "9.1",
+      "target": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P9-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "9.2",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P9-a1-r1.log"
+    }
+  ]
+}

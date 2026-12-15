@@ -1,10 +1,11 @@
 appId: dev.runready.app
 ---
-# Welcome -> Try Demo -> labelled Demo Today with a Keep recommendation (AC-9, AC-1).
+# -demoMode -> labelled Demo Today with a Keep recommendation (AC-9, AC-1).
+# Try Demo now enters onboarding, so this flow launches straight into Demo Mode (fixture workout, no seeded plan).
 - launchApp:
     clearState: true
-- tapOn:
-    id: "welcome.tryDemo"
+    arguments:
+      -demoMode: true
 - assertVisible:
     id: "today.demoBadge"
 - assertVisible:

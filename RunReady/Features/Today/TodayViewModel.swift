@@ -88,10 +88,11 @@ final class TodayViewModel {
         return formatter.string(from: clock.now)
     }
 
-    /// The clock's calendar, with the runner's language when the clock sets none (as the fixed Demo clock does).
+    /// The clock's calendar, with the runner's language when the clock sets none. The fixed Demo clock's
+    /// Gregorian calendar carries an empty root locale, not `nil`, which formats as "M12 1, Tue".
     private var localizedCalendar: Calendar {
         var calendar = clock.calendar
-        if calendar.locale == nil { calendar.locale = .autoupdatingCurrent }
+        if calendar.locale?.identifier.isEmpty ?? true { calendar.locale = .autoupdatingCurrent }
         return calendar
     }
 

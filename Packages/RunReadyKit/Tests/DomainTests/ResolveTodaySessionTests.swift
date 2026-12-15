@@ -41,7 +41,7 @@ struct SessionSource: PlannedWorkoutSource {
     let workout: PlannedWorkout?
     let next: PlannedWorkout?
     let plan: Bool
-    var failure: Failure? = nil
+    var failure: Failure?
 
     func workout(for day: LocalDay) async throws(DomainError) -> PlannedWorkout? {
         if failure == .workout { throw .planLoadFailed }

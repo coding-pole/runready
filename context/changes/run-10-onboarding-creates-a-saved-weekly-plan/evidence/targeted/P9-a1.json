@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "step": "P9",
+  "attempt": 1,
+  "mode": "initial",
+  "parentSha": "5097dc7d1bf2e8a136df44db97440e3dd2f8055d",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-15T14:32:37.172Z",
+      "worktreeTree": "9a848bb5f1af4de61ba9ad67c1ae109ff5f0fe17",
+      "log": "evidence/targeted/P9-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "9.1",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 603,
+          "result": "passed"
+        },
+        {
+          "row": "9.2",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 4476,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": []
+}

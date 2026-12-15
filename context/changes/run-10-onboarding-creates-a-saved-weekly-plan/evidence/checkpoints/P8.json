@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "step": "P8",
+  "commitSha": "5097dc7d1bf2e8a136df44db97440e3dd2f8055d",
+  "parentSha": "e397698db803532afe6617f6f229eee140817704",
+  "planHash": "sha256:3e22315095e6556429c6b5f69d0f0533f891b62459453d48db7c55bc8b9d2473",
+  "requirementsHash": "sha256:29b9895435136417bb258df833ca18d2394039e06a5e9e5f666e73e68cb09570",
+  "phaseHash": "sha256:0fdeb3db8572ae0d2662e69423484a3b6d7ed36f3bdd99291c89b9790996a2f1",
+  "codeTreeHash": "sha256:2320ea7b9aef9124aa689fa2907dae3dddc6efbe3156f39a6b15505c99173148",
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Data/Dependencies/LivePlannedWorkoutSource.swift",
+    "RunReady/Composition/A11yID.swift",
+    "RunReady/Composition/DemoDependencies.swift",
+    "RunReady/Composition/LaunchConfiguration.swift",
+    "RunReady/Composition/LiveDependencies.swift",
+    "RunReady/Design/DesignChoiceStyle.swift",
+    "RunReady/Design/DesignTokens.swift",
+    "RunReady/Features/Launch/LaunchGateView.swift",
+    "RunReady/Features/Today/QuietTodayContent.swift",
+    "RunReady/Features/Today/TodayPreviewScenario.swift",
+    "RunReady/Features/Today/TodayView.swift",
+    "RunReady/Features/Today/TodayViewModel.swift",
+    "RunReady/Features/Week/WeekView.swift",
+    "RunReady/Features/Week/WeekViewModel.swift",
+    "RunReady/Navigation/AppRouter.swift",
+    "RunReady/Navigation/DeepLink.swift",
+    "RunReady/RunReadyApp.swift",
+    "RunReadyTests/AppRouterTests.swift",
+    "RunReadyTests/AppSmokeTests.swift",
+    "RunReadyTests/DeepLinkTests.swift",
+    "RunReadyTests/DemoCompositionTests.swift",
+    "RunReadyTests/TodayLiveStatesTests.swift",
+    "RunReadyTests/TodayTestFakes.swift",
+    "RunReadyTests/TodayViewModelTests.swift",
+    "RunReadyTests/WeekViewModelTests.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Dependencies/LivePlannedWorkoutSource.swift",
+        "status": "D",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Composition/A11yID.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Composition/DemoDependencies.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Composition/LaunchConfiguration.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Composition/LiveDependencies.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Design/DesignChoiceStyle.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Design/DesignTokens.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Launch/LaunchGateView.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/QuietTodayContent.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/TodayPreviewScenario.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/TodayView.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/TodayViewModel.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Week/WeekView.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Week/WeekViewModel.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Navigation/AppRouter.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Navigation/DeepLink.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/RunReadyApp.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/AppRouterTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/AppSmokeTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/DeepLinkTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/DemoCompositionTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/TodayLiveStatesTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/TodayTestFakes.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/TodayViewModelTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/WeekViewModelTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/P8-a1.json",
+    "sha256": "sha256:3b2ed3f75b08b232377620cfe4ad0e22c5923f6a700704950c79b953bc05abd5"
+  },
+  "adopted": false,
+  "at": "2026-12-15T14:07:44.727Z"
+}

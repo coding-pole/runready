@@ -17,109 +17,65 @@
   },
   "stage": "implementing",
   "status": "active",
-  "currentStep": "P8",
+  "currentStep": "P9",
   "attempt": {
-    "startedAt": "2026-12-15T14:07:44.490Z",
+    "startedAt": "2026-12-15T14:32:43.751Z",
     "finishedAt": null,
-    "step": "P8",
+    "step": "P9",
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "e397698db803532afe6617f6f229eee140817704",
+      "parent": "5097dc7d1bf2e8a136df44db97440e3dd2f8055d",
       "handoff": {
-        "path": "handoffs/P8-a1.json",
-        "sha256": "sha256:3b2ed3f75b08b232377620cfe4ad0e22c5923f6a700704950c79b953bc05abd5"
+        "path": "handoffs/P9-a1.json",
+        "sha256": "sha256:250839be461da781c19c5e7df45319fa073bfa233fc6bc4071d93db26c25edf1"
       },
       "changedFiles": [
-        "Packages/RunReadyKit/Sources/Data/Dependencies/LivePlannedWorkoutSource.swift",
-        "RunReady/Composition/A11yID.swift",
-        "RunReady/Composition/DemoDependencies.swift",
-        "RunReady/Composition/LaunchConfiguration.swift",
-        "RunReady/Composition/LiveDependencies.swift",
-        "RunReady/Design/DesignChoiceStyle.swift",
-        "RunReady/Design/DesignTokens.swift",
-        "RunReady/Features/Launch/LaunchGateView.swift",
-        "RunReady/Features/Today/QuietTodayContent.swift",
-        "RunReady/Features/Today/TodayPreviewScenario.swift",
-        "RunReady/Features/Today/TodayView.swift",
+        ".maestro/flows/onboarding-demo.yaml",
+        ".maestro/flows/today-demo.yaml",
+        "Packages/RunReadyKit/Tests/DomainTests/ResolveTodaySessionTests.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/SaveOnboardingPlanTests.swift",
+        "RunReady/Features/Onboarding/OnboardingView.swift",
+        "RunReady/Features/Onboarding/PlanPreviewView.swift",
         "RunReady/Features/Today/TodayViewModel.swift",
         "RunReady/Features/Week/WeekView.swift",
-        "RunReady/Features/Week/WeekViewModel.swift",
-        "RunReady/Navigation/AppRouter.swift",
-        "RunReady/Navigation/DeepLink.swift",
-        "RunReady/RunReadyApp.swift",
-        "RunReadyTests/AppRouterTests.swift",
-        "RunReadyTests/AppSmokeTests.swift",
-        "RunReadyTests/DeepLinkTests.swift",
-        "RunReadyTests/DemoCompositionTests.swift",
+        "RunReadyTests/HealthAccessViewModelTests.swift",
         "RunReadyTests/TodayLiveStatesTests.swift",
-        "RunReadyTests/TodayTestFakes.swift",
-        "RunReadyTests/TodayViewModelTests.swift",
-        "RunReadyTests/WeekViewModelTests.swift"
+        "RunReadyTests/TodayViewModelTests.swift"
       ],
       "scope": [
         {
-          "path": "Packages/RunReadyKit/Sources/Data/Dependencies/LivePlannedWorkoutSource.swift",
-          "status": "D",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Composition/A11yID.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Composition/DemoDependencies.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Composition/LaunchConfiguration.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Composition/LiveDependencies.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Design/DesignChoiceStyle.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Design/DesignTokens.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Launch/LaunchGateView.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Today/QuietTodayContent.swift",
+          "path": ".maestro/flows/onboarding-demo.yaml",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "RunReady/Features/Today/TodayPreviewScenario.swift",
-          "status": "A",
+          "path": ".maestro/flows/today-demo.yaml",
+          "status": "M",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "RunReady/Features/Today/TodayView.swift",
+          "path": "Packages/RunReadyKit/Tests/DomainTests/ResolveTodaySessionTests.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Tests/DomainTests/SaveOnboardingPlanTests.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Features/Onboarding/OnboardingView.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Features/Onboarding/PlanPreviewView.swift",
           "status": "M",
           "cls": "allowed",
           "why": "plan scope"
@@ -132,54 +88,12 @@
         },
         {
           "path": "RunReady/Features/Week/WeekView.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Week/WeekViewModel.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Navigation/AppRouter.swift",
           "status": "M",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "RunReady/Navigation/DeepLink.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/RunReadyApp.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReadyTests/AppRouterTests.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReadyTests/AppSmokeTests.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReadyTests/DeepLinkTests.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReadyTests/DemoCompositionTests.swift",
+          "path": "RunReadyTests/HealthAccessViewModelTests.swift",
           "status": "M",
           "cls": "allowed",
           "why": "plan scope"
@@ -191,45 +105,33 @@
           "why": "plan scope"
         },
         {
-          "path": "RunReadyTests/TodayTestFakes.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
           "path": "RunReadyTests/TodayViewModelTests.swift",
           "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReadyTests/WeekViewModelTests.swift",
-          "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         }
       ],
       "skillAttempt": {
-        "startedAt": "2026-12-15T14:00:17.836Z",
+        "startedAt": "2026-12-15T14:08:51.252Z",
         "finishedAt": null,
-        "step": "P8",
+        "step": "P9",
         "skill": "cp-implement",
         "mode": "initial",
         "details": {
-          "stepKey": "P8",
-          "parent": "e397698db803532afe6617f6f229eee140817704"
+          "stepKey": "P9",
+          "parent": "5097dc7d1bf2e8a136df44db97440e3dd2f8055d"
         },
-        "id": "implement-P8-a1",
+        "id": "implement-P9-a1",
         "kind": "skill",
-        "intent": "cp-implement P8",
+        "intent": "cp-implement P9",
         "number": 1,
         "handoffRepairs": 0,
         "repairBaseline": null
       }
     },
-    "id": "checkpoint-P8-1",
+    "id": "checkpoint-P9-1",
     "kind": "checkpoint",
-    "intent": "checkpoint commit P8"
+    "intent": "checkpoint commit P9"
   },
   "budgets": {
     "checkRepairs": {
@@ -264,7 +166,7 @@
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/run-10-onboarding-creates-a-saved-weekly-plan",
     "branch": "cp/run-10-onboarding-creates-a-saved-weekly-plan",
-    "lastCheckpoint": "e397698db803532afe6617f6f229eee140817704",
+    "lastCheckpoint": "5097dc7d1bf2e8a136df44db97440e3dd2f8055d",
     "verifiedSha": null,
     "verifiedTree": null
   },
@@ -288,5 +190,5 @@
     "cp-implement": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94"
   },
   "createdAt": "2026-12-15T10:11:13.726Z",
-  "updatedAt": "2026-12-15T14:07:44.490Z"
+  "updatedAt": "2026-12-15T14:32:43.751Z"
 }

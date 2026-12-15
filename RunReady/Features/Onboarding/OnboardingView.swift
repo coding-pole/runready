@@ -121,16 +121,18 @@ struct OnboardingView: View {
     }
 }
 
-/// Seven-across choices keep a 44 pt target; when the width or the text size cannot fit them, the row scrolls.
+/// Seven-across choices keep a 44 pt target; when the width or the text size cannot fit them, they wrap onto more
+/// rows, so every choice stays on screen.
 private struct ChoiceRow<Content: View>: View {
     @ViewBuilder let content: Content
 
     var body: some View {
         ViewThatFits(in: .horizontal) {
             HStack(spacing: DesignSpace.xs) { content }
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: DesignSpace.xs) { content }
-            }
+            LazyVGrid(
+                columns: [GridItem(.adaptive(minimum: 124), spacing: DesignSpace.xs)],
+                alignment: .leading, spacing: DesignSpace.xs
+            ) { content }
         }
         .accessibilityElement(children: .contain)
     }

@@ -95,7 +95,8 @@ private struct WeekDayRow: View {
             Text(row.isToday ? todayLabel : row.dayTitle)
                 .designFont(row.session == nil ? .label : .item)
                 .foregroundStyle(row.session == nil ? theme.colors.textSoft : theme.colors.text)
-                .frame(width: 60, alignment: .leading)
+                .fixedSize(horizontal: true, vertical: false)
+                .frame(minWidth: 60, alignment: .leading)
                 .accessibilityHidden(true)
             if let session = row.session {
                 VStack(alignment: .leading, spacing: 0) {

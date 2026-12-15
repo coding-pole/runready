@@ -8,6 +8,7 @@ struct PlanPreviewView: View {
     let onSave: () -> Void
     let onChangeAnswers: () -> Void
     @Environment(\.designTheme) private var theme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         ScrollView {
@@ -23,11 +24,22 @@ struct PlanPreviewView: View {
                 } else {
                     week
                 }
+                // At accessibility sizes a pinned action bar would cover most of the screen, so it scrolls instead.
+                if dynamicTypeSize.isAccessibilitySize {
+                    actionButtons.padding(.bottom, DesignSpace.s)
+                }
             }
             .padding(.horizontal, DesignSpace.xxl)
             .padding(.top, DesignSpace.s)
         }
-        .safeAreaInset(edge: .bottom) { actions }
+        .safeAreaInset(edge: .bottom) {
+            if !dynamicTypeSize.isAccessibilitySize {
+                actionButtons
+                    .padding(.horizontal, DesignSpace.xxl)
+                    .padding(.bottom, DesignSpace.s)
+                    .background(theme.colors.bg)
+            }
+        }
     }
 
     private var header: some View {
@@ -78,7 +90,7 @@ struct PlanPreviewView: View {
         }
     }
 
-    private var actions: some View {
+    private var actionButtons: some View {
         VStack(spacing: DesignSpace.m) {
             Button(action: onSave) {
                 if viewModel.mode == .saving {
@@ -95,9 +107,6 @@ struct PlanPreviewView: View {
                 .disabled(viewModel.mode == .saving)
                 .accessibilityIdentifier(A11yID.Onboarding.back)
         }
-        .padding(.horizontal, DesignSpace.xxl)
-        .padding(.bottom, DesignSpace.s)
-        .background(theme.colors.bg)
     }
 }
 
@@ -110,7 +119,8 @@ private struct DayRow: View {
         HStack(alignment: row.kindTitle == nil ? .center : .firstTextBaseline, spacing: DesignSpace.m) {
             Text(row.dayTitle)
                 .designFont(row.kindTitle == nil ? .label : .item)
-                .frame(width: 52, alignment: .leading)
+                .fixedSize(horizontal: true, vertical: false)
+                .frame(minWidth: 52, alignment: .leading)
                 .accessibilityHidden(true)
             if let kind = row.kindTitle, let minutes = row.minutesTitle {
                 VStack(alignment: .leading, spacing: 0) {

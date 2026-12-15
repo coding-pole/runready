@@ -29,6 +29,15 @@ private func waitForCalls(_ repository: GatedRecoveryInputsRepository, count: In
 @Suite struct TodayViewModelTests {}
 
 extension TodayViewModelTests {
+    // Regression: the fixed Demo clock's calendar has an empty root locale, which rendered "M12 1, Tue".
+    @Test func dateLineUsesNamedWeekdayAndMonthOnTheDemoClock() {
+        let viewModel = demoViewModel(.keep)
+
+        #expect(viewModel.dateText.contains("Tuesday"))
+        #expect(viewModel.dateText.contains("December"))
+        #expect(!viewModel.dateText.contains("M12"))
+    }
+
     // F1 guard: a dependency override must reach a ViewModel created inside it.
     @Test func dependencyOverrideReachesTheViewModel() async {
         let repository = GatedRecoveryInputsRepository(inputs: demoInputs(.keep), isOpen: true)

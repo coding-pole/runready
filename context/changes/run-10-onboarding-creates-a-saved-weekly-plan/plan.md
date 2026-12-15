@@ -621,16 +621,16 @@ Not applicable beyond a normal merge: there is no TestFlight build, backend or s
 
 #### Automated
 
-- [x] 8.1 Today and Week tests pass
-- [x] 8.2 Full app suite passes
-- [x] 8.3 Project regenerated
+- [x] 8.1 Today and Week tests pass — 5097dc7
+- [x] 8.2 Full app suite passes — 5097dc7
+- [x] 8.3 Project regenerated — 5097dc7
 
 ### Phase 9: Flows, format and lint
 
 #### Automated
 
-- [ ] 9.1 Format and lint pass
-- [ ] 9.2 Package suite passes
+- [x] 9.1 Format and lint pass
+- [x] 9.2 Package suite passes
 
 #### Manual
 

@@ -581,17 +581,17 @@ Not applicable beyond a normal merge: there is no TestFlight build, backend or s
 
 #### Automated
 
-- [x] 3.1 Resolution tests pass
-- [x] 3.2 Whole package stays green
-- [x] 3.3 App target and tests still pass
+- [x] 3.1 Resolution tests pass — b4b24fc
+- [x] 3.2 Whole package stays green — b4b24fc
+- [x] 3.3 App target and tests still pass — b4b24fc
 
 ### Phase 4: Persist the plan with SwiftData
 
 #### Automated
 
-- [ ] 4.1 Persistence tests pass
-- [ ] 4.2 Whole package stays green
-- [ ] 4.3 App target still builds and tests pass
+- [x] 4.1 Persistence tests pass
+- [x] 4.2 Whole package stays green
+- [x] 4.3 App target still builds and tests pass
 
 ### Phase 5: Demo store and composition
 

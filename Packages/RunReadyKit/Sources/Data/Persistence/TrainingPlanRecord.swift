@@ -1,0 +1,44 @@
+#if canImport(SwiftData)
+    import Domain
+    import Foundation
+    import SwiftData
+
+    @Model final class TrainingPlanRecord {
+        var payload: Data
+        init(payload: Data) { self.payload = payload }
+    }
+
+    struct PlanPayload: Codable {
+        struct Session: Codable {
+            let kind: WorkoutKind
+            let minutes: Int
+            let day: LocalDay
+        }
+        let goal: OnboardingGoal
+        let workoutsPerWeek: Int
+        let weekdays: [Int]
+        let sessions: [Session]
+        let shortfall: Int
+
+        init(_ saved: SavedTrainingPlan) {
+            goal = saved.profile.goal
+            workoutsPerWeek = saved.profile.workoutsPerWeek
+            weekdays = Array(saved.profile.availability.availableWeekdays).sorted()
+            sessions = saved.plan.sessions.map { Session(kind: $0.kind, minutes: $0.plannedMinutes, day: $0.day) }
+            shortfall = saved.plan.shortfall
+        }
+
+        func domain() throws -> SavedTrainingPlan {
+            let weekdays: [Locale.Weekday] = [.sunday, .monday, .tuesday, .wednesday, .thursday, .friday, .saturday]
+            guard self.weekdays.allSatisfy({ (1...7).contains($0) }) else { throw PersistenceError.loadFailed }
+            let profile = try OnboardingProfile(
+                goal: goal, workoutsPerWeek: workoutsPerWeek,
+                availableWeekdays: Set(self.weekdays.map { weekdays[$0 - 1] }))
+            return SavedTrainingPlan(
+                profile: profile,
+                plan: WeeklyPlan(
+                    sessions: sessions.map { PlannedWorkout(kind: $0.kind, plannedMinutes: $0.minutes, day: $0.day) },
+                    shortfall: shortfall))
+        }
+    }
+#endif

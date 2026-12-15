@@ -2,12 +2,15 @@ import Dependencies
 import Domain
 
 private enum PlannedWorkoutSourceKey: DependencyKey {
-    static let liveValue: any PlannedWorkoutSource = LivePlannedWorkoutSource()
+    static var liveValue: any PlannedWorkoutSource {
+        @Dependency(\.trainingPlanRepository) var repository
+        return SavedPlanWorkoutSource(repository: repository)
+    }
     static let testValue: any PlannedWorkoutSource = NoPlannedWorkoutSource()
 }
 
 extension DependencyValues {
-    /// Supplies the workout planned for a day. Debug builds supply a labeled test session; others supply none.
+    /// Supplies the workout planned for a day.
     public var plannedWorkoutSource: any PlannedWorkoutSource {
         get { self[PlannedWorkoutSourceKey.self] }
         set { self[PlannedWorkoutSourceKey.self] = newValue }

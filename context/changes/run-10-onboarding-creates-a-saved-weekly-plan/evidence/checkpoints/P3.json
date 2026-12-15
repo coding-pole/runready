@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "step": "P3",
+  "commitSha": "b4b24fc03f7f0039e8be29fefa00859be4ef596b",
+  "parentSha": "ec5a56fdf1f763792b460e31fae56c0eba7ecd0f",
+  "planHash": "sha256:3e22315095e6556429c6b5f69d0f0533f891b62459453d48db7c55bc8b9d2473",
+  "requirementsHash": "sha256:29b9895435136417bb258df833ca18d2394039e06a5e9e5f666e73e68cb09570",
+  "phaseHash": "sha256:e3e3e4c89f2937cc935e64b6c5cfc495c67c822443c40057167672f1ba0e9943",
+  "codeTreeHash": "sha256:378a0a72b0a811c5b1e70801d49ad284f3165df05b4a0efaff39edf0000158fa",
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Data/Dependencies/LivePlannedWorkoutSource.swift",
+    "Packages/RunReadyKit/Sources/Data/Dependencies/PlannedWorkoutSourceKey.swift",
+    "Packages/RunReadyKit/Sources/Domain/Health/AssembleRecoveryInputs.swift",
+    "Packages/RunReadyKit/Sources/Domain/Today/PlannedWorkoutSource.swift",
+    "Packages/RunReadyKit/Sources/Domain/Today/ResolveTodaySession.swift",
+    "Packages/RunReadyKit/Sources/Domain/Today/TodaySession.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/AssembleRecoveryInputsTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/ResolveTodaySessionTests.swift",
+    "RunReadyTests/TodayLiveFakes.swift",
+    "RunReadyTests/TodayLiveStatesTests.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Dependencies/LivePlannedWorkoutSource.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Dependencies/PlannedWorkoutSourceKey.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Health/AssembleRecoveryInputs.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Today/PlannedWorkoutSource.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Today/ResolveTodaySession.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Today/TodaySession.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/AssembleRecoveryInputsTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/ResolveTodaySessionTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/TodayLiveFakes.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/TodayLiveStatesTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/P3-a1.json",
+    "sha256": "sha256:d7080322b1ca893df4192c3cc41cf6cad46b2bf4aabcb3de6da5ab30d1121909"
+  },
+  "tdd": {
+    "evidence": "evidence/targeted/P3-a1.json",
+    "red": {
+      "run": 1,
+      "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/ResolveTodaySessionTests.swift",
+      "exitCode": 1,
+      "outputHash": "sha256:b4a4a0b9ab53a858bde362a553aa2c72a0a29458f7f740108224f5c23e89e596",
+      "log": "evidence/targeted/P3-a1-tdd-1-red.log",
+      "testFiles": [
+        "Packages/RunReadyKit/Tests/DomainTests/ResolveTodaySessionTests.swift"
+      ],
+      "redTree": "6710f54b12ae5d5d729c2e386eff050f4cdaeed3"
+    },
+    "green": {
+      "run": 4,
+      "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/ResolveTodaySessionTests.swift Packages/RunReadyKit/Tests/DomainTests/AssembleRecoveryInputsTests.swift RunReadyTests/TodayLiveFakes.swift RunReadyTests/TodayLiveStatesTests.swift",
+      "exitCode": 0,
+      "outputHash": "sha256:a4ee8b3cf3203a29a95f4c18c09196256928389f20994d01fae7c0ee33cf96e5",
+      "log": "evidence/targeted/P3-a1-tdd-4-green.log",
+      "testFiles": [
+        "Packages/RunReadyKit/Tests/DomainTests/ResolveTodaySessionTests.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/AssembleRecoveryInputsTests.swift",
+        "RunReadyTests/TodayLiveFakes.swift",
+        "RunReadyTests/TodayLiveStatesTests.swift"
+      ]
+    }
+  },
+  "runnerGreen": {
+    "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/ResolveTodaySessionTests.swift Packages/RunReadyKit/Tests/DomainTests/AssembleRecoveryInputsTests.swift RunReadyTests/TodayLiveFakes.swift RunReadyTests/TodayLiveStatesTests.swift",
+    "exitCode": 0,
+    "outputHash": "sha256:1d088dd8af996f42f4ffef45bb83a3c61229940d14349ed4cfeebcea62321e40",
+    "log": "evidence/checkpoints/P3-runner-green.log",
+    "at": "2026-12-15T12:35:10.759Z"
+  },
+  "adopted": false,
+  "at": "2026-12-15T12:35:11.069Z"
+}

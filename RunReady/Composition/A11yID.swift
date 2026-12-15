@@ -31,4 +31,29 @@ enum A11yID {
         static let healthGuidance = "today.healthGuidance"
         static let noPlan = "today.noPlan"
     }
+
+    enum Onboarding {
+        static let title = "onboarding.title"
+        static let demoBadge = "onboarding.demoBadge"
+        static let next = "onboarding.next"
+        static let `continue` = "onboarding.continue"
+        static let error = "onboarding.error"
+        static let preview = "onboarding.preview"
+        static let back = "onboarding.back"
+        static let save = "onboarding.save"
+        static let saveError = "onboarding.saveError"
+        static let retry = "onboarding.retry"
+
+        static func goal(_ id: String) -> String { "onboarding.goal.\(id)" }
+        /// `number` uses Calendar numbering (Sunday = 1).
+        static func weekday(_ number: Int) -> String { "onboarding.weekday.\(number)" }
+        static func runs(_ count: Int) -> String { "onboarding.runs.\(count)" }
+        static func session(_ index: Int) -> String { "onboarding.session.\(index)" }
+    }
+
+    enum Launch {
+        static let loading = "launch.loading"
+        static let error = "launch.error"
+        static let retry = "launch.retry"
+    }
 }

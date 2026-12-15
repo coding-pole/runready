@@ -605,17 +605,17 @@ Not applicable beyond a normal merge: there is no TestFlight build, backend or s
 
 #### Automated
 
-- [x] 6.1 ViewModel tests pass
-- [x] 6.2 Project regenerated
+- [x] 6.1 ViewModel tests pass — 07e0608
+- [x] 6.2 Project regenerated — 07e0608
 
 ### Phase 7: Onboarding screens and routing
 
 #### Automated
 
-- [ ] 7.1 Router and Welcome tests pass
-- [ ] 7.2 Full app suite passes
-- [ ] 7.3 Launch gate and DeepLink tests pass
-- [ ] 7.4 Project regenerated
+- [x] 7.1 Router and Welcome tests pass
+- [x] 7.2 Full app suite passes
+- [x] 7.3 Launch gate and DeepLink tests pass
+- [x] 7.4 Project regenerated
 
 ### Phase 8: Today reads the saved plan, and Week
 

@@ -28,6 +28,10 @@ final class OnboardingViewModel {
     struct WeekdayOption: Equatable, Identifiable {
         let weekday: Locale.Weekday
         let title: String
+        /// One letter for the seven-across choice, as in the design frames.
+        let initial: String
+        /// Calendar numbering (Sunday = 1), used for identifiers.
+        let number: Int
         let isSelected: Bool
         var id: Locale.Weekday { weekday }
     }
@@ -36,10 +40,22 @@ final class OnboardingViewModel {
         let id: LocalDay
         let dayTitle: String
         let workoutTitle: String
+        /// "Easy run" and "30 min", shown on two lines in the preview card.
+        let kindTitle: String
+        let minutesTitle: String
+    }
+
+    /// One remaining day of the week, with its session when one is planned.
+    struct DaySlot: Equatable, Identifiable {
+        let id: LocalDay
+        let shortDayTitle: String
+        let session: SessionRow?
     }
 
     struct PreviewDisplay: Equatable {
         let sessions: [SessionRow]
+        /// Every remaining day of the week from today, so a preview shows the empty days too.
+        let slots: [DaySlot]
         /// Set when fewer sessions fit in the current week than the runner asked for.
         let shortfallMessage: String?
     }
@@ -50,22 +66,64 @@ final class OnboardingViewModel {
     private(set) var workoutsPerWeek = 3
     private(set) var selectedWeekdays: Set<Locale.Weekday> = []
     private var previewedProfile: OnboardingProfile?
+    /// The last preview shown, kept so the saving and save-failed screens still list the week.
+    private(set) var lastPreview: PreviewDisplay?
 
-    let title = "Your weekly plan"
-    let goalQuestion = "What are you training for?"
-    let weekQuestion = "When can you run?"
-    let workoutsQuestion = "Runs per week"
-    let previewTitle = "Your first week"
-    let saveLabel = "Save plan"
+    let isDemo: Bool
+    let demoLabel = "Demo"
+    let goalQuestion = "What are you running for?"
+    let weekQuestion = "Let\u{2019}s fit running into your week."
+    let workoutsQuestion = "How many runs?"
+    let daysQuestion = "Which days work?"
+    let nextLabel = "Next"
+    let continueLabel = "See my plan"
+    let previewTitle = "Here\u{2019}s your week."
+    let saveLabel = "Save my plan"
+    let changeAnswersLabel = "Change answers"
     let retryLabel = "Try again"
-    let saveFailedMessage = "Your plan couldn't be saved. Your answers are still here, so you can try again."
+    let saveFailedTitle = "That didn\u{2019}t save."
+    let saveFailedMessage = "Your answers are still here."
+    let runCounts = Array(1...7)
 
     @ObservationIgnored @Dependency(\.appClock) private var clock
     @ObservationIgnored @Dependency(\.trainingPlanRepository) private var repository
     @ObservationIgnored private let onSaved: () -> Void
 
-    init(onSaved: @escaping () -> Void = {}) {
+    init(isDemo: Bool = false, onSaved: @escaping () -> Void = {}) {
+        self.isDemo = isDemo
         self.onSaved = onSaved
+    }
+
+    /// 1 for the goal question, 2 for the week question, 3 for the preview, saving and failure screens.
+    var progressStep: Int {
+        switch state {
+        case .editing: step == .goal ? 1 : 2
+        case .preview, .saving, .saveFailed: 3
+        }
+    }
+
+    /// The two interview questions are answered; the preview needs valid answers.
+    var canPreview: Bool {
+        validationError == nil
+    }
+
+    /// The answers as three lines, for the save-failed screen.
+    var answerSummary: [String] {
+        [
+            Self.goalTitle(goal),
+            "\(workoutsPerWeek) \(workoutsPerWeek == 1 ? "run" : "runs") a week",
+            weekdayOptions.filter(\.isSelected).map(\.title).joined(separator: ", "),
+        ]
+    }
+
+    private var validationError: OnboardingProfileError? {
+        do {
+            _ = try OnboardingProfile(
+                goal: goal, workoutsPerWeek: workoutsPerWeek, availableWeekdays: selectedWeekdays)
+            return nil
+        } catch {
+            return error
+        }
     }
 
     var goalOptions: [GoalOption] {
@@ -81,6 +139,7 @@ final class OnboardingViewModel {
             let weekday = all[index]
             return WeekdayOption(
                 weekday: weekday, title: clock.calendar.weekdaySymbols[index],
+                initial: clock.calendar.veryShortWeekdaySymbols[index], number: index + 1,
                 isSelected: selectedWeekdays.contains(weekday))
         }
     }
@@ -91,7 +150,7 @@ final class OnboardingViewModel {
 
     func setWorkoutsPerWeek(_ count: Int) {
         workoutsPerWeek = count
-        clearCorrection()
+        refreshCorrection()
     }
 
     func toggleWeekday(_ weekday: Locale.Weekday) {
@@ -100,7 +159,7 @@ final class OnboardingViewModel {
         } else {
             selectedWeekdays.insert(weekday)
         }
-        clearCorrection()
+        refreshCorrection()
     }
 
     func continueToWeek() {
@@ -114,7 +173,9 @@ final class OnboardingViewModel {
             let profile = try OnboardingProfile(
                 goal: goal, workoutsPerWeek: workoutsPerWeek, availableWeekdays: selectedWeekdays)
             previewedProfile = profile
-            state = .preview(display(for: profile))
+            let preview = display(for: profile)
+            lastPreview = preview
+            state = .preview(preview)
         } catch {
             previewedProfile = nil
             state = .editing(correction: Self.correction(for: error))
@@ -144,8 +205,10 @@ final class OnboardingViewModel {
         }
     }
 
-    private func clearCorrection() {
-        if case .editing(correction: .some) = state { state = .editing(correction: nil) }
+    /// Shows the correction as soon as an answer makes the week impossible, and removes it once it is fixed.
+    private func refreshCorrection() {
+        guard case .editing = state, step == .week else { return }
+        state = .editing(correction: validationError.map(Self.correction(for:)))
     }
 
     private func display(for profile: OnboardingProfile) -> PreviewDisplay {
@@ -156,23 +219,37 @@ final class OnboardingViewModel {
             SessionRow(
                 id: session.day,
                 dayTitle: calendar.weekdaySymbols[max(session.day.weekday(in: calendar) - 1, 0)],
-                workoutTitle: "\(Self.kindTitle(session.kind)) · \(session.plannedMinutes) min")
+                workoutTitle: "\(Self.kindTitle(session.kind)) · \(session.plannedMinutes) min",
+                kindTitle: Self.kindRunTitle(session.kind),
+                minutesTitle: "\(session.plannedMinutes) min")
+        }
+        let slots = Self.remainingDays(from: today, calendar: calendar).map { day in
+            DaySlot(
+                id: day,
+                shortDayTitle: calendar.shortWeekdaySymbols[max(day.weekday(in: calendar) - 1, 0)],
+                session: rows.first { $0.id == day })
         }
         let shortfall = plan.shortfall > 0 ? Self.shortfallMessage(plan: plan, requested: profile.workoutsPerWeek) : nil
-        return PreviewDisplay(sessions: rows, shortfallMessage: shortfall)
+        return PreviewDisplay(sessions: rows, slots: slots, shortfallMessage: shortfall)
+    }
+
+    /// Today through the last day of the calendar week, which starts on `calendar.firstWeekday`.
+    private static func remainingDays(from today: LocalDay, calendar: Calendar) -> [LocalDay] {
+        let elapsed = (today.weekday(in: calendar) - calendar.firstWeekday + 7) % 7
+        return (0..<(7 - elapsed)).map { today.adding(days: $0, in: calendar) }
     }
 
     private static func shortfallMessage(plan: WeeklyPlan, requested: Int) -> String {
-        "Only \(plan.sessions.count) of \(requested) runs fit in the rest of this week on your available days."
+        "Only \(plan.sessions.count) of your \(requested) runs fit in the days left this week."
     }
 
     private static func correction(for error: OnboardingProfileError) -> String {
         switch error {
-        case .noAvailableDays: "Pick at least one day you can run."
+        case .noAvailableDays: "Pick at least one day."
         case .noWorkoutsPerWeek: "Choose at least one run per week."
         case let .moreWorkoutsThanAvailableDays(workouts, days):
-            "You asked for \(workouts) runs but picked \(days) \(days == 1 ? "day" : "days"). "
-                + "Pick more days or fewer runs."
+            "Pick \(workouts - days == 1 ? "one more day" : "\(workouts - days) more days"), "
+                + "or plan \(days) \(days == 1 ? "run" : "runs")."
         case .unsupportedWeekday: "Check the days you picked and try again."
         }
     }
@@ -181,7 +258,7 @@ final class OnboardingViewModel {
         switch goal {
         case .generalFitness: "General fitness"
         case .raceTraining: "Race training"
-        case .returnToRunning: "Return to running"
+        case .returnToRunning: "Getting back to running"
         }
     }
 
@@ -191,6 +268,16 @@ final class OnboardingViewModel {
         case .recovery: "Recovery"
         case .long: "Long run"
         case .tempo: "Tempo"
+        case .intervals: "Intervals"
+        }
+    }
+
+    private static func kindRunTitle(_ kind: WorkoutKind) -> String {
+        switch kind {
+        case .easy: "Easy run"
+        case .recovery: "Recovery run"
+        case .long: "Long run"
+        case .tempo: "Tempo run"
         case .intervals: "Intervals"
         }
     }

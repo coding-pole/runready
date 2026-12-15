@@ -3,48 +3,57 @@ import Testing
 
 @testable import RunReady
 
-// AC-9
-@Test func appStartsOnWelcomeWithoutLaunchArguments() {
-    let router = AppRouter(phase: LaunchConfiguration(arguments: ["RunReady"]).initialPhase)
+@Suite struct WelcomeFlowTests {}
 
-    #expect(router.phase == .welcome)
-}
+extension WelcomeFlowTests {
+    // AC-9
+    @Test func appStartsAtTheLaunchGateWithoutLaunchArguments() {
+        let router = AppRouter(phase: LaunchConfiguration(arguments: ["RunReady"]).initialPhase)
 
-// AC-9
-@Test func tryDemoEntersVisiblyLabeledDemoModeWithTheDefaultFixture() async throws {
-    let router = AppRouter()
-
-    router.enterDemo()
-
-    #expect(router.phase == .demo(.keep))
-    guard case let .demo(fixture) = router.phase else { return }
-    let today = DemoDependencies.todayViewModel(fixture: fixture, repository: DemoTrainingPlanRepository())
-    #expect(today.isDemo)
-    #expect(today.demoLabel == "Demo")
-    await today.load()
-    guard case .ready = today.state else {
-        Issue.record("Expected the Demo Today screen to be ready, got \(today.state)")
-        return
+        #expect(router.phase == .launchGate)
     }
-}
 
-@Test(arguments: [
-    (["RunReady", "-demoMode"], AppRouter.Phase.demo(.keep)),
-    (["RunReady", "-demoMode", "-fixture", "reduce"], .demo(.reduce)),
-    (["RunReady", "-demoMode", "-fixture", "missingSleep"], .demo(.missingSleep)),
-    (["RunReady", "-demoMode", "-fixture", "unknown"], .demo(.keep)),
-    (["RunReady", "-fixture", "rest"], .welcome),
-])
-func launchArgumentsSelectTheInitialPhase(arguments: [String], expected: AppRouter.Phase) {
-    #expect(LaunchConfiguration(arguments: arguments).initialPhase == expected)
-}
+    // AC-9
+    @Test func tryDemoEntersDemoOnboardingThenDemoTodayWithTheDefaultFixture() async throws {
+        let router = AppRouter(phase: .welcome)
 
-@Test func useMyHealthDataRoutesThroughTheAccessScreenToLiveToday() {
-    let router = AppRouter()
+        router.beginDemoOnboarding()
+        #expect(router.phase == .onboarding(.demo(.keep)))
 
-    router.enterHealthAccess()
-    #expect(router.phase == .healthAccess)
+        router.finishOnboarding()
+        #expect(router.phase == .demo(.keep))
+        guard case let .demo(fixture) = router.phase else { return }
+        let today = DemoDependencies.todayViewModel(fixture: fixture, repository: DemoTrainingPlanRepository())
+        #expect(today.isDemo)
+        #expect(today.demoLabel == "Demo")
+        await today.load()
+        guard case .ready = today.state else {
+            Issue.record("Expected the Demo Today screen to be ready, got \(today.state)")
+            return
+        }
+    }
 
-    router.enterLive()
-    #expect(router.phase == .live)
+    @Test(arguments: [
+        (["RunReady", "-demoMode"], AppRouter.Phase.demo(.keep)),
+        (["RunReady", "-demoMode", "-fixture", "reduce"], .demo(.reduce)),
+        (["RunReady", "-demoMode", "-fixture", "missingSleep"], .demo(.missingSleep)),
+        (["RunReady", "-demoMode", "-fixture", "unknown"], .demo(.keep)),
+        (["RunReady", "-fixture", "rest"], .launchGate),
+    ])
+    func launchArgumentsSelectTheInitialPhase(arguments: [String], expected: AppRouter.Phase) {
+        #expect(LaunchConfiguration(arguments: arguments).initialPhase == expected)
+    }
+
+    @Test func useMyHealthDataRoutesThroughTheAccessScreenToLiveOnboardingThenLiveToday() {
+        let router = AppRouter(phase: .welcome)
+
+        router.enterHealthAccess()
+        #expect(router.phase == .healthAccess)
+
+        router.beginLiveOnboarding()
+        #expect(router.phase == .onboarding(.live))
+
+        router.finishOnboarding()
+        #expect(router.phase == .live)
+    }
 }

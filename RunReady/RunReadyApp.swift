@@ -13,10 +13,18 @@ struct RunReadyApp: App {
     var body: some Scene {
         WindowGroup {
             switch router.phase {
+            case .launchGate:
+                // Live launch reads the saved plan once. Demo launches never come through here (FR-014).
+                LaunchGateView(
+                    viewModel: LaunchGateViewModel(),
+                    onReturningRunner: { router.enterLive() }, onNewRunner: { router.enterWelcome() })
             case .welcome:
-                WelcomeView(onTryDemo: { router.enterDemo() }, onUseHealth: { router.enterHealthAccess() })
+                WelcomeView(
+                    onTryDemo: { router.beginDemoOnboarding() }, onUseHealth: { router.enterHealthAccess() })
             case .healthAccess:
-                HealthAccessView(viewModel: HealthAccessViewModel(), onContinue: { router.enterLive() })
+                HealthAccessView(viewModel: HealthAccessViewModel(), onContinue: { router.beginLiveOnboarding() })
+            case let .onboarding(mode):
+                onboarding(mode)
             case .live:
                 // Live Today resolves the live dependency values: Apple Health reads, the on-device decider.
                 TodayView(viewModel: LiveDependencies.todayViewModel())
@@ -25,6 +33,17 @@ struct RunReadyApp: App {
                 TodayView(viewModel: DemoDependencies.todayViewModel(fixture: fixture, repository: demoRepository))
                     .id(fixture)
             }
+        }
+    }
+
+    @ViewBuilder private func onboarding(_ mode: AppRouter.Mode) -> some View {
+        switch mode {
+        case .demo:
+            OnboardingView(
+                viewModel: DemoDependencies.onboardingViewModel(
+                    repository: demoRepository, onSaved: { router.finishOnboarding() }))
+        case .live:
+            OnboardingView(viewModel: LiveDependencies.onboardingViewModel(onSaved: { router.finishOnboarding() }))
         }
     }
 }

@@ -51,7 +51,7 @@ enum DemoDependencies {
             $0.appClock = DemoClock.clock
             $0.trainingPlanRepository = repository
         } operation: {
-            OnboardingViewModel(onSaved: onSaved)
+            OnboardingViewModel(isDemo: true, onSaved: onSaved)
         }
     }
 }

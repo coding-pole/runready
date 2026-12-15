@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-10-onboarding-creates-a-saved-weekly-plan",
+  "repository": "coding-pole/runready",
+  "remote": "origin",
+  "branch": "cp/run-10-onboarding-creates-a-saved-weekly-plan",
+  "base": "main",
+  "prNumber": 6,
+  "prUrl": "https://github.com/coding-pole/runready/pull/6",
+  "headSha": "43aab9be43ed2f4c498e9cd2a6ed393fe0123c9f",
+  "verifiedSha": "d780209a192f7273cf5dd982b19cbd6cbf141799",
+  "codeTreeHash": "sha256:81ae59f6bad66039398a7ab495326c1e0851c0723734c8a09de931ee3c8588b2",
+  "adopted": false,
+  "at": "2026-12-15T14:33:17.322Z"
+}

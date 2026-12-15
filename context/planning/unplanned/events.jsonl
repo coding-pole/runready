@@ -1,0 +1,8 @@
+{"type":"TRACKER_WRITE_INTENDED","at":"2026-12-14T20:16:39.917Z","release":"unplanned","op":"ensureRelease","id":"unplanned"}
+{"type":"TRACKER_WRITE_COMPLETED","at":"2026-12-14T20:16:41.978Z","release":"unplanned","op":"ensureRelease","id":"unplanned"}
+{"type":"TRACKER_WRITE_INTENDED","at":"2026-12-14T20:16:41.978Z","release":"unplanned","op":"createTicket","clientId":null}
+{"type":"TRACKER_WRITE_COMPLETED","at":"2026-12-14T20:16:44.237Z","release":"unplanned","op":"createTicket","clientId":null}
+{"type":"TRACKER_WRITE_INTENDED","at":"2026-12-14T20:16:55.443Z","release":"unplanned","op":"updateTicket","ticket":"linear:RUN-17"}
+{"type":"TRACKER_WRITE_COMPLETED","at":"2026-12-14T20:16:57.063Z","release":"unplanned","op":"updateTicket","ticket":"linear:RUN-17"}
+{"type":"TRACKER_WRITE_INTENDED","at":"2026-12-14T20:17:20.079Z","release":"unplanned","op":"sync","event":"ticket-ready","ticket":"linear:RUN-17","status":"ready","ord":1}
+{"type":"TRACKER_WRITE_COMPLETED","at":"2026-12-14T20:17:22.080Z","release":"unplanned","op":"sync","event":"ticket-ready","ticket":"linear:RUN-17","status":"ready","ord":1}

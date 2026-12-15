@@ -1,9 +1,9 @@
 ---
 change_id: run-5-onboarding-answers-become-a-validated-profile
 title: "Onboarding answers become a validated profile"
-status: pr-checks
+status: closed
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-14
 archived_at: null
 ---
 

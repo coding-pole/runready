@@ -13,7 +13,7 @@
     "release": {
       "path": "context/product/releases/mvp.md",
       "status": "accepted",
-      "revision": "sha256:7d28d796f71aaab4118f8d75628b945ab74be99af04c928c5d8f4c69c2da3639"
+      "revision": "sha256:b9b87c0ff673a13616cffd3ac6e198b6331d2647067734a05b5404b93dfde253"
     },
     "nfr": {
       "path": "context/product/nfr.md",
@@ -50,5 +50,5 @@
     ]
   },
   "openQuestions": [],
-  "updatedAt": "2026-12-14T14:52:47.695Z"
+  "updatedAt": "2026-12-14T15:34:17.712Z"
 }

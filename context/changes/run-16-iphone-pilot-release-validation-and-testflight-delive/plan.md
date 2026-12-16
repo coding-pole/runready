@@ -270,11 +270,11 @@ Configuration and privacy claims are checked against built artefacts and tracked
 
 #### Automated
 
-- [x] 3.1 Pass the synthetic journey
-- [x] 3.2 Pass the profile checks
-- [x] 3.3 Keep the release configuration check passing
-- [x] 3.4 Keep the tracked-file scan passing
-- [x] 3.5 Delete no test file or flow
+- [x] 3.1 Pass the synthetic journey — 56ca03c
+- [x] 3.2 Pass the profile checks — 56ca03c
+- [x] 3.3 Keep the release configuration check passing — 56ca03c
+- [x] 3.4 Keep the tracked-file scan passing — 56ca03c
+- [x] 3.5 Delete no test file or flow — 56ca03c
 
 #### Manual
 

@@ -8,4 +8,6 @@ public enum DomainError: Error, Sendable, Equatable {
     case healthUnavailable
     case planSaveFailed
     case planLoadFailed
+    case ratingSaveFailed
+    case ingestionFailed
 }

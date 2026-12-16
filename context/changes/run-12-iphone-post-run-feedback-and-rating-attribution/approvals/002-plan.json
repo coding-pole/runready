@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-12-iphone-post-run-feedback-and-rating-attribution",
+  "seq": 2,
+  "subject": "plan",
+  "decision": "approved",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:d5206f813d53d0995772532a4f3fad191fda93b0d467c932cbe0dd9bab2be908"
+    },
+    {
+      "path": "reviews/plan-review-r2.md",
+      "sha256": "sha256:dd2706c320d7850b7de67918343605c7762389972c4076584aede6fc3a4520e4"
+    }
+  ],
+  "note": "Approved by the orchestrating agent under the user's delegation. F11: the seeded Demo ledger holds a detection start earlier than its seeded runs.",
+  "at": "2026-12-16T17:47:35.641Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "d4e3e4bc6a316e19",
+    "kind": "plan"
+  }
+}

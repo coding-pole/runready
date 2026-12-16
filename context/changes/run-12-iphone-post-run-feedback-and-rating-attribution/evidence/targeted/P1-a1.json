@@ -1,0 +1,367 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-12-iphone-post-run-feedback-and-rating-attribution",
+  "step": "P1",
+  "attempt": 1,
+  "mode": "initial",
+  "parentSha": "9d103949ede53f5f39cc15ef4ca36d2c7798ba73",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-16T17:51:12.055Z",
+      "worktreeTree": "590c7acf715f6b06e603de2b8bdf4f0866f534ae",
+      "log": "evidence/targeted/P1-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "1.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DomainTests\\.'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 5347,
+          "result": "passed"
+        },
+        {
+          "row": "1.2",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 3802,
+          "result": "passed"
+        },
+        {
+          "row": "1.3",
+          "command": "sh -c '! git diff --diff-filter=D --name-only 9d103949ede53f5f39cc15ef4ca36d2c7798ba73 -- Packages/RunReadyKit/Tests RunReadyTests .maestro | grep .'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 77,
+          "result": "passed"
+        },
+        {
+          "row": "1.4",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 552,
+          "result": "passed"
+        },
+        {
+          "row": "1.5",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 66,
+          "timedOut": false,
+          "durationMs": 1065,
+          "result": "failed"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "at": "2026-12-16T17:51:58.152Z",
+      "worktreeTree": "590c7acf715f6b06e603de2b8bdf4f0866f534ae",
+      "log": "evidence/targeted/P1-a1-r2.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "1.5",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 40503,
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "at": "2026-12-16T17:52:30.430Z",
+      "worktreeTree": "590c7acf715f6b06e603de2b8bdf4f0866f534ae",
+      "log": "evidence/targeted/P1-a1-r3.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "1.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DomainTests\\.'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 3538,
+          "result": "passed"
+        },
+        {
+          "row": "1.2",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 3599,
+          "result": "passed"
+        },
+        {
+          "row": "1.3",
+          "command": "sh -c '! git diff --diff-filter=D --name-only 9d103949ede53f5f39cc15ef4ca36d2c7798ba73 -- Packages/RunReadyKit/Tests RunReadyTests .maestro | grep .'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 59,
+          "result": "passed"
+        },
+        {
+          "row": "1.4",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 569,
+          "result": "passed"
+        },
+        {
+          "row": "1.5",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 6840,
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "at": "2026-12-16T17:53:31.872Z",
+      "worktreeTree": "590c7acf715f6b06e603de2b8bdf4f0866f534ae",
+      "log": "evidence/targeted/P1-a1-r4.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "1.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DomainTests\\.'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 3561,
+          "result": "passed"
+        },
+        {
+          "row": "1.2",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 3596,
+          "result": "passed"
+        },
+        {
+          "row": "1.3",
+          "command": "sh -c '! git diff --diff-filter=D --name-only 9d103949ede53f5f39cc15ef4ca36d2c7798ba73 -- Packages/RunReadyKit/Tests RunReadyTests .maestro | grep .'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 70,
+          "result": "passed"
+        },
+        {
+          "row": "1.4",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 617,
+          "result": "passed"
+        },
+        {
+          "row": "1.5",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 8720,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "planHash": "sha256:d5206f813d53d0995772532a4f3fad191fda93b0d467c932cbe0dd9bab2be908",
+  "tdd": {
+    "runs": [
+      {
+        "run": 1,
+        "kind": "red",
+        "at": "2026-12-16T17:49:51.448Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/IngestCompletedRunsTests.swift Packages/RunReadyKit/Tests/DomainTests/RecordWellbeingRatingTests.swift Packages/RunReadyKit/Tests/DomainTests/RatingAttributionTests.swift Packages/RunReadyKit/Tests/DomainTests/CompletedSessionTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/IngestCompletedRunsTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/RecordWellbeingRatingTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/RatingAttributionTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/CompletedSessionTests.swift"
+        ],
+        "exitCode": 1,
+        "timedOut": false,
+        "durationMs": 18374,
+        "valid": true,
+        "log": "evidence/targeted/P1-a1-tdd-1-red.log",
+        "outputHash": "sha256:79b993b98d68688ea1b2a20a460cd355689c4f4b5db934ff0847267cdd138a23",
+        "worktreeTree": "76428857bf42c098b8e8308bcc493967f6d01b3b",
+        "redTree": "76428857bf42c098b8e8308bcc493967f6d01b3b",
+        "nonTestChanges": [],
+        "createdByRun": []
+      },
+      {
+        "run": 2,
+        "kind": "green",
+        "at": "2026-12-16T17:50:40.881Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/IngestCompletedRunsTests.swift Packages/RunReadyKit/Tests/DomainTests/RecordWellbeingRatingTests.swift Packages/RunReadyKit/Tests/DomainTests/RatingAttributionTests.swift Packages/RunReadyKit/Tests/DomainTests/CompletedSessionTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/IngestCompletedRunsTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/RecordWellbeingRatingTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/RatingAttributionTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/CompletedSessionTests.swift"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 14252,
+        "valid": true,
+        "log": "evidence/targeted/P1-a1-tdd-2-green.log",
+        "outputHash": "sha256:9b9ee4197a131c2893efa3653c47a48462fb4f3eb6dc815cda376b9485612bcb",
+        "worktreeTree": "f05151b628f5d9e1c5a956dc0754a06147ec2c80",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Domain/DomainError.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/HealthWorkoutRepository.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/RecoveryHistoryAssembler.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/RunOverlap.swift",
+          "Packages/RunReadyKit/Sources/Domain/Plan/WeekProgress.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/AttachRecentRatings.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/CompletedRunSource.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/FindPendingRating.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/IngestCompletedRuns.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/MonitorCompletedRuns.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/RecordWellbeingRating.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/TrackedWorkout.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/WellbeingRatingSource.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/WorkoutChangeMonitor.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/WorkoutLedgerRepository.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/WorkoutRating.swift",
+          "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessEvaluator.swift",
+          "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessFactor.swift",
+          "Packages/RunReadyKit/Sources/Domain/Today/FindCompletedRun.swift",
+          "RunReady/Features/Today/TodayViewModel+Display.swift"
+        ],
+        "createdByRun": []
+      },
+      {
+        "run": 3,
+        "kind": "green",
+        "at": "2026-12-16T17:51:00.663Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/IngestCompletedRunsTests.swift Packages/RunReadyKit/Tests/DomainTests/RecordWellbeingRatingTests.swift Packages/RunReadyKit/Tests/DomainTests/RatingAttributionTests.swift Packages/RunReadyKit/Tests/DomainTests/CompletedSessionTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/IngestCompletedRunsTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/RecordWellbeingRatingTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/RatingAttributionTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/CompletedSessionTests.swift"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 6203,
+        "valid": true,
+        "log": "evidence/targeted/P1-a1-tdd-3-green.log",
+        "outputHash": "sha256:5aed6ef5f5011283b0f27c01c957dd60c1bf75195a3fc80d09cfbebd703dbab4",
+        "worktreeTree": "590c7acf715f6b06e603de2b8bdf4f0866f534ae",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Domain/DomainError.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/HealthWorkoutRepository.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/RecoveryHistoryAssembler.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/RunOverlap.swift",
+          "Packages/RunReadyKit/Sources/Domain/Plan/WeekProgress.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/AttachRecentRatings.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/CompletedRunSource.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/FindPendingRating.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/IngestCompletedRuns.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/MonitorCompletedRuns.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/RecordWellbeingRating.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/TrackedWorkout.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/WellbeingRatingSource.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/WorkoutChangeMonitor.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/WorkoutLedgerRepository.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/WorkoutRating.swift",
+          "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessEvaluator.swift",
+          "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessFactor.swift",
+          "Packages/RunReadyKit/Sources/Domain/Today/FindCompletedRun.swift",
+          "RunReady/Features/Today/TodayViewModel+Display.swift"
+        ],
+        "createdByRun": []
+      },
+      {
+        "run": 4,
+        "kind": "red",
+        "at": "2026-12-16T17:52:55.489Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/LedgerFakes.swift Packages/RunReadyKit/Tests/DomainTests/IngestCompletedRunsTests.swift Packages/RunReadyKit/Tests/DomainTests/RecordWellbeingRatingTests.swift Packages/RunReadyKit/Tests/DomainTests/RatingAttributionTests.swift Packages/RunReadyKit/Tests/DomainTests/CompletedSessionTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/LedgerFakes.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/IngestCompletedRunsTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/RecordWellbeingRatingTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/RatingAttributionTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/CompletedSessionTests.swift"
+        ],
+        "exitCode": 1,
+        "timedOut": false,
+        "durationMs": 8871,
+        "valid": true,
+        "log": "evidence/targeted/P1-a1-tdd-4-red.log",
+        "outputHash": "sha256:bc6cf45dd05fa1d0d5881a89fe23e3b2e081817b0a352da2fc93ba1071a0d36c",
+        "worktreeTree": "d6312f188d094e3707f549a991368d2746b7ae22",
+        "redTree": "d6312f188d094e3707f549a991368d2746b7ae22",
+        "nonTestChanges": [],
+        "createdByRun": []
+      },
+      {
+        "run": 5,
+        "kind": "green",
+        "at": "2026-12-16T17:53:14.745Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/IngestCompletedRunsTests.swift Packages/RunReadyKit/Tests/DomainTests/RecordWellbeingRatingTests.swift Packages/RunReadyKit/Tests/DomainTests/RatingAttributionTests.swift Packages/RunReadyKit/Tests/DomainTests/CompletedSessionTests.swift Packages/RunReadyKit/Tests/DomainTests/LedgerFakes.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/IngestCompletedRunsTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/RecordWellbeingRatingTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/RatingAttributionTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/CompletedSessionTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/LedgerFakes.swift"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 11114,
+        "valid": true,
+        "log": "evidence/targeted/P1-a1-tdd-5-green.log",
+        "outputHash": "sha256:72d10c30a684939fffe655e86824439fe3d67eec238349c646a3dc8443a32b2d",
+        "worktreeTree": "590c7acf715f6b06e603de2b8bdf4f0866f534ae",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Domain/DomainError.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/HealthWorkoutRepository.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/RecoveryHistoryAssembler.swift",
+          "Packages/RunReadyKit/Sources/Domain/Health/RunOverlap.swift",
+          "Packages/RunReadyKit/Sources/Domain/Plan/WeekProgress.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/AttachRecentRatings.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/CompletedRunSource.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/FindPendingRating.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/IngestCompletedRuns.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/MonitorCompletedRuns.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/RecordWellbeingRating.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/TrackedWorkout.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/WellbeingRatingSource.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/WorkoutChangeMonitor.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/WorkoutLedgerRepository.swift",
+          "Packages/RunReadyKit/Sources/Domain/Rating/WorkoutRating.swift",
+          "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessEvaluator.swift",
+          "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessFactor.swift",
+          "Packages/RunReadyKit/Sources/Domain/Today/FindCompletedRun.swift",
+          "RunReady/Features/Today/TodayViewModel+Display.swift"
+        ],
+        "createdByRun": []
+      }
+    ]
+  }
+}

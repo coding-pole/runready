@@ -90,7 +90,7 @@ extension TodayViewModel {
                     message: "Today's call compares your recovery with a planned run. Add a plan to get one."))
         case .planLoadFailed:
             return .failed(message: "Your saved plan couldn\u{2019}t be read.")
-        case .healthReadFailed, .inputsUnavailable, .planSaveFailed:
+        case .healthReadFailed, .inputsUnavailable, .planSaveFailed, .ratingSaveFailed, .ingestionFailed:
             return .failed(message: "Today\u{2019}s data couldn\u{2019}t be loaded.")
         }
     }

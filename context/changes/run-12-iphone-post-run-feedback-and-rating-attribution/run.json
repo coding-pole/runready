@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 2,
+  "changeId": "run-12-iphone-post-run-feedback-and-rating-attribution",
+  "workflowVersion": "cp-workflow@2",
+  "title": "iPhone post-run feedback and rating attribution",
+  "source": {
+    "kind": "ticket",
+    "ref": "linear:RUN-12",
+    "revision": "sha256:b0402269f6fa2eb8eb9c838b5523072f0eea799cc7a37d23458ed5d8433863f4"
+  },
+  "lightRoute": null,
+  "repository": {
+    "id": "coding-pole/runready",
+    "profileHash": "sha256:d7bb8c8fe002314c3530e54b2faab78085405ceaf43a12b01521ab4fde5fb0fb",
+    "baseBranch": "main",
+    "baseSha": "9d103949ede53f5f39cc15ef4ca36d2c7798ba73"
+  },
+  "stage": "implementing",
+  "status": "active",
+  "currentStep": "P1",
+  "attempt": {
+    "startedAt": "2026-12-16T17:53:37.149Z",
+    "finishedAt": null,
+    "step": "P1",
+    "skill": null,
+    "mode": null,
+    "details": {
+      "parent": "9d103949ede53f5f39cc15ef4ca36d2c7798ba73",
+      "handoff": {
+        "path": "handoffs/P1-a1.json",
+        "sha256": "sha256:7f11786d328b720920b753c006ca853936d78b50d485aef42a6d9c62d3106bbb"
+      },
+      "changedFiles": [
+        "Packages/RunReadyKit/Sources/Domain/DomainError.swift",
+        "Packages/RunReadyKit/Sources/Domain/Health/HealthWorkoutRepository.swift",
+        "Packages/RunReadyKit/Sources/Domain/Health/RecoveryHistoryAssembler.swift",
+        "Packages/RunReadyKit/Sources/Domain/Health/RunOverlap.swift",
+        "Packages/RunReadyKit/Sources/Domain/Plan/WeekProgress.swift",
+        "Packages/RunReadyKit/Sources/Domain/Rating/AttachRecentRatings.swift",
+        "Packages/RunReadyKit/Sources/Domain/Rating/CompletedRunSource.swift",
+        "Packages/RunReadyKit/Sources/Domain/Rating/FindPendingRating.swift",
+        "Packages/RunReadyKit/Sources/Domain/Rating/IngestCompletedRuns.swift",
+        "Packages/RunReadyKit/Sources/Domain/Rating/MonitorCompletedRuns.swift",
+        "Packages/RunReadyKit/Sources/Domain/Rating/RecordWellbeingRating.swift",
+        "Packages/RunReadyKit/Sources/Domain/Rating/TrackedWorkout.swift",
+        "Packages/RunReadyKit/Sources/Domain/Rating/WellbeingRatingSource.swift",
+        "Packages/RunReadyKit/Sources/Domain/Rating/WorkoutChangeMonitor.swift",
+        "Packages/RunReadyKit/Sources/Domain/Rating/WorkoutLedgerRepository.swift",
+        "Packages/RunReadyKit/Sources/Domain/Rating/WorkoutRating.swift",
+        "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessEvaluator.swift",
+        "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessFactor.swift",
+        "Packages/RunReadyKit/Sources/Domain/Today/FindCompletedRun.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/CompletedSessionTests.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/IngestCompletedRunsTests.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/LedgerFakes.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/RatingAttributionTests.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/RecordWellbeingRatingTests.swift",
+        "RunReady/Features/Today/TodayViewModel+Display.swift"
+      ],
+      "scope": [
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/DomainError.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Health/HealthWorkoutRepository.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Health/RecoveryHistoryAssembler.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Health/RunOverlap.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Plan/WeekProgress.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Rating/AttachRecentRatings.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Rating/CompletedRunSource.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Rating/FindPendingRating.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Rating/IngestCompletedRuns.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Rating/MonitorCompletedRuns.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Rating/RecordWellbeingRating.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Rating/TrackedWorkout.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Rating/WellbeingRatingSource.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Rating/WorkoutChangeMonitor.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Rating/WorkoutLedgerRepository.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Rating/WorkoutRating.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessEvaluator.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Readiness/ReadinessFactor.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Today/FindCompletedRun.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Tests/DomainTests/CompletedSessionTests.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Tests/DomainTests/IngestCompletedRunsTests.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Tests/DomainTests/LedgerFakes.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Tests/DomainTests/RatingAttributionTests.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Tests/DomainTests/RecordWellbeingRatingTests.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Features/Today/TodayViewModel+Display.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        }
+      ],
+      "skillAttempt": {
+        "startedAt": "2026-12-16T17:47:45.737Z",
+        "finishedAt": null,
+        "step": "P1",
+        "skill": "cp-tdd",
+        "mode": "initial",
+        "details": {
+          "stepKey": "P1",
+          "parent": "9d103949ede53f5f39cc15ef4ca36d2c7798ba73"
+        },
+        "id": "tdd-P1-a1",
+        "kind": "skill",
+        "intent": "cp-tdd P1",
+        "number": 1,
+        "handoffRepairs": 0,
+        "repairBaseline": null
+      },
+      "tdd": {
+        "evidence": "evidence/targeted/P1-a1.json",
+        "red": {
+          "run": 1,
+          "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/IngestCompletedRunsTests.swift Packages/RunReadyKit/Tests/DomainTests/RecordWellbeingRatingTests.swift Packages/RunReadyKit/Tests/DomainTests/RatingAttributionTests.swift Packages/RunReadyKit/Tests/DomainTests/CompletedSessionTests.swift",
+          "exitCode": 1,
+          "outputHash": "sha256:79b993b98d68688ea1b2a20a460cd355689c4f4b5db934ff0847267cdd138a23",
+          "log": "evidence/targeted/P1-a1-tdd-1-red.log",
+          "testFiles": [
+            "Packages/RunReadyKit/Tests/DomainTests/IngestCompletedRunsTests.swift",
+            "Packages/RunReadyKit/Tests/DomainTests/RecordWellbeingRatingTests.swift",
+            "Packages/RunReadyKit/Tests/DomainTests/RatingAttributionTests.swift",
+            "Packages/RunReadyKit/Tests/DomainTests/CompletedSessionTests.swift"
+          ],
+          "redTree": "76428857bf42c098b8e8308bcc493967f6d01b3b"
+        },
+        "green": {
+          "run": 5,
+          "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/IngestCompletedRunsTests.swift Packages/RunReadyKit/Tests/DomainTests/RecordWellbeingRatingTests.swift Packages/RunReadyKit/Tests/DomainTests/RatingAttributionTests.swift Packages/RunReadyKit/Tests/DomainTests/CompletedSessionTests.swift Packages/RunReadyKit/Tests/DomainTests/LedgerFakes.swift",
+          "exitCode": 0,
+          "outputHash": "sha256:72d10c30a684939fffe655e86824439fe3d67eec238349c646a3dc8443a32b2d",
+          "log": "evidence/targeted/P1-a1-tdd-5-green.log",
+          "testFiles": [
+            "Packages/RunReadyKit/Tests/DomainTests/IngestCompletedRunsTests.swift",
+            "Packages/RunReadyKit/Tests/DomainTests/RecordWellbeingRatingTests.swift",
+            "Packages/RunReadyKit/Tests/DomainTests/RatingAttributionTests.swift",
+            "Packages/RunReadyKit/Tests/DomainTests/CompletedSessionTests.swift",
+            "Packages/RunReadyKit/Tests/DomainTests/LedgerFakes.swift"
+          ]
+        }
+      },
+      "runnerGreen": {
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/IngestCompletedRunsTests.swift Packages/RunReadyKit/Tests/DomainTests/RecordWellbeingRatingTests.swift Packages/RunReadyKit/Tests/DomainTests/RatingAttributionTests.swift Packages/RunReadyKit/Tests/DomainTests/CompletedSessionTests.swift Packages/RunReadyKit/Tests/DomainTests/LedgerFakes.swift",
+        "exitCode": 0,
+        "outputHash": "sha256:b6fb4cbf8d1de00e6eb5646517a27f698e33541b6b09acf9a928e8517baace81",
+        "log": "evidence/checkpoints/P1-runner-green.log",
+        "at": "2026-12-16T17:53:37.119Z"
+      }
+    },
+    "id": "checkpoint-P1-1",
+    "kind": "checkpoint",
+    "intent": "checkpoint commit P1"
+  },
+  "budgets": {
+    "checkRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "reviewRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "qaRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "repairTotal": {
+      "used": 0,
+      "max": 8
+    }
+  },
+  "repairCount": 0,
+  "lastApprovedPlan": "sha256:d5206f813d53d0995772532a4f3fad191fda93b0d467c932cbe0dd9bab2be908",
+  "pins": {
+    "requirements": "sha256:b0402269f6fa2eb8eb9c838b5523072f0eea799cc7a37d23458ed5d8433863f4",
+    "docs": {
+      "context/product/nfr.md": "sha256:815078d64f9dfef5ea07954f95a5d98be736136c859fbbf0b0627316422cba95",
+      "context/product/prd.md": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c",
+      "context/product/releases/mvp.md": "sha256:813e32b403525b8e22165cae7e6bff30bf5b8dc964ecc48e88a6fad227fb4072"
+    },
+    "plan": "sha256:d5206f813d53d0995772532a4f3fad191fda93b0d467c932cbe0dd9bab2be908",
+    "planReview": "sha256:dd2706c320d7850b7de67918343605c7762389972c4076584aede6fc3a4520e4"
+  },
+  "worktree": {
+    "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/run-12-iphone-post-run-feedback-and-rating-attribution",
+    "branch": "cp/run-12-iphone-post-run-feedback-and-rating-attribution",
+    "lastCheckpoint": null,
+    "verifiedSha": null,
+    "verifiedTree": null
+  },
+  "pr": {
+    "number": null,
+    "headSha": null,
+    "url": null,
+    "finalSha": null
+  },
+  "repair": null,
+  "handoffRevision": 1,
+  "blocker": null,
+  "runner": {
+    "version": "0.6.0",
+    "hash": "sha256:dd4f60f70a50c0f35d4a50e154d546ee6172ba43fc3d53ae0c0c38766646ddf5"
+  },
+  "skillHashes": {
+    "cp-plan": "sha256:8b1f0a395c73a8412b99080efd2b9e8887248b8eda7df9f3680fdb92c2069f6b",
+    "cp-plan-review": "sha256:bfe73439a6830b66cd074fe04ee68e35ab9d2e0e6e112d6e18f976de879f5334",
+    "cp-tdd": "sha256:6c2ac698b39d4a17a807823d69db827d3349b66ed688e5b703259436e54dbb34"
+  },
+  "createdAt": "2026-12-16T17:26:32.786Z",
+  "updatedAt": "2026-12-16T17:53:37.149Z"
+}

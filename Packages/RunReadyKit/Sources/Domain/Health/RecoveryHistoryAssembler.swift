@@ -79,7 +79,6 @@ public enum RecoveryHistoryAssembler {
     }
 
     private static func overlapsMoreThanHalf(_ first: HealthWorkout, _ second: HealthWorkout) -> Bool {
-        let overlap = min(first.end, second.end).timeIntervalSince(max(first.start, second.start))
-        return overlap > min(first.duration, second.duration) / 2
+        RunOverlap.overlapsMoreThanHalf(first.start, first.end, second.start, second.end)
     }
 }

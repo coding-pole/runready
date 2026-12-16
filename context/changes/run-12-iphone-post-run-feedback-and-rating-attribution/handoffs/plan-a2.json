@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-12-iphone-post-run-feedback-and-rating-attribution",
+  "step": "plan",
+  "attempt": 2,
+  "skill": "cp-plan",
+  "skillHash": "sha256:8b1f0a395c73a8412b99080efd2b9e8887248b8eda7df9f3680fdb92c2069f6b",
+  "inputs": [
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:b0402269f6fa2eb8eb9c838b5523072f0eea799cc7a37d23458ed5d8433863f4"
+    },
+    {
+      "path": "handoff/docs/product/nfr.md",
+      "sha256": "sha256:815078d64f9dfef5ea07954f95a5d98be736136c859fbbf0b0627316422cba95"
+    },
+    {
+      "path": "handoff/docs/product/prd.md",
+      "sha256": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c"
+    },
+    {
+      "path": "handoff/docs/product/releases/mvp.md",
+      "sha256": "sha256:813e32b403525b8e22165cae7e6bff30bf5b8dc964ecc48e88a6fad227fb4072"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:76f8beb44618c8320a4186981fa855754e22b749667b7f83c6b9c20b1a18e164"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:aecb907bec1888c518afb131f4a479ba4405bb3a6e8c4718b98a2f4534d43fe4"
+    },
+    {
+      "path": "reviews/plan-review-r1.md",
+      "sha256": "sha256:60d1fa1c43b2e47e259e65095cdcafbbc8aedbc659e6c7308ed95e108239e3c5"
+    },
+    {
+      "path": "plan-history/plan-r1.md",
+      "sha256": "sha256:cc7eff166a32474c91069603b6db63b170737ab7d41dec83a103f7fcdd24adc2"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:d5206f813d53d0995772532a4f3fad191fda93b0d467c932cbe0dd9bab2be908"
+    },
+    {
+      "path": "plan-brief.md",
+      "sha256": "sha256:62c036d2948fb3b86370a8b9e7e8de85f2c85938681bbcb64abf029299d62fed"
+    },
+    {
+      "path": "plan-history/plan-r1.md",
+      "sha256": "sha256:cc7eff166a32474c91069603b6db63b170737ab7d41dec83a103f7fcdd24adc2"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:aecb907bec1888c518afb131f4a479ba4405bb3a6e8c4718b98a2f4534d43fe4"
+    }
+  ],
+  "status": "completed",
+  "summary": "Revision 2 applies every point of the rejection note (F1-F10): four steps (P1 tdd, P2 implement, P3 implement, P4 implement), no ledger question. Each step now lists all files it needs to build, including exhaustive switches (DomainError in P1, DemoFixture in P2, TodayViewModel.State in P3). Assumptions for review: Demo plan week seeded through DemoTrainingPlanRepository(seed:) with DemoFixtureWorkoutSource unchanged; shared RunOverlap rule with the assembler; ingestion before recommendation accepted. [AC mapping counted from plan.md: 12/12 mapped; automated 12, ui-qa 0, manual 0]",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

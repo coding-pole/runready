@@ -33,12 +33,22 @@ The demo keeps nothing: force-quit the app and reopen it and you are back at Wel
 | # | Do this | Expected | Pass | Fail |
 | --- | --- | --- | --- | --- |
 | 1 | Install build 1 from TestFlight on a clean iPhone and launch it. | Welcome shows "Run Ready", "Use my Health data" and "Try the demo", with no sign-in. No workout is needed. | [ ] | [ ] |
-| 2 | Tap "Try the demo", answer the questions (goal, number of runs, days), tap "See my plan", then "Save my plan". On Today, tap the "Demo" badge with one thumb. | Today shows the Demo badge. The menu ("Finish a run", "Next day") opens easily on the first or second tap. The target feels at least 44 pt. | [ ] | [ ] |
+| 2 | Tap "Try the demo", answer the questions (goal, number of runs, days; include Tuesday), tap "See my plan", then "Save my plan". On Today, tap the "Demo" badge with one thumb. | Today shows the Demo badge. The menu ("Finish a run", "Next day") opens easily on the first or second tap. The target feels at least 44 pt. | [ ] | [ ] |
 | 3 | Rotate the phone on Today. | Nothing breaks or hides a control. | [ ] | [ ] |
+
+## Walkthrough recording
+
+Run `sh scripts/release/record-walkthrough.sh`, then watch `.build/walkthrough/pilot-journey.mov`. It must show the whole journey and the incomplete-data branch. Never commit the file.
+
+Confirmed: [ ] pass [ ] fail
 
 ## Runner sessions (three target runners, in the demo)
 
-Do these now, before Part B. Each runner starts from Welcome: force-quit and reopen, then "Try the demo", with no coaching from you. In Today, "Finish a run" in the Demo badge menu gives a run to rate, and the "Edit week" link changes an available day. Time them with a stopwatch. To do them after Part B, delete the app and reinstall build 1 from TestFlight first, once N2 is done.
+Do these now, before Part B. Each runner starts from Welcome: force-quit and reopen, then "Try the demo", with no coaching from you. In Today, "Finish a run" in the Demo badge menu gives a run to rate, and the "Edit week" link changes an available day. The demo's today is always a Tuesday, so ask each runner to include Tuesday in the days they pick; otherwise Today has no action to name. Time them with a stopwatch.
+
+The demo has no missing-data screen. At the end of each session, show the runner the last screen of the walkthrough recording ("Your call.", "Not enough data for a recommendation.") and ask: "What does this say about your recovery?" The right answer is that it says nothing, because last night's sleep is missing. If they say they recovered badly, tick yes in the mix-up column.
+
+To do the sessions after Part B, delete the app and reinstall build 1 from TestFlight first, once N2 is done.
 
 | Runner | Names the Today action and its reason within 15 seconds | Rates a run | Changes an available day | Mixes up missing data with poor recovery? | Pass | Fail |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -47,12 +57,6 @@ Do these now, before Part B. Each runner starts from Welcome: force-quit and reo
 | 3 | [ ] | [ ] | [ ] | [ ] yes [ ] no | [ ] | [ ] |
 
 If a runner mixed up missing data with poor recovery, fix the copy, then retest that same runner and record whether they now explain the difference. Mark not applicable if nobody did.
-
-## Walkthrough recording
-
-Run `sh scripts/release/record-walkthrough.sh`, then watch `.build/walkthrough/pilot-journey.mov`. It must show the whole journey and the incomplete-data branch. Never commit the file.
-
-Confirmed: [ ] pass [ ] fail
 
 ## Part B. Live, on the same install (build 1 first)
 
@@ -76,14 +80,8 @@ Do steps 4 to 14 on one day, in order.
 
 | # | Do this | Expected | Pass | Fail |
 | --- | --- | --- | --- | --- |
-| N1 | Open Today. | A recommendation appears and one of its factor chips reads "Yesterday felt good". | [ ] | [ ] |
+| N1 | Open Today. | A recommendation appears and one of its factor chips reads "Yesterday felt good". A small card for the second, unrated run may also show; leave it. | [ ] | [ ] |
 | N2 | In Health, delete the run you rated in step 9 (the second run stays). Open RunReady. | The chip "Yesterday felt good" is gone. | [ ] | [ ] |
-
-## Walkthrough recording
-
-Run `sh scripts/release/record-walkthrough.sh`, then watch `.build/walkthrough/pilot-journey.mov`. It must show the whole journey and the incomplete-data branch. Never commit the file.
-
-Confirmed: [ ] pass [ ] fail
 
 ## AC-to-step table
 

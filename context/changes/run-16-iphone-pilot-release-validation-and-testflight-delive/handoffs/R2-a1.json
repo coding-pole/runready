@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-16-iphone-pilot-release-validation-and-testflight-delive",
+  "step": "R2",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+  "mode": "fix-feedback",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:c2293659f5e4c911f4d00b97e41dbcdac2d84a2817db1e93da95c7bccc4aedbc"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:d19def597577103a2b0fa524d19467bb923d188d313797a86c297c313ba50258"
+    },
+    {
+      "path": "feedback/rev-2.json",
+      "sha256": "sha256:b2f29fc6fa5c02aa47a93489d8694569717051649a1645edd3b8f9531c2ad6a4"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f12374afc7705b0580e19b46d279faf90af2dd68947a3fc4e96baf6931694ffb"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:c2293659f5e4c911f4d00b97e41dbcdac2d84a2817db1e93da95c7bccc4aedbc"
+    },
+    {
+      "path": "evidence/targeted/R2-a1.json",
+      "sha256": "sha256:5d494cba29cea4ce58917a46d79f7a1509fa50b63108fb7c1274770c04fbb052"
+    }
+  ],
+  "status": "completed",
+  "summary": "Pilot checklist: runner sessions now include a missing-data question and a Tuesday instruction, one walkthrough section instead of two, and a note on the second run's card at N1. Documentation only. Tracked-file scan and full check passed.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "context/release/pilot-checklist.md"
+  ],
+  "feedbackOutcomes": [
+    {
+      "item": "FB2.1",
+      "outcome": "fixed",
+      "detail": "context/release/pilot-checklist.md: missing-data question using the walkthrough's last screen, Tuesday instruction, duplicate section removed, N1 note"
+    }
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": null,
+      "target": "xcrun swift test --package-path Packages/RunReadyKit",
+      "source": "profile full_check",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/R2-a1-r2.log"
+    }
+  ]
+}

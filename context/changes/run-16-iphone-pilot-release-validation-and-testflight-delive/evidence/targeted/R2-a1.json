@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-16-iphone-pilot-release-validation-and-testflight-delive",
+  "step": "R2",
+  "attempt": 1,
+  "mode": "fix-feedback",
+  "parentSha": "14d7f437d69025f4e7da852e681e6b06bf90de32",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-16T23:30:14.311Z",
+      "worktreeTree": "43a02e03aa4709122b35bcabd3c31a39c44a54f7",
+      "log": "evidence/targeted/R2-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": null,
+          "command": "sh scripts/release/scan-tracked-files.sh",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 114330,
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "at": "2026-12-16T23:30:20.830Z",
+      "worktreeTree": "43a02e03aa4709122b35bcabd3c31a39c44a54f7",
+      "log": "evidence/targeted/R2-a1-r2.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": null,
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "profile full_check",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 6077,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": []
+}

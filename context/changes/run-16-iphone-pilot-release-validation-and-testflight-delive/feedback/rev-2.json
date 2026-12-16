@@ -11,7 +11,10 @@
       "title": "Runner sessions cannot check missing-data confusion, and can land on a day with no action",
       "detail": "The Demo has no missing-data screen, so AC-11 could not be judged: show each runner the last screen of the walkthrough recording and ask what it says about their recovery. The Demo day is always Tuesday, so without Tuesday among the chosen days Today shows no action to name: say to include Tuesday. The Walkthrough recording section is also duplicated: keep one, before the runner sessions. Mention on N1 that a small card for the unrated second run may also show.",
       "location": "context/release/pilot-checklist.md:46",
-      "status": "open"
+      "status": "fixed",
+      "step": "R2",
+      "commit": "7599a7a7d09b322d4db79ecaaf0cb401999b6475",
+      "outcomeDetail": "context/release/pilot-checklist.md: missing-data question using the walkthrough's last screen, Tuesday instruction, duplicate section removed, N1 note"
     }
   ],
   "prNumber": 10,

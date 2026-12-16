@@ -15,53 +15,23 @@
     "baseBranch": "main",
     "baseSha": "a49512c9fb357d033d43294738a2c43e504e043a"
   },
-  "stage": "implementing",
+  "stage": "verifying",
   "status": "active",
-  "currentStep": "R2",
+  "currentStep": null,
   "attempt": {
-    "startedAt": "2026-12-16T23:30:21.527Z",
+    "startedAt": "2026-12-16T23:30:25.896Z",
     "finishedAt": null,
-    "step": "R2",
+    "step": null,
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "14d7f437d69025f4e7da852e681e6b06bf90de32",
-      "handoff": {
-        "path": "handoffs/R2-a1.json",
-        "sha256": "sha256:7f6764cac2b9a377c4f0998fe04bbd6e8655e3140d5d9d3f5420874fc20b31d3"
-      },
-      "changedFiles": [
-        "context/release/pilot-checklist.md"
-      ],
-      "scope": [
-        {
-          "path": "context/release/pilot-checklist.md",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        }
-      ],
-      "skillAttempt": {
-        "startedAt": "2026-12-16T23:28:19.170Z",
-        "finishedAt": null,
-        "step": "R2",
-        "skill": "cp-implement",
-        "mode": "fix-feedback",
-        "details": {
-          "stepKey": "R2",
-          "parent": "14d7f437d69025f4e7da852e681e6b06bf90de32"
-        },
-        "id": "implement-R2-a1",
-        "kind": "skill",
-        "intent": "cp-implement R2",
-        "number": 1,
-        "handoffRepairs": 0,
-        "repairBaseline": null
-      }
+      "parent": "7599a7a7d09b322d4db79ecaaf0cb401999b6475",
+      "tree": "sha256:692ccb9e60e4b0bbc1ccada4a38c82f7d256dc1225de21bdbf48d9be7a123ca8",
+      "reason": "local check record"
     },
-    "id": "checkpoint-R2-1",
-    "kind": "checkpoint",
-    "intent": "checkpoint commit R2"
+    "id": "context-verify-7599a7a",
+    "kind": "context-commit",
+    "intent": "context-only commit with the local check record"
   },
   "budgets": {
     "checkRepairs": {
@@ -96,9 +66,9 @@
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/run-16-iphone-pilot-release-validation-and-testflight-delive",
     "branch": "cp/run-16-iphone-pilot-release-validation-and-testflight-delive",
-    "lastCheckpoint": "e7e3d9613b2782f4784b1b9ee906c577223c2b8a",
-    "verifiedSha": "e7e3d9613b2782f4784b1b9ee906c577223c2b8a",
-    "verifiedTree": "sha256:3b0210e63d9d393d1d4b7a73872ab62f9cc886752f97f746709251984fcb792f"
+    "lastCheckpoint": "7599a7a7d09b322d4db79ecaaf0cb401999b6475",
+    "verifiedSha": "7599a7a7d09b322d4db79ecaaf0cb401999b6475",
+    "verifiedTree": "sha256:692ccb9e60e4b0bbc1ccada4a38c82f7d256dc1225de21bdbf48d9be7a123ca8"
   },
   "pr": {
     "number": 10,
@@ -106,17 +76,7 @@
     "url": "https://github.com/coding-pole/runready/pull/10",
     "finalSha": null
   },
-  "repair": {
-    "kind": "feedback",
-    "n": 2,
-    "step": "R2",
-    "mode": "fix-feedback",
-    "reason": "Orchestrator read-through of the rewritten pilot checklist",
-    "evidence": [
-      "feedback/rev-2.json"
-    ],
-    "revision": 2
-  },
+  "repair": null,
   "handoffRevision": 1,
   "blocker": null,
   "runner": {
@@ -130,5 +90,5 @@
     "cp-impl-review": "sha256:b5b78969db8b81cc53a894204a173d47e2eb4727db450f7f79dfd02cec4bee55"
   },
   "createdAt": "2026-12-16T22:03:38.140Z",
-  "updatedAt": "2026-12-16T23:30:21.527Z"
+  "updatedAt": "2026-12-16T23:30:25.896Z"
 }

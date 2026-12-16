@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-16-iphone-pilot-release-validation-and-testflight-delive",
+  "step": "R1",
+  "attempt": 1,
+  "mode": "fix-feedback",
+  "parentSha": "c5f17ccc66e27e96ab74c53ed5c70ba53079b639",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-16T23:27:16.139Z",
+      "worktreeTree": "1ddc4330868ecaf1241bf98dc752d308a3bc9dbe",
+      "log": "evidence/targeted/R1-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": null,
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "profile full_check",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 4523,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": []
+}

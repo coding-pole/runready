@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-16-iphone-pilot-release-validation-and-testflight-delive",
+  "step": "R1",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+  "mode": "fix-feedback",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:c2293659f5e4c911f4d00b97e41dbcdac2d84a2817db1e93da95c7bccc4aedbc"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:d19def597577103a2b0fa524d19467bb923d188d313797a86c297c313ba50258"
+    },
+    {
+      "path": "feedback/rev-1.json",
+      "sha256": "sha256:9a15107c6f26d6cc28f7b23edfee6c62c8261baaa6d29d04f56db3ccfade7d7f"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f12374afc7705b0580e19b46d279faf90af2dd68947a3fc4e96baf6931694ffb"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:c2293659f5e4c911f4d00b97e41dbcdac2d84a2817db1e93da95c7bccc4aedbc"
+    },
+    {
+      "path": "evidence/targeted/R1-a1.json",
+      "sha256": "sha256:8fba3efc2746e01f80a7cac82c1b131939c37faa034703641a58b0e0ffc8312e"
+    }
+  ],
+  "status": "completed",
+  "summary": "R1 fix-feedback: rewrote context/release/pilot-checklist.md against the app source (demo part first, live part in a workable order, build 2 uploaded only at step 13) and fixed two checks in scripts/release/verify-release-config.sh (plist Watch scan, AppIcon use). No app, Domain, Data or test changes.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "context/release/pilot-checklist.md",
+    "scripts/release/verify-release-config.sh"
+  ],
+  "feedbackOutcomes": [
+    {
+      "item": "FB1.1",
+      "outcome": "fixed",
+      "detail": "pilot-checklist.md: step 4 describes Welcome > Use my Health data > Continue > Health prompt > setup > Today with quoted labels; owner picks today and tomorrow, not the last day of the week; 14 days of Watch HRV, resting HR and sleep stated with the Today messages shown without them"
+    },
+    {
+      "item": "FB1.2",
+      "outcome": "fixed",
+      "detail": "pilot-checklist.md step 4 expects the Check Health access message (names HRV, resting heart rate, sleep, running data; no stale result or poor-recovery wording); step 5 uses Try again"
+    },
+    {
+      "item": "FB1.3",
+      "outcome": "fixed",
+      "detail": "pilot-checklist.md reordered: demo badge and runner sessions first (leave demo by force-quit); recommendation VoiceOver, text size and text source before run 1; rating card checks after; deletion moved to N2 after N1 with run 2 kept; run 2 deadline stated; build 2 upload moved to step 13; path-note dropped; AC table, Step 0 and references updated"
+    },
+    {
+      "item": "FB1.4",
+      "outcome": "fixed",
+      "detail": "verify-release-config.sh: every plist in the app is converted to XML on stdout and searched for watchkitapp; planted binary-plist copy detected (grep -I found 0)"
+    },
+    {
+      "item": "FB1.5",
+      "outcome": "fixed",
+      "detail": "verify-release-config.sh: no PNG stays PENDING-HUMAN; PNG passes only if built Info.plist names AppIcon with Assets.car, else FAIL; proved with a temporary generated PNG, removed; step 0.1 says no transparency"
+    }
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": null,
+      "target": "xcrun swift test --package-path Packages/RunReadyKit",
+      "source": "profile full_check",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/R1-a1-r1.log"
+    }
+  ]
+}

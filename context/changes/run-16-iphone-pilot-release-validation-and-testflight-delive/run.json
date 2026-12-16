@@ -15,23 +15,60 @@
     "baseBranch": "main",
     "baseSha": "a49512c9fb357d033d43294738a2c43e504e043a"
   },
-  "stage": "verifying",
+  "stage": "implementing",
   "status": "active",
-  "currentStep": null,
+  "currentStep": "R1",
   "attempt": {
-    "startedAt": "2026-12-16T23:04:30.244Z",
+    "startedAt": "2026-12-16T23:27:23.123Z",
     "finishedAt": null,
-    "step": null,
+    "step": "R1",
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "56ca03cb3e605bfd6b8e4b62407fea4e077e7a88",
-      "tree": "sha256:5b59a0762840e06f2f53e6a1115712ccc3a10e556b01d041c8162d4bc44247a2",
-      "reason": "local check record"
+      "parent": "c5f17ccc66e27e96ab74c53ed5c70ba53079b639",
+      "handoff": {
+        "path": "handoffs/R1-a1.json",
+        "sha256": "sha256:8187662a90b1e3619e5dfd36490829604f403c141c9c565099d7a5acbfbaaeed"
+      },
+      "changedFiles": [
+        "context/release/pilot-checklist.md",
+        "scripts/release/verify-release-config.sh"
+      ],
+      "scope": [
+        {
+          "path": "context/release/pilot-checklist.md",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "scripts/release/verify-release-config.sh",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        }
+      ],
+      "skillAttempt": {
+        "startedAt": "2026-12-16T23:16:13.793Z",
+        "finishedAt": null,
+        "step": "R1",
+        "skill": "cp-implement",
+        "mode": "fix-feedback",
+        "details": {
+          "stepKey": "R1",
+          "parent": "c5f17ccc66e27e96ab74c53ed5c70ba53079b639"
+        },
+        "id": "implement-R1-a1",
+        "kind": "skill",
+        "intent": "cp-implement R1",
+        "number": 1,
+        "handoffRepairs": 0,
+        "repairBaseline": null
+      }
     },
-    "id": "context-verify-56ca03c",
-    "kind": "context-commit",
-    "intent": "context-only commit with the local check record"
+    "id": "checkpoint-R1-1",
+    "kind": "checkpoint",
+    "intent": "checkpoint commit R1"
   },
   "budgets": {
     "checkRepairs": {
@@ -47,11 +84,11 @@
       "max": 2
     },
     "repairTotal": {
-      "used": 0,
+      "used": 1,
       "max": 8
     }
   },
-  "repairCount": 0,
+  "repairCount": 1,
   "lastApprovedPlan": "sha256:c2293659f5e4c911f4d00b97e41dbcdac2d84a2817db1e93da95c7bccc4aedbc",
   "pins": {
     "requirements": "sha256:d19def597577103a2b0fa524d19467bb923d188d313797a86c297c313ba50258",
@@ -71,12 +108,22 @@
     "verifiedTree": "sha256:5b59a0762840e06f2f53e6a1115712ccc3a10e556b01d041c8162d4bc44247a2"
   },
   "pr": {
-    "number": null,
-    "headSha": null,
-    "url": null,
+    "number": 10,
+    "headSha": "c5f17ccc66e27e96ab74c53ed5c70ba53079b639",
+    "url": "https://github.com/coding-pole/runready/pull/10",
     "finalSha": null
   },
-  "repair": null,
+  "repair": {
+    "kind": "feedback",
+    "n": 1,
+    "step": "R1",
+    "mode": "fix-feedback",
+    "reason": "Bug-focused review of PR 10: checklist steps that cannot pass as written, and two release checks that cannot fail",
+    "evidence": [
+      "feedback/rev-1.json"
+    ],
+    "revision": 1
+  },
   "handoffRevision": 1,
   "blocker": null,
   "runner": {
@@ -86,8 +133,9 @@
   "skillHashes": {
     "cp-plan": "sha256:8b1f0a395c73a8412b99080efd2b9e8887248b8eda7df9f3680fdb92c2069f6b",
     "cp-plan-review": "sha256:bfe73439a6830b66cd074fe04ee68e35ab9d2e0e6e112d6e18f976de879f5334",
-    "cp-implement": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94"
+    "cp-implement": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+    "cp-impl-review": "sha256:b5b78969db8b81cc53a894204a173d47e2eb4727db450f7f79dfd02cec4bee55"
   },
   "createdAt": "2026-12-16T22:03:38.140Z",
-  "updatedAt": "2026-12-16T23:04:30.244Z"
+  "updatedAt": "2026-12-16T23:27:23.123Z"
 }

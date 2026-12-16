@@ -28,6 +28,11 @@ read_key() { /usr/libexec/PlistBuddy -c "Print :$1" "$PLIST" 2>/dev/null; }
 if [ -d "$APP/Watch" ]; then fail "no Watch folder in the app"; else pass "no Watch folder in the app"; fi
 if find "$APP" -iname '*watchkitapp*' | grep -q .; then fail "no watchkitapp bundle in the app"; else pass "no watchkitapp bundle in the app"; fi
 if grep -rIl "watchkitapp" "$APP" 2>/dev/null | grep -q .; then fail "no watchkitapp reference in app text files"; else pass "no watchkitapp reference in app text files"; fi
+# grep -I skips binary plists, so every plist is converted to XML on stdout and searched too.
+plist_mentions_watch() {
+  find "$1" -name '*.plist' -exec sh -c 'plutil -convert xml1 -o - "$0" 2>/dev/null | grep -qi watchkitapp && echo "$0"' {} \; | grep -q .
+}
+if plist_mentions_watch "$APP"; then fail "no watchkitapp reference in app plists"; else pass "no watchkitapp reference in app plists"; fi
 
 # Device family: iPhone only.
 FAMILY=$(/usr/libexec/PlistBuddy -c "Print :UIDeviceFamily" "$PLIST" 2>/dev/null | grep -E '^\s*[0-9]+' | tr -d ' ' | tr '\n' ',')
@@ -60,8 +65,16 @@ fi
 # No signing team tracked.
 if git ls-files -z | xargs -0 grep -nE '^[[:space:]]*DEVELOPMENT_TEAM[[:space:]]*[:=][[:space:]]*"?[A-Za-z0-9]{10}"?[[:space:]]*$' 2>/dev/null | grep -q .; then fail "no DEVELOPMENT_TEAM value tracked"; else pass "no DEVELOPMENT_TEAM value tracked"; fi
 
-# App icon image (Q-1: the owner supplies it).
-if find "$APP" -name 'AppIcon*.png' -o -name 'Assets.car' | grep -q . && ls RunReady/Assets.xcassets/AppIcon.appiconset/*.png >/dev/null 2>&1; then pass "AppIcon image present"; else echo "PENDING-HUMAN AppIcon image missing (the owner supplies the 1024 image)"; fi
+# App icon image (Q-1: the owner supplies it). With no PNG the check waits for the owner. With a PNG it passes only
+# when the built Info.plist names the AppIcon icon, which happens only when Contents.json names the image.
+ICONSET=RunReady/Assets.xcassets/AppIcon.appiconset
+if ! ls "$ICONSET"/*.png >/dev/null 2>&1; then
+  echo "PENDING-HUMAN AppIcon image missing (the owner supplies the 1024 image)"
+else
+  ICON=$(read_key CFBundleIconName)
+  [ -n "$ICON" ] || ICON=$(read_key CFBundleIcons:CFBundlePrimaryIcon:CFBundleIconName)
+  if [ "$ICON" = "AppIcon" ] && [ -f "$APP/Assets.car" ]; then pass "AppIcon is named in the built Info.plist"; else fail "AppIcon image is not used by the build (name it in $ICONSET/Contents.json)"; fi
+fi
 
 # Watch smoke test (AC-2, second half).
 WATCH=$(xcrun simctl list devices available | grep 'Apple Watch Series 12 (46mm)' | head -n 1 | sed -E 's/^ *(.*) \(([0-9A-F-]{36})\).*/\2/')

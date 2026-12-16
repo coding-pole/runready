@@ -39,6 +39,7 @@ targets:
       path: RunReady/RunReady.entitlements
       properties:
         com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.background-delivery: true
     dependencies:
       - package: RunReadyKit
         product: Domain

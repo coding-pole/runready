@@ -56,6 +56,8 @@ extension TodayViewModel {
     /// The theme of the screen: the suggestion's when ready, neutral for every other state.
     var theme: DesignTheme {
         if case let .ready(display) = state { return display.theme }
+        // Confirmed against S-16 in P4.
+        if case .completed = state { return .go }
         return .neutral
     }
 
@@ -70,7 +72,7 @@ extension TodayViewModel {
             case .neutral: nil
             }
         case .loading, .incompleteData: .dottedRing
-        case .failed, .healthAccessGuidance, .noTrainingPlan, .unscheduled: nil
+        case .failed, .healthAccessGuidance, .noTrainingPlan, .unscheduled, .completed: nil
         }
     }
 
@@ -90,7 +92,7 @@ extension TodayViewModel {
                     message: "Today's call compares your recovery with a planned run. Add a plan to get one."))
         case .planLoadFailed:
             return .failed(message: "Your saved plan couldn\u{2019}t be read.")
-        case .healthReadFailed, .inputsUnavailable, .planSaveFailed:
+        case .healthReadFailed, .inputsUnavailable, .planSaveFailed, .ratingSaveFailed, .ingestionFailed:
             return .failed(message: "Today\u{2019}s data couldn\u{2019}t be loaded.")
         }
     }
@@ -108,7 +110,7 @@ extension TodayViewModel {
             hasNextSession: next != nil)
     }
 
-    static func state(for today: TodayRecommendation) -> State {
+    static func state(for today: TodayRecommendation, on day: LocalDay? = nil) -> State {
         switch today.result {
         case let .incompleteData(completeness):
             return .incompleteData(completenessDisplay(completeness, workout: today.workout))
@@ -121,7 +123,7 @@ extension TodayViewModel {
                     suggestion: suggestionText(recommendation.suggestion),
                     alternative: alternativeText(today.adjustment),
                     rationale: recommendation.rationale.text,
-                    factors: recommendation.factors.map(factorRow),
+                    factors: recommendation.factors.map { factorRow($0, today: day) },
                     theme: DesignTheme(suggestion: recommendation.suggestion),
                     headline: copy.headline,
                     cheer: copy.cheer))
@@ -193,7 +195,7 @@ extension TodayViewModel {
     }
 
     /// The frame format: the run text, capitalised, a comma and the minutes ("Easy run, 40 min").
-    private static func workoutText(_ workout: PlannedWorkout) -> String {
+    static func workoutText(_ workout: PlannedWorkout) -> String {
         let text = runText(workout.kind)
         return "\(text.prefix(1).uppercased())\(text.dropFirst()), \(workout.plannedMinutes) min"
     }
@@ -208,14 +210,16 @@ extension TodayViewModel {
         }
     }
 
-    private static func factorRow(_ factor: ReadinessFactor) -> FactorRow {
+    private static func factorRow(_ factor: ReadinessFactor, today: LocalDay?) -> FactorRow {
         let impact =
             switch factor.impact {
             case .negative: "Lowering readiness"
             case .neutral: "Within your normal range"
             case .positive: "Supporting readiness"
             }
-        return FactorRow(id: factor.key, name: signalName(factor.signal), impact: impact)
+        let name =
+            factor.wellbeing.map { wellbeingChipName($0, today: today) } ?? signalName(factor.signal)
+        return FactorRow(id: factor.key, name: name, impact: impact)
     }
 
     private static func signalName(_ signal: ReadinessSignal) -> String {

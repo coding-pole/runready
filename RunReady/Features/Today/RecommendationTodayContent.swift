@@ -52,15 +52,26 @@ struct RecommendationTodayContent: View {
             }
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier(A11yID.Today.completeness)
+            compactRating
             disclaimer
         case let .ready(display):
             Headline(text: display.headline, identifier: A11yID.Today.headline)
             cheer(display.cheer)
             Spacer(minLength: DesignSpace.l)
             ReadyCard(display: display)
+            compactRating
             disclaimer
         case .failed, .healthAccessGuidance, .noTrainingPlan, .unscheduled:
             EmptyView()
+        case let .completed(display):
+            CompletedTodayContent(viewModel: viewModel, display: display)
+        }
+    }
+
+    /// Yesterday's (or today's) unrated run under the decision, once loaded and not sent to Later (S-36).
+    @ViewBuilder private var compactRating: some View {
+        if let card = viewModel.rating, card.isCompact, !card.isDismissed {
+            RatingCardView(viewModel: card)
         }
     }
 
@@ -81,7 +92,7 @@ struct RecommendationTodayContent: View {
 
 /// The display headline, one word per line like the frames (line height 0.86). It keeps its size at the largest text
 /// size, as the 112 pt Welcome title does, because it already fills the width.
-private struct Headline: View {
+struct Headline: View {
     let text: String
     let identifier: String?
 

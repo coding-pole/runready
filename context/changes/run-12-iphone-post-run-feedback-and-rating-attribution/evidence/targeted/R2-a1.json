@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-12-iphone-post-run-feedback-and-rating-attribution",
+  "step": "R2",
+  "attempt": 1,
+  "mode": "fix-feedback",
+  "parentSha": "dc191c489e00e32b7f3ca86cc85214f983e03a3a",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-16T19:22:03.571Z",
+      "worktreeTree": "9dbb1b256adad7a76c48947ef6ef1e7cb33cd425",
+      "log": "evidence/targeted/R2-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": null,
+          "command": "xcodegen generate && xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 10915,
+          "result": "passed"
+        },
+        {
+          "row": null,
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+          "source": "agent",
+          "exitCode": 2,
+          "timedOut": false,
+          "durationMs": 578,
+          "result": "failed"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "at": "2026-12-16T19:22:23.694Z",
+      "worktreeTree": "dd654dd453f17e471c7c1a42cff170f31789d7cc",
+      "log": "evidence/targeted/R2-a1-r2.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": null,
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 5235,
+          "result": "passed"
+        },
+        {
+          "row": null,
+          "command": "xcodegen generate && xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 8113,
+          "result": "passed"
+        },
+        {
+          "row": null,
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 721,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": []
+}

@@ -13,10 +13,16 @@ struct RunReadyApp: App {
         let launch = LaunchConfiguration(arguments: ProcessInfo.processInfo.arguments)
         _router = State(initialValue: AppRouter(phase: launch.initialPhase, tab: launch.initialTab))
         healthAccessOutcome = launch.healthAccessOutcome
+        if case .demo = launch.initialPhase {
+        } else {
+            // Live launch registers the Health observer once, so a background delivery finds the run (FR-010).
+            Task { await LiveDependencies.monitorCompletedRuns()() }
+        }
     }
 
-    /// One in-memory plan store per Demo session. It is root state, not router state (FR-014).
-    @State private var demoRepository = DemoTrainingPlanRepository()
+    /// One Demo session (clock, synthetic Health, ledger) and its in-memory plan store per fixture. It is root
+    /// state, not router state (FR-014).
+    @State private var demoRoot = DemoRoot()
 
     var body: some Scene {
         WindowGroup {
@@ -33,7 +39,11 @@ struct RunReadyApp: App {
                 HealthAccessView(
                     viewModel: healthAccessOutcome.map { DemoDependencies.healthAccessViewModel(outcome: $0) }
                         ?? HealthAccessViewModel(),
-                    onContinue: { router.beginLiveOnboarding() })
+                    onContinue: {
+                        // Health access was just granted: background delivery needs it, so ask again (idempotent).
+                        Task { await LiveDependencies.monitorCompletedRuns()() }
+                        router.beginLiveOnboarding()
+                    })
             case let .onboarding(mode):
                 onboarding(mode)
             case .live:
@@ -43,11 +53,14 @@ struct RunReadyApp: App {
                     week: WeekView(viewModel: LiveDependencies.weekViewModel()))
             case let .demo(fixture):
                 // Demo Mode is a dependency override at the app root (FR-014).
+                let session = demoRoot.session(for: fixture)
+                let repository = demoRoot.repository(for: fixture)
                 mainTabs(
                     today: TodayView(
-                        viewModel: DemoDependencies.todayViewModel(fixture: fixture, repository: demoRepository),
+                        viewModel: DemoDependencies.todayViewModel(
+                            fixture: fixture, repository: repository, session: session),
                         onShowWeek: showWeek),
-                    week: WeekView(viewModel: DemoDependencies.weekViewModel(repository: demoRepository))
+                    week: WeekView(viewModel: DemoDependencies.weekViewModel(repository: repository, session: session))
                 )
                 .id(fixture)
             }
@@ -71,10 +84,10 @@ struct RunReadyApp: App {
 
     @ViewBuilder private func onboarding(_ mode: AppRouter.Mode) -> some View {
         switch mode {
-        case .demo:
+        case let .demo(fixture):
             OnboardingView(
                 viewModel: DemoDependencies.onboardingViewModel(
-                    repository: demoRepository, onSaved: { router.finishOnboarding() }))
+                    repository: demoRoot.repository(for: fixture), onSaved: { router.finishOnboarding() }))
         case .live:
             OnboardingView(viewModel: LiveDependencies.onboardingViewModel(onSaved: { router.finishOnboarding() }))
         }

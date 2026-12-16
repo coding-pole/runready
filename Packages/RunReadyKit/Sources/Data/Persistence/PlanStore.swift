@@ -15,7 +15,9 @@
             guard FileManager.default.fileExists(atPath: url.deletingLastPathComponent().path) else {
                 throw CocoaError(.fileNoSuchFile)
             }
-            let schema = Schema([TrainingPlanRecord.self])
+            let schema = Schema([
+                TrainingPlanRecord.self, TrackedWorkoutRecord.self, LedgerStateRecord.self,
+            ])
             let configuration = ModelConfiguration(schema: schema, url: url, cloudKitDatabase: .none)
             return try ModelContainer(for: schema, configurations: [configuration])
         }

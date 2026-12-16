@@ -107,7 +107,8 @@ public enum ReadinessEvaluator {
                 signal: .wellbeing,
                 impact: impact,
                 deviation: Double(3 - rating.score),
-                isStrong: false))
+                isStrong: false,
+                wellbeing: rating))
     }
 
     private static func applyAvailability(

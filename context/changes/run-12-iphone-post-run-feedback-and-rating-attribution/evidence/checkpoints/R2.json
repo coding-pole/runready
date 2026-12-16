@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-12-iphone-post-run-feedback-and-rating-attribution",
+  "step": "R2",
+  "commitSha": "0207ccbbec929d3affe99ddd296c215d738eeca3",
+  "parentSha": "dc191c489e00e32b7f3ca86cc85214f983e03a3a",
+  "planHash": "sha256:d5206f813d53d0995772532a4f3fad191fda93b0d467c932cbe0dd9bab2be908",
+  "requirementsHash": "sha256:b0402269f6fa2eb8eb9c838b5523072f0eea799cc7a37d23458ed5d8433863f4",
+  "codeTreeHash": "sha256:2ad0a5334011bda3d21c8b34198267a582465e3f5d03d623b10906a3288f2e35",
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Data/Health/LiveWorkoutChangeMonitor.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Health/LiveWorkoutChangeMonitor.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/R2-a1.json",
+    "sha256": "sha256:558b4ce8f10436f5a2e3c735372509ae2bf5312eb722f399fb4d98a72601b9ac"
+  },
+  "adopted": false,
+  "at": "2026-12-16T19:22:27.879Z"
+}

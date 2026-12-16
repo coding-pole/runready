@@ -1,0 +1,80 @@
+appId: dev.runready.app
+---
+# Rating states (FR-010). Run with -e MODE=light|dark -e SHOTS=<dir>.
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: runDone
+- extendedWaitUntil:
+    visible:
+      id: "today.ratingCard"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-16-${MODE}
+- tapOn:
+    id: "today.ratingLater"
+- extendedWaitUntil:
+    visible:
+      id: "today.rateRun"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-37-${MODE}
+- tapOn:
+    id: "today.rateRun"
+- extendedWaitUntil:
+    visible:
+      id: "today.rating.4"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn:
+    id: "today.rating.4"
+- extendedWaitUntil:
+    visible:
+      id: "today.completedRating"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-17-${MODE}
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: rateYesterday
+- extendedWaitUntil:
+    visible:
+      id: "today.ratingCard"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-36-top-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-36-end-${MODE}
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: ratingCounted
+- extendedWaitUntil:
+    visible:
+      id: "today.factors"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-27-${MODE}
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: ratingSaveFails
+- extendedWaitUntil:
+    visible:
+      id: "today.ratingCard"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn:
+    id: "today.rating.4"
+- extendedWaitUntil:
+    visible:
+      id: "today.ratingError"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-38-${MODE}

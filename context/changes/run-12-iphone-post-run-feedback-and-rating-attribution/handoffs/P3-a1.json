@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-12-iphone-post-run-feedback-and-rating-attribution",
+  "step": "P3",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:d5206f813d53d0995772532a4f3fad191fda93b0d467c932cbe0dd9bab2be908"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:b0402269f6fa2eb8eb9c838b5523072f0eea799cc7a37d23458ed5d8433863f4"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:aecb907bec1888c518afb131f4a479ba4405bb3a6e8c4718b98a2f4534d43fe4"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:d5206f813d53d0995772532a4f3fad191fda93b0d467c932cbe0dd9bab2be908"
+    },
+    {
+      "path": "evidence/targeted/P3-a1.json",
+      "sha256": "sha256:e000f8b8b0451d084f72625959ea152fe0014e48983383fc415b8414fb1b1e1b"
+    }
+  ],
+  "status": "completed",
+  "summary": "P3 done: ingestion inside Today load (generation guard kept, card and completed state assigned only after it), .completed state, RatingCardViewModel (isSaving/isSaved guards, retry on failure), wellbeing chip names the rating, Week done marks and subtitle, DemoRoot/DemoSession composition, DemoWorkoutChangeMonitor in DemoData, live observer started at launch. Rows 3.1-3.8 passed (ACs 3,4,6,7,9,11). Deliberate break (RatingCardViewModel tap guard) went red. ADAPT: never-firing demo monitor placed in DemoData (DemoWorkoutChangeMonitor.swift) because approachable concurrency made an app-target conformance fail. No test removed (function names compared with 9d10394: none missing). Manual rows: none.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/DemoData/DemoWorkoutChangeMonitor.swift",
+    "RunReady/Composition/DemoDependencies.swift",
+    "RunReady/Composition/DemoRoot.swift",
+    "RunReady/Composition/LiveDependencies.swift",
+    "RunReady/Features/Today/DemoActions.swift",
+    "RunReady/Features/Today/QuietTodayContent.swift",
+    "RunReady/Features/Today/RatingCardViewModel.swift",
+    "RunReady/Features/Today/RecommendationTodayContent.swift",
+    "RunReady/Features/Today/TodayViewModel+Completed.swift",
+    "RunReady/Features/Today/TodayViewModel+Display.swift",
+    "RunReady/Features/Today/TodayViewModel.swift",
+    "RunReady/Features/Week/WeekViewModel.swift",
+    "RunReady/RunReadyApp.swift",
+    "RunReadyTests/DemoCompositionTests.swift",
+    "RunReadyTests/RatingTestFakes.swift",
+    "RunReadyTests/TodayIngestionTests.swift",
+    "RunReadyTests/TodayRatingTests.swift",
+    "RunReadyTests/WeekCompletionTests.swift"
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.1",
+      "target": "xcodegen generate",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P3-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.2",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/TodayRatingTests test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P3-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.3",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/TodayIngestionTests test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P3-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.4",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P3-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.5",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P3-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.6",
+      "target": "sh -c '! grep -n \"import DemoData\" RunReady/Composition/LiveDependencies.swift'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P3-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.7",
+      "target": "sh -c '! git diff --diff-filter=D --name-only 9d103949ede53f5f39cc15ef4ca36d2c7798ba73 -- Packages/RunReadyKit/Tests RunReadyTests .maestro | grep .'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P3-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.8",
+      "target": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P3-a1-r1.log"
+    }
+  ]
+}

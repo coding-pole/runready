@@ -46,7 +46,7 @@ extension DemoCompositionTests {
             break
         case (_, .ready), (_, .incompleteData), (_, .healthAccessGuidance):
             Issue.record("Unexpected state for \(fixture): \(viewModel.state)")
-        case (_, .loading), (_, .failed), (_, .noTrainingPlan), (_, .unscheduled):
+        case (_, .loading), (_, .failed), (_, .noTrainingPlan), (_, .unscheduled), (_, .completed):
             Issue.record("Expected a Demo result, got \(viewModel.state)")
         }
     }

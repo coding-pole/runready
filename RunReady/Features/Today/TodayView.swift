@@ -55,3 +55,10 @@ private func previewView(error: DomainError) -> TodayView {
 #Preview("Unscheduled with next session") { TodayPreviewScenario.unscheduled(next: true) }
 #Preview("Unscheduled, none left") { TodayPreviewScenario.unscheduled(next: false) }
 #Preview("Plan read failed") { TodayPreviewScenario.planReadFailed() }
+
+#Preview("Run done, rate it") { RatingPreviewScenario.view(.runDone) }
+#Preview("Run done, later") { RatingPreviewScenario.view(.runDone, then: .later) }
+#Preview("Run done, rated") { RatingPreviewScenario.view(.runDone, then: .rated(4)) }
+#Preview("Rating save failed") { RatingPreviewScenario.view(.ratingSaveFails, then: .rated(4)) }
+#Preview("Rate yesterday") { RatingPreviewScenario.view(.rateYesterday) }
+#Preview("Rating counted") { RatingPreviewScenario.view(.ratingCounted) }

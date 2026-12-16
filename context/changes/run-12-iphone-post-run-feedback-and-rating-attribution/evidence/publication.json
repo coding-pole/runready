@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-12-iphone-post-run-feedback-and-rating-attribution",
+  "repository": "coding-pole/runready",
+  "remote": "origin",
+  "branch": "cp/run-12-iphone-post-run-feedback-and-rating-attribution",
+  "base": "main",
+  "prNumber": 8,
+  "prUrl": "https://github.com/coding-pole/runready/pull/8",
+  "headSha": "db4f6f0f0b3bd71bc7a7a4fbaec033f93bd3066a",
+  "verifiedSha": "0207ccbbec929d3affe99ddd296c215d738eeca3",
+  "codeTreeHash": "sha256:2ad0a5334011bda3d21c8b34198267a582465e3f5d03d623b10906a3288f2e35",
+  "adopted": false,
+  "at": "2026-12-16T19:22:40.280Z"
+}

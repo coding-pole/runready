@@ -11,6 +11,8 @@ final class TodayViewModel {
         case loading
         case incompleteData(CompletenessDisplay)
         case ready(TodayDisplay)
+        /// The scheduled run is done: no decision, the run's own state (S-16, S-17, S-37).
+        case completed(CompletedDisplay)
         case failed(message: String)
         /// Nothing could be read from Health. Worded as "check access", never "denied" (HealthKit hides read denial).
         case healthAccessGuidance(MessageDisplay)
@@ -20,7 +22,11 @@ final class TodayViewModel {
     }
 
     private(set) var state: State = .loading
+    /// The rating prompt for the newest pending run, set with every state except `.loading`.
+    private(set) var rating: RatingCardViewModel?
     let isDemo: Bool
+    /// "Finish a run" and "Next day". `nil` in live mode.
+    let demoActions: DemoActions?
     let title = "Today"
     let demoLabel = "Demo"
     let retryLabel = "Try again"
@@ -31,20 +37,24 @@ final class TodayViewModel {
     /// Counts the loads started. A load whose number is no longer current was overtaken and drops its result.
     private var loadGeneration = 0
 
-    @ObservationIgnored @Dependency(\.appClock) private var clock
-    @ObservationIgnored @Dependency(\.plannedWorkoutSource) private var plannedWorkouts
+    @ObservationIgnored @Dependency(\.appClock) var clock
+    @ObservationIgnored @Dependency(\.plannedWorkoutSource) var plannedWorkouts
+    @ObservationIgnored @Dependency(\.healthWorkoutRepository) var health
+    @ObservationIgnored @Dependency(\.workoutLedgerRepository) var ledger
+    @ObservationIgnored @Dependency(\.trainingPlanRepository) var planRepository
     @ObservationIgnored @Dependency(\.recoveryInputsRepository) private var repository
     @ObservationIgnored @Dependency(\.recommendationDecider) private var decider
 
-    init(isDemo: Bool) {
+    init(isDemo: Bool, demoActions: DemoActions? = nil) {
         self.isDemo = isDemo
+        self.demoActions = demoActions
     }
 
     /// The unscheduled, no-plan, failed and Health guidance states use the quiet layout; recommendations keep theirs.
     var usesQuietStyle: Bool {
         switch state {
         case .unscheduled, .noTrainingPlan, .failed, .healthAccessGuidance: true
-        case .loading, .incompleteData, .ready: false
+        case .loading, .incompleteData, .ready, .completed: false
         }
     }
 
@@ -72,7 +82,7 @@ final class TodayViewModel {
             : "Experimental guidance, not medical advice."
     }
 
-    private var currentDay: LocalDay {
+    var currentDay: LocalDay {
         LocalDay(date: clock.now, calendar: clock.calendar)
     }
 
@@ -80,25 +90,35 @@ final class TodayViewModel {
         loadGeneration += 1
         let generation = loadGeneration
         state = .loading
+        rating = nil
         loadedDay = currentDay
         wasInBackground = false
+        // Ingestion absorbs its own failures: no new run means no card, never an error.
+        await ingestCompletedRuns()
+        let newState: State
         do {
-            let newState: State
             switch try await ResolveTodaySession(clock: clock, source: plannedWorkouts)() {
-            case .scheduled:
-                let today = try await LoadTodayRecommendation(clock: clock, repository: repository, decider: decider)()
-                newState = Self.state(for: today)
+            case let .scheduled(workout):
+                if let run = await FindCompletedRun(clock: clock, completedRuns: ledger)() {
+                    newState = await completedState(run: run, workout: workout)
+                } else {
+                    let today = try await LoadTodayRecommendation(
+                        clock: clock, repository: repository, decider: decider)()
+                    newState = Self.state(for: today, on: currentDay)
+                }
             case let .unscheduled(next):
                 newState = .unscheduled(Self.unscheduledDisplay(next: next, calendar: localizedCalendar))
             case .noPlan:
                 newState = Self.state(for: .noTrainingPlan)
             }
-            guard generation == loadGeneration else { return }
-            state = newState
         } catch {
-            guard generation == loadGeneration else { return }
-            state = Self.state(for: error)
+            newState = Self.state(for: error)
         }
+        let card = await ratingCard(for: newState)
+        // A load that was overtaken drops its state, its card and its completed result together.
+        guard generation == loadGeneration else { return }
+        state = newState
+        rating = card
     }
 
     /// Reloads when the app returns to the foreground, so new Health data is picked up. The activation at launch

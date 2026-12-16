@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-12-iphone-post-run-feedback-and-rating-attribution",
+  "seq": 1,
+  "subject": "plan",
+  "decision": "rejected",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:cc7eff166a32474c91069603b6db63b170737ab7d41dec83a103f7fcdd24adc2"
+    },
+    {
+      "path": "reviews/plan-review-r1.md",
+      "sha256": "sha256:60d1fa1c43b2e47e259e65095cdcafbbc8aedbc659e6c7308ed95e108239e3c5"
+    }
+  ],
+  "note": "Rejected by the orchestrating agent under the user's delegation. Required changes: \nF1: P3 must compile on its own; move the exhaustive-switch edits (or a minimal rendering of the new state) into P3.\nF2: the pending rating card shows in every Today state that has loaded, including unscheduled and no-plan days, as soon as the run is ingested. The completed state replaces the pre-run action only when a session was scheduled today; an unscheduled day keeps its own content plus the card. A run completed today but before the initial sync shows as completed with no card; the ticket accepts that.\nF3: overlapping recordings of one run make one ledger entry and one card, using the same overlap rule as training load, also when the second recording arrives in a later ingestion or after the first was rated. Test it.\nF4: 'this week' is the plan week shown in the Week tab. Demo supplies synthetic week sessions and a next session so S-17 and S-37 can be reached and compared.\nF5: ingestion before the recommendation is accepted. Any ledger or ingestion failure, including a failing pending-card read, gives no card and no rating factor, never an error or lower readiness; test it.\nF6: AC-12 test uses two repository instances on one store file, overlapping in time, plus the sequential background-then-foreground case.\nF7: AC-8, AC-9 and AC-10 tests run through the new attach step end to end; map the AC-8 Demo pair.\nF8: give LedgerStateRecord a unique key.\nF9: accepted as is: the completion day is the local day where and when the run ended, and is not recomputed. State it.\nF10: fix the citation.",
+  "at": "2026-12-16T17:41:13.907Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "01e46f3d0f604ee7",
+    "kind": "plan"
+  }
+}

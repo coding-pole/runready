@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-12-iphone-post-run-feedback-and-rating-attribution",
+  "step": "P2",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:d5206f813d53d0995772532a4f3fad191fda93b0d467c932cbe0dd9bab2be908"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:b0402269f6fa2eb8eb9c838b5523072f0eea799cc7a37d23458ed5d8433863f4"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:aecb907bec1888c518afb131f4a479ba4405bb3a6e8c4718b98a2f4534d43fe4"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:d5206f813d53d0995772532a4f3fad191fda93b0d467c932cbe0dd9bab2be908"
+    },
+    {
+      "path": "evidence/targeted/P2-a1.json",
+      "sha256": "sha256:12a4940ac29f178652593e869b5c7c90f45e5953cbef3fbcfc96ddc3fe2c2fbf"
+    }
+  ],
+  "status": "completed",
+  "summary": "P2 done: SwiftData ledger records and LiveWorkoutLedgerRepository in the existing store (fresh ModelContext per call), live workouts-only Health read, HKObserverQuery monitor with background delivery entitlement, three dependency keys, ratings attached in live inputs, DemoSession with clock, ledger, Health workouts and a seeded 3-session plan, four new fixtures. Rows 2.1-2.7 passed; ACs evidenced: AC-5, AC-8, AC-12. Deliberate break (record insert-once) on LiveWorkoutLedgerRepository.swift went red. ADAPT: RunReadyTests/TodayLiveFakes.swift gained EmptyWellbeingRatings for the two LiveRecoveryInputsRepository call sites. ADAPT: LiveWorkoutLedgerRepository.init takes a clock (default LiveAppClock) for ratedAt; tests pass a fixed clock. Concurrency tests ran 25 times with 0 failures. Manual rows: none in this phase.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Data/Dependencies/HealthWorkoutRepositoryKey.swift",
+    "Packages/RunReadyKit/Sources/Data/Dependencies/LiveRecoveryInputsRepository.swift",
+    "Packages/RunReadyKit/Sources/Data/Dependencies/RecoveryInputsRepositoryKey.swift",
+    "Packages/RunReadyKit/Sources/Data/Dependencies/WorkoutChangeMonitorKey.swift",
+    "Packages/RunReadyKit/Sources/Data/Dependencies/WorkoutLedgerRepositoryKey.swift",
+    "Packages/RunReadyKit/Sources/Data/Health/LiveHealthDataRepository.swift",
+    "Packages/RunReadyKit/Sources/Data/Health/LiveWorkoutChangeMonitor.swift",
+    "Packages/RunReadyKit/Sources/Data/Persistence/LedgerStateRecord.swift",
+    "Packages/RunReadyKit/Sources/Data/Persistence/LiveWorkoutLedgerRepository.swift",
+    "Packages/RunReadyKit/Sources/Data/Persistence/PlanStore.swift",
+    "Packages/RunReadyKit/Sources/Data/Persistence/TrackedWorkoutRecord.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoFixture.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoHealthWorkoutRepository.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoRecoveryHistory.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoRecoveryInputsRepository.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoSession.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoSessionClock.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoTrainingPlanRepository.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoWorkoutLedgerRepository.swift",
+    "Packages/RunReadyKit/Tests/DataTests/PlanStoreMigrationTests.swift",
+    "Packages/RunReadyKit/Tests/DataTests/WorkoutLedgerRepositoryTests.swift",
+    "Packages/RunReadyKit/Tests/DemoDataTests/DemoSessionTests.swift",
+    "RunReady/RunReady.entitlements",
+    "RunReadyTests/TodayLiveFakes.swift",
+    "RunReadyTests/TodayLiveStatesTests.swift",
+    "project.yml"
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.1",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DataTests\\.'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P2-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.2",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DemoDataTests\\.'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P2-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.3",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P2-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.4",
+      "target": "xcodegen generate",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P2-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.5",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P2-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.6",
+      "target": "sh -c '! git diff --diff-filter=D --name-only 9d103949ede53f5f39cc15ef4ca36d2c7798ba73 -- Packages/RunReadyKit/Tests RunReadyTests .maestro | grep .'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P2-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.7",
+      "target": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P2-a1-r1.log"
+    }
+  ]
+}

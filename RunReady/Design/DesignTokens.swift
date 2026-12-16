@@ -104,6 +104,8 @@ enum DesignRadius {
 enum DesignSize {
     static let button: CGFloat = 60
     static let target: CGFloat = 44
+    /// Token gap: `tokens.json` has no choice height; the frames' `.choice` rule in components.css is 56.
+    static let choice: CGFloat = 56
     static let buttonDepth: CGFloat = 6
 }
 

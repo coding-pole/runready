@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-12-iphone-post-run-feedback-and-rating-attribution",
+  "revision": 1,
+  "initiatedBy": "agent",
+  "source": "code-review",
+  "reason": "Bug-focused code review and frame comparison by the orchestrating agent",
+  "items": [
+    {
+      "id": "FB1.1",
+      "title": "Keep the HKHealthStore of the observer alive",
+      "detail": "The store is a local variable, so nothing retains it after start returns and the observer query can stop. Hold it for the life of the app.",
+      "location": "Packages/RunReadyKit/Sources/Data/Health/LiveWorkoutChangeMonitor.swift:12",
+      "status": "verified",
+      "step": "R1",
+      "commit": "eb6992dc7cbd71f2bed753a7eb33bf3924805cf3",
+      "outcomeDetail": "LiveWorkoutChangeMonitor.swift holds store and query",
+      "verifiedTree": "sha256:2ad0a5334011bda3d21c8b34198267a582465e3f5d03d623b10906a3288f2e35",
+      "report": "reviews/impl-review-db4f6f0.md"
+    },
+    {
+      "id": "FB1.2",
+      "title": "Workouts deleted in Health stay in the ledger",
+      "detail": "Today stays on 'Run done.', the card stays pending and the week count is one too high. Rule: when a read succeeds AND returns at least one run, ledger entries inside the read window that are absent from it, and that do not merely overlap a present recording, are marked removed (a flag, never a row deletion, the rating is kept). Removed entries give no card, no completed state, no count, no rating factor, and do not win the overlap check, so a remaining recording of the same run is ingested. An entry that reappears is unmarked. An EMPTY read never marks anything, because HealthKit returns nothing when access is revoked. A failed read never marks anything. Test each case.",
+      "location": "Packages/RunReadyKit/Sources/Domain IngestCompletedRuns",
+      "status": "verified",
+      "step": "R1",
+      "commit": "eb6992dc7cbd71f2bed753a7eb33bf3924805cf3",
+      "outcomeDetail": "IngestCompletedRuns reconcileRemoved, removed flag in ledger, tests",
+      "verifiedTree": "sha256:2ad0a5334011bda3d21c8b34198267a582465e3f5d03d623b10906a3288f2e35",
+      "report": "reviews/impl-review-db4f6f0.md"
+    },
+    {
+      "id": "FB1.3",
+      "title": "Completed state shows yesterday's pending run with today's details",
+      "detail": "Use the full card only when the pending run is today's completed run. Otherwise show the normal completed summary with the compact 'yesterday' card under it. Test it.",
+      "location": "RunReady/Features/Today/TodayViewModel+Completed.swift:25",
+      "status": "verified",
+      "step": "R1",
+      "commit": "eb6992dc7cbd71f2bed753a7eb33bf3924805cf3",
+      "outcomeDetail": "TodayViewModel+Completed.swift and CompletedTodayContent.swift, TodayRemovedAndGrantTests",
+      "verifiedTree": "sha256:2ad0a5334011bda3d21c8b34198267a582465e3f5d03d623b10906a3288f2e35",
+      "report": "reviews/impl-review-db4f6f0.md"
+    },
+    {
+      "id": "FB1.4",
+      "title": "Background delivery is enabled only before Health access is granted",
+      "detail": "Enable it again after Health access is granted (idempotent, no second observer query), and log a failure through the Domain Logging protocol if one exists; otherwise leave it silent and say so. Test that the grant path triggers it through the Domain protocol.",
+      "location": "RunReady/RunReadyApp.swift:16",
+      "status": "verified",
+      "step": "R1",
+      "commit": "eb6992dc7cbd71f2bed753a7eb33bf3924805cf3",
+      "outcomeDetail": "RunReadyApp.swift onContinue restarts monitor; no Logging protocol so silent",
+      "verifiedTree": "sha256:2ad0a5334011bda3d21c8b34198267a582465e3f5d03d623b10906a3288f2e35",
+      "report": "reviews/impl-review-db4f6f0.md"
+    },
+    {
+      "id": "FB1.5",
+      "title": "Rating choices are shorter than the frame",
+      "detail": "The five choices of the full card are about 44 pt tall; frames S-16 and S-38 show about 56 pt. Match the frame (check context/design/screens/build.py for the exact value). Without a status notice the card and Later must still fit above the tab bar at the default size, or scroll.",
+      "location": "RunReady/Features/Today rating card",
+      "status": "verified",
+      "step": "R1",
+      "commit": "eb6992dc7cbd71f2bed753a7eb33bf3924805cf3",
+      "outcomeDetail": "DesignChoiceStyle minHeight 56 on the full card",
+      "verifiedTree": "sha256:2ad0a5334011bda3d21c8b34198267a582465e3f5d03d623b10906a3288f2e35",
+      "report": "reviews/impl-review-db4f6f0.md"
+    },
+    {
+      "id": "FB1.6",
+      "title": "Demo badge menu target is under 44 pt",
+      "detail": "Extend the hit area to at least 44 pt without changing how the badge looks. Remove the unused A11yID.Today.demoMenu, and the identifier on the hidden Week checkmark if nothing can query it.",
+      "location": "RunReady/Design/DemoBadge.swift",
+      "status": "verified",
+      "step": "R1",
+      "commit": "eb6992dc7cbd71f2bed753a7eb33bf3924805cf3",
+      "outcomeDetail": "DemoBadge.swift hit area, unused IDs removed",
+      "verifiedTree": "sha256:2ad0a5334011bda3d21c8b34198267a582465e3f5d03d623b10906a3288f2e35",
+      "report": "reviews/impl-review-db4f6f0.md"
+    }
+  ],
+  "prNumber": 8,
+  "prHead": "715c2d29917e81ad4032c4583ff3cf69724c53a5",
+  "codeTree": "sha256:ab243a648f0f579ed8f00219e5e9330a98bcdc0d7c688521b28dc314fe3a611e",
+  "planHash": "sha256:d5206f813d53d0995772532a4f3fad191fda93b0d467c932cbe0dd9bab2be908",
+  "withdrewReadiness": true,
+  "at": "2026-12-16T18:56:54.238Z",
+  "repairStep": "R1"
+}

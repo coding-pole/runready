@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-12-iphone-post-run-feedback-and-rating-attribution",
+  "step": "impl-review",
+  "attempt": 3,
+  "skill": "cp-impl-review",
+  "skillHash": "sha256:b5b78969db8b81cc53a894204a173d47e2eb4727db450f7f79dfd02cec4bee55",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:d5206f813d53d0995772532a4f3fad191fda93b0d467c932cbe0dd9bab2be908"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:b0402269f6fa2eb8eb9c838b5523072f0eea799cc7a37d23458ed5d8433863f4"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:76f8beb44618c8320a4186981fa855754e22b749667b7f83c6b9c20b1a18e164"
+    },
+    {
+      "path": "evidence/publication.json",
+      "sha256": "sha256:1b4edc3aabd2d32439bd83142f6feb204d901bc218a9f072a57a05965b79c975"
+    },
+    {
+      "path": "evidence/local-check-0207ccb.json",
+      "sha256": "sha256:cbd5726ecd2863417c7dd7572f3c0c4bdffbe9b94b65e2381c3b7e55a8ebd3ea"
+    },
+    {
+      "path": "evidence/ci-db4f6f0.json",
+      "sha256": "sha256:45aeb19c64f47d651be4c1d8572a078d8973a7a6aa3c2e88b961b617c48e7cbd"
+    },
+    {
+      "path": "evidence/checkpoints/P1.json",
+      "sha256": "sha256:401dae40b20c56c90a76757a2e33521661cca4894f8300463d68da52a957205a"
+    },
+    {
+      "path": "evidence/checkpoints/P2.json",
+      "sha256": "sha256:421baa3334d95640befd8b5f96f9c580b0c4ed5ea3e3083782ba31aad7959009"
+    },
+    {
+      "path": "evidence/checkpoints/P3.json",
+      "sha256": "sha256:7ed65c6bf8baa7588f86a284ad6268eaeba7bdb3849ce2d3969111a41503756b"
+    },
+    {
+      "path": "evidence/checkpoints/P4.json",
+      "sha256": "sha256:51cedd9307fd4c779e49e5015af532887ca42851c1e83f8b958be3154aefe153"
+    },
+    {
+      "path": "evidence/targeted/P1-a1.json",
+      "sha256": "sha256:d9a864acda59b35c9d7d1aa48ea865007f831ee0a33bec982ae55147d0dfe4ae"
+    },
+    {
+      "path": "evidence/targeted/P2-a1.json",
+      "sha256": "sha256:12a4940ac29f178652593e869b5c7c90f45e5953cbef3fbcfc96ddc3fe2c2fbf"
+    },
+    {
+      "path": "evidence/targeted/P3-a1.json",
+      "sha256": "sha256:e000f8b8b0451d084f72625959ea152fe0014e48983383fc415b8414fb1b1e1b"
+    },
+    {
+      "path": "evidence/targeted/P4-a1.json",
+      "sha256": "sha256:eb40e9702c3b615f56cb16eb980902c9dfaac2aed2b09400664178eff84a7704"
+    },
+    {
+      "path": "evidence/targeted/R1-a1.json",
+      "sha256": "sha256:2fd58e5aef097e54c6086aa60928271a286782543e86d9ad9ae40293c3651799"
+    },
+    {
+      "path": "evidence/targeted/R2-a1.json",
+      "sha256": "sha256:ee5a3f9085704cad866e01e4012e798e3f98f8bdc4ca46c1b5a10f47b23f688a"
+    },
+    {
+      "path": "reviews/impl-review-bc3f77c.md",
+      "sha256": "sha256:3a7f46871a870bfa7be6cfb7490b8e8365557ce9fc41955c6cfaa930a813b28b"
+    },
+    {
+      "path": "reviews/impl-review-ba83e27.md",
+      "sha256": "sha256:f5fe2fb73b5949c12b25a01b7db911375a66124e8ed5a9e22e35bf1e9def493e"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:aecb907bec1888c518afb131f4a479ba4405bb3a6e8c4718b98a2f4534d43fe4"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reviews/impl-review-db4f6f0.md",
+      "sha256": "sha256:35e2f7ca5ce58055b6091f14a532aa41b58cce67eb3d39451a04ac707d81a924"
+    }
+  ],
+  "status": "completed",
+  "summary": "Verdict APPROVED: 0 critical, 0 warnings, 2 observations (F1, F3); blocking none. Only new code since impl-review-ba83e27 is the observer restart in LiveWorkoutChangeMonitor.swift: start stops the previous HKObserverQuery and executes a fresh one inside the Mutex, so a query that failed before Health access is replaced after the grant. FB2.1 verified. Spec axis: clean (AC-1 to AC-12 sit in unchanged code and tests). Standards axis: F3, Demo badge hit area unverified (observation). Riskiest claim verified: single live query under concurrent starts; no automated test possible without real HealthKit. Prior: F2 resolved, F1 and F3 persist; FB1.1-1.6 and FB2.1 verified. No lesson candidate.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

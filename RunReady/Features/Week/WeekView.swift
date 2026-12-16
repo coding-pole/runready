@@ -103,9 +103,18 @@ private struct WeekDayRow: View {
                 .frame(minWidth: 60, alignment: .leading)
                 .accessibilityHidden(true)
             if let session = row.session {
-                VStack(alignment: .leading, spacing: 0) {
-                    Text(session.kindTitle).designFont(.item)
-                    Text(session.minutesTitle).designFont(.label).foregroundStyle(theme.colors.textSoft)
+                HStack(alignment: .firstTextBaseline, spacing: DesignSpace.m) {
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(session.kindTitle).designFont(.item)
+                        Text(session.minutesTitle).designFont(.label).foregroundStyle(theme.colors.textSoft)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    if session.isDone {
+                        Image(systemName: "checkmark.circle.fill")
+                            .designFont(.heading)
+                            .foregroundStyle(theme.colors.text)
+                            .accessibilityHidden(true)
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(DesignSpace.l)

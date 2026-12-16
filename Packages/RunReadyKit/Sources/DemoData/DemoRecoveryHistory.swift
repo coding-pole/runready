@@ -51,9 +51,9 @@ public enum DemoRecoveryHistory {
 
         init(_ fixture: DemoFixture) {
             switch fixture {
-            case .keep, .loading, .retry, .healthGuidance:
+            case .keep, .loading, .retry, .healthGuidance, .runDone, .ratingCounted, .ratingSaveFails:
                 break
-            case .reduce:
+            case .reduce, .rateYesterday:
                 // One mildly low signal: a single non-strong negative factor.
                 hrvToday = 92
                 workoutKind = .tempo

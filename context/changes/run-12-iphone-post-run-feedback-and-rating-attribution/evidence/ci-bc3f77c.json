@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-12-iphone-post-run-feedback-and-rating-attribution",
+  "headSha": "bc3f77c56f00c2e842b65e56ad5fa2fac6da2fe1",
+  "requiredChecks": [],
+  "checks": [],
+  "missing": [],
+  "ignoredForOtherHeads": 0,
+  "result": "passed",
+  "at": "2026-12-16T18:53:20.857Z"
+}

@@ -143,7 +143,8 @@ extension TodayLiveStatesTests {
         let model = liveViewModel(repository: repository)
 
         await model.load()
-        await model.refresh()
+        await model.scenePhaseChanged(to: .background)
+        await model.scenePhaseChanged(to: .active)
 
         #expect(await repository.days.count == 2)
     }

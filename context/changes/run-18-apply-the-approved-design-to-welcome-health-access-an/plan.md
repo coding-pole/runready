@@ -4,7 +4,7 @@ base_sha: "8bdd27e4ecd68def0415514b8a3c00dc9904c638"
 research_sha256: null
 ticket: "linear:RUN-18"
 docs: {"context/product/nfr.md": "sha256:815078d64f9dfef5ea07954f95a5d98be736136c859fbbf0b0627316422cba95", "context/product/prd.md": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c", "context/product/releases/mvp.md": "sha256:813e32b403525b8e22165cae7e6bff30bf5b8dc964ecc48e88a6fad227fb4072"}
-plan_revision: 3
+plan_revision: 4
 ---
 
 # Plan for applying the approved design to Welcome, Health access and Today
@@ -17,7 +17,7 @@ Delivery in three phases:
 
 - **P1** restyles Welcome (S-01) and Health access (S-02, S-21, S-22, S-23) and adds a synthetic Health access outcome so the failure states can be reached.
 - **P2** completes the Today states (S-07 to S-13, S-20, S-24): the `easy` and `rest` themes, the chip, the background shapes, the theme that follows the suggestion, the data-completeness presentation and two new Demo fixtures that reach S-13 and S-24.
-- **P3** keeps the Maestro regression flows honest and adds the capture flows that produce the screenshots for the manual acceptance criteria.
+- **P3** keeps the Maestro regression flows honest, adds the capture flows that produce the screenshots for the manual acceptance criteria, and fixes four defects that those captures found (double load at launch, cut explanation text, chip wider than the card and a header date that breaks mid-word at accessibility sizes).
 
 Ticket text versus code at the base commit. The ticket says the shared Swift tokens and components do not exist yet. They do (RUN-10, merged in `8bdd27e`). This plan reuses and extends that one set and creates no second one.
 
@@ -65,6 +65,7 @@ Frame and token gaps (reported, none blocks the plan):
 - Incomplete data and not enough history show the data-completeness text and no readiness category.
 - Category and suggestion are text. At the largest accessibility size the recommendation and rationale scroll fully into view.
 - The existing accessibility identifiers are unchanged (new ones are only added), the Demo badge and the disclaimer still show, and the tests and Maestro flows pass.
+- Today loads once at launch (`-fixture retry` shows S-12), the explanation text of S-11 and S-24 wraps in full, a chip never exceeds its row, and the Today header date does not break mid-word beside the Demo badge at accessibility sizes.
 
 ## What We're NOT Doing
 
@@ -83,7 +84,7 @@ Each phase compiles and passes its own checks.
 
 1. P1 is a restyle of two screens that only need the existing `go` theme. It adds the card (`panel`) component, and a synthetic Health access repository and a launch argument that make S-21, S-22 and S-23 reachable. Nothing in P1 touches Today.
 2. P2 adds everything Today needs, in this order inside the phase: tokens (`easy`, `rest`, `pill`), components (chip with a wrapping layout, shapes with the backdrop), the theme mapping, the view model, the views, then the Demo fixtures. The view model keeps the state enum and every existing field that tests read. It adds fields only where a frame needs text.
-3. P3 changes Maestro files only. It adds no production code.
+3. P3 adds Maestro files and fixes four defects found by its captures, inside the allowed scope: a small view model rule and its unit tests, and layout changes in `TodayView.swift`, `RecommendationTodayContent.swift`, `TodayHeader.swift`, `DesignChip.swift` and `DesignChipFlow.swift`. It adds no new screen, token or copy.
 
 Decisions taken from the code (source `Code`, no ledger question was needed):
 
@@ -122,6 +123,8 @@ Design sources used in every UI phase (AGENTS.md "UI design"): `context/design/R
 - Existing copy that a frame does not change is not changed. The deliberate copy changes are the only test text edits, each listed by file and line in P2 (workout format, completeness text, disclaimer) and P1 (Welcome and Health access). The Onboarding workout text (`RunReadyTests/OnboardingViewModelTests.swift:108`) has its own formatter and is not touched.
 - `ReadinessThresholds.minimumBaselineDays` is public (`ReadinessThresholds.swift:7`, value 14). The "14 days" text of S-24 uses it.
 - The `retry` Demo fixture throws on the first load and returns Keep afterwards (`DemoRecoveryInputsRepository.swift`), so `-fixture retry` shows S-12 first. This is the only way to reach S-12 at run time.
+- Double load at launch (found by the S-12 capture, which was blank). `TodayView.swift:23` runs `load()` in `.task`, and `TodayView.swift:24-28` calls `refresh()` when `scenePhase` becomes `.active` while `loadedDay` is set (`TodayViewModel.swift:76` sets it at the start of `load()`). The `retry` fixture throws on the first load only, so the second load shows Keep instead of S-12. The likely trigger is the launch transition inactive to active. This is read from the code, not observed: the implementer must confirm it at run time (for example by logging the phases or counting loads) before fixing it, and report what was seen. The fixture is not changed to hide it.
+- AC-6 acceptance: a single long word (for example "recommendation") that is wider than the card may break across lines at the largest size. Three "Missing:" chips in S-24 are accepted because the fixture lacks three baselines. The suggestion line and the Demo badge in the dark captures are accepted.
 - The simulator `iPhone 18 Pro` (OS 27.2) is installed and booted (checked with `xcrun simctl list devices available`). The profile's build command writes the app to `.build/DerivedData/Build/Products/Debug-iphonesimulator/RunReady.app`. Screenshots go to `.build/qa/run-18/`, which `.gitignore` ignores.
 - `xcodebuild -only-testing:RunReadyTests/<Name>` runs zero tests, and still exits 0, unless `<Name>` is a `@Suite`. Suites checked at the base commit: `TodayViewModelTests` (`TodayViewModelTests.swift:29`), `TodayLiveStatesTests` (`:34`), `HealthAccessViewModelTests` (`:15`), `WelcomeFlowTests` (`:6`), `DemoCompositionTests` (`:11`). `AppSmokeTests.swift` holds a free `@Test` and has no suite, so it is never named in `-only-testing`. Every new test file of this plan declares `@Suite struct <Name> {}` (the repository pattern: `@Suite struct X {}` plus `extension X { @Test … }`). Each UI phase also runs the full app test command, which cannot match zero tests.
 
@@ -171,7 +174,7 @@ New app files need no `project.yml` change: the target takes `sources: [RunReady
 | AC-3 | P2 | automated: `xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/DesignThemeTests -only-testing:RunReadyTests/TodayViewModelTests test` | Keep, Reduce and Rest give `go`, `easy`, `rest`, and a Keep fixture whose model answer is Rest still gives High readiness text with the `rest` theme |
 | AC-4 | P3 | manual: S-07, S-08 and S-09 captures in light and dark show the category chip and the suggestion line as text; the Maestro flow asserts both texts | Category text and suggestion text visible in all six screenshots, and not conveyed by colour alone |
 | AC-5 | P2 | automated: `xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/TodayViewModelTests -only-testing:RunReadyTests/DemoCompositionTests test` | `missingSleep` and `notEnoughHistory` give `incompleteData` with the completeness text and no category, and the ready state is not reachable for them |
-| AC-6 | P3 | manual: capture the AX5 flows (`accessibility-extra-extra-extra-large`) for Keep, Reduce, Rest and incomplete data, scrolled to the end | Top and bottom screenshots show the headline, card title, suggestion and the whole rationale with no ellipsis, nothing hidden behind the tab bar |
+| AC-6 | P3 | manual: capture the AX5 flows (`accessibility-extra-extra-extra-large`) for Keep, Reduce, Rest and incomplete data, scrolled to the end | Top and bottom screenshots show the headline, card title, suggestion and the whole rationale with no ellipsis, nothing hidden behind the tab bar. A single word wider than the card may break across lines (accepted) |
 | AC-7 | P2 | automated: `xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test` | The whole app test target passes including `A11yIDTests`, which pins every existing identifier string. `maestro test .maestro/flows` passes in P2 and again in P3 |
 | AC-8 | P3 | manual: Demo captures S-07 to S-13 and S-24 show the Demo badge at the top right, and S-07, S-08, S-09, S-11 and S-24 show the disclaimer | Badge and disclaimer visible in the listed screenshots; the Maestro flows assert `today.demoBadge` and `today.disclaimer` |
 
@@ -299,21 +302,33 @@ Finish the shared set and restyle the Today states that are not neutral-quiet. A
 
 Skill: implement
 
-Production code does not change. Keep the Maestro regression flows passing with the new copy, add flows for the new states, and add the capture flows that produce the screenshots for AC-1, AC-4, AC-6 and AC-8.
+Keep the Maestro regression flows passing with the new copy, add flows for the new states, add the capture flows that produce the screenshots for AC-1, AC-4, AC-6 and AC-8, and fix the four defects the captures found (the first four items under Changes Required below). Apart from those fixes, production code does not change.
 
 #### Changes Required
+
+**File**: `RunReady/Features/Today/TodayViewModel.swift`, `RunReady/Features/Today/TodayView.swift`, `RunReadyTests/TodayViewModelTests.swift`
+**Intent**: Today loads once at launch. Confirm the cause at run time first (see Technical Assumptions). Then the view model owns the rule (views hold no logic): it refreshes on becoming active only if the app has been in the background since the last load. The view passes the scene phase to the view model, for example `viewModel.scenePhaseChanged(to:)`, and the view model remembers that `.background` was seen and clears the mark when it loads. Unit tests (Swift Testing, the existing `TodayViewModelTests` suite, a counting repository): launch activation does not reload; inactive then active does not reload; background, inactive, active reloads exactly once. The `retry` fixture is not changed. Result: `-fixture retry` shows S-12 and the `today-fixtures` Maestro flow passes.
+
+**File**: `RunReady/Features/Today/RecommendationTodayContent.swift`
+**Intent**: The explanation text of S-24 and S-11 wraps in full, with no ellipsis, at the default and the largest sizes. Find the truncation (a line limit, a fixed height or a frame proposal that gives the text one line) and remove it, using a vertical fixed size only if that is the cause.
+
+**File**: `RunReady/Design/DesignChipFlow.swift`, `RunReady/Design/DesignChip.swift`
+**Intent**: A chip wider than its row is limited to the row width and wraps its text (for example "Resting heart rate" at accessibility sizes). `DesignChipFlow` proposes at most the row width to each chip and measures it with that width, and `DesignChip` lets its text wrap over several lines inside the capsule.
+
+**File**: `RunReady/Features/Today/TodayHeader.swift`
+**Intent**: At accessibility text sizes the Demo badge and the date are stacked vertically (badge first or last as the frame order allows) so the date never breaks mid-word. At regular sizes the layout stays as it is (date left, badge top right). Both Today layouts use `TodayHeader`, so both are fixed. Use the environment `dynamicTypeSize.isAccessibilitySize` or `ViewThatFits`, with no new tokens.
 
 **File**: `.maestro/flows/today-demo.yaml`
 **Intent**: Keep every existing assertion (`today.demoBadge`, `today.category`, `today.suggestion`, text `Keep today's session`, `today.rationale`, `today.disclaimer`) and add the new frame copy: `today.headline` visible and text `Go run.` visible.
 
 **File**: `.maestro/flows/today-fixtures.yaml` (new)
-**Intent**: One flow, several launches with `-demoMode` and `-fixture`, asserting the copy and identifiers of each Today state (launch argument form as in `today-demo.yaml`, for example `-fixture: reduce`). Reduce: text `Go easy.`, `today.category`, text `Reduce: run easy instead`. Rest: text `Rest up.` and text `Rest: skip today's run`. `missingSleep`: text `Your call.`, text `Not enough data for a recommendation.`, `today.completeness` visible and `today.category` not visible. `notEnoughHistory`: text `Still learning your normal.` and `today.category` not visible. `loading`: `today.loading` visible and text `One sec.*` (the combined element's label holds both lines, and Maestro text is a regular expression over the whole label). `retry`: `today.error` visible, tap `today.retry`, then `today.headline` visible. `healthGuidance`: `today.healthGuidance` visible and `today.healthGuidanceRetry` visible. Text that the frames write with a typographic apostrophe is matched with `.` for that character (D7). Every state also asserts `today.demoBadge`.
+**Intent**: One flow, several launches with `-demoMode` and `-fixture`, asserting the copy and identifiers of each Today state (launch argument form as in `today-demo.yaml`, for example `-fixture: reduce`). Reduce: text `Go easy.`, `today.category`, text `Reduce: run easy instead`. Rest: text `Rest up.` and text `Rest: skip today's run`. `missingSleep`: text `Your call.`, text `Not enough data for a recommendation.`, `today.completeness` visible and `today.category` not visible. `notEnoughHistory`: text `Still learning your normal.` and `today.category` not visible. `loading`: `today.loading` visible and text `One sec.*` (the combined element's label holds both lines, and Maestro text is a regular expression over the whole label). `retry`: `today.error` visible, tap `today.retry`, then `today.headline` visible. `healthGuidance`: `today.healthGuidance` visible and `today.healthGuidanceRetry` visible. Text that the frames write with a typographic apostrophe is matched with `.` for that character (D7). Every state also asserts `today.demoBadge`. The `retry` launch must show S-12 (`today.error` visible) after a single load.
 
 **File**: `.maestro/flows/welcome-health-access.yaml` (new)
 **Intent**: Welcome and the Health access states. Clean launch: `welcome.title` and text `Know if today is a day to run, go easy or rest.` and `welcome.tryDemo` visible. Tap `welcome.useHealth`, then `healthAccess.title`, `healthAccess.types` and `healthAccess.allow` visible. Then launches with `-healthAccess: unavailable` (tap `welcome.useHealth`, tap `healthAccess.allow`, `healthAccess.error` visible with text `Apple Health isn.t available on this device.` (`.` matches the typographic apostrophe), button text `Try again`), `-healthAccess: failed` (error text `Health access couldn.t be requested.`) and `-healthAccess: pending` (button text `Waiting for Apple Health` visible after the tap). No Health prompt is ever shown, because the override replaces the repository.
 
 **File**: `.maestro/capture/welcome-health-access.yaml`, `.maestro/capture/today-states.yaml`, `.maestro/capture-ax/today-states-ax.yaml` (new)
-**Intent**: Screenshot flows, kept outside `.maestro/flows` so `maestro test .maestro/flows` does not run them. They use `takeScreenshot: ${SHOTS}/S-nn-${MODE}` with the environment variables `SHOTS` and `MODE`, and the same launch arguments as the regression flows. `welcome-health-access.yaml`: S-01, then tap `welcome.useHealth` and S-02, then the `pending`, `unavailable` and `failed` launches for S-21, S-23 and S-22. `today-states.yaml`: `-fixture` keep S-07, reduce S-08, rest S-09, loading S-10, missingSleep S-11, retry S-12, healthGuidance S-13, notEnoughHistory S-24. `today-states-ax.yaml`: keep (S-20), reduce, rest and missingSleep, each as `S-20-<fixture>-top-${MODE}` and, after `scroll` to the end, `S-20-<fixture>-end-${MODE}`; plus Welcome and Health access at the same size.
+**Intent**: Screenshot flows, kept outside `.maestro/flows` so `maestro test .maestro/flows` does not run them. Before every `takeScreenshot` the flow waits (`extendedWaitUntil`) for a state-specific element of that state (for example `today.error` for S-12, `today.healthGuidance` for S-13, `today.headline` for S-07 to S-09, `today.completeness` for S-11 and S-24, `today.loading` for S-10, `welcome.title`, `healthAccess.title` and `healthAccess.error`), so no capture is blank. They use `takeScreenshot: ${SHOTS}/S-nn-${MODE}` with the environment variables `SHOTS` and `MODE`, and the same launch arguments as the regression flows. `welcome-health-access.yaml`: S-01, then tap `welcome.useHealth` and S-02, then the `pending`, `unavailable` and `failed` launches for S-21, S-23 and S-22. `today-states.yaml`: `-fixture` keep S-07, reduce S-08, rest S-09, loading S-10, missingSleep S-11, retry S-12, healthGuidance S-13, notEnoughHistory S-24. `today-states-ax.yaml`: keep (S-20), reduce, rest and missingSleep, each as `S-20-<fixture>-top-${MODE}` and, after `scroll` to the end, `S-20-<fixture>-end-${MODE}`; plus Welcome and Health access at the same size.
 
 #### Automated Verification
 
@@ -323,6 +338,8 @@ Production code does not change. Keep the Maestro regression flows passing with 
 - The capture flows run without error in both appearances with `sh -c 'for m in light dark; do xcrun simctl ui booted appearance $m && maestro test -e MODE=$m -e SHOTS=.build/qa/run-18 .maestro/capture || exit 1; done'`.
 - The AX capture flows run at the largest text size with `sh -c 'xcrun simctl ui booted content_size accessibility-extra-extra-extra-large && for m in light dark; do xcrun simctl ui booted appearance $m && maestro test -e MODE=$m -e SHOTS=.build/qa/run-18 .maestro/capture-ax || exit 1; done; xcrun simctl ui booted content_size large'`.
 - Lint and format pass with `swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests`.
+- The Today reload rule passes its tests with `xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/TodayViewModelTests test`.
+- The colour guard finds nothing with `sh -c '! grep -rnE "Color\(|UIColor\(|#[0-9A-Fa-f]{6}|\.(red|orange|blue|green|gray|white|black|primary|secondary)([^A-Za-z]|$)" RunReady/Features/Welcome RunReady/Features/HealthAccess RunReady/Features/Today'`.
 
 #### Manual Verification
 
@@ -370,39 +387,41 @@ How each state is reached, and which screenshot proves each criterion. Screensho
 
 #### Automated
 
-- [x] 1.1 Add the new files to the Xcode project — 3b7a093
-- [x] 1.2 Pass the Swift package tests — 3b7a093
-- [x] 1.3 Pass the Demo Health access repository tests — 3b7a093
-- [x] 1.4 Pass the Welcome, Health access, launch and identifier tests — 3b7a093
-- [x] 1.5 Pass the whole app test target — 3b7a093
-- [x] 1.6 Find no colour literal or system colour in Welcome and Health access — 3b7a093
-- [x] 1.7 Pass lint and format — 3b7a093
+- [ ] 1.1 Add the new files to the Xcode project
+- [ ] 1.2 Pass the Swift package tests
+- [ ] 1.3 Pass the Demo Health access repository tests
+- [ ] 1.4 Pass the Welcome, Health access, launch and identifier tests
+- [ ] 1.5 Pass the whole app test target
+- [ ] 1.6 Find no colour literal or system colour in Welcome and Health access
+- [ ] 1.7 Pass lint and format
 
 ### Phase 2: Today states, themes and the completeness presentation
 
 #### Automated
 
-- [x] 2.1 Add the new files to the Xcode project
-- [x] 2.2 Pass the Swift package tests
-- [x] 2.3 Pass the Demo fixture tests
-- [x] 2.4 Pass the theme and Today view model tests
-- [x] 2.5 Pass the completeness and Demo composition tests
-- [x] 2.6 Pass the whole app test target
-- [x] 2.7 Keep every existing accessibility identifier
-- [x] 2.8 Find no colour literal or system colour in the three feature folders
-- [x] 2.9 Pass lint and format
-- [x] 2.10 Pass the Maestro regression flows
+- [ ] 2.1 Add the new files to the Xcode project
+- [ ] 2.2 Pass the Swift package tests
+- [ ] 2.3 Pass the Demo fixture tests
+- [ ] 2.4 Pass the theme and Today view model tests
+- [ ] 2.5 Pass the completeness and Demo composition tests
+- [ ] 2.6 Pass the whole app test target
+- [ ] 2.7 Keep every existing accessibility identifier
+- [ ] 2.8 Find no colour literal or system colour in the three feature folders
+- [ ] 2.9 Pass lint and format
+- [ ] 2.10 Pass the Maestro regression flows
 
 ### Phase 3: Maestro regression and screenshot capture
 
 #### Automated
 
-- [ ] 3.1 Pass the Maestro regression flows
-- [ ] 3.2 Pass the whole app test target
-- [ ] 3.3 Pass the Swift package tests
-- [ ] 3.4 Run the capture flows in light and dark
-- [ ] 3.5 Run the capture flows at the largest text size
-- [ ] 3.6 Pass lint and format
+- [x] 3.1 Pass the Maestro regression flows
+- [x] 3.2 Pass the whole app test target
+- [x] 3.3 Pass the Swift package tests
+- [x] 3.4 Run the capture flows in light and dark
+- [x] 3.5 Run the capture flows at the largest text size
+- [x] 3.6 Pass lint and format
+- [x] 3.12 Pass the Today reload rule tests
+- [x] 3.13 Find no colour literal or system colour in the three feature folders
 
 #### Manual
 

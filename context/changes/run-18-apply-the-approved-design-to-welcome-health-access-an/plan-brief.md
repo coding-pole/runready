@@ -1,6 +1,6 @@
 # Plan brief: apply the approved design to Welcome, Health access and Today
 
-> Full plan: `plan.md` (plan_revision 3, ticket linear:RUN-18, base `8bdd27e`)
+> Full plan: `plan.md` (plan_revision 4, ticket linear:RUN-18, base `8bdd27e`)
 
 ## What & Why
 
@@ -45,11 +45,12 @@ Not in scope: onboarding, Week, rating screens, logic or `RationaleTemplate` cha
 | --- | --- | --- |
 | P1 | implement | Welcome (S-01) and Health access (S-02, S-21 to S-23) restyle, the card, the synthetic Health access repository with `-healthAccess`, copy and identifier tests |
 | P2 | implement | Themes `easy` and `rest`, chip, shapes, theme from the suggestion, Today ready, loading, incomplete and Health guidance restyle, two Demo fixtures, view-model and fixture tests |
-| P3 | implement | Maestro regression flows with the new copy, and capture flows for the screenshots of the manual criteria |
+| P3 | implement | Maestro regression flows with the new copy, capture flows (each waits for a state-specific element), and fixes for four defects the captures found: double load at launch, cut explanation text, over-wide chip, header date at accessibility sizes |
 
 ## Open Risks & Assumptions
 
 - Frame gaps (listed in the plan): S-13 shows a retry button the app lacks (added, reload only); S-14's button is not built; the suggestion line is the one accepted copy difference; S-14 has no run-time path, so its evidence is an Xcode preview.
+- Revision 4 (after a needs-replan from P3): P1 and P2 are unchanged and keep their checkpoints. The double load at launch is read from the code (task plus scenePhase refresh), and the implementer must confirm it at run time. Accepted under AC-6: a single long word wider than the card may break at the largest size; three Missing chips in S-24; suggestion line and Demo badge in dark captures.
 - The native tab bar keeps the neutral tint over purple, orange and teal screens. P3 checks legibility; a change would be a follow-up.
 - Display type at the largest size may need `minimumScaleFactor` on the headline; AC-6 is verified by screenshots, not by a test.
 - Assumption to check in plan review: the new launch argument and fixtures are compiled in all configurations, like `-demoMode`. They use synthetic data only (NFR-1).

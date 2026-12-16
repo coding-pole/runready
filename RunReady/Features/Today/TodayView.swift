@@ -22,9 +22,7 @@ struct TodayView: View {
         }
         .task { await viewModel.load() }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active, viewModel.loadedDay != nil {
-                Task { await viewModel.refresh() }
-            }
+            Task { await viewModel.scenePhaseChanged(to: phase) }
         }
         .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
             Task { await viewModel.refreshIfDayChanged() }

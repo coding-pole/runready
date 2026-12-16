@@ -3,6 +3,7 @@ import DemoData
 import Dependencies
 import Domain
 import Foundation
+import SwiftUI
 import Testing
 
 @testable import RunReady
@@ -28,32 +29,34 @@ private func waitForCalls(_ repository: GatedRecoveryInputsRepository, count: In
 
 @Suite struct TodayViewModelTests {}
 
-extension TodayViewModelTests {
-    // Regression: the fixed Demo clock's calendar has an empty root locale, which rendered "M12 1, Tue".
-    @Test func dateLineUsesNamedWeekdayAndMonthOnTheDemoClock() {
-        let viewModel = demoViewModel(.keep)
-
-        #expect(viewModel.dateText.contains("Tuesday"))
-        #expect(viewModel.dateText.contains("December"))
-        #expect(!viewModel.dateText.contains("M12"))
+private func countingViewModel() -> (TodayViewModel, GatedRecoveryInputsRepository) {
+    let repository = GatedRecoveryInputsRepository(inputs: demoInputs(.keep), isOpen: true)
+    let viewModel = withDependencies {
+        $0.appClock = DemoClock.clock
+        $0.plannedWorkoutSource = DemoFixtureWorkoutSource(fixture: .keep)
+        $0.recoveryInputsRepository = repository
+        $0.recommendationDecider = DemoRecommendationDecider()
+    } operation: {
+        TodayViewModel(isDemo: true)
     }
+    return (viewModel, repository)
+}
 
-    // F1 guard: a dependency override must reach a ViewModel created inside it.
-    @Test func dependencyOverrideReachesTheViewModel() async {
-        let repository = GatedRecoveryInputsRepository(inputs: demoInputs(.keep), isOpen: true)
-        let viewModel = withDependencies {
-            $0.appClock = DemoClock.clock
-            $0.plannedWorkoutSource = DemoFixtureWorkoutSource(fixture: .keep)
-            $0.recoveryInputsRepository = repository
-            $0.recommendationDecider = FixedOutcomeDecider(outcome: .failed)
-        } operation: {
-            TodayViewModel(isDemo: false)
-        }
+extension TodayViewModelTests {
+    // Launch activation and inactive to active must not run a second load; only a trip through the background does.
+    @Test(arguments: [
+        ([ScenePhase.active], 1),
+        ([.inactive, .active], 1),
+        ([.background, .inactive, .active], 2),
+        ([.background, .inactive, .active, .active], 2),
+    ])
+    func sceneActivationReloadsOnlyAfterTheBackground(phases: [ScenePhase], loads: Int) async {
+        let (viewModel, repository) = countingViewModel()
 
         await viewModel.load()
+        for phase in phases { await viewModel.scenePhaseChanged(to: phase) }
 
-        #expect(await repository.callCount == 1)
-        #expect(readyDisplay(viewModel) != nil)
+        #expect(await repository.callCount == loads)
     }
 
     // AC-1

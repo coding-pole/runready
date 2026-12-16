@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-18-apply-the-approved-design-to-welcome-health-access-an",
+  "seq": 4,
+  "subject": "plan",
+  "decision": "approved",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:d40bc02773de7b9e3f82c5f12acf16939b6e7c2b0f42b766c0c0f99bb04e0c4c"
+    },
+    {
+      "path": "reviews/plan-review-r4.md",
+      "sha256": "sha256:01182a19b2a1c3d6a40fc5b961a7a63a15b6fac71bb864f4522767d97aaf6885"
+    }
+  ],
+  "note": "Approved by the orchestrating agent under the user's delegation for the MVP tickets (the user: 'You are making decisions'). F8 is a stale count in the wording only and is accepted.",
+  "at": "2026-12-16T15:55:53.021Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "d12e5950afa055fa",
+    "kind": "plan"
+  }
+}

@@ -1,0 +1,54 @@
+appId: dev.runready.app
+---
+# Capture flow for AC-1, AC-4, AC-8. Run with -e MODE=light|dark -e SHOTS=<dir>.
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "welcome.title"
+- takeScreenshot: ${SHOTS}/S-01-${MODE}
+- tapOn:
+    id: "welcome.useHealth"
+- assertVisible:
+    id: "healthAccess.title"
+- takeScreenshot: ${SHOTS}/S-02-${MODE}
+- launchApp:
+    clearState: true
+    arguments:
+      -healthAccess: pending
+- tapOn:
+    id: "welcome.useHealth"
+- tapOn:
+    id: "healthAccess.allow"
+- extendedWaitUntil:
+    visible: "Waiting for Apple Health"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-21-${MODE}
+- launchApp:
+    clearState: true
+    arguments:
+      -healthAccess: unavailable
+- tapOn:
+    id: "welcome.useHealth"
+- tapOn:
+    id: "healthAccess.allow"
+- extendedWaitUntil:
+    visible:
+      id: "healthAccess.error"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-23-${MODE}
+- launchApp:
+    clearState: true
+    arguments:
+      -healthAccess: failed
+- tapOn:
+    id: "welcome.useHealth"
+- tapOn:
+    id: "healthAccess.allow"
+- extendedWaitUntil:
+    visible:
+      id: "healthAccess.error"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-22-${MODE}

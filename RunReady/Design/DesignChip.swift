@@ -8,6 +8,8 @@ struct DesignChip: View {
     var body: some View {
         Text(text)
             .designFont(.label)
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(theme.colors.text)
             .padding(.horizontal, DesignSpace.m)
             .padding(.vertical, 5)

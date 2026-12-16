@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-18-apply-the-approved-design-to-welcome-health-access-an",
+  "step": "P3",
+  "attempt": 1,
+  "mode": "initial",
+  "parentSha": "069547d3fb7cca32dbfc8e22757c9cf5807d3927",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-16T15:43:22.148Z",
+      "worktreeTree": "aa64adf682128bc7c48df82d6ec1ca3e1b4cbc8e",
+      "log": "evidence/targeted/P3-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "3.1",
+          "command": "maestro test .maestro/flows",
+          "source": "agent",
+          "exitCode": 1,
+          "timedOut": false,
+          "durationMs": 137870,
+          "result": "failed"
+        },
+        {
+          "row": "3.2",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 12315,
+          "result": "passed"
+        },
+        {
+          "row": "3.3",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 5475,
+          "result": "passed"
+        },
+        {
+          "row": "3.4",
+          "command": "sh -c 'for m in light dark; do xcrun simctl ui booted appearance $m && maestro test -e MODE=$m -e SHOTS=.build/qa/run-18 .maestro/capture || exit 1; done'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 192136,
+          "result": "passed"
+        },
+        {
+          "row": "3.5",
+          "command": "sh -c 'xcrun simctl ui booted content_size accessibility-extra-extra-extra-large && for m in light dark; do xcrun simctl ui booted appearance $m && maestro test -e MODE=$m -e SHOTS=.build/qa/run-18 .maestro/capture-ax || exit 1; done; xcrun simctl ui booted content_size large'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 269964,
+          "result": "passed"
+        },
+        {
+          "row": "3.6",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 604,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": []
+}

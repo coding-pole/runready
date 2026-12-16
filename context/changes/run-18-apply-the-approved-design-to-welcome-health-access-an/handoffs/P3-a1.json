@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-18-apply-the-approved-design-to-welcome-health-access-an",
+  "step": "P3",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:5ace7f67d34a07fc28de68c0d6c380ae705ba5524c7585b5410a20a4c5a8daaf"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:75701d45b061e13c358b9606cac8d9b34023c723fa4ca700b278c45e65694e52"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:10dd502a08fb8835321a939995126f5e8f7b663453d86f009d8ea7febaa66c27"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "evidence/targeted/P3-a1.json",
+      "sha256": "sha256:e7cbb2effc8689659da18fcdbae0612a734d783e07023bf59805947c627ca554"
+    }
+  ],
+  "status": "blocked",
+  "summary": "P3 Maestro files written (today-demo, today-fixtures, welcome-health-access flows; capture, capture-ax flows). Rows 3.2-3.6 passed; 3.1 fails only on today-fixtures retry (S-12 unreachable). All light, dark and largest-text captures produced under .build/qa/run-18 with pairs in .build/qa/run-18/pairs. Manual rows 3.7-3.11 left for humans. No production code changed.",
+  "blockers": [
+    {
+      "code": "needs-replan",
+      "detail": "Fixture retry never shows S-12: the Today view model loads twice (most likely the scenePhase onChange refresh after the first failed load, TodayView.swift:24-28), so the retry fixture returns Keep on the second load. Row 3.1 fails on today-fixtures at 'today.error is visible' (deterministic, 3 of 3 reruns). Fixing needs production code (Today/Demo fixture), which P3 forbids. Also found at P3 captures: S-24 explanation truncated with an ellipsis, and at the largest text size the date wraps mid-word, chips and rationale are clipped or break mid-word."
+    }
+  ],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    ".maestro/capture-ax/today-states-ax.yaml",
+    ".maestro/capture/today-states.yaml",
+    ".maestro/capture/welcome-health-access.yaml",
+    ".maestro/flows/today-demo.yaml",
+    ".maestro/flows/today-fixtures.yaml",
+    ".maestro/flows/welcome-health-access.yaml"
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.1",
+      "target": "maestro test .maestro/flows",
+      "source": "agent",
+      "exitCode": 1,
+      "reportedOutcome": "failed",
+      "round": 1,
+      "log": "evidence/targeted/P3-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.2",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P3-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.3",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P3-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.4",
+      "target": "sh -c 'for m in light dark; do xcrun simctl ui booted appearance $m && maestro test -e MODE=$m -e SHOTS=.build/qa/run-18 .maestro/capture || exit 1; done'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P3-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.5",
+      "target": "sh -c 'xcrun simctl ui booted content_size accessibility-extra-extra-extra-large && for m in light dark; do xcrun simctl ui booted appearance $m && maestro test -e MODE=$m -e SHOTS=.build/qa/run-18 .maestro/capture-ax || exit 1; done; xcrun simctl ui booted content_size large'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P3-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.6",
+      "target": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P3-a1-r1.log"
+    }
+  ]
+}

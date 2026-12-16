@@ -35,7 +35,11 @@ struct DesignChipFlow: Layout {
         var rows: [Row] = []
         var row = Row()
         for index in subviews.indices {
-            let size = subviews[index].sizeThatFits(.unspecified)
+            var size = subviews[index].sizeThatFits(.unspecified)
+            // A chip wider than the row is limited to the row width, so its text wraps inside the capsule.
+            if size.width > width {
+                size = subviews[index].sizeThatFits(ProposedViewSize(width: width, height: nil))
+            }
             let needed = row.items.isEmpty ? size.width : row.width + gap + size.width
             if needed > width, !row.items.isEmpty {
                 rows.append(row)

@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-18-apply-the-approved-design-to-welcome-health-access-an",
+  "step": "P3",
+  "attempt": 2,
+  "mode": "resume",
+  "parentSha": "069547d3fb7cca32dbfc8e22757c9cf5807d3927",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-16T16:22:48.867Z",
+      "worktreeTree": "f787c0171164b912fe99b2f1bd8ecdefcd6b175b",
+      "log": "evidence/targeted/P3-a2-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "3.1",
+          "command": "maestro test .maestro/flows",
+          "source": "agent",
+          "exitCode": 1,
+          "timedOut": false,
+          "durationMs": 141654,
+          "result": "failed"
+        },
+        {
+          "row": "3.2",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 11470,
+          "result": "passed"
+        },
+        {
+          "row": "3.3",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 5469,
+          "result": "passed"
+        },
+        {
+          "row": "3.4",
+          "command": "sh -c 'for m in light dark; do xcrun simctl ui booted appearance $m && maestro test -e MODE=$m -e SHOTS=.build/qa/run-18 .maestro/capture || exit 1; done'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 197423,
+          "result": "passed"
+        },
+        {
+          "row": "3.5",
+          "command": "sh -c 'xcrun simctl ui booted content_size accessibility-extra-extra-extra-large && for m in light dark; do xcrun simctl ui booted appearance $m && maestro test -e MODE=$m -e SHOTS=.build/qa/run-18 .maestro/capture-ax || exit 1; done; xcrun simctl ui booted content_size large'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 268266,
+          "result": "passed"
+        },
+        {
+          "row": "3.6",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 773,
+          "result": "passed"
+        },
+        {
+          "row": "3.12",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/TodayViewModelTests test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 6988,
+          "result": "passed"
+        },
+        {
+          "row": "3.13",
+          "command": "sh -c '! grep -rnE \"Color\\(|UIColor\\(|#[0-9A-Fa-f]{6}|\\.(red|orange|blue|green|gray|white|black|primary|secondary)([^A-Za-z]|$)\" RunReady/Features/Welcome RunReady/Features/HealthAccess RunReady/Features/Today'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 35,
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "at": "2026-12-16T16:40:34.663Z",
+      "worktreeTree": "f787c0171164b912fe99b2f1bd8ecdefcd6b175b",
+      "log": "evidence/targeted/P3-a2-r2.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "3.1",
+          "command": "maestro test .maestro/flows",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 133378,
+          "result": "passed"
+        },
+        {
+          "row": "3.2",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 6891,
+          "result": "passed"
+        },
+        {
+          "row": "3.3",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 3895,
+          "result": "passed"
+        },
+        {
+          "row": "3.4",
+          "command": "sh -c 'for m in light dark; do xcrun simctl ui booted appearance $m && maestro test -e MODE=$m -e SHOTS=.build/qa/run-18 .maestro/capture || exit 1; done'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 192621,
+          "result": "passed"
+        },
+        {
+          "row": "3.5",
+          "command": "sh -c 'xcrun simctl ui booted content_size accessibility-extra-extra-extra-large && for m in light dark; do xcrun simctl ui booted appearance $m && maestro test -e MODE=$m -e SHOTS=.build/qa/run-18 .maestro/capture-ax || exit 1; done; xcrun simctl ui booted content_size large'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 266376,
+          "result": "passed"
+        },
+        {
+          "row": "3.6",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 588,
+          "result": "passed"
+        },
+        {
+          "row": "3.12",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/TodayViewModelTests test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 6949,
+          "result": "passed"
+        },
+        {
+          "row": "3.13",
+          "command": "sh -c '! grep -rnE \"Color\\(|UIColor\\(|#[0-9A-Fa-f]{6}|\\.(red|orange|blue|green|gray|white|black|primary|secondary)([^A-Za-z]|$)\" RunReady/Features/Welcome RunReady/Features/HealthAccess RunReady/Features/Today'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 54,
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "at": "2026-12-16T16:58:01.060Z",
+      "worktreeTree": "18a2e0a577a7d1e874d90d769bd290ff40383879",
+      "log": "evidence/targeted/P3-a2-r3.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "3.1",
+          "command": "maestro test .maestro/flows",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 134886,
+          "result": "passed"
+        },
+        {
+          "row": "3.2",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 7201,
+          "result": "passed"
+        },
+        {
+          "row": "3.3",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 3982,
+          "result": "passed"
+        },
+        {
+          "row": "3.4",
+          "command": "sh -c 'for m in light dark; do xcrun simctl ui booted appearance $m && maestro test -e MODE=$m -e SHOTS=.build/qa/run-18 .maestro/capture || exit 1; done'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 198012,
+          "result": "passed"
+        },
+        {
+          "row": "3.5",
+          "command": "sh -c 'xcrun simctl ui booted content_size accessibility-extra-extra-extra-large && for m in light dark; do xcrun simctl ui booted appearance $m && maestro test -e MODE=$m -e SHOTS=.build/qa/run-18 .maestro/capture-ax || exit 1; done; xcrun simctl ui booted content_size large'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 268013,
+          "result": "passed"
+        },
+        {
+          "row": "3.6",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 601,
+          "result": "passed"
+        },
+        {
+          "row": "3.12",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/TodayViewModelTests test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 7324,
+          "result": "passed"
+        },
+        {
+          "row": "3.13",
+          "command": "sh -c '! grep -rnE \"Color\\(|UIColor\\(|#[0-9A-Fa-f]{6}|\\.(red|orange|blue|green|gray|white|black|primary|secondary)([^A-Za-z]|$)\" RunReady/Features/Welcome RunReady/Features/HealthAccess RunReady/Features/Today'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 37,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": [
+    {
+      "at": "2026-12-16T16:12:13.500Z",
+      "file": "RunReady/Features/Today/TodayViewModel.swift",
+      "test": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/TodayViewModelTests test",
+      "brokeFile": true,
+      "exitCode": 65,
+      "wentRed": true,
+      "restored": true
+    }
+  ]
+}

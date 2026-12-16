@@ -1,0 +1,57 @@
+appId: dev.runready.app
+---
+# Welcome and the Health access states. No Health prompt is shown: -healthAccess replaces the repository.
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "welcome.title"
+- assertVisible:
+    text: "Know if today is a day to run, go easy or rest."
+- assertVisible:
+    id: "welcome.tryDemo"
+- tapOn:
+    id: "welcome.useHealth"
+- assertVisible:
+    id: "healthAccess.title"
+- assertVisible:
+    id: "healthAccess.types"
+- assertVisible:
+    id: "healthAccess.allow"
+- launchApp:
+    clearState: true
+    arguments:
+      -healthAccess: unavailable
+- tapOn:
+    id: "welcome.useHealth"
+- tapOn:
+    id: "healthAccess.allow"
+- assertVisible:
+    id: "healthAccess.error"
+- assertVisible:
+    text: "Apple Health isn.t available on this device."
+- assertVisible:
+    text: "Try again"
+- launchApp:
+    clearState: true
+    arguments:
+      -healthAccess: failed
+- tapOn:
+    id: "welcome.useHealth"
+- tapOn:
+    id: "healthAccess.allow"
+- assertVisible:
+    id: "healthAccess.error"
+- assertVisible:
+    text: "Health access couldn.t be requested."
+- assertVisible:
+    text: "Try again"
+- launchApp:
+    clearState: true
+    arguments:
+      -healthAccess: pending
+- tapOn:
+    id: "welcome.useHealth"
+- tapOn:
+    id: "healthAccess.allow"
+- assertVisible:
+    text: "Waiting for Apple Health"

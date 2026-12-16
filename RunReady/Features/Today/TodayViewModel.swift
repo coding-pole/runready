@@ -3,6 +3,7 @@ import Dependencies
 import Domain
 import Foundation
 import Observation
+import SwiftUI
 
 @Observable
 final class TodayViewModel {
@@ -25,6 +26,8 @@ final class TodayViewModel {
     let retryLabel = "Try again"
     let failedTitle = "That didn\u{2019}t load."
     private(set) var loadedDay: LocalDay?
+    /// Set when the app went to the background after the last load, so the next activation reloads.
+    private var wasInBackground = false
 
     @ObservationIgnored @Dependency(\.appClock) private var clock
     @ObservationIgnored @Dependency(\.plannedWorkoutSource) private var plannedWorkouts
@@ -74,6 +77,7 @@ final class TodayViewModel {
     func load() async {
         state = .loading
         loadedDay = currentDay
+        wasInBackground = false
         do {
             switch try await ResolveTodaySession(clock: clock, source: plannedWorkouts)() {
             case .scheduled:
@@ -89,9 +93,17 @@ final class TodayViewModel {
         }
     }
 
-    /// Reloads when the app returns to the foreground, so new Health data is picked up.
-    func refresh() async {
-        await load()
+    /// Reloads when the app returns to the foreground, so new Health data is picked up. The activation at launch
+    /// (inactive to active, with no background in between) does not reload: the first load is already running.
+    func scenePhaseChanged(to phase: ScenePhase) async {
+        switch phase {
+        case .background:
+            wasInBackground = true
+        case .active:
+            if wasInBackground { await load() }
+        default:
+            break
+        }
     }
 
     /// Reloads only when the local day has moved on since the last load (midnight rollover).

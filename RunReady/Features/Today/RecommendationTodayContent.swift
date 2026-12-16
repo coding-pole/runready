@@ -43,7 +43,9 @@ struct RecommendationTodayContent: View {
                     .designFont(.heading)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier(A11yID.Today.plannedWorkout)
-                Text(display.explanation).designFont(.body)
+                Text(display.explanation)
+                    .designFont(.body)
+                    .fixedSize(horizontal: false, vertical: true)
                 DesignChipFlow {
                     ForEach(display.chips, id: \.self) { DesignChip(text: $0) }
                 }

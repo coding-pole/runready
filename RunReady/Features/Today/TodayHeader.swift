@@ -4,18 +4,36 @@ import SwiftUI
 struct TodayHeader: View {
     let viewModel: TodayViewModel
     @Environment(\.designTheme) private var theme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        HStack {
-            Text(viewModel.dateText)
-                .designFont(.body)
-                .foregroundStyle(theme.colors.textSoft)
-                .accessibilityIdentifier(A11yID.Today.title)
-            Spacer()
-            if viewModel.isDemo {
-                DemoBadge(label: viewModel.demoLabel)
-                    .accessibilityIdentifier(A11yID.Today.demoBadge)
+        if dynamicTypeSize.isAccessibilitySize {
+            // Stacked, so the date keeps the full width and never breaks mid-word.
+            VStack(alignment: .leading, spacing: DesignSpace.s) {
+                dateLine
+                badge
             }
+        } else {
+            HStack {
+                dateLine
+                Spacer()
+                badge
+            }
+        }
+    }
+
+    private var dateLine: some View {
+        Text(viewModel.dateText)
+            .designFont(.body)
+            .foregroundStyle(theme.colors.textSoft)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityIdentifier(A11yID.Today.title)
+    }
+
+    @ViewBuilder private var badge: some View {
+        if viewModel.isDemo {
+            DemoBadge(label: viewModel.demoLabel)
+                .accessibilityIdentifier(A11yID.Today.demoBadge)
         }
     }
 }

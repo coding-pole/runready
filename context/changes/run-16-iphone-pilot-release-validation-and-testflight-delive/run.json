@@ -17,100 +17,65 @@
   },
   "stage": "implementing",
   "status": "active",
-  "currentStep": "P1",
+  "currentStep": "P2",
   "attempt": {
-    "startedAt": "2026-12-16T22:31:57.754Z",
+    "startedAt": "2026-12-16T22:44:14.330Z",
     "finishedAt": null,
-    "step": "P1",
+    "step": "P2",
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "a49512c9fb357d033d43294738a2c43e504e043a",
+      "parent": "c86877767ec7e95a4eafa8e00f0969fb1774887a",
       "handoff": {
-        "path": "handoffs/P1-a1.json",
-        "sha256": "sha256:37868ee013ee07c489cd22d5a17cd38d13ac6d08ddaf9cbd329f4f7fd5dffaa5"
+        "path": "handoffs/P2-a1.json",
+        "sha256": "sha256:e1dfc8b80ac679e219cd0fe71baf5ddfc33470a6de102ba004d8a295c6ce915e"
       },
       "changedFiles": [
-        ".gitignore",
-        "Config/Base.xcconfig",
-        "Config/Signing.example.xcconfig",
-        "RunReady/Assets.xcassets/AppIcon.appiconset/Contents.json",
-        "RunReady/Assets.xcassets/Contents.json",
-        "RunReady/PrivacyInfo.xcprivacy",
-        "project.yml",
-        "scripts/release/verify-release-config.sh"
+        "RunReadyTests/ReleaseLivePathTests.swift",
+        "scripts/release/check-live-path.sh",
+        "scripts/release/scan-tracked-files.sh"
       ],
       "scope": [
         {
-          "path": ".gitignore",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Config/Base.xcconfig",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Config/Signing.example.xcconfig",
+          "path": "RunReadyTests/ReleaseLivePathTests.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "RunReady/Assets.xcassets/AppIcon.appiconset/Contents.json",
+          "path": "scripts/release/check-live-path.sh",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "RunReady/Assets.xcassets/Contents.json",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/PrivacyInfo.xcprivacy",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "project.yml",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "scripts/release/verify-release-config.sh",
+          "path": "scripts/release/scan-tracked-files.sh",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         }
       ],
       "skillAttempt": {
-        "startedAt": "2026-12-16T22:21:22.993Z",
+        "startedAt": "2026-12-16T22:32:01.131Z",
         "finishedAt": null,
-        "step": "P1",
+        "step": "P2",
         "skill": "cp-implement",
         "mode": "initial",
         "details": {
-          "stepKey": "P1",
-          "parent": "a49512c9fb357d033d43294738a2c43e504e043a"
+          "stepKey": "P2",
+          "parent": "c86877767ec7e95a4eafa8e00f0969fb1774887a"
         },
-        "id": "implement-P1-a1",
+        "id": "implement-P2-a1",
         "kind": "skill",
-        "intent": "cp-implement P1",
+        "intent": "cp-implement P2",
         "number": 1,
         "handoffRepairs": 0,
         "repairBaseline": null
       }
     },
-    "id": "checkpoint-P1-1",
+    "id": "checkpoint-P2-1",
     "kind": "checkpoint",
-    "intent": "checkpoint commit P1"
+    "intent": "checkpoint commit P2"
   },
   "budgets": {
     "checkRepairs": {
@@ -145,7 +110,7 @@
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/run-16-iphone-pilot-release-validation-and-testflight-delive",
     "branch": "cp/run-16-iphone-pilot-release-validation-and-testflight-delive",
-    "lastCheckpoint": null,
+    "lastCheckpoint": "c86877767ec7e95a4eafa8e00f0969fb1774887a",
     "verifiedSha": null,
     "verifiedTree": null
   },
@@ -168,5 +133,5 @@
     "cp-implement": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94"
   },
   "createdAt": "2026-12-16T22:03:38.140Z",
-  "updatedAt": "2026-12-16T22:31:57.754Z"
+  "updatedAt": "2026-12-16T22:44:14.330Z"
 }

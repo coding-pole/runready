@@ -252,19 +252,19 @@ Configuration and privacy claims are checked against built artefacts and tracked
 
 #### Automated
 
-- [x] 1.1 Regenerate the project
-- [x] 1.2 Pass the release configuration check
-- [x] 1.3 Pass the package tests
-- [x] 1.4 Delete no test file or flow
+- [x] 1.1 Regenerate the project — c868777
+- [x] 1.2 Pass the release configuration check — c868777
+- [x] 1.3 Pass the package tests — c868777
+- [x] 1.4 Delete no test file or flow — c868777
 
 ### Phase 2: Privacy scan and live-path guard
 
 #### Automated
 
-- [ ] 2.1 Pass the tracked-file scan
-- [ ] 2.2 Pass the live-path guard
-- [ ] 2.3 Pass the whole app test target
-- [ ] 2.4 Pass lint and format
+- [x] 2.1 Pass the tracked-file scan
+- [x] 2.2 Pass the live-path guard
+- [x] 2.3 Pass the whole app test target
+- [x] 2.4 Pass lint and format
 
 ### Phase 3: Synthetic journey, walkthrough and the human checklist
 

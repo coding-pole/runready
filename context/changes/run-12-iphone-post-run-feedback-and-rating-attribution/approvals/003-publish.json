@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-12-iphone-post-run-feedback-and-rating-attribution",
+  "seq": 3,
+  "subject": "publish",
+  "decision": "approved",
+  "repository": "coding-pole/runready",
+  "base": "main",
+  "branch": "cp/run-12-iphone-post-run-feedback-and-rating-attribution",
+  "refs": [],
+  "note": "Approved by the orchestrating agent under the user's standing delegation to decide on and merge the MVP PRs (RUN-12).",
+  "at": "2026-12-16T18:53:07.795Z",
+  "source": "cp decide",
+  "stage": "publishing",
+  "relay": {
+    "via": "agent",
+    "key": "56d0400af3b9a2c8",
+    "kind": "publish"
+  }
+}

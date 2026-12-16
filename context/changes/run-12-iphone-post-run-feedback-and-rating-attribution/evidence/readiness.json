@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-12-iphone-post-run-feedback-and-rating-attribution",
+  "reviewedHead": "bc3f77c56f00c2e842b65e56ad5fa2fac6da2fe1",
+  "codeTreeHash": "sha256:ab243a648f0f579ed8f00219e5e9330a98bcdc0d7c688521b28dc314fe3a611e",
+  "budgets": {
+    "checkRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "reviewRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "qaRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "repairTotal": {
+      "used": 0,
+      "max": 8
+    }
+  },
+  "at": "2026-12-16T18:54:50.682Z"
+}

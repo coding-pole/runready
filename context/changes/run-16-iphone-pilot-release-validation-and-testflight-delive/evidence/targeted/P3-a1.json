@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-16-iphone-pilot-release-validation-and-testflight-delive",
+  "step": "P3",
+  "attempt": 1,
+  "mode": "initial",
+  "parentSha": "e01960128e5c6f2878208b3e8f135a07c03896ab",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-16T23:04:11.110Z",
+      "worktreeTree": "a01ad98c6b979a0f99664aae9cf776a36db982c4",
+      "log": "evidence/targeted/P3-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "3.1",
+          "command": "sh scripts/release/run-pilot-journey.sh",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 61253,
+          "result": "passed"
+        },
+        {
+          "row": "3.2",
+          "command": "sh scripts/release/run-profile-checks.sh",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 18969,
+          "result": "passed"
+        },
+        {
+          "row": "3.3",
+          "command": "sh scripts/release/verify-release-config.sh",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 89780,
+          "result": "passed"
+        },
+        {
+          "row": "3.4",
+          "command": "sh scripts/release/scan-tracked-files.sh",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 110800,
+          "result": "passed"
+        },
+        {
+          "row": "3.5",
+          "command": "sh -c '! git diff --diff-filter=D --name-only a49512c9fb357d033d43294738a2c43e504e043a -- Packages/RunReadyKit/Tests RunReadyTests RunReadyWatchUITests .maestro | grep .'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 57,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": []
+}

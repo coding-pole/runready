@@ -261,20 +261,20 @@ Configuration and privacy claims are checked against built artefacts and tracked
 
 #### Automated
 
-- [x] 2.1 Pass the tracked-file scan
-- [x] 2.2 Pass the live-path guard
-- [x] 2.3 Pass the whole app test target
-- [x] 2.4 Pass lint and format
+- [x] 2.1 Pass the tracked-file scan — e019601
+- [x] 2.2 Pass the live-path guard — e019601
+- [x] 2.3 Pass the whole app test target — e019601
+- [x] 2.4 Pass lint and format — e019601
 
 ### Phase 3: Synthetic journey, walkthrough and the human checklist
 
 #### Automated
 
-- [ ] 3.1 Pass the synthetic journey
-- [ ] 3.2 Pass the profile checks
-- [ ] 3.3 Keep the release configuration check passing
-- [ ] 3.4 Keep the tracked-file scan passing
-- [ ] 3.5 Delete no test file or flow
+- [x] 3.1 Pass the synthetic journey
+- [x] 3.2 Pass the profile checks
+- [x] 3.3 Keep the release configuration check passing
+- [x] 3.4 Keep the tracked-file scan passing
+- [x] 3.5 Delete no test file or flow
 
 #### Manual
 

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-16-iphone-pilot-release-validation-and-testflight-delive",
+  "step": "P3",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:c2293659f5e4c911f4d00b97e41dbcdac2d84a2817db1e93da95c7bccc4aedbc"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:d19def597577103a2b0fa524d19467bb923d188d313797a86c297c313ba50258"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f12374afc7705b0580e19b46d279faf90af2dd68947a3fc4e96baf6931694ffb"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:c2293659f5e4c911f4d00b97e41dbcdac2d84a2817db1e93da95c7bccc4aedbc"
+    },
+    {
+      "path": "evidence/targeted/P3-a1.json",
+      "sha256": "sha256:9befbc1a014e530448bbdf5099bdc39b8475a3286dfc144b65c039c6aab1a5e0"
+    }
+  ],
+  "status": "completed",
+  "summary": "P3 done. Rows 3.1-3.5 pass (evidence/targeted/P3-a1.json). Evidences AC-3, AC-4 (and AC-2/AC-9 kept passing). Added pilot-journey.yaml, run-pilot-journey.sh, record-walkthrough.sh, run-profile-checks.sh, context/release/pilot-checklist.md. Journey ran 3/3 passes, no flakes; walkthrough recorded to git-ignored .build/walkthrough/pilot-journey.mov and frames opened. ADAPT: plan asserts text 'Easy run, 30 min' on Wednesday, but the struck-through planned line has accessibility label 'Planned: easy run, 30 min, replaced' (deliberate, TodayViewModel+Display.swift:33), so the flow asserts today.plannedWorkout with that label; no app defect. Record script waits 5s before stopping the recorder, because the tail frames were otherwise lost. No test or flow removed. Manual rows 3.6, 3.7 left for humans.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    ".maestro/flows/pilot-journey.yaml",
+    "context/release/pilot-checklist.md",
+    "scripts/release/record-walkthrough.sh",
+    "scripts/release/run-pilot-journey.sh",
+    "scripts/release/run-profile-checks.sh"
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.1",
+      "target": "sh scripts/release/run-pilot-journey.sh",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P3-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.2",
+      "target": "sh scripts/release/run-profile-checks.sh",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P3-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.3",
+      "target": "sh scripts/release/verify-release-config.sh",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P3-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.4",
+      "target": "sh scripts/release/scan-tracked-files.sh",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P3-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.5",
+      "target": "sh -c '! git diff --diff-filter=D --name-only a49512c9fb357d033d43294738a2c43e504e043a -- Packages/RunReadyKit/Tests RunReadyTests RunReadyWatchUITests .maestro | grep .'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P3-a1-r1.log"
+    }
+  ]
+}

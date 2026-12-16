@@ -1,0 +1,125 @@
+appId: dev.runready.app
+---
+# The pilot journey (RUN-16, AC-3): one continuous synthetic Demo session.
+# Setup, Today, rating, next day, week edit, Week, then the incomplete-data branch (NFR-2).
+# The Demo clock is Tuesday 2026-12-01 07:00. Everything here is synthetic.
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "welcome.tryDemo"
+- tapOn:
+    id: "onboarding.goal.generalFitness"
+- tapOn:
+    id: "onboarding.next"
+- tapOn:
+    id: "onboarding.runs.3"
+- tapOn:
+    id: "onboarding.weekday.3"
+- tapOn:
+    id: "onboarding.weekday.4"
+- tapOn:
+    id: "onboarding.weekday.7"
+- tapOn:
+    id: "onboarding.continue"
+- tapOn:
+    id: "onboarding.save"
+- extendedWaitUntil:
+    visible:
+      id: "today.headline"
+    timeout: 10000
+- assertVisible:
+    id: "today.headline"
+    text: "Go run."
+- assertVisible:
+    id: "today.plannedWorkout"
+    text: "Easy run, 30 min"
+# Finish a run, answer Later, then rate it Heavy.
+- tapOn:
+    id: "today.demoBadge"
+- tapOn:
+    text: "Finish a run"
+- extendedWaitUntil:
+    visible:
+      id: "today.ratingCard"
+    timeout: 10000
+- tapOn:
+    id: "today.ratingLater"
+- extendedWaitUntil:
+    visible:
+      id: "today.rateRun"
+    timeout: 10000
+- tapOn:
+    id: "today.rateRun"
+- extendedWaitUntil:
+    visible:
+      id: "today.rating.2"
+    timeout: 10000
+- tapOn:
+    id: "today.rating.2"
+- extendedWaitUntil:
+    visible:
+      id: "today.completedRating"
+    timeout: 10000
+- assertVisible:
+    text: "Felt heavy"
+# Next day: the saved rating shapes the recommendation.
+- tapOn:
+    id: "today.demoBadge"
+- tapOn:
+    text: "Next day"
+- extendedWaitUntil:
+    visible:
+      id: "today.factors"
+    timeout: 10000
+- assertVisible:
+    text: "Go easy."
+- assertVisible:
+    text: "Yesterday felt heavy.*"
+# The planned run is struck through and read as "Planned: easy run, 30 min, replaced" (its accessibility label).
+- assertVisible:
+    id: "today.plannedWorkout"
+    text: "Planned: easy run, 30 min, replaced"
+# Edit the week: Wednesday off, Thursday on.
+- tapOn:
+    id: "today.editWeek"
+- extendedWaitUntil:
+    visible:
+      id: "editWeek.title"
+    timeout: 10000
+- tapOn:
+    id: "editWeek.weekday.4"
+- tapOn:
+    id: "editWeek.weekday.5"
+- tapOn:
+    id: "editWeek.save"
+- extendedWaitUntil:
+    visible:
+      id: "today.unscheduled"
+    timeout: 10000
+- assertVisible:
+    id: "today.unscheduled"
+    text: "No run planned today"
+- assertVisible:
+    id: "today.nextSession"
+    text: "Next up is your easy run on Thursday, 30 min."
+- assertNotVisible:
+    text: "Go easy."
+# Week shows the edited plan.
+- tapOn: "Week"
+- extendedWaitUntil:
+    visible:
+      id: "week.session.2"
+    timeout: 10000
+- assertVisible:
+    text: "Thu"
+# The incomplete-data branch: missing data is not poor recovery.
+- launchApp:
+    arguments:
+      -demoMode: true
+      -fixture: missingSleep
+- extendedWaitUntil:
+    visible:
+      text: "Not enough data for a recommendation."
+    timeout: 10000
+- assertNotVisible:
+    id: "today.category"

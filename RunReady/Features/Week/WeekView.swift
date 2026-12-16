@@ -163,7 +163,7 @@ private struct WeekDayRow: View {
                 .frame(minWidth: 60, alignment: .leading)
                 .accessibilityHidden(true)
             if let session = row.session {
-                HStack(alignment: .firstTextBaseline, spacing: DesignSpace.m) {
+                HStack(alignment: .center, spacing: DesignSpace.m) {
                     VStack(alignment: .leading, spacing: 0) {
                         Text(session.kindTitle).designFont(.item)
                         Text(session.minutesTitle).designFont(.label).foregroundStyle(theme.colors.textSoft)

@@ -85,7 +85,7 @@ final class WeekViewModel {
                 .currentWeek()
             if let week {
                 wroteRollover = week.wroteRollover
-                newState = .ready(await display(for: week.plan))
+                newState = .ready(await display(for: week))
             } else {
                 newState = .empty
             }

@@ -20,9 +20,10 @@ enum LiveDependencies {
 
     /// Edit week and the check-in resolve the live clock, plan store and ledger.
     static func editWeekViewModel(
-        mode: EditWeekViewModel.Mode, onFinished: @escaping () -> Void = {}, onCancel: @escaping () -> Void = {}
+        mode: EditWeekViewModel.Mode, onFinished: @escaping () -> Void = {}, onCancel: @escaping () -> Void = {},
+        onRolledOver: @escaping () -> Void = {}
     ) -> EditWeekViewModel {
-        EditWeekViewModel(mode: mode, onFinished: onFinished, onCancel: onCancel)
+        EditWeekViewModel(mode: mode, onFinished: onFinished, onCancel: onCancel, onRolledOver: onRolledOver)
     }
 
     /// Ingests new Health runs when Health reports one, also in the background. Started once at live launch.

@@ -15,23 +15,165 @@
     "baseBranch": "main",
     "baseSha": "20d1e0469da4de6080fc6d122988133c84293a5e"
   },
-  "stage": "verifying",
+  "stage": "implementing",
   "status": "active",
-  "currentStep": null,
+  "currentStep": "R1",
   "attempt": {
-    "startedAt": "2026-12-16T20:56:10.025Z",
+    "startedAt": "2026-12-16T21:59:45.466Z",
     "finishedAt": null,
-    "step": null,
+    "step": "R1",
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "76cf484191c22c042abd10bd39727cd277b04071",
-      "tree": "sha256:8b2bae1c8b17d2f7ee351afcb550a181cd709787242249932d743fa2e44d73c8",
-      "reason": "local check record"
+      "parent": "3b00ca21ba2eb04837e1163fbee1dc9961736a87",
+      "handoff": {
+        "path": "handoffs/R1-a1.json",
+        "sha256": "sha256:22f80f2d9d42cb9f23548f48a89da4a2757a13947d0cb19dcc73653c7d1618b1"
+      },
+      "changedFiles": [
+        "Packages/RunReadyKit/Sources/Domain/Plan/CurrentWeek.swift",
+        "Packages/RunReadyKit/Sources/Domain/Plan/PrepareCurrentWeek.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/CurrentWeekTests.swift",
+        "RunReady/Composition/A11yID.swift",
+        "RunReady/Composition/DemoDependencies.swift",
+        "RunReady/Composition/LiveDependencies.swift",
+        "RunReady/Features/Onboarding/OnboardingViewModel.swift",
+        "RunReady/Features/Today/TodayViewModel.swift",
+        "RunReady/Features/Week/EditWeekView.swift",
+        "RunReady/Features/Week/EditWeekViewModel.swift",
+        "RunReady/Features/Week/WeekView.swift",
+        "RunReady/Features/Week/WeekViewModel+Display.swift",
+        "RunReady/Features/Week/WeekViewModel.swift",
+        "RunReady/RunReadyApp.swift",
+        "RunReadyTests/TodayWeekRefreshTests.swift",
+        "RunReadyTests/WeekRepairTests.swift",
+        "RunReadyTests/WeekTestFakes.swift"
+      ],
+      "scope": [
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Plan/CurrentWeek.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Sources/Domain/Plan/PrepareCurrentWeek.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Packages/RunReadyKit/Tests/DomainTests/CurrentWeekTests.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Composition/A11yID.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Composition/DemoDependencies.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Composition/LiveDependencies.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Features/Onboarding/OnboardingViewModel.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Features/Today/TodayViewModel.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Features/Week/EditWeekView.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Features/Week/EditWeekViewModel.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Features/Week/WeekView.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Features/Week/WeekViewModel+Display.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Features/Week/WeekViewModel.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/RunReadyApp.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReadyTests/TodayWeekRefreshTests.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReadyTests/WeekRepairTests.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReadyTests/WeekTestFakes.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        }
+      ],
+      "skillAttempt": {
+        "startedAt": "2026-12-16T20:59:51.662Z",
+        "finishedAt": null,
+        "step": "R1",
+        "skill": "cp-implement",
+        "mode": "fix-review",
+        "details": {
+          "stepKey": "R1",
+          "parent": "3b00ca21ba2eb04837e1163fbee1dc9961736a87"
+        },
+        "id": "implement-R1-a1",
+        "kind": "skill",
+        "intent": "cp-implement R1",
+        "number": 1,
+        "handoffRepairs": 0,
+        "repairBaseline": null
+      }
     },
-    "id": "context-verify-76cf484",
-    "kind": "context-commit",
-    "intent": "context-only commit with the local check record"
+    "id": "checkpoint-R1-1",
+    "kind": "checkpoint",
+    "intent": "checkpoint commit R1"
   },
   "budgets": {
     "checkRepairs": {
@@ -39,7 +181,7 @@
       "max": 2
     },
     "reviewRepairs": {
-      "used": 0,
+      "used": 1,
       "max": 2
     },
     "qaRepairs": {
@@ -47,11 +189,11 @@
       "max": 2
     },
     "repairTotal": {
-      "used": 0,
+      "used": 1,
       "max": 8
     }
   },
-  "repairCount": 0,
+  "repairCount": 1,
   "lastApprovedPlan": "sha256:4d1390206499f240e33b57810795032b2b7cf1489b140b8ba10ff46013f12e74",
   "pins": {
     "requirements": "sha256:4e3b0534fbb6d169813dd8098a95b06752ae19ca69c19a9d0c70c6949851eb3e",
@@ -71,12 +213,21 @@
     "verifiedTree": "sha256:8b2bae1c8b17d2f7ee351afcb550a181cd709787242249932d743fa2e44d73c8"
   },
   "pr": {
-    "number": null,
-    "headSha": null,
-    "url": null,
+    "number": 9,
+    "headSha": "3b00ca21ba2eb04837e1163fbee1dc9961736a87",
+    "url": "https://github.com/coding-pole/runready/pull/9",
     "finalSha": null
   },
-  "repair": null,
+  "repair": {
+    "kind": "review",
+    "n": 1,
+    "step": "R1",
+    "mode": "fix-review",
+    "reason": "blocking review findings F1",
+    "evidence": [
+      "reviews/impl-review-3b00ca2.md"
+    ]
+  },
   "handoffRevision": 1,
   "blocker": null,
   "runner": {
@@ -87,8 +238,9 @@
     "cp-plan": "sha256:8b1f0a395c73a8412b99080efd2b9e8887248b8eda7df9f3680fdb92c2069f6b",
     "cp-plan-review": "sha256:bfe73439a6830b66cd074fe04ee68e35ab9d2e0e6e112d6e18f976de879f5334",
     "cp-tdd": "sha256:6c2ac698b39d4a17a807823d69db827d3349b66ed688e5b703259436e54dbb34",
-    "cp-implement": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94"
+    "cp-implement": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+    "cp-impl-review": "sha256:b5b78969db8b81cc53a894204a173d47e2eb4727db450f7f79dfd02cec4bee55"
   },
   "createdAt": "2026-12-16T19:24:21.426Z",
-  "updatedAt": "2026-12-16T20:56:10.025Z"
+  "updatedAt": "2026-12-16T21:59:45.466Z"
 }

@@ -96,6 +96,7 @@ enum A11yID {
         static let save = "editWeek.save"
         static let cancel = "editWeek.cancel"
         static let skip = "editWeek.skip"
+        static let notNow = "editWeek.notNow"
         static let loading = "editWeek.loading"
         static let error = "editWeek.error"
         static let retry = "editWeek.retry"

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-11-weekly-availability-edits-adapt-the-remaining-plan",
+  "step": "R1",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+  "mode": "fix-review",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:4d1390206499f240e33b57810795032b2b7cf1489b140b8ba10ff46013f12e74"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:4e3b0534fbb6d169813dd8098a95b06752ae19ca69c19a9d0c70c6949851eb3e"
+    },
+    {
+      "path": "reviews/impl-review-3b00ca2.md",
+      "sha256": "sha256:a5d099921665f10ed29d4572631df42955bff0fc1652154e32d8f4295ab598eb"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:3d721f3972b1d934b3ba8ad43eba288ef92d460ee7ab5dd08a67ef7dbc5a04e8"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:4d1390206499f240e33b57810795032b2b7cf1489b140b8ba10ff46013f12e74"
+    },
+    {
+      "path": "evidence/targeted/R1-a1.json",
+      "sha256": "sha256:13ddff9ee1d10f84090dac894e39ef0533f590407ddd6b5b455e6e06f0ded57b"
+    }
+  ],
+  "status": "completed",
+  "summary": "F1: check-in cover now offers Not now after a failed load, save or skip (saves nothing, stays pending; app does not reopen it until the app has been in the background). 2: CurrentWeek.isSaved used by Week and Today. 3: shortfall text uses requested minus shortfall. 4: EditWeekViewModel.load reports a written rollover via onRolledOver, also on cancel. 5: Today isolates the current-week step; the existing test aRolloverSaveErrorGivesTheFailedState changed its assertion (same name) because item 5 reverses that rule. 6: counting start clamped after the stored week (test first, red then green). 7: WeekView checkmark centred. 8: choice grid has DesignSpace.s gaps, 2 columns at accessibility sizes, within margins. Package tests, 180 app tests, lint and 8 Maestro flows passed; S-18/19/33/35 recaptured and opened.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Domain/Plan/CurrentWeek.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/PrepareCurrentWeek.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/CurrentWeekTests.swift",
+    "RunReady/Composition/A11yID.swift",
+    "RunReady/Composition/DemoDependencies.swift",
+    "RunReady/Composition/LiveDependencies.swift",
+    "RunReady/Features/Onboarding/OnboardingViewModel.swift",
+    "RunReady/Features/Today/TodayViewModel.swift",
+    "RunReady/Features/Week/EditWeekView.swift",
+    "RunReady/Features/Week/EditWeekViewModel.swift",
+    "RunReady/Features/Week/WeekView.swift",
+    "RunReady/Features/Week/WeekViewModel+Display.swift",
+    "RunReady/Features/Week/WeekViewModel.swift",
+    "RunReady/RunReadyApp.swift",
+    "RunReadyTests/TodayWeekRefreshTests.swift",
+    "RunReadyTests/WeekRepairTests.swift",
+    "RunReadyTests/WeekTestFakes.swift"
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": null,
+      "target": "xcrun swift test --package-path Packages/RunReadyKit",
+      "source": "profile full_check",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/R1-a1-r1.log"
+    }
+  ]
+}

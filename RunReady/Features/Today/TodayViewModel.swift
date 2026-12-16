@@ -34,8 +34,8 @@ final class TodayViewModel {
     private(set) var loadedDay: LocalDay?
     /// The saved plan of the week that is running, set with the state of every load that read one.
     private var weekPlan: SavedTrainingPlan?
-    /// The week's pending check-in is the one in the store. A rollover that could not be saved is not.
-    private var checkInIsStored = false
+    /// The week's plan is the one in the store. A rollover that could not be saved is not.
+    private var weekIsSaved = false
     let editWeekLabel = "Edit week"
     /// Set when the app went to the background after the last load, so the next activation reloads.
     private var wasInBackground = false
@@ -68,7 +68,7 @@ final class TodayViewModel {
     /// The new week's check-in has not been answered or skipped. It opens again on every load until it is.
     var checkInDue: Bool {
         guard showsEditWeek else { return false }
-        return weekPlan?.checkIn == .pending && checkInIsStored
+        return weekPlan?.checkIn == .pending && weekIsSaved
     }
 
     /// The unscheduled, no-plan, failed and Health guidance states use the quiet layout; recommendations keep theirs.
@@ -117,13 +117,10 @@ final class TodayViewModel {
         // Ingestion absorbs its own failures: no new run means no card, never an error.
         await ingestCompletedRuns()
         let newState: State
-        var week: CurrentWeek?
-        var stored = false
+        // The plan week only feeds the Edit week link and the check-in: a failure here drops those two and
+        // never the recommendation.
+        let week = try? await currentWeekSource.currentWeek()
         do {
-            week = try await currentWeekSource.currentWeek()
-            if let plan = week?.plan, plan.checkIn == .pending {
-                stored = (try? await planRepository.load()) == plan
-            }
             switch try await ResolveTodaySession(clock: clock, source: plannedWorkouts)() {
             case let .scheduled(workout):
                 if let run = await FindCompletedRun(clock: clock, completedRuns: ledger)() {
@@ -147,7 +144,7 @@ final class TodayViewModel {
         // A load that was overtaken drops its state, its card and its completed result together.
         guard generation == loadGeneration else { return }
         weekPlan = week?.plan
-        checkInIsStored = stored
+        weekIsSaved = week?.isSaved ?? false
         state = newState
         rating = card
     }

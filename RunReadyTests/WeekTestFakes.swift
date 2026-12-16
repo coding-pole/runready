@@ -97,14 +97,15 @@ func makeWeekModel(
 func makeEditModel(
     mode: EditWeekViewModel.Mode = .edit, repository: any TrainingPlanRepository,
     ledger: any WorkoutLedgerRepository = DemoWorkoutLedgerRepository(), clock: any AppClock,
-    onFinished: @escaping () -> Void = {}, onCancel: @escaping () -> Void = {}
+    onFinished: @escaping () -> Void = {}, onCancel: @escaping () -> Void = {},
+    onRolledOver: @escaping () -> Void = {}
 ) -> EditWeekViewModel {
     withDependencies {
         $0.appClock = clock
         $0.trainingPlanRepository = repository
         $0.workoutLedgerRepository = ledger
     } operation: {
-        EditWeekViewModel(mode: mode, onFinished: onFinished, onCancel: onCancel)
+        EditWeekViewModel(mode: mode, onFinished: onFinished, onCancel: onCancel, onRolledOver: onRolledOver)
     }
 }
 

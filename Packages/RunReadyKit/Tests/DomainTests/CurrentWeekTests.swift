@@ -166,4 +166,41 @@ import Testing
         #expect(try await repository.save(replacement, ifStoredIs: stored) == true)
         #expect(try await repository.load() == replacement)
     }
+
+    @Test func aWeekThatStartsInsideTheStoredWeekDoesNotCountTheStoredWeeksRuns() async throws {
+        let wide = try weekProfile(runs: 2, days: [.monday, .wednesday, .friday, .saturday])
+        let repository = FakeWeekPlanRepository(
+            savedWeek(wide, sessions: [easySession(weekDay(24, month: 11))], weekStart: lastWeekStart))
+        let ledger = FakeWorkoutLedger()
+        // Sunday 29 Nov ends the stored Monday-first week; a Sunday-first calendar starts the new week there.
+        await ledger.seed([completedRun(on: weekDay(29, month: 11))])
+        let sundayFirst = weekClock(30, month: 11, firstWeekday: 1)
+        let week = try #require(try await source(repository, ledger: ledger, clock: sundayFirst).currentWeek())
+        #expect(week.wroteRollover)
+        #expect(week.plan.plan.sessions.count == 2)
+        #expect(week.plan.plan.shortfall == 0)
+    }
+
+    @Test func aRunOnTheFirstDayOfANewWeekStillCounts() async throws {
+        let wide = try weekProfile(runs: 2, days: [.monday, .wednesday, .friday, .saturday])
+        let repository = FakeWeekPlanRepository(
+            savedWeek(wide, sessions: [easySession(weekDay(24, month: 11))], weekStart: lastWeekStart))
+        let ledger = FakeWorkoutLedger()
+        await ledger.seed([completedRun(on: weekDay(30, month: 11))])
+        let week = try #require(try await source(repository, ledger: ledger, clock: weekClock(1)).currentWeek())
+        #expect(week.plan.plan.sessions.count == 1)
+    }
+
+    @Test func aSavedWeekIsMarkedSavedAndAnUnsavedRolloverIsNot() async throws {
+        let current = savedWeek(profile, sessions: [easySession(weekDay(1))], weekStart: weekDay(30, month: 11))
+        let unchanged = try #require(try await source(FakeWeekPlanRepository(current)).currentWeek())
+        #expect(unchanged.isSaved)
+        let rolled = try #require(try await source(FakeWeekPlanRepository(lastWeekPlan())).currentWeek())
+        #expect(rolled.isSaved)
+        let ledger = FakeWorkoutLedger()
+        await ledger.failReads()
+        let unsaved = try #require(
+            try await source(FakeWeekPlanRepository(lastWeekPlan()), ledger: ledger).currentWeek())
+        #expect(!unsaved.isSaved)
+    }
 }

@@ -130,9 +130,16 @@ struct EditWeekView: View {
                     .buttonStyle(.designPrimary)
                     .disabled(!viewModel.canSave)
                     .accessibilityIdentifier(A11yID.EditWeek.save)
-                Button(viewModel.cancelLabel) { Task { await viewModel.skip() } }
-                    .buttonStyle(.designSecondary)
-                    .accessibilityIdentifier(A11yID.EditWeek.skip)
+                if viewModel.showsSkip {
+                    Button(viewModel.cancelLabel) { Task { await viewModel.skip() } }
+                        .buttonStyle(.designSecondary)
+                        .accessibilityIdentifier(A11yID.EditWeek.skip)
+                }
+                if viewModel.showsNotNow {
+                    Button(viewModel.notNowLabel) { viewModel.cancel() }
+                        .buttonStyle(.designSecondary)
+                        .accessibilityIdentifier(A11yID.EditWeek.notNow)
+                }
             }
         }
     }
@@ -142,13 +149,16 @@ struct EditWeekView: View {
 /// rows, so every choice stays on screen.
 private struct ChoiceRow<Content: View>: View {
     @ViewBuilder let content: Content
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         ViewThatFits(in: .horizontal) {
             HStack(spacing: DesignSpace.xs) { content }
             LazyVGrid(
-                columns: [GridItem(.adaptive(minimum: 88), spacing: DesignSpace.xs)],
-                alignment: .leading, spacing: DesignSpace.xs
+                columns: Array(
+                    repeating: GridItem(.flexible(), spacing: DesignSpace.s),
+                    count: dynamicTypeSize.isAccessibilitySize ? 2 : 3),
+                alignment: .leading, spacing: DesignSpace.s
             ) { content }
         }
         .accessibilityElement(children: .contain)

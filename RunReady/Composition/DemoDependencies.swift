@@ -100,14 +100,15 @@ enum DemoDependencies {
     /// The Edit week and check-in ViewModel for Demo Mode. It saves into the shared demo repository.
     static func editWeekViewModel(
         mode: EditWeekViewModel.Mode, repository: any TrainingPlanRepository, session: DemoSession? = nil,
-        onFinished: @escaping () -> Void = {}, onCancel: @escaping () -> Void = {}
+        onFinished: @escaping () -> Void = {}, onCancel: @escaping () -> Void = {},
+        onRolledOver: @escaping () -> Void = {}
     ) -> EditWeekViewModel {
         withDependencies {
             $0.appClock = session?.clock ?? DemoClock.clock
             $0.trainingPlanRepository = repository
             $0.workoutLedgerRepository = session?.ledger ?? DemoWorkoutLedgerRepository()
         } operation: {
-            EditWeekViewModel(mode: mode, onFinished: onFinished, onCancel: onCancel)
+            EditWeekViewModel(mode: mode, onFinished: onFinished, onCancel: onCancel, onRolledOver: onRolledOver)
         }
     }
 }

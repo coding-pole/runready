@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-11-weekly-availability-edits-adapt-the-remaining-plan",
+  "repository": "coding-pole/runready",
+  "remote": "origin",
+  "branch": "cp/run-11-weekly-availability-edits-adapt-the-remaining-plan",
+  "base": "main",
+  "prNumber": 9,
+  "prUrl": "https://github.com/coding-pole/runready/pull/9",
+  "headSha": "3b00ca21ba2eb04837e1163fbee1dc9961736a87",
+  "verifiedSha": "76cf484191c22c042abd10bd39727cd277b04071",
+  "codeTreeHash": "sha256:8b2bae1c8b17d2f7ee351afcb550a181cd709787242249932d743fa2e44d73c8",
+  "adopted": false,
+  "at": "2026-12-16T20:56:39.509Z"
+}

@@ -15,7 +15,8 @@ public struct PrepareCurrentWeek: CurrentWeekSource {
 
     public func currentWeek() async throws(DomainError) -> CurrentWeek? {
         guard let resolution = try await resolve() else { return nil }
-        return CurrentWeek(plan: resolution.plan, wroteRollover: resolution.wroteRollover)
+        return CurrentWeek(
+            plan: resolution.plan, wroteRollover: resolution.wroteRollover, isSaved: resolution.persisted)
     }
 
     struct Resolution {
@@ -37,16 +38,20 @@ public struct PrepareCurrentWeek: CurrentWeekSource {
         let calendar = clock.calendar
         let today = LocalDay(date: clock.now, calendar: calendar)
         let checkIn: WeekCheckIn
+        // Runs of the stored week never count in the new one, even when a changed first weekday starts the new
+        // week inside the stored one.
+        var countingStart = CalendarWeek.start(containing: today, calendar: calendar)
         if let start = stored.resolvedWeekStart(calendar: calendar) {
             guard start.adding(days: 6, in: calendar) < today else {
                 return Resolution(plan: stored, persisted: true, wroteRollover: false)
             }
             checkIn = .pending
+            countingStart = max(countingStart, start.adding(days: 7, in: calendar))
         } else {
             checkIn = .answered
         }
         let currentStart = CalendarWeek.start(containing: today, calendar: calendar)
-        let completed = try? await completedDays(from: currentStart, through: today)
+        let completed = try? await completedDays(from: countingStart, through: today)
         let rebuilt = SavedTrainingPlan(
             profile: stored.profile,
             plan: RemainingWeekPlanner.replan(

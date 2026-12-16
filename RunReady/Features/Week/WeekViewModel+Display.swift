@@ -3,7 +3,8 @@ import Foundation
 
 extension WeekViewModel {
     /// The week's rows, progress and states. A ledger read failure shows no done marks, never an error.
-    func display(for saved: SavedTrainingPlan) async -> WeekDisplay {
+    func display(for week: CurrentWeek) async -> WeekDisplay {
+        let saved = week.plan
         let calendar = clock.calendar
         let today = LocalDay(date: clock.now, calendar: calendar)
         let sessions = saved.plan.sessions.sorted { $0.day < $1.day }
@@ -40,11 +41,14 @@ extension WeekViewModel {
         let unscheduled = saved.isPaused ? 0 : saved.plan.shortfall
         let shortfall =
             unscheduled > 0
-            ? OnboardingViewModel.shortfallMessage(plan: saved.plan, requested: saved.profile.workoutsPerWeek) : nil
+            ? OnboardingViewModel.shortfallMessage(
+                fit: max(saved.profile.workoutsPerWeek - saved.plan.shortfall, 0),
+                requested: saved.profile.workoutsPerWeek) : nil
         return WeekDisplay(
             title: saved.isPaused ? "Week paused" : self.title,
             subtitle: subtitle(saved: saved, sessions: sessions, progress: progress, calendar: calendar),
-            isPaused: saved.isPaused, unscheduledRuns: unscheduled, checkInDue: saved.checkIn == .pending,
+            isPaused: saved.isPaused, unscheduledRuns: unscheduled,
+            checkInDue: saved.checkIn == .pending && week.isSaved,
             rows: rows, shortfallMessage: shortfall)
     }
 

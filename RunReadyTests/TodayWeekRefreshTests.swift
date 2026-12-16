@@ -54,7 +54,8 @@ extension TodayWeekRefreshTests {
         #expect(changed.count == 0)
     }
 
-    // A rollover that cannot be saved fails the load with a retry, never a readiness result.
+    // A rollover that cannot be saved no longer fails Today (repair R1): only the Edit week link and the check-in
+    // are dropped. The name stays from the earlier rule.
     @Test func aRolloverSaveErrorGivesTheFailedState() async {
         let session = DemoSession(fixture: .newWeek)
         let repository = ScriptedPlanRepository(stored: session.initialPlan)
@@ -68,8 +69,9 @@ extension TodayWeekRefreshTests {
 
         await today.load()
 
-        #expect(today.state == .failed(message: "Today\u{2019}s data couldn\u{2019}t be loaded."))
+        if case .failed = today.state { Issue.record("The week step must not fail Today") }
         #expect(!today.showsEditWeek)
+        #expect(!today.checkInDue)
         #expect(changed.count == 0)
     }
 

@@ -41,16 +41,37 @@ final class EditWeekViewModel {
     @ObservationIgnored @Dependency(\.workoutLedgerRepository) private var ledger
     @ObservationIgnored private let onFinished: () -> Void
     @ObservationIgnored private let onCancel: () -> Void
+    @ObservationIgnored private let onRolledOver: () -> Void
 
-    init(mode: Mode, onFinished: @escaping () -> Void = {}, onCancel: @escaping () -> Void = {}) {
+    init(
+        mode: Mode, onFinished: @escaping () -> Void = {}, onCancel: @escaping () -> Void = {},
+        onRolledOver: @escaping () -> Void = {}
+    ) {
         self.mode = mode
         self.onFinished = onFinished
         self.onCancel = onCancel
+        self.onRolledOver = onRolledOver
     }
 
     var title: String { mode == .edit ? "Edit this week" : "What works this week?" }
     var saveLabel: String { mode == .edit ? "Save changes" : "Plan my week" }
     var cancelLabel: String { mode == .edit ? "Cancel" : "Skip, keep last week\u{2019}s" }
+    let notNowLabel = "Not now"
+
+    /// The check-in's way out when it cannot be answered: it saves nothing and the check-in stays pending.
+    var showsNotNow: Bool {
+        guard mode == .checkIn else { return false }
+        switch state {
+        case .failed, .saveFailed: return true
+        case .loading, .editing, .saving: return false
+        }
+    }
+
+    /// The check-in's Skip needs a loaded week.
+    var showsSkip: Bool {
+        if case .failed = state { return false }
+        return true
+    }
 
     /// Weekdays in the order the runner's calendar starts its week.
     var weekdayOptions: [OnboardingViewModel.WeekdayOption] {
@@ -104,6 +125,8 @@ final class EditWeekViewModel {
                 state = .failed(message: failedMessage)
                 return
             }
+            // This load may have started the new week: Today and Week must hear of it, also if the runner cancels.
+            if week.wroteRollover { onRolledOver() }
             let profile = week.plan.profile
             goal = profile.goal
             workoutsPerWeek = profile.workoutsPerWeek

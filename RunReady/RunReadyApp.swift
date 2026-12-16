@@ -7,6 +7,10 @@ struct RunReadyApp: App {
     @State private var router: AppRouter
     /// Counts the saved plan changes (an edit, a check-in, a pause, a rollover). Today and Week reload when it moves.
     @State private var planRevision = 0
+    /// The runner left the check-in with "Not now". It stays pending, but does not open again until the app has
+    /// been in the background.
+    @State private var checkInPutOff = false
+    @Environment(\.scenePhase) private var scenePhase
 
     /// The synthetic Health access outcome of `-healthAccess`, or `nil` for the real Health prompt.
     private let healthAccessOutcome: DemoHealthAccessRepository.Outcome?
@@ -54,11 +58,11 @@ struct RunReadyApp: App {
                     today: TodayView(
                         viewModel: LiveDependencies.todayViewModel(onPlanChanged: planChanged),
                         onShowWeek: showWeek, planRevision: planRevision,
-                        onEditWeek: { router.present(.editWeek) }, onCheckInDue: { router.present(.weekCheckIn) }),
+                        onEditWeek: { router.present(.editWeek) }, onCheckInDue: requestCheckIn),
                     week: WeekView(
                         viewModel: LiveDependencies.weekViewModel(onPlanChanged: planChanged),
                         planRevision: planRevision, onEditWeek: { router.present(.editWeek) },
-                        onCheckInDue: { router.present(.weekCheckIn) }))
+                        onCheckInDue: requestCheckIn))
             case let .demo(fixture):
                 // Demo Mode is a dependency override at the app root (FR-014).
                 let session = demoRoot.session(for: fixture)
@@ -68,12 +72,12 @@ struct RunReadyApp: App {
                         viewModel: DemoDependencies.todayViewModel(
                             fixture: fixture, repository: repository, session: session, onPlanChanged: planChanged),
                         onShowWeek: showWeek, planRevision: planRevision,
-                        onEditWeek: { router.present(.editWeek) }, onCheckInDue: { router.present(.weekCheckIn) }),
+                        onEditWeek: { router.present(.editWeek) }, onCheckInDue: requestCheckIn),
                     week: WeekView(
                         viewModel: DemoDependencies.weekViewModel(
                             repository: repository, session: session, onPlanChanged: planChanged),
                         planRevision: planRevision, onEditWeek: { router.present(.editWeek) },
-                        onCheckInDue: { router.present(.weekCheckIn) })
+                        onCheckInDue: requestCheckIn)
                 )
                 .id(fixture)
             }
@@ -82,6 +86,11 @@ struct RunReadyApp: App {
 
     private func showWeek() {
         router.select(.week)
+    }
+
+    private func requestCheckIn() {
+        guard !checkInPutOff else { return }
+        router.present(.weekCheckIn)
     }
 
     private func planChanged() {
@@ -93,21 +102,26 @@ struct RunReadyApp: App {
     @ViewBuilder private func editWeekCover(_ sheet: AppRouter.Sheet) -> some View {
         let mode: EditWeekViewModel.Mode = sheet == .editWeek ? .edit : .checkIn
         let finished = {
+            checkInPutOff = false
             router.dismissSheet()
             planChanged()
         }
-        let cancelled = { router.dismissSheet() }
+        let cancelled = {
+            if sheet == .weekCheckIn { checkInPutOff = true }
+            router.dismissSheet()
+        }
         Group {
             switch router.phase {
             case let .demo(fixture):
                 EditWeekView(
                     viewModel: DemoDependencies.editWeekViewModel(
                         mode: mode, repository: demoRoot.repository(for: fixture),
-                        session: demoRoot.session(for: fixture), onFinished: finished, onCancel: cancelled))
+                        session: demoRoot.session(for: fixture), onFinished: finished, onCancel: cancelled,
+                        onRolledOver: planChanged))
             default:
                 EditWeekView(
                     viewModel: LiveDependencies.editWeekViewModel(
-                        mode: mode, onFinished: finished, onCancel: cancelled))
+                        mode: mode, onFinished: finished, onCancel: cancelled, onRolledOver: planChanged))
             }
         }
         .interactiveDismissDisabled(sheet == .weekCheckIn)
@@ -122,6 +136,7 @@ struct RunReadyApp: App {
             Tab("Week", systemImage: "calendar", value: AppRouter.Tab.week) { week }
         }
         .tint(DesignTheme.neutral.colors.text)
+        .onChange(of: scenePhase) { _, phase in if phase == .background { checkInPutOff = false } }
         .fullScreenCover(
             item: Binding(get: { router.sheet }, set: { if $0 == nil { router.dismissSheet() } })
         ) { sheet in

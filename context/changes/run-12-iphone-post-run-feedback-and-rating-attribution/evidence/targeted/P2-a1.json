@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-12-iphone-post-run-feedback-and-rating-attribution",
+  "step": "P2",
+  "attempt": 1,
+  "mode": "initial",
+  "parentSha": "d3784bbecb22d12d0d784e8fb8d129f672b18aeb",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-16T18:00:00.085Z",
+      "worktreeTree": "af2ffe8c66f55150a25cfab77161177948664202",
+      "log": "evidence/targeted/P2-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "2.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DataTests\\.'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 4878,
+          "result": "passed"
+        },
+        {
+          "row": "2.2",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DemoDataTests\\.'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 3528,
+          "result": "passed"
+        },
+        {
+          "row": "2.3",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 3989,
+          "result": "passed"
+        },
+        {
+          "row": "2.4",
+          "command": "xcodegen generate",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 69,
+          "result": "passed"
+        },
+        {
+          "row": "2.5",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 16115,
+          "result": "passed"
+        },
+        {
+          "row": "2.6",
+          "command": "sh -c '! git diff --diff-filter=D --name-only 9d103949ede53f5f39cc15ef4ca36d2c7798ba73 -- Packages/RunReadyKit/Tests RunReadyTests .maestro | grep .'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 65,
+          "result": "passed"
+        },
+        {
+          "row": "2.7",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 641,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": [
+    {
+      "at": "2026-12-16T17:59:22.722Z",
+      "file": "Packages/RunReadyKit/Sources/Data/Persistence/LiveWorkoutLedgerRepository.swift",
+      "test": "xcrun swift test --package-path Packages/RunReadyKit --filter 'WorkoutLedgerRepositoryTests'",
+      "brokeFile": true,
+      "exitCode": 1,
+      "wentRed": true,
+      "restored": true
+    }
+  ]
+}

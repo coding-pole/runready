@@ -43,6 +43,11 @@ struct EmptyHealthDataRepository: HealthDataRepository {
     }
 }
 
+/// A ratings source with no ratings, for live inputs that should not read the real ledger.
+struct EmptyWellbeingRatings: WellbeingRatingSource {
+    func ratings(since: LocalDay) async throws(PersistenceError) -> [WorkoutRating] { [] }
+}
+
 struct FixedPlannedWorkoutSource: PlannedWorkoutSource {
     let workout: PlannedWorkout?
 

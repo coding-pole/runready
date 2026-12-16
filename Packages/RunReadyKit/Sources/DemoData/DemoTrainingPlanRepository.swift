@@ -4,7 +4,8 @@ import Domain
 public actor DemoTrainingPlanRepository: TrainingPlanRepository {
     private var saved: SavedTrainingPlan?
 
-    public init() {}
+    /// A `seed` is the plan the repository starts with, so Demo fixtures can open on a plan week.
+    public init(seed: SavedTrainingPlan? = nil) { saved = seed }
 
     public func save(_ plan: SavedTrainingPlan) async throws(PersistenceError) {
         saved = plan

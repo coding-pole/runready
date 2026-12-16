@@ -55,7 +55,8 @@ extension TodayLiveStatesTests {
         let repository = LiveRecoveryInputsRepository(
             clock: clock,
             health: EmptyHealthDataRepository(),
-            plannedWorkouts: FixedPlannedWorkoutSource(workout: easyWorkout(on: today)))
+            plannedWorkouts: FixedPlannedWorkoutSource(workout: easyWorkout(on: today)),
+            ratings: EmptyWellbeingRatings())
         let model = liveViewModel(repository: repository)
 
         await model.load()
@@ -105,7 +106,8 @@ extension TodayLiveStatesTests {
         let repository = LiveRecoveryInputsRepository(
             clock: DemoClock.clock,
             health: EmptyHealthDataRepository(),
-            plannedWorkouts: FixedPlannedWorkoutSource(workout: nil))
+            plannedWorkouts: FixedPlannedWorkoutSource(workout: nil),
+            ratings: EmptyWellbeingRatings())
         let model = liveViewModel(repository: repository, plannedWorkouts: FixedPlannedWorkoutSource(workout: nil))
 
         await model.load()

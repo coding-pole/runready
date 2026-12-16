@@ -36,4 +36,17 @@
             }
         }
     }
+
+    extension LiveHealthDataRepository: HealthWorkoutRepository {
+        public func runningWorkouts(from start: Date, through end: Date) async throws(HealthDataError)
+            -> [HealthWorkout]
+        {
+            guard store.isDataAvailable else { throw .unavailable }
+            do {
+                return HealthKitTypes.workouts(try await store.runningWorkouts(from: start, through: end))
+            } catch {
+                throw .readFailed
+            }
+        }
+    }
 #endif

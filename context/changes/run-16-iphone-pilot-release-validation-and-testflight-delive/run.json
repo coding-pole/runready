@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 2,
+  "changeId": "run-16-iphone-pilot-release-validation-and-testflight-delive",
+  "workflowVersion": "cp-workflow@2",
+  "title": "iPhone pilot release validation and TestFlight delivery",
+  "source": {
+    "kind": "ticket",
+    "ref": "linear:RUN-16",
+    "revision": "sha256:d19def597577103a2b0fa524d19467bb923d188d313797a86c297c313ba50258"
+  },
+  "lightRoute": null,
+  "repository": {
+    "id": "coding-pole/runready",
+    "profileHash": "sha256:d7bb8c8fe002314c3530e54b2faab78085405ceaf43a12b01521ab4fde5fb0fb",
+    "baseBranch": "main",
+    "baseSha": "a49512c9fb357d033d43294738a2c43e504e043a"
+  },
+  "stage": "implementing",
+  "status": "active",
+  "currentStep": "P1",
+  "attempt": {
+    "startedAt": "2026-12-16T22:31:57.754Z",
+    "finishedAt": null,
+    "step": "P1",
+    "skill": null,
+    "mode": null,
+    "details": {
+      "parent": "a49512c9fb357d033d43294738a2c43e504e043a",
+      "handoff": {
+        "path": "handoffs/P1-a1.json",
+        "sha256": "sha256:37868ee013ee07c489cd22d5a17cd38d13ac6d08ddaf9cbd329f4f7fd5dffaa5"
+      },
+      "changedFiles": [
+        ".gitignore",
+        "Config/Base.xcconfig",
+        "Config/Signing.example.xcconfig",
+        "RunReady/Assets.xcassets/AppIcon.appiconset/Contents.json",
+        "RunReady/Assets.xcassets/Contents.json",
+        "RunReady/PrivacyInfo.xcprivacy",
+        "project.yml",
+        "scripts/release/verify-release-config.sh"
+      ],
+      "scope": [
+        {
+          "path": ".gitignore",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Config/Base.xcconfig",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "Config/Signing.example.xcconfig",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Assets.xcassets/AppIcon.appiconset/Contents.json",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Assets.xcassets/Contents.json",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/PrivacyInfo.xcprivacy",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "project.yml",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "scripts/release/verify-release-config.sh",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        }
+      ],
+      "skillAttempt": {
+        "startedAt": "2026-12-16T22:21:22.993Z",
+        "finishedAt": null,
+        "step": "P1",
+        "skill": "cp-implement",
+        "mode": "initial",
+        "details": {
+          "stepKey": "P1",
+          "parent": "a49512c9fb357d033d43294738a2c43e504e043a"
+        },
+        "id": "implement-P1-a1",
+        "kind": "skill",
+        "intent": "cp-implement P1",
+        "number": 1,
+        "handoffRepairs": 0,
+        "repairBaseline": null
+      }
+    },
+    "id": "checkpoint-P1-1",
+    "kind": "checkpoint",
+    "intent": "checkpoint commit P1"
+  },
+  "budgets": {
+    "checkRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "reviewRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "qaRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "repairTotal": {
+      "used": 0,
+      "max": 8
+    }
+  },
+  "repairCount": 0,
+  "lastApprovedPlan": "sha256:c2293659f5e4c911f4d00b97e41dbcdac2d84a2817db1e93da95c7bccc4aedbc",
+  "pins": {
+    "requirements": "sha256:d19def597577103a2b0fa524d19467bb923d188d313797a86c297c313ba50258",
+    "docs": {
+      "context/product/nfr.md": "sha256:815078d64f9dfef5ea07954f95a5d98be736136c859fbbf0b0627316422cba95",
+      "context/product/prd.md": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c",
+      "context/product/releases/mvp.md": "sha256:813e32b403525b8e22165cae7e6bff30bf5b8dc964ecc48e88a6fad227fb4072"
+    },
+    "plan": "sha256:c2293659f5e4c911f4d00b97e41dbcdac2d84a2817db1e93da95c7bccc4aedbc",
+    "planReview": "sha256:6d1c29a1921bac3c74f33f8f43cb37c02eca9100e99747bf58655966d604ec99"
+  },
+  "worktree": {
+    "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/run-16-iphone-pilot-release-validation-and-testflight-delive",
+    "branch": "cp/run-16-iphone-pilot-release-validation-and-testflight-delive",
+    "lastCheckpoint": null,
+    "verifiedSha": null,
+    "verifiedTree": null
+  },
+  "pr": {
+    "number": null,
+    "headSha": null,
+    "url": null,
+    "finalSha": null
+  },
+  "repair": null,
+  "handoffRevision": 1,
+  "blocker": null,
+  "runner": {
+    "version": "0.6.0",
+    "hash": "sha256:dd4f60f70a50c0f35d4a50e154d546ee6172ba43fc3d53ae0c0c38766646ddf5"
+  },
+  "skillHashes": {
+    "cp-plan": "sha256:8b1f0a395c73a8412b99080efd2b9e8887248b8eda7df9f3680fdb92c2069f6b",
+    "cp-plan-review": "sha256:bfe73439a6830b66cd074fe04ee68e35ab9d2e0e6e112d6e18f976de879f5334",
+    "cp-implement": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94"
+  },
+  "createdAt": "2026-12-16T22:03:38.140Z",
+  "updatedAt": "2026-12-16T22:31:57.754Z"
+}

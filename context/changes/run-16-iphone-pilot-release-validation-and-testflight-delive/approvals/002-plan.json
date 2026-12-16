@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-16-iphone-pilot-release-validation-and-testflight-delive",
+  "seq": 2,
+  "subject": "plan",
+  "decision": "rejected",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:7cfa33cbd413cbca83b9ba81319fdbce60459f5076ce8c07bc458ee4ec9fde66"
+    },
+    {
+      "path": "reviews/plan-review-r2.md",
+      "sha256": "sha256:9152730c0603adea0dba01f9fba6341f5135d7968b9e51c935632c5eba05466b"
+    }
+  ],
+  "note": "Rejected by the orchestrating agent under the user's delegation. F6: drop the -route claim from ReleaseLivePathTests. The live-path test covers a plain launch with no arguments, which is how TestFlight starts the app. The existing -route behaviour and DeepLinkTests stay unchanged. Change nothing else.",
+  "at": "2026-12-16T22:18:31.223Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "50102f31fd784a8b",
+    "kind": "plan"
+  }
+}

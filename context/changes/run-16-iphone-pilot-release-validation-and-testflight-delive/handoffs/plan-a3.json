@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-16-iphone-pilot-release-validation-and-testflight-delive",
+  "step": "plan",
+  "attempt": 3,
+  "skill": "cp-plan",
+  "skillHash": "sha256:8b1f0a395c73a8412b99080efd2b9e8887248b8eda7df9f3680fdb92c2069f6b",
+  "inputs": [
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:d19def597577103a2b0fa524d19467bb923d188d313797a86c297c313ba50258"
+    },
+    {
+      "path": "handoff/docs/product/nfr.md",
+      "sha256": "sha256:815078d64f9dfef5ea07954f95a5d98be736136c859fbbf0b0627316422cba95"
+    },
+    {
+      "path": "handoff/docs/product/prd.md",
+      "sha256": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c"
+    },
+    {
+      "path": "handoff/docs/product/releases/mvp.md",
+      "sha256": "sha256:813e32b403525b8e22165cae7e6bff30bf5b8dc964ecc48e88a6fad227fb4072"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:1fe3b3ae82fb0a2e92ab2a9cfdf6fff2bcd6dedd52281a8bd4d429d5db427f23"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f12374afc7705b0580e19b46d279faf90af2dd68947a3fc4e96baf6931694ffb"
+    },
+    {
+      "path": "reviews/plan-review-r2.md",
+      "sha256": "sha256:9152730c0603adea0dba01f9fba6341f5135d7968b9e51c935632c5eba05466b"
+    },
+    {
+      "path": "plan-history/plan-r1.md",
+      "sha256": "sha256:498d26bbea3d1c18cb2a944dd2c60d4dc141fe335213552f6457fc4ba3fe6b8b"
+    },
+    {
+      "path": "plan-history/plan-r2.md",
+      "sha256": "sha256:7cfa33cbd413cbca83b9ba81319fdbce60459f5076ce8c07bc458ee4ec9fde66"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:c2293659f5e4c911f4d00b97e41dbcdac2d84a2817db1e93da95c7bccc4aedbc"
+    },
+    {
+      "path": "plan-brief.md",
+      "sha256": "sha256:aa7d7ecbb7b2dc5abbbacc9a5ec3cdd6eb479d86ae713735b9f7575ffe62be0e"
+    },
+    {
+      "path": "plan-history/plan-r1.md",
+      "sha256": "sha256:498d26bbea3d1c18cb2a944dd2c60d4dc141fe335213552f6457fc4ba3fe6b8b"
+    },
+    {
+      "path": "plan-history/plan-r2.md",
+      "sha256": "sha256:7cfa33cbd413cbca83b9ba81319fdbce60459f5076ce8c07bc458ee4ec9fde66"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f12374afc7705b0580e19b46d279faf90af2dd68947a3fc4e96baf6931694ffb"
+    }
+  ],
+  "status": "completed",
+  "summary": "Revision 3 resolves review r2 F6 and the rejection note: the -route claim is removed from the live-path test (the plain no-argument launch is the asserted case); existing -route behaviour and DeepLinkTests stay unchanged. Plan: 3 implement steps (P1 release configuration and Watch embed, P2 privacy scan and live-path guard, P3 synthetic journey, walkthrough and human checklist). Q-1, Q-2 and Q-3 recommended answers adopted under Technical Assumptions, none blocking. Reviewer should check: the -route removal leaves the live-path contract consistent with the plain-launch test, and the Thursday wording assumption from revision 2. [AC mapping counted from plan.md: 15/15 mapped; automated 5, ui-qa 0, manual 10]",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

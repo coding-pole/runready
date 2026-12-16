@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-16-iphone-pilot-release-validation-and-testflight-delive",
+  "step": "plan-review",
+  "attempt": 2,
+  "skill": "cp-plan-review",
+  "skillHash": "sha256:bfe73439a6830b66cd074fe04ee68e35ab9d2e0e6e112d6e18f976de879f5334",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:7cfa33cbd413cbca83b9ba81319fdbce60459f5076ce8c07bc458ee4ec9fde66"
+    },
+    {
+      "path": "plan-brief.md",
+      "sha256": "sha256:7a3e9a7f2f1fc344f265bdf80e093b5a2f2195b4dc954ecebe054885b4d716a5"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:d19def597577103a2b0fa524d19467bb923d188d313797a86c297c313ba50258"
+    },
+    {
+      "path": "handoff/docs/product/nfr.md",
+      "sha256": "sha256:815078d64f9dfef5ea07954f95a5d98be736136c859fbbf0b0627316422cba95"
+    },
+    {
+      "path": "handoff/docs/product/prd.md",
+      "sha256": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c"
+    },
+    {
+      "path": "handoff/docs/product/releases/mvp.md",
+      "sha256": "sha256:813e32b403525b8e22165cae7e6bff30bf5b8dc964ecc48e88a6fad227fb4072"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:1fe3b3ae82fb0a2e92ab2a9cfdf6fff2bcd6dedd52281a8bd4d429d5db427f23"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f12374afc7705b0580e19b46d279faf90af2dd68947a3fc4e96baf6931694ffb"
+    },
+    {
+      "path": "reviews/plan-review-r1.md",
+      "sha256": "sha256:81169860efbfd7a184fb2758f332fd5a37aeec735dacb3691a5bbf184aa50f80"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reviews/plan-review-r2.md",
+      "sha256": "sha256:9152730c0603adea0dba01f9fba6341f5135d7968b9e51c935632c5eba05466b"
+    }
+  ],
+  "status": "completed",
+  "summary": "Round 2: REVISE, 0 critical, 1 warning, 0 observations; blocking F6. Riskiest claim verified: journey trace (Tue start, plan Tue/Wed/Sat, Wed edit gives Tue/Thu/Sat, asserted texts) holds; the claim that -route without -demoMode starts at the launch gate does not (AppRouter.apply defaults to Demo, DeepLinkTests assert it). Prior findings: 5 resolved, 0 persist, 0 accepted. No signing, upload or device install in the plan.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

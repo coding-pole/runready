@@ -11,6 +11,15 @@ public actor DemoTrainingPlanRepository: TrainingPlanRepository {
         saved = plan
     }
 
+    /// One actor call, so two concurrent callers cannot both see the expected plan.
+    public func save(
+        _ plan: SavedTrainingPlan, ifStoredIs expected: SavedTrainingPlan
+    ) async throws(PersistenceError) -> Bool {
+        guard saved == expected else { return false }
+        saved = plan
+        return true
+    }
+
     public func load() async throws(PersistenceError) -> SavedTrainingPlan? {
         saved
     }

@@ -15,7 +15,9 @@
             let day: LocalDay
         }
         /// The stored layout. Bump it with a migration when the payload changes; an unknown version fails to load.
-        static let currentVersion = 1
+        static let currentVersion = 2
+        /// Versions this build still reads. Version 1 has no week state: it reads as an answered check-in.
+        static let readableVersions: Set<Int> = [1, 2]
 
         let version: Int
         let goal: OnboardingGoal
@@ -23,6 +25,9 @@
         let weekdays: [Int]
         let sessions: [Session]
         let shortfall: Int
+        let weekStart: LocalDay?
+        let paused: Bool?
+        let checkIn: WeekCheckIn?
 
         init(_ saved: SavedTrainingPlan) {
             version = Self.currentVersion
@@ -31,11 +36,14 @@
             weekdays = Array(saved.profile.availability.availableWeekdays).sorted()
             sessions = saved.plan.sessions.map { Session(kind: $0.kind, minutes: $0.plannedMinutes, day: $0.day) }
             shortfall = saved.plan.shortfall
+            weekStart = saved.weekStart
+            paused = saved.isPaused
+            checkIn = saved.checkIn
         }
 
         func domain() throws -> SavedTrainingPlan {
             let weekdays: [Locale.Weekday] = [.sunday, .monday, .tuesday, .wednesday, .thursday, .friday, .saturday]
-            guard version == Self.currentVersion else { throw PersistenceError.loadFailed }
+            guard Self.readableVersions.contains(version) else { throw PersistenceError.loadFailed }
             guard self.weekdays.allSatisfy({ (1...7).contains($0) }) else { throw PersistenceError.loadFailed }
             let profile = try OnboardingProfile(
                 goal: goal, workoutsPerWeek: workoutsPerWeek,
@@ -44,7 +52,8 @@
                 profile: profile,
                 plan: WeeklyPlan(
                     sessions: sessions.map { PlannedWorkout(kind: $0.kind, plannedMinutes: $0.minutes, day: $0.day) },
-                    shortfall: shortfall))
+                    shortfall: shortfall),
+                weekStart: weekStart, isPaused: paused ?? false, checkIn: checkIn ?? .answered)
         }
     }
 #endif

@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-11-weekly-availability-edits-adapt-the-remaining-plan",
+  "step": "P1",
+  "commitSha": "d7b5dccea98ffa9696f6cc28c19e5bed5ce9b460",
+  "parentSha": "20d1e0469da4de6080fc6d122988133c84293a5e",
+  "planHash": "sha256:4d1390206499f240e33b57810795032b2b7cf1489b140b8ba10ff46013f12e74",
+  "requirementsHash": "sha256:4e3b0534fbb6d169813dd8098a95b06752ae19ca69c19a9d0c70c6949851eb3e",
+  "phaseHash": "sha256:7e2831aa94ed5c5a1778a8f2ce5a3e8958cc7c63ebb61896f41102b2e45fcfda",
+  "codeTreeHash": "sha256:168a50f5f0dd650af2ad559d718868f617774c1d25851828167005d76c5c3824",
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Domain/Plan/CalendarWeek.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/CurrentWeek.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/CurrentWeekSource.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/EditWeekAvailability.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/PauseWeek.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/PlanSketcher.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/PrepareCurrentWeek.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/RemainingWeekPlanner.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/SavedTrainingPlan.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/SkipWeekCheckIn.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/TrainingPlanRepository.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/WeekCheckIn.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/WeekProgress.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/CurrentWeekTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/WeekEditTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/WeekFakes.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/WeekPauseTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/WeekProgressTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/WeekReplanTests.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Plan/CalendarWeek.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Plan/CurrentWeek.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Plan/CurrentWeekSource.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Plan/EditWeekAvailability.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Plan/PauseWeek.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Plan/PlanSketcher.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Plan/PrepareCurrentWeek.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Plan/RemainingWeekPlanner.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Plan/SavedTrainingPlan.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Plan/SkipWeekCheckIn.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Plan/TrainingPlanRepository.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Plan/WeekCheckIn.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Plan/WeekProgress.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/CurrentWeekTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/WeekEditTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/WeekFakes.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/WeekPauseTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/WeekProgressTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/WeekReplanTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/P1-a1.json",
+    "sha256": "sha256:5933f8dd2cad47af0cb582a93c1e3ce3afb3525308257bc006574d4624536c28"
+  },
+  "tdd": {
+    "evidence": "evidence/targeted/P1-a1.json",
+    "red": {
+      "run": 1,
+      "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/WeekReplanTests.swift Packages/RunReadyKit/Tests/DomainTests/WeekProgressTests.swift Packages/RunReadyKit/Tests/DomainTests/WeekPauseTests.swift Packages/RunReadyKit/Tests/DomainTests/CurrentWeekTests.swift Packages/RunReadyKit/Tests/DomainTests/WeekEditTests.swift",
+      "exitCode": 1,
+      "outputHash": "sha256:7cba3150e1df59dab555433eeff75068595050ffc208c824255ce50488a825e1",
+      "log": "evidence/targeted/P1-a1-tdd-1-red.log",
+      "testFiles": [
+        "Packages/RunReadyKit/Tests/DomainTests/WeekReplanTests.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/WeekProgressTests.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/WeekPauseTests.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/CurrentWeekTests.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/WeekEditTests.swift"
+      ],
+      "redTree": "70b9eaf8ce6900dc207763225757f52b990b44ae"
+    },
+    "green": {
+      "run": 3,
+      "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/WeekReplanTests.swift Packages/RunReadyKit/Tests/DomainTests/WeekProgressTests.swift Packages/RunReadyKit/Tests/DomainTests/WeekPauseTests.swift Packages/RunReadyKit/Tests/DomainTests/CurrentWeekTests.swift Packages/RunReadyKit/Tests/DomainTests/WeekEditTests.swift",
+      "exitCode": 0,
+      "outputHash": "sha256:2e8ae38aff10ca9c04b45d8f992ee9060f083f3544911cef538238f95f176526",
+      "log": "evidence/targeted/P1-a1-tdd-3-green.log",
+      "testFiles": [
+        "Packages/RunReadyKit/Tests/DomainTests/WeekReplanTests.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/WeekProgressTests.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/WeekPauseTests.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/CurrentWeekTests.swift",
+        "Packages/RunReadyKit/Tests/DomainTests/WeekEditTests.swift"
+      ]
+    }
+  },
+  "runnerGreen": {
+    "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/WeekReplanTests.swift Packages/RunReadyKit/Tests/DomainTests/WeekProgressTests.swift Packages/RunReadyKit/Tests/DomainTests/WeekPauseTests.swift Packages/RunReadyKit/Tests/DomainTests/CurrentWeekTests.swift Packages/RunReadyKit/Tests/DomainTests/WeekEditTests.swift",
+    "exitCode": 0,
+    "outputHash": "sha256:17592269bddfff23aa49af398abcdce4e0db8a53b8786859f9e069b2d4a2b240",
+    "log": "evidence/checkpoints/P1-runner-green.log",
+    "at": "2026-12-16T19:52:17.466Z"
+  },
+  "adopted": false,
+  "at": "2026-12-16T19:52:17.718Z"
+}

@@ -330,22 +330,22 @@ Domain logic is test-first (P1) with fakes and a fixed clock. The payload and th
 
 #### Automated
 
-- [x] 1.1 Pass the Domain tests
-- [x] 1.2 Pass the Swift package tests
-- [x] 1.3 Delete no test file
-- [x] 1.4 Pass lint and format
-- [x] 1.5 Pass the whole app test target
+- [x] 1.1 Pass the Domain tests — d7b5dcc
+- [x] 1.2 Pass the Swift package tests — d7b5dcc
+- [x] 1.3 Delete no test file — d7b5dcc
+- [x] 1.4 Pass lint and format — d7b5dcc
+- [x] 1.5 Pass the whole app test target — d7b5dcc
 
 ### Phase 2: Payload v2, current-week key and Demo week fixtures
 
 #### Automated
 
-- [ ] 2.1 Pass the Data tests
-- [ ] 2.2 Pass the Demo tests
-- [ ] 2.3 Pass the Swift package tests
-- [ ] 2.4 Pass the whole app test target
-- [ ] 2.5 Delete no test file
-- [ ] 2.6 Pass lint and format
+- [x] 2.1 Pass the Data tests
+- [x] 2.2 Pass the Demo tests
+- [x] 2.3 Pass the Swift package tests
+- [x] 2.4 Pass the whole app test target
+- [x] 2.5 Delete no test file
+- [x] 2.6 Pass lint and format
 
 ### Phase 3: View models, router sheet and composition
 

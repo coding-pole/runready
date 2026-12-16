@@ -11,6 +11,8 @@ public final class DemoSession: Sendable {
     public let health: DemoHealthWorkoutRepository
     /// A three-session plan week (Monday, today, Saturday long run) for the fixtures that open the rating states.
     public let seedPlan: SavedTrainingPlan?
+    /// The saved plan of the week fixtures (`weekInProgress`, `weekShortfall`, `weekPaused`, `newWeek`).
+    public let weekSeed: SavedTrainingPlan?
     private let finishedRuns = Mutex(0)
 
     public init(fixture: DemoFixture) {
@@ -47,6 +49,10 @@ public final class DemoSession: Sendable {
             ledger = DemoWorkoutLedgerRepository(
                 detectionStart: detectionStart, entries: [entry],
                 ratings: [WorkoutRating(workoutID: entry.id, score: 2, day: entry.completionDay)].compactMap { $0 })
+        case .weekInProgress, .weekShortfall, .weekPaused:
+            health = DemoHealthWorkoutRepository(workouts: [yesterdayRun])
+            ledger = DemoWorkoutLedgerRepository(
+                detectionStart: detectionStart, entries: [tracked(yesterdayRun, isRatable: false)])
         default:
             health = DemoHealthWorkoutRepository()
             ledger = DemoWorkoutLedgerRepository(detectionStart: detectionStart)
@@ -57,7 +63,11 @@ public final class DemoSession: Sendable {
         default:
             seedPlan = nil
         }
+        weekSeed = Self.weekPlan(for: fixture, today: today, calendar: calendar)
     }
+
+    /// The plan a Demo repository starts with: the rating fixtures' plan, else the week fixtures' plan.
+    public var initialPlan: SavedTrainingPlan? { seedPlan ?? weekSeed }
 
     /// Adds a run that starts now and lasts `minutes`, and moves the clock to its end.
     public func finishRun(minutes: Int = 40) async {
@@ -82,6 +92,45 @@ public final class DemoSession: Sendable {
             calendar.date(from: DateComponents(year: day.year, month: day.month, day: day.day, hour: hour))
             ?? DemoClock.clock.now
         return HealthWorkout(id: id, start: start, duration: Double(minutes) * 60)
+    }
+
+    private static func weekPlan(for fixture: DemoFixture, today: LocalDay, calendar: Calendar) -> SavedTrainingPlan? {
+        guard
+            let profile = try? OnboardingProfile(
+                goal: .generalFitness, workoutsPerWeek: 3, availableWeekdays: [.monday, .tuesday, .saturday])
+        else { return nil }
+        let weekStart = CalendarWeek.start(containing: today, calendar: calendar)
+        func easy(_ day: LocalDay) -> PlannedWorkout { PlannedWorkout(kind: .easy, plannedMinutes: 30, day: day) }
+        func long(_ day: LocalDay) -> PlannedWorkout { PlannedWorkout(kind: .long, plannedMinutes: 60, day: day) }
+        let saturday = weekStart.adding(days: 5, in: calendar)
+        switch fixture {
+        case .weekInProgress:
+            let todaysSession = DemoRecoveryHistory.inputs(for: fixture, on: today, calendar: calendar).plannedWorkout
+            return SavedTrainingPlan(
+                profile: profile,
+                plan: WeeklyPlan(sessions: [easy(weekStart), todaysSession, long(saturday)], shortfall: 0),
+                weekStart: weekStart)
+        case .weekShortfall:
+            return SavedTrainingPlan(
+                profile: profile, plan: WeeklyPlan(sessions: [easy(weekStart), long(saturday)], shortfall: 1),
+                weekStart: weekStart)
+        case .weekPaused:
+            return SavedTrainingPlan(
+                profile: profile, plan: WeeklyPlan(sessions: [easy(weekStart)], shortfall: 0), weekStart: weekStart,
+                isPaused: true)
+        case .newWeek:
+            let lastStart = weekStart.adding(days: -7, in: calendar)
+            return SavedTrainingPlan(
+                profile: profile,
+                plan: WeeklyPlan(
+                    sessions: [
+                        easy(lastStart), easy(lastStart.adding(days: 1, in: calendar)),
+                        long(lastStart.adding(days: 5, in: calendar)),
+                    ], shortfall: 0),
+                weekStart: lastStart)
+        default:
+            return nil
+        }
     }
 
     private static func plan(

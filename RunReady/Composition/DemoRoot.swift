@@ -10,7 +10,7 @@ final class DemoRoot {
         resolve(fixture).session
     }
 
-    /// The plan store of the session, seeded with the fixture's plan week when it has one.
+    /// The plan store of the session, seeded with the fixture's plan week (`initialPlan`) when it has one.
     func repository(for fixture: DemoFixture) -> DemoTrainingPlanRepository {
         resolve(fixture).repository
     }
@@ -18,7 +18,7 @@ final class DemoRoot {
     private func resolve(_ fixture: DemoFixture) -> (session: DemoSession, repository: DemoTrainingPlanRepository) {
         if let current, current.session.fixture == fixture { return current }
         let session = DemoSession(fixture: fixture)
-        let created = (session: session, repository: DemoTrainingPlanRepository(seed: session.seedPlan))
+        let created = (session: session, repository: DemoTrainingPlanRepository(seed: session.initialPlan))
         current = created
         return created
     }

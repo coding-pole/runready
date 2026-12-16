@@ -7,7 +7,7 @@ import Domain
 enum DemoDependencies {
     /// `repository` is the one in-memory plan store of a Demo session; every factory receives it, none creates its own.
     /// Without a `session`, one is made for the fixture. A seeded fixture needs a `repository` seeded with the
-    /// session's plan (`DemoSession.seedPlan`).
+    /// session's plan (`DemoSession.initialPlan`).
     static func apply(
         _ values: inout DependencyValues, fixture: DemoFixture, repository: any TrainingPlanRepository,
         session: DemoSession? = nil
@@ -16,11 +16,12 @@ enum DemoDependencies {
         values.appClock = session.clock
         values.trainingPlanRepository = repository
         if session.seedPlan == nil {
-            values.plannedWorkoutSource = DemoFixtureWorkoutSource(fixture: fixture)
+            values.plannedWorkoutSource = DemoFixtureWorkoutSource(fixture: fixture, plans: repository)
         } else {
             values.plannedWorkoutSource = SavedPlanWorkoutSource(repository: repository)
         }
-        values.recoveryInputsRepository = DemoRecoveryInputsRepository(fixture: fixture, ratings: session.ledger)
+        values.recoveryInputsRepository = DemoRecoveryInputsRepository(
+            fixture: fixture, ratings: session.ledger, plans: repository)
         values.recommendationDecider = DemoRecommendationDecider()
         values.workoutLedgerRepository = session.ledger
         values.healthWorkoutRepository = session.health

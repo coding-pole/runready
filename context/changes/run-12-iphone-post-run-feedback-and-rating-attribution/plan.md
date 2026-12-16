@@ -318,26 +318,26 @@ Domain logic is test-first (P1) with fakes and a fixed clock. Store behaviour is
 
 #### Automated
 
-- [x] 2.1 Pass the Data tests
-- [x] 2.2 Pass the Demo tests
-- [x] 2.3 Pass the Swift package tests
-- [x] 2.4 Regenerate the project
-- [x] 2.5 Pass the whole app test target
-- [x] 2.6 Delete no test file
-- [x] 2.7 Pass lint and format
+- [x] 2.1 Pass the Data tests — 31db070
+- [x] 2.2 Pass the Demo tests — 31db070
+- [x] 2.3 Pass the Swift package tests — 31db070
+- [x] 2.4 Regenerate the project — 31db070
+- [x] 2.5 Pass the whole app test target — 31db070
+- [x] 2.6 Delete no test file — 31db070
+- [x] 2.7 Pass lint and format — 31db070
 
 ### Phase 3: Today and Week view models and wiring
 
 #### Automated
 
-- [ ] 3.1 Regenerate the project
-- [ ] 3.2 Pass the rating tests
-- [ ] 3.3 Pass the ingestion and completed-state tests
-- [ ] 3.4 Pass the whole app test target
-- [ ] 3.5 Pass the Swift package tests
-- [ ] 3.6 Keep Demo code out of the live composition
-- [ ] 3.7 Delete no test file
-- [ ] 3.8 Pass lint and format
+- [x] 3.1 Regenerate the project
+- [x] 3.2 Pass the rating tests
+- [x] 3.3 Pass the ingestion and completed-state tests
+- [x] 3.4 Pass the whole app test target
+- [x] 3.5 Pass the Swift package tests
+- [x] 3.6 Keep Demo code out of the live composition
+- [x] 3.7 Delete no test file
+- [x] 3.8 Pass lint and format
 
 ### Phase 4: Rating and completed views, Demo controls, Maestro and frame check
 

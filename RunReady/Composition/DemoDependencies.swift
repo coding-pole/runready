@@ -6,24 +6,39 @@ import Domain
 /// Demo Mode (FR-014): synthetic inputs, a fixed clock and a demo decider. Nothing reads HealthKit.
 enum DemoDependencies {
     /// `repository` is the one in-memory plan store of a Demo session; every factory receives it, none creates its own.
+    /// Without a `session`, one is made for the fixture. A seeded fixture needs a `repository` seeded with the
+    /// session's plan (`DemoSession.seedPlan`).
     static func apply(
-        _ values: inout DependencyValues, fixture: DemoFixture, repository: any TrainingPlanRepository
+        _ values: inout DependencyValues, fixture: DemoFixture, repository: any TrainingPlanRepository,
+        session: DemoSession? = nil
     ) {
-        values.appClock = DemoClock.clock
+        let session = session ?? DemoSession(fixture: fixture)
+        values.appClock = session.clock
         values.trainingPlanRepository = repository
-        values.plannedWorkoutSource = DemoFixtureWorkoutSource(fixture: fixture)
-        values.recoveryInputsRepository = DemoRecoveryInputsRepository(fixture: fixture)
+        if session.seedPlan == nil {
+            values.plannedWorkoutSource = DemoFixtureWorkoutSource(fixture: fixture)
+        } else {
+            values.plannedWorkoutSource = SavedPlanWorkoutSource(repository: repository)
+        }
+        values.recoveryInputsRepository = DemoRecoveryInputsRepository(fixture: fixture, ratings: session.ledger)
         values.recommendationDecider = DemoRecommendationDecider()
+        values.workoutLedgerRepository = session.ledger
+        values.healthWorkoutRepository = session.health
+        values.workoutChangeMonitor = DemoWorkoutChangeMonitor()
     }
 
     /// The Today ViewModel for a Demo fixture, created inside the Demo override so its dependencies are captured.
     static func todayViewModel(
-        fixture: DemoFixture, repository: any TrainingPlanRepository, isDemo: Bool = true
+        fixture: DemoFixture, repository: any TrainingPlanRepository, isDemo: Bool = true,
+        session: DemoSession? = nil
     ) -> TodayViewModel {
-        withDependencies {
-            apply(&$0, fixture: fixture, repository: repository)
+        let session = session ?? DemoSession(fixture: fixture)
+        let actions = DemoActions(
+            finishRun: { await session.finishRun() }, nextDay: { session.advanceDay() })
+        return withDependencies {
+            apply(&$0, fixture: fixture, repository: repository, session: session)
         } operation: {
-            TodayViewModel(isDemo: isDemo)
+            TodayViewModel(isDemo: isDemo, demoActions: isDemo ? actions : nil)
         }
     }
 
@@ -37,6 +52,8 @@ enum DemoDependencies {
             $0.plannedWorkoutSource = DemoFixtureWorkoutSource(fixture: .keep)
             $0.recoveryInputsRepository = DemoFailingRecoveryInputsRepository(error: error)
             $0.recommendationDecider = DemoRecommendationDecider()
+            $0.workoutLedgerRepository = DemoWorkoutLedgerRepository()
+            $0.healthWorkoutRepository = DemoHealthWorkoutRepository()
         } operation: {
             TodayViewModel(isDemo: false)
         }
@@ -64,10 +81,13 @@ enum DemoDependencies {
     }
 
     /// The Week ViewModel for Demo Mode. It reads the shared demo repository, never the live store.
-    static func weekViewModel(repository: any TrainingPlanRepository) -> WeekViewModel {
+    static func weekViewModel(
+        repository: any TrainingPlanRepository, session: DemoSession? = nil
+    ) -> WeekViewModel {
         withDependencies {
-            $0.appClock = DemoClock.clock
+            $0.appClock = session?.clock ?? DemoClock.clock
             $0.trainingPlanRepository = repository
+            $0.workoutLedgerRepository = session?.ledger ?? DemoWorkoutLedgerRepository()
         } operation: {
             WeekViewModel(isDemo: true)
         }

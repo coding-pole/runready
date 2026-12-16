@@ -61,6 +61,9 @@ struct RecommendationTodayContent: View {
             disclaimer
         case .failed, .healthAccessGuidance, .noTrainingPlan, .unscheduled:
             EmptyView()
+        case .completed:
+            // P4 replaces this with `CompletedTodayContent`.
+            EmptyView()
         }
     }
 

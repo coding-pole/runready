@@ -1,4 +1,6 @@
 import Data
+import Dependencies
+import Domain
 
 /// Live mode: Apple Health inputs and the on-disk plan store, both through the live dependency values.
 enum LiveDependencies {
@@ -14,5 +16,15 @@ enum LiveDependencies {
     /// Week resolves the live clock and the on-disk plan store.
     static func weekViewModel() -> WeekViewModel {
         WeekViewModel()
+    }
+
+    /// Ingests new Health runs when Health reports one, also in the background. Started once at live launch.
+    static func monitorCompletedRuns() -> MonitorCompletedRuns {
+        @Dependency(\.appClock) var clock
+        @Dependency(\.healthWorkoutRepository) var health
+        @Dependency(\.workoutLedgerRepository) var ledger
+        @Dependency(\.workoutChangeMonitor) var monitor
+        return MonitorCompletedRuns(
+            monitor: monitor, ingest: IngestCompletedRuns(clock: clock, health: health, ledger: ledger))
     }
 }

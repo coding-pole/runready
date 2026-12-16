@@ -56,7 +56,7 @@ struct QuietTodayContent: View {
                     .buttonStyle(.designPrimary)
                     .accessibilityIdentifier(A11yID.Today.healthGuidanceRetry)
             }
-        case .loading, .incompleteData, .ready:
+        case .loading, .incompleteData, .ready, .completed:
             EmptyView()
         }
     }

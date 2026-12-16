@@ -17,226 +17,170 @@
   },
   "stage": "implementing",
   "status": "active",
-  "currentStep": "P2",
+  "currentStep": "P3",
   "attempt": {
-    "startedAt": "2026-12-16T18:01:15.028Z",
+    "startedAt": "2026-12-16T18:08:49.339Z",
     "finishedAt": null,
-    "step": "P2",
+    "step": "P3",
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "d3784bbecb22d12d0d784e8fb8d129f672b18aeb",
+      "parent": "31db07000fe1a9d009c8830c89a2ca69090a73e6",
       "handoff": {
-        "path": "handoffs/P2-a1.json",
-        "sha256": "sha256:6571b197904c999813eecef13c9728133f3ec3ad81ac1a5657ae1b63ec8de104"
+        "path": "handoffs/P3-a1.json",
+        "sha256": "sha256:de820b8be06f5b0522825a6b88b26ce1e9cb43bf33ff95393ad2adaa5013b06d"
       },
       "changedFiles": [
-        "Packages/RunReadyKit/Sources/Data/Dependencies/HealthWorkoutRepositoryKey.swift",
-        "Packages/RunReadyKit/Sources/Data/Dependencies/LiveRecoveryInputsRepository.swift",
-        "Packages/RunReadyKit/Sources/Data/Dependencies/RecoveryInputsRepositoryKey.swift",
-        "Packages/RunReadyKit/Sources/Data/Dependencies/WorkoutChangeMonitorKey.swift",
-        "Packages/RunReadyKit/Sources/Data/Dependencies/WorkoutLedgerRepositoryKey.swift",
-        "Packages/RunReadyKit/Sources/Data/Health/LiveHealthDataRepository.swift",
-        "Packages/RunReadyKit/Sources/Data/Health/LiveWorkoutChangeMonitor.swift",
-        "Packages/RunReadyKit/Sources/Data/Persistence/LedgerStateRecord.swift",
-        "Packages/RunReadyKit/Sources/Data/Persistence/LiveWorkoutLedgerRepository.swift",
-        "Packages/RunReadyKit/Sources/Data/Persistence/PlanStore.swift",
-        "Packages/RunReadyKit/Sources/Data/Persistence/TrackedWorkoutRecord.swift",
-        "Packages/RunReadyKit/Sources/DemoData/DemoFixture.swift",
-        "Packages/RunReadyKit/Sources/DemoData/DemoHealthWorkoutRepository.swift",
-        "Packages/RunReadyKit/Sources/DemoData/DemoRecoveryHistory.swift",
-        "Packages/RunReadyKit/Sources/DemoData/DemoRecoveryInputsRepository.swift",
-        "Packages/RunReadyKit/Sources/DemoData/DemoSession.swift",
-        "Packages/RunReadyKit/Sources/DemoData/DemoSessionClock.swift",
-        "Packages/RunReadyKit/Sources/DemoData/DemoTrainingPlanRepository.swift",
-        "Packages/RunReadyKit/Sources/DemoData/DemoWorkoutLedgerRepository.swift",
-        "Packages/RunReadyKit/Tests/DataTests/PlanStoreMigrationTests.swift",
-        "Packages/RunReadyKit/Tests/DataTests/WorkoutLedgerRepositoryTests.swift",
-        "Packages/RunReadyKit/Tests/DemoDataTests/DemoSessionTests.swift",
-        "RunReady/RunReady.entitlements",
-        "RunReadyTests/TodayLiveFakes.swift",
-        "RunReadyTests/TodayLiveStatesTests.swift",
-        "project.yml"
+        "Packages/RunReadyKit/Sources/DemoData/DemoWorkoutChangeMonitor.swift",
+        "RunReady/Composition/DemoDependencies.swift",
+        "RunReady/Composition/DemoRoot.swift",
+        "RunReady/Composition/LiveDependencies.swift",
+        "RunReady/Features/Today/DemoActions.swift",
+        "RunReady/Features/Today/QuietTodayContent.swift",
+        "RunReady/Features/Today/RatingCardViewModel.swift",
+        "RunReady/Features/Today/RecommendationTodayContent.swift",
+        "RunReady/Features/Today/TodayViewModel+Completed.swift",
+        "RunReady/Features/Today/TodayViewModel+Display.swift",
+        "RunReady/Features/Today/TodayViewModel.swift",
+        "RunReady/Features/Week/WeekViewModel.swift",
+        "RunReady/RunReadyApp.swift",
+        "RunReadyTests/DemoCompositionTests.swift",
+        "RunReadyTests/RatingTestFakes.swift",
+        "RunReadyTests/TodayIngestionTests.swift",
+        "RunReadyTests/TodayRatingTests.swift",
+        "RunReadyTests/WeekCompletionTests.swift"
       ],
       "scope": [
         {
-          "path": "Packages/RunReadyKit/Sources/Data/Dependencies/HealthWorkoutRepositoryKey.swift",
+          "path": "Packages/RunReadyKit/Sources/DemoData/DemoWorkoutChangeMonitor.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Sources/Data/Dependencies/LiveRecoveryInputsRepository.swift",
+          "path": "RunReady/Composition/DemoDependencies.swift",
           "status": "M",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Sources/Data/Dependencies/RecoveryInputsRepositoryKey.swift",
+          "path": "RunReady/Composition/DemoRoot.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Composition/LiveDependencies.swift",
           "status": "M",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Sources/Data/Dependencies/WorkoutChangeMonitorKey.swift",
+          "path": "RunReady/Features/Today/DemoActions.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Sources/Data/Dependencies/WorkoutLedgerRepositoryKey.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/Data/Health/LiveHealthDataRepository.swift",
+          "path": "RunReady/Features/Today/QuietTodayContent.swift",
           "status": "M",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Sources/Data/Health/LiveWorkoutChangeMonitor.swift",
+          "path": "RunReady/Features/Today/RatingCardViewModel.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Sources/Data/Persistence/LedgerStateRecord.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/Data/Persistence/LiveWorkoutLedgerRepository.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/Data/Persistence/PlanStore.swift",
+          "path": "RunReady/Features/Today/RecommendationTodayContent.swift",
           "status": "M",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Sources/Data/Persistence/TrackedWorkoutRecord.swift",
+          "path": "RunReady/Features/Today/TodayViewModel+Completed.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Sources/DemoData/DemoFixture.swift",
+          "path": "RunReady/Features/Today/TodayViewModel+Display.swift",
           "status": "M",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Sources/DemoData/DemoHealthWorkoutRepository.swift",
+          "path": "RunReady/Features/Today/TodayViewModel.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Features/Week/WeekViewModel.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/RunReadyApp.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReadyTests/DemoCompositionTests.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReadyTests/RatingTestFakes.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Sources/DemoData/DemoRecoveryHistory.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/DemoData/DemoRecoveryInputsRepository.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/DemoData/DemoSession.swift",
+          "path": "RunReadyTests/TodayIngestionTests.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Sources/DemoData/DemoSessionClock.swift",
+          "path": "RunReadyTests/TodayRatingTests.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "Packages/RunReadyKit/Sources/DemoData/DemoTrainingPlanRepository.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/DemoData/DemoWorkoutLedgerRepository.swift",
+          "path": "RunReadyTests/WeekCompletionTests.swift",
           "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Tests/DataTests/PlanStoreMigrationTests.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Tests/DataTests/WorkoutLedgerRepositoryTests.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Tests/DemoDataTests/DemoSessionTests.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/RunReady.entitlements",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReadyTests/TodayLiveFakes.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReadyTests/TodayLiveStatesTests.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "project.yml",
-          "status": "M",
           "cls": "allowed",
           "why": "plan scope"
         }
       ],
       "skillAttempt": {
-        "startedAt": "2026-12-16T17:53:56.124Z",
+        "startedAt": "2026-12-16T18:01:34.454Z",
         "finishedAt": null,
-        "step": "P2",
+        "step": "P3",
         "skill": "cp-implement",
         "mode": "initial",
         "details": {
-          "stepKey": "P2",
-          "parent": "d3784bbecb22d12d0d784e8fb8d129f672b18aeb"
+          "stepKey": "P3",
+          "parent": "31db07000fe1a9d009c8830c89a2ca69090a73e6"
         },
-        "id": "implement-P2-a1",
+        "id": "implement-P3-a1",
         "kind": "skill",
-        "intent": "cp-implement P2",
+        "intent": "cp-implement P3",
         "number": 1,
         "handoffRepairs": 0,
         "repairBaseline": null
       }
     },
-    "id": "checkpoint-P2-1",
+    "id": "checkpoint-P3-1",
     "kind": "checkpoint",
-    "intent": "checkpoint commit P2"
+    "intent": "checkpoint commit P3"
   },
   "budgets": {
     "checkRepairs": {
@@ -271,7 +215,7 @@
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/run-12-iphone-post-run-feedback-and-rating-attribution",
     "branch": "cp/run-12-iphone-post-run-feedback-and-rating-attribution",
-    "lastCheckpoint": "d3784bbecb22d12d0d784e8fb8d129f672b18aeb",
+    "lastCheckpoint": "31db07000fe1a9d009c8830c89a2ca69090a73e6",
     "verifiedSha": null,
     "verifiedTree": null
   },
@@ -295,5 +239,5 @@
     "cp-implement": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94"
   },
   "createdAt": "2026-12-16T17:26:32.786Z",
-  "updatedAt": "2026-12-16T18:01:15.028Z"
+  "updatedAt": "2026-12-16T18:08:49.339Z"
 }

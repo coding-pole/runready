@@ -5,6 +5,8 @@ import SwiftUI
 @main
 struct RunReadyApp: App {
     @State private var router: AppRouter
+    /// Counts the saved plan changes (an edit, a check-in, a pause, a rollover). Today and Week reload when it moves.
+    @State private var planRevision = 0
 
     /// The synthetic Health access outcome of `-healthAccess`, or `nil` for the real Health prompt.
     private let healthAccessOutcome: DemoHealthAccessRepository.Outcome?
@@ -49,8 +51,14 @@ struct RunReadyApp: App {
             case .live:
                 // Live Today resolves the live dependency values: Apple Health reads, the on-device decider.
                 mainTabs(
-                    today: TodayView(viewModel: LiveDependencies.todayViewModel(), onShowWeek: showWeek),
-                    week: WeekView(viewModel: LiveDependencies.weekViewModel()))
+                    today: TodayView(
+                        viewModel: LiveDependencies.todayViewModel(onPlanChanged: planChanged),
+                        onShowWeek: showWeek, planRevision: planRevision,
+                        onEditWeek: { router.present(.editWeek) }, onCheckInDue: { router.present(.weekCheckIn) }),
+                    week: WeekView(
+                        viewModel: LiveDependencies.weekViewModel(onPlanChanged: planChanged),
+                        planRevision: planRevision, onEditWeek: { router.present(.editWeek) },
+                        onCheckInDue: { router.present(.weekCheckIn) }))
             case let .demo(fixture):
                 // Demo Mode is a dependency override at the app root (FR-014).
                 let session = demoRoot.session(for: fixture)
@@ -58,9 +66,14 @@ struct RunReadyApp: App {
                 mainTabs(
                     today: TodayView(
                         viewModel: DemoDependencies.todayViewModel(
-                            fixture: fixture, repository: repository, session: session),
-                        onShowWeek: showWeek),
-                    week: WeekView(viewModel: DemoDependencies.weekViewModel(repository: repository, session: session))
+                            fixture: fixture, repository: repository, session: session, onPlanChanged: planChanged),
+                        onShowWeek: showWeek, planRevision: planRevision,
+                        onEditWeek: { router.present(.editWeek) }, onCheckInDue: { router.present(.weekCheckIn) }),
+                    week: WeekView(
+                        viewModel: DemoDependencies.weekViewModel(
+                            repository: repository, session: session, onPlanChanged: planChanged),
+                        planRevision: planRevision, onEditWeek: { router.present(.editWeek) },
+                        onCheckInDue: { router.present(.weekCheckIn) })
                 )
                 .id(fixture)
             }
@@ -69,6 +82,35 @@ struct RunReadyApp: App {
 
     private func showWeek() {
         router.select(.week)
+    }
+
+    private func planChanged() {
+        planRevision += 1
+    }
+
+    /// Edit week and the check-in cover the tabs. Saving closes the cover and reloads Today and Week; the check-in
+    /// cannot be swiped away.
+    @ViewBuilder private func editWeekCover(_ sheet: AppRouter.Sheet) -> some View {
+        let mode: EditWeekViewModel.Mode = sheet == .editWeek ? .edit : .checkIn
+        let finished = {
+            router.dismissSheet()
+            planChanged()
+        }
+        let cancelled = { router.dismissSheet() }
+        Group {
+            switch router.phase {
+            case let .demo(fixture):
+                EditWeekView(
+                    viewModel: DemoDependencies.editWeekViewModel(
+                        mode: mode, repository: demoRoot.repository(for: fixture),
+                        session: demoRoot.session(for: fixture), onFinished: finished, onCancel: cancelled))
+            default:
+                EditWeekView(
+                    viewModel: LiveDependencies.editWeekViewModel(
+                        mode: mode, onFinished: finished, onCancel: cancelled))
+            }
+        }
+        .interactiveDismissDisabled(sheet == .weekCheckIn)
     }
 
     /// The native Today and Week tabs, with the selection owned by the router.
@@ -80,6 +122,11 @@ struct RunReadyApp: App {
             Tab("Week", systemImage: "calendar", value: AppRouter.Tab.week) { week }
         }
         .tint(DesignTheme.neutral.colors.text)
+        .fullScreenCover(
+            item: Binding(get: { router.sheet }, set: { if $0 == nil { router.dismissSheet() } })
+        ) { sheet in
+            editWeekCover(sheet)
+        }
     }
 
     @ViewBuilder private func onboarding(_ mode: AppRouter.Mode) -> some View {

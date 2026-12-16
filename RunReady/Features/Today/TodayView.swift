@@ -5,22 +5,33 @@ import SwiftUI
 struct TodayView: View {
     @State private var viewModel: TodayViewModel
     let onShowWeek: () -> Void
+    let planRevision: Int
+    let onEditWeek: () -> Void
+    let onCheckInDue: () -> Void
     @Environment(\.scenePhase) private var scenePhase
 
-    init(viewModel: TodayViewModel, onShowWeek: @escaping () -> Void) {
+    init(
+        viewModel: TodayViewModel, onShowWeek: @escaping () -> Void, planRevision: Int = 0,
+        onEditWeek: @escaping () -> Void = {}, onCheckInDue: @escaping () -> Void = {}
+    ) {
         _viewModel = State(initialValue: viewModel)
         self.onShowWeek = onShowWeek
+        self.planRevision = planRevision
+        self.onEditWeek = onEditWeek
+        self.onCheckInDue = onCheckInDue
     }
 
     var body: some View {
         Group {
             if viewModel.usesQuietStyle {
-                QuietTodayContent(viewModel: viewModel, onShowWeek: onShowWeek)
+                QuietTodayContent(viewModel: viewModel, onShowWeek: onShowWeek, onEditWeek: onEditWeek)
             } else {
-                RecommendationTodayContent(viewModel: viewModel)
+                RecommendationTodayContent(viewModel: viewModel, onEditWeek: onEditWeek)
             }
         }
         .task { await viewModel.load() }
+        .onChange(of: planRevision) { Task { await viewModel.load() } }
+        .onChange(of: viewModel.checkInDue) { _, due in if due { onCheckInDue() } }
         .onChange(of: scenePhase) { _, phase in
             Task { await viewModel.scenePhaseChanged(to: phase) }
         }

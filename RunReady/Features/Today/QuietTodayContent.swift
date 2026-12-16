@@ -4,12 +4,13 @@ import SwiftUI
 struct QuietTodayContent: View {
     let viewModel: TodayViewModel
     let onShowWeek: () -> Void
+    var onEditWeek: () -> Void = {}
 
     var body: some View {
         GeometryReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: DesignSpace.l) {
-                    TodayHeader(viewModel: viewModel)
+                    TodayHeader(viewModel: viewModel, onEditWeek: onEditWeek)
                     Spacer(minLength: DesignSpace.section)
                     stateContent
                     compactRating

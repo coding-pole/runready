@@ -1,0 +1,56 @@
+appId: dev.runready.app
+---
+# The new week's check-in (AC-5, AC-6): skip keeps last week's days; change the days and plan the week.
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: newWeek
+- extendedWaitUntil:
+    visible:
+      id: "editWeek.skip"
+    timeout: 10000
+- assertVisible:
+    text: "What works this week?"
+- tapOn:
+    id: "editWeek.skip"
+- extendedWaitUntil:
+    visible:
+      id: "today.title"
+    timeout: 10000
+- assertNotVisible:
+    id: "editWeek.skip"
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: newWeek
+- extendedWaitUntil:
+    visible:
+      id: "editWeek.skip"
+    timeout: 10000
+- tapOn:
+    id: "editWeek.weekday.2"
+- tapOn:
+    id: "editWeek.weekday.3"
+- tapOn:
+    id: "editWeek.weekday.5"
+- tapOn:
+    id: "editWeek.weekday.6"
+- tapOn:
+    id: "editWeek.save"
+- extendedWaitUntil:
+    visible:
+      id: "today.title"
+    timeout: 10000
+- tapOn: "Week"
+- extendedWaitUntil:
+    visible:
+      id: "week.session.0"
+    timeout: 10000
+- assertVisible:
+    id: "week.session.1"
+- assertVisible:
+    id: "week.session.2"
+- assertNotVisible:
+    id: "week.session.3"

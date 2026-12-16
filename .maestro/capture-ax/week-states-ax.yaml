@@ -1,0 +1,87 @@
+appId: dev.runready.app
+---
+# Largest text size (AC-1, AC-5). Run with -e MODE=light|dark -e SHOTS=<dir> after setting content_size.
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: weekInProgress
+- extendedWaitUntil:
+    visible:
+      id: "today.editWeek"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-26-ax-top-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-26-ax-mid1-${MODE}
+- scroll
+- scroll
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-26-ax-end-${MODE}
+- tapOn: "Week"
+- extendedWaitUntil:
+    visible:
+      id: "week.list"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-18-ax-top-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-18-ax-mid1-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-18-ax-mid2-${MODE}
+- scroll
+- scroll
+- scroll
+- waitForAnimationToEnd
+- assertVisible:
+    id: "week.pauseWeek"
+- takeScreenshot: ${SHOTS}/S-18-ax-end-${MODE}
+- tapOn:
+    id: "week.editWeek"
+- extendedWaitUntil:
+    visible:
+      id: "editWeek.note"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-19-ax-top-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-19-ax-mid1-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-19-ax-mid2-${MODE}
+- scroll
+- scroll
+- scroll
+- waitForAnimationToEnd
+- assertVisible:
+    id: "editWeek.cancel"
+- takeScreenshot: ${SHOTS}/S-19-ax-end-${MODE}
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: newWeek
+- extendedWaitUntil:
+    visible:
+      id: "editWeek.note"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-35-ax-top-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-35-ax-mid1-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-35-ax-mid2-${MODE}
+- scroll
+- scroll
+- scroll
+- waitForAnimationToEnd
+- assertVisible:
+    id: "editWeek.skip"
+- takeScreenshot: ${SHOTS}/S-35-ax-end-${MODE}

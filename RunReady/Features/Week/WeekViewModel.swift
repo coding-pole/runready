@@ -103,6 +103,18 @@ final class WeekViewModel {
         await load()
     }
 
+    /// "Your week", or "Week paused" once the week is loaded and paused.
+    var headerTitle: String {
+        if case let .ready(display) = state { return display.title }
+        return title
+    }
+
+    /// The loaded week's check-in has not been answered or skipped.
+    var isCheckInDue: Bool {
+        if case let .ready(display) = state { return display.checkInDue }
+        return false
+    }
+
     /// Clears the rest of the week, reloads and tells the app. A second tap while pausing does nothing.
     func pause() async {
         guard !isPausing else { return }

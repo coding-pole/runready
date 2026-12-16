@@ -1,0 +1,62 @@
+appId: dev.runready.app
+---
+# Edit week on a Demo week in progress (AC-4, AC-7): clear the days, plan too many runs for the days, save a valid
+# week without today, see Today unscheduled, then pause the week.
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: weekInProgress
+- extendedWaitUntil:
+    visible:
+      id: "today.editWeek"
+    timeout: 10000
+- tapOn:
+    id: "today.editWeek"
+- extendedWaitUntil:
+    visible:
+      id: "editWeek.title"
+    timeout: 10000
+- assertVisible:
+    id: "editWeek.note"
+- tapOn:
+    id: "editWeek.weekday.2"
+- tapOn:
+    id: "editWeek.weekday.3"
+- tapOn:
+    id: "editWeek.weekday.7"
+- assertVisible:
+    text: "Pick at least one day."
+- tapOn:
+    id: "editWeek.weekday.2"
+- tapOn:
+    id: "editWeek.weekday.7"
+- assertVisible:
+    text: "Pick one more day, or plan 2 runs."
+- tapOn:
+    id: "editWeek.runs.2"
+- assertNotVisible:
+    id: "editWeek.correction"
+- tapOn:
+    id: "editWeek.save"
+- extendedWaitUntil:
+    visible:
+      id: "today.unscheduled"
+    timeout: 10000
+- assertVisible:
+    text: "No run planned today"
+- tapOn: "Week"
+- extendedWaitUntil:
+    visible:
+      id: "week.pauseWeek"
+    timeout: 10000
+- tapOn:
+    id: "week.pauseWeek"
+- extendedWaitUntil:
+    visible:
+      id: "week.paused"
+    timeout: 10000
+- assertVisible:
+    text: "Week paused"
+- assertNotVisible:
+    id: "week.pauseWeek"

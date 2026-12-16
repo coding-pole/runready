@@ -351,30 +351,30 @@ Domain logic is test-first (P1) with fakes and a fixed clock. The payload and th
 
 #### Automated
 
-- [x] 3.1 Regenerate the project
-- [x] 3.2 Pass the Week tests
-- [x] 3.3 Pass the edit tests
-- [x] 3.4 Pass the check-in tests
-- [x] 3.5 Pass the refresh tests
-- [x] 3.6 Pass the whole app test target
-- [x] 3.7 Pass the Swift package tests
-- [x] 3.8 Keep Demo code out of the live composition
-- [x] 3.9 Delete no test file
-- [x] 3.10 Pass lint and format
+- [x] 3.1 Regenerate the project — 3d5d3fc
+- [x] 3.2 Pass the Week tests — 3d5d3fc
+- [x] 3.3 Pass the edit tests — 3d5d3fc
+- [x] 3.4 Pass the check-in tests — 3d5d3fc
+- [x] 3.5 Pass the refresh tests — 3d5d3fc
+- [x] 3.6 Pass the whole app test target — 3d5d3fc
+- [x] 3.7 Pass the Swift package tests — 3d5d3fc
+- [x] 3.8 Keep Demo code out of the live composition — 3d5d3fc
+- [x] 3.9 Delete no test file — 3d5d3fc
+- [x] 3.10 Pass lint and format — 3d5d3fc
 
 ### Phase 4: Views, app wiring, Maestro and frame check
 
 #### Automated
 
-- [ ] 4.1 Regenerate the project
-- [ ] 4.2 Pass the whole app test target
-- [ ] 4.3 Pass the Swift package tests
-- [ ] 4.4 Keep every existing accessibility identifier
-- [ ] 4.5 Pass the Maestro flows
-- [ ] 4.6 Run the capture flows in light and dark
-- [ ] 4.7 Run the capture flows at the largest text size
-- [ ] 4.8 Delete no test file
-- [ ] 4.9 Pass lint and format
+- [x] 4.1 Regenerate the project
+- [x] 4.2 Pass the whole app test target
+- [x] 4.3 Pass the Swift package tests
+- [x] 4.4 Keep every existing accessibility identifier
+- [x] 4.5 Pass the Maestro flows
+- [x] 4.6 Run the capture flows in light and dark
+- [x] 4.7 Run the capture flows at the largest text size
+- [x] 4.8 Delete no test file
+- [x] 4.9 Pass lint and format
 
 #### Manual
 

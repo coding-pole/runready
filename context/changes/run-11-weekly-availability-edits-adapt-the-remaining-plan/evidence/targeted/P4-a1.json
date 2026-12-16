@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-11-weekly-availability-edits-adapt-the-remaining-plan",
+  "step": "P4",
+  "attempt": 1,
+  "mode": "initial",
+  "parentSha": "3d5d3fc4223784da8cc786db4e235339dc18ea04",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-16T20:53:49.889Z",
+      "worktreeTree": "e7c6033703c8c221186193f2b95db5363a8a453a",
+      "log": "evidence/targeted/P4-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "4.1",
+          "command": "xcodegen generate",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 73,
+          "result": "passed"
+        },
+        {
+          "row": "4.2",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 14555,
+          "result": "passed"
+        },
+        {
+          "row": "4.3",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 6220,
+          "result": "passed"
+        },
+        {
+          "row": "4.4",
+          "command": "sh -c '! git diff --unified=0 20d1e0469da4de6080fc6d122988133c84293a5e -- RunReady/Composition/A11yID.swift | grep -qE \"^-[^-]\"'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 62,
+          "result": "passed"
+        },
+        {
+          "row": "4.5",
+          "command": "maestro test .maestro/flows",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 201806,
+          "result": "passed"
+        },
+        {
+          "row": "4.6",
+          "command": "sh -c 'for m in light dark; do xcrun simctl ui booted appearance $m && maestro test -e MODE=$m -e SHOTS=.build/qa/run-11 .maestro/capture || exit 1; done'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 369126,
+          "result": "passed"
+        },
+        {
+          "row": "4.7",
+          "command": "sh -c 'xcrun simctl ui booted content_size accessibility-extra-extra-extra-large && for m in light dark; do xcrun simctl ui booted appearance $m && maestro test -e MODE=$m -e SHOTS=.build/qa/run-11 .maestro/capture-ax || exit 1; done; xcrun simctl ui booted content_size large'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 624831,
+          "result": "passed"
+        },
+        {
+          "row": "4.8",
+          "command": "sh -c '! git diff --diff-filter=D --name-only 20d1e0469da4de6080fc6d122988133c84293a5e -- Packages/RunReadyKit/Tests RunReadyTests .maestro | grep .'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 78,
+          "result": "passed"
+        },
+        {
+          "row": "4.9",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 1219,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": []
+}

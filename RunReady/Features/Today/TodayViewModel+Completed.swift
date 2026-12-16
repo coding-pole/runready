@@ -58,13 +58,11 @@ extension TodayViewModel {
     }
 
     private func weekProgressText(_ saved: SavedTrainingPlan?, calendar: Calendar) async -> String? {
-        guard let saved else { return nil }
-        let empty = WeekProgress.make(plan: saved.plan, completedDays: [], calendar: calendar)
-        guard let start = empty.weekStart else { return nil }
+        guard let saved, let start = saved.resolvedWeekStart(calendar: calendar) else { return nil }
         let runs =
             (try? await ledger.completedRuns(from: start, through: start.adding(days: 6, in: calendar))) ?? []
         let progress = WeekProgress.make(
-            plan: saved.plan, completedDays: Set(runs.map(\.completionDay)), calendar: calendar)
+            saved: saved, completedDays: Set(runs.map(\.completionDay)), calendar: calendar)
         return "That\u{2019}s \(progress.done) of \(progress.planned) this week."
     }
 

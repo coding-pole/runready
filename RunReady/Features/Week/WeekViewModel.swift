@@ -14,7 +14,14 @@ final class WeekViewModel {
     }
 
     struct WeekDisplay: Equatable {
+        /// "Your week", or "Week paused".
+        let title: String
         let subtitle: String
+        let isPaused: Bool
+        /// Runs the runner asked for that did not fit in the days left. 0 for a paused week.
+        let unscheduledRuns: Int
+        /// The week's check-in has not been answered or skipped.
+        let checkInDue: Bool
         let rows: [DayRow]
         /// Set when fewer sessions fit in the saved week than the runner asked for.
         let shortfallMessage: String?
@@ -35,10 +42,17 @@ final class WeekViewModel {
         let index: Int
         /// A run was completed on this session's day.
         let isDone: Bool
+        /// The day is past and has no completed run.
+        var isMissed = false
     }
 
     private(set) var state: State = .loading
+    /// Set when Pause week could not be saved; the week stays as it was.
+    private(set) var actionError: String?
     let isDemo: Bool
+    let editLabel = "Edit week"
+    let pauseLabel = "Pause week"
+    let saveFailedMessage = "That didn\u{2019}t save. Try again."
     let title = "Your week"
     let demoLabel = "Demo"
     let todayLabel = "Today"
@@ -48,24 +62,40 @@ final class WeekViewModel {
     let failedMessage = "Your plan couldn\u{2019}t be loaded."
     let retryLabel = "Try again"
 
-    @ObservationIgnored @Dependency(\.appClock) private var clock
-    @ObservationIgnored @Dependency(\.trainingPlanRepository) private var repository
-    @ObservationIgnored @Dependency(\.workoutLedgerRepository) private var ledger
+    @ObservationIgnored @Dependency(\.appClock) var clock
+    @ObservationIgnored @Dependency(\.trainingPlanRepository) var repository
+    @ObservationIgnored @Dependency(\.workoutLedgerRepository) var ledger
+    @ObservationIgnored private let onPlanChanged: () -> Void
+    private var isPausing = false
+    /// Counts the loads started. A load whose number is no longer current was overtaken and drops its result.
+    private var loadGeneration = 0
 
-    init(isDemo: Bool = false) {
+    init(isDemo: Bool = false, onPlanChanged: @escaping () -> Void = {}) {
         self.isDemo = isDemo
+        self.onPlanChanged = onPlanChanged
     }
 
     func load() async {
+        loadGeneration += 1
+        let generation = loadGeneration
+        let newState: State
+        var wroteRollover = false
         do {
-            guard let saved = try await repository.load() else {
-                state = .empty
-                return
+            let week = try await PrepareCurrentWeek(clock: clock, repository: repository, completedRuns: ledger)
+                .currentWeek()
+            if let week {
+                wroteRollover = week.wroteRollover
+                newState = .ready(await display(for: week.plan))
+            } else {
+                newState = .empty
             }
-            state = .ready(await display(for: saved))
         } catch {
-            state = .failed(message: failedMessage)
+            newState = .failed(message: failedMessage)
         }
+        // A load that was overtaken drops its state.
+        guard generation == loadGeneration else { return }
+        state = newState
+        if wroteRollover { onPlanChanged() }
     }
 
     func retry() async {
@@ -73,50 +103,23 @@ final class WeekViewModel {
         await load()
     }
 
-    private func display(for saved: SavedTrainingPlan) async -> WeekDisplay {
-        let plan = saved.plan
-        let calendar = clock.calendar
-        let today = LocalDay(date: clock.now, calendar: calendar)
-        let sessions = plan.sessions.sorted { $0.day < $1.day }
-        // A plan saved late in the week can hold no sessions; its week is then the current one.
-        let weekStart =
-            WeekProgress.make(plan: plan, completedDays: [], calendar: calendar).weekStart
-            ?? {
-                let elapsed = (today.weekday(in: calendar) - calendar.firstWeekday + 7) % 7
-                return today.adding(days: -elapsed, in: calendar)
-            }()
-        // A read failure shows no done marks.
-        let runs =
-            (try? await ledger.completedRuns(from: weekStart, through: weekStart.adding(days: 6, in: calendar))) ?? []
-        let progress = WeekProgress.make(
-            plan: plan, completedDays: Set(runs.map(\.completionDay)), calendar: calendar)
-        let rows = (0..<7).map { offset -> DayRow in
-            let day = weekStart.adding(days: offset, in: calendar)
-            let index = sessions.firstIndex { $0.day == day }
-            return DayRow(
-                id: day, dayTitle: calendar.shortWeekdaySymbols[max(day.weekday(in: calendar) - 1, 0)],
-                isToday: day == today,
-                session: index.map { position in
-                    let session = sessions[position]
-                    let isDone = progress.isDone(session)
-                    return SessionDisplay(
-                        kindTitle: Self.kindTitle(session.kind),
-                        minutesTitle: "\(session.plannedMinutes) min" + (isDone ? ", done" : ""),
-                        index: position, isDone: isDone)
-                })
+    /// Clears the rest of the week, reloads and tells the app. A second tap while pausing does nothing.
+    func pause() async {
+        guard !isPausing else { return }
+        isPausing = true
+        defer { isPausing = false }
+        actionError = nil
+        do {
+            _ = try await PauseWeek(clock: clock, repository: repository, completedRuns: ledger)()
+        } catch {
+            actionError = saveFailedMessage
+            return
         }
-        let count = sessions.count
-        let shortfall =
-            plan.shortfall > 0
-            ? OnboardingViewModel.shortfallMessage(plan: plan, requested: saved.profile.workoutsPerWeek) : nil
-        let subtitle =
-            progress.done > 0
-            ? "\(progress.done) of \(progress.planned) runs done"
-            : "\(count) \(count == 1 ? "run" : "runs") planned"
-        return WeekDisplay(subtitle: subtitle, rows: rows, shortfallMessage: shortfall)
+        await load()
+        onPlanChanged()
     }
 
-    private static func kindTitle(_ kind: WorkoutKind) -> String {
+    static func kindTitle(_ kind: WorkoutKind) -> String {
         switch kind {
         case .easy: "Easy run"
         case .recovery: "Recovery run"

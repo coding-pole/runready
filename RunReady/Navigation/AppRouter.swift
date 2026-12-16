@@ -26,8 +26,17 @@ final class AppRouter {
         case week
     }
 
+    /// A full-screen cover over the tabs: Edit week, or the new week's check-in.
+    enum Sheet: String, Hashable, Codable, Identifiable {
+        case editWeek
+        case weekCheckIn
+
+        var id: String { rawValue }
+    }
+
     private(set) var phase: Phase
     private(set) var tab: Tab
+    private(set) var sheet: Sheet?
 
     init(phase: Phase = .welcome, tab: Tab = .today) {
         self.phase = phase
@@ -37,6 +46,16 @@ final class AppRouter {
     /// Selects a tab. The current live or Demo mode stays as it is.
     func select(_ tab: Tab) {
         self.tab = tab
+    }
+
+    /// Shows a sheet. Ignored while one is shown, so a link and a check-in cannot stack.
+    func present(_ sheet: Sheet) {
+        guard self.sheet == nil else { return }
+        self.sheet = sheet
+    }
+
+    func dismissSheet() {
+        sheet = nil
     }
 
     /// The mode the current phase runs in, or `nil` before a mode is chosen.
@@ -78,6 +97,7 @@ final class AppRouter {
     /// The plan was saved: Today, in the mode the interview ran in.
     func finishOnboarding() {
         guard case let .onboarding(mode) = phase else { return }
+        sheet = nil
         switch mode {
         case let .demo(fixture): phase = .demo(fixture)
         case .live: phase = .live
@@ -88,6 +108,7 @@ final class AppRouter {
     /// Applies an external entry point. Links keep the current mode, and default to Demo before one is chosen.
     func apply(_ link: DeepLink) {
         let current = mode ?? .demo(.defaultFixture)
+        sheet = nil
         switch (link, current) {
         case let (.onboarding, mode):
             phase = .onboarding(mode)

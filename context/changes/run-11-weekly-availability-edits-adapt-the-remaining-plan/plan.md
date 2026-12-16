@@ -340,27 +340,27 @@ Domain logic is test-first (P1) with fakes and a fixed clock. The payload and th
 
 #### Automated
 
-- [x] 2.1 Pass the Data tests
-- [x] 2.2 Pass the Demo tests
-- [x] 2.3 Pass the Swift package tests
-- [x] 2.4 Pass the whole app test target
-- [x] 2.5 Delete no test file
-- [x] 2.6 Pass lint and format
+- [x] 2.1 Pass the Data tests — f6122ce
+- [x] 2.2 Pass the Demo tests — f6122ce
+- [x] 2.3 Pass the Swift package tests — f6122ce
+- [x] 2.4 Pass the whole app test target — f6122ce
+- [x] 2.5 Delete no test file — f6122ce
+- [x] 2.6 Pass lint and format — f6122ce
 
 ### Phase 3: View models, router sheet and composition
 
 #### Automated
 
-- [ ] 3.1 Regenerate the project
-- [ ] 3.2 Pass the Week tests
-- [ ] 3.3 Pass the edit tests
-- [ ] 3.4 Pass the check-in tests
-- [ ] 3.5 Pass the refresh tests
-- [ ] 3.6 Pass the whole app test target
-- [ ] 3.7 Pass the Swift package tests
-- [ ] 3.8 Keep Demo code out of the live composition
-- [ ] 3.9 Delete no test file
-- [ ] 3.10 Pass lint and format
+- [x] 3.1 Regenerate the project
+- [x] 3.2 Pass the Week tests
+- [x] 3.3 Pass the edit tests
+- [x] 3.4 Pass the check-in tests
+- [x] 3.5 Pass the refresh tests
+- [x] 3.6 Pass the whole app test target
+- [x] 3.7 Pass the Swift package tests
+- [x] 3.8 Keep Demo code out of the live composition
+- [x] 3.9 Delete no test file
+- [x] 3.10 Pass lint and format
 
 ### Phase 4: Views, app wiring, Maestro and frame check
 

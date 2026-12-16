@@ -32,6 +32,11 @@ final class TodayViewModel {
     let retryLabel = "Try again"
     let failedTitle = "That didn\u{2019}t load."
     private(set) var loadedDay: LocalDay?
+    /// The saved plan of the week that is running, set with the state of every load that read one.
+    private var weekPlan: SavedTrainingPlan?
+    /// The week's pending check-in is the one in the store. A rollover that could not be saved is not.
+    private var checkInIsStored = false
+    let editWeekLabel = "Edit week"
     /// Set when the app went to the background after the last load, so the next activation reloads.
     private var wasInBackground = false
     /// Counts the loads started. A load whose number is no longer current was overtaken and drops its result.
@@ -42,12 +47,28 @@ final class TodayViewModel {
     @ObservationIgnored @Dependency(\.healthWorkoutRepository) var health
     @ObservationIgnored @Dependency(\.workoutLedgerRepository) var ledger
     @ObservationIgnored @Dependency(\.trainingPlanRepository) var planRepository
+    @ObservationIgnored @Dependency(\.currentWeekSource) private var currentWeekSource
     @ObservationIgnored @Dependency(\.recoveryInputsRepository) private var repository
     @ObservationIgnored @Dependency(\.recommendationDecider) private var decider
 
-    init(isDemo: Bool, demoActions: DemoActions? = nil) {
+    @ObservationIgnored private let onPlanChanged: () -> Void
+
+    init(isDemo: Bool, demoActions: DemoActions? = nil, onPlanChanged: @escaping () -> Void = {}) {
         self.isDemo = isDemo
         self.demoActions = demoActions
+        self.onPlanChanged = onPlanChanged
+    }
+
+    /// The "Edit week" link: a saved plan week exists and Today is not loading.
+    var showsEditWeek: Bool {
+        if case .loading = state { return false }
+        return weekPlan != nil
+    }
+
+    /// The new week's check-in has not been answered or skipped. It opens again on every load until it is.
+    var checkInDue: Bool {
+        guard showsEditWeek else { return false }
+        return weekPlan?.checkIn == .pending && checkInIsStored
     }
 
     /// The unscheduled, no-plan, failed and Health guidance states use the quiet layout; recommendations keep theirs.
@@ -96,7 +117,13 @@ final class TodayViewModel {
         // Ingestion absorbs its own failures: no new run means no card, never an error.
         await ingestCompletedRuns()
         let newState: State
+        var week: CurrentWeek?
+        var stored = false
         do {
+            week = try await currentWeekSource.currentWeek()
+            if let plan = week?.plan, plan.checkIn == .pending {
+                stored = (try? await planRepository.load()) == plan
+            }
             switch try await ResolveTodaySession(clock: clock, source: plannedWorkouts)() {
             case let .scheduled(workout):
                 if let run = await FindCompletedRun(clock: clock, completedRuns: ledger)() {
@@ -115,8 +142,12 @@ final class TodayViewModel {
             newState = Self.state(for: error)
         }
         let card = await ratingCard(for: newState)
+        // A rollover this load wrote is announced even when the load was overtaken: no later load will see it.
+        defer { if week?.wroteRollover == true { onPlanChanged() } }
         // A load that was overtaken drops its state, its card and its completed result together.
         guard generation == loadGeneration else { return }
+        weekPlan = week?.plan
+        checkInIsStored = stored
         state = newState
         rating = card
     }

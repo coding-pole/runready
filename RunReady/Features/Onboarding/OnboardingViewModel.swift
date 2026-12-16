@@ -264,7 +264,7 @@ final class OnboardingViewModel {
         "Only \(plan.sessions.count) of your \(requested) runs fit in the days left this week."
     }
 
-    private static func correction(for error: OnboardingProfileError) -> String {
+    static func correction(for error: OnboardingProfileError) -> String {
         switch error {
         case .noAvailableDays: "Pick at least one day."
         case .noWorkoutsPerWeek: "Choose at least one run per week."

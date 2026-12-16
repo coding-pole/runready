@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-18-apply-the-approved-design-to-welcome-health-access-an",
+  "seq": 5,
+  "subject": "publish",
+  "decision": "approved",
+  "repository": "coding-pole/runready",
+  "base": "main",
+  "branch": "cp/run-18-apply-the-approved-design-to-welcome-health-access-an",
+  "refs": [],
+  "note": "Approved by the orchestrating agent under the user's standing delegation to decide on and merge the MVP PRs (RUN-18).",
+  "at": "2026-12-16T17:06:41.201Z",
+  "source": "cp decide",
+  "stage": "publishing",
+  "relay": {
+    "via": "agent",
+    "key": "2471af9889112bd3",
+    "kind": "publish"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "runner": "cp",
+  "changeId": "run-18-apply-the-approved-design-to-welcome-health-access-an",
+  "capability": "repository.full_check",
+  "commitSha": "ee12f624fcbf2c688229719ce27c2a58a2d1c3da",
+  "codeTreeHash": "sha256:c52dbc7a8f634109c8216136743608298341aa35c5506e3355b44a25039000b9",
+  "profileHash": "sha256:d7bb8c8fe002314c3530e54b2faab78085405ceaf43a12b01521ab4fde5fb0fb",
+  "resolvedCommand": "xcrun swift test --package-path Packages/RunReadyKit",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-16T17:22:11.241Z",
+  "finishedAt": "2026-12-16T17:22:14.995Z",
+  "logArtifact": "evidence/local-check-ee12f62.log",
+  "result": "passed",
+  "category": null
+}

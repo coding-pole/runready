@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-18-apply-the-approved-design-to-welcome-health-access-an",
+  "seq": 1,
+  "subject": "plan",
+  "decision": "rejected",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:75ec2e6866f387591476af7af1834c6555da8c17eca8f4bca7a486a74b943f38"
+    },
+    {
+      "path": "reviews/plan-review-r1.md",
+      "sha256": "sha256:ef06f1190ad4c468e55884c8d2ebb1d1b93f205dde707f7e2d0b5f37813c0866"
+    }
+  ],
+  "note": "Fix F1 to F5 as the review recommends (F1: split TodayViewModel display types and copy into TodayViewModel+Display.swift). Copy decisions: show the planned workout in the frame format 'Easy run, 30 min'; live disclaimer is 'Experimental guidance, not medical advice.' and the Demo one is 'Experimental guidance from synthetic data, not medical advice.'; update only the test strings those change. Keep the suggestion line (AC-4) and list it as the one accepted difference in the AC-1 evidence. Use the typographic apostrophe in S-23. Decided by the orchestrating agent under the user's delegation.",
+  "at": "2026-12-15T16:31:20.654Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "3167326a5b9ef666",
+    "kind": "plan"
+  }
+}

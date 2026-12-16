@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "changeId": "run-18-apply-the-approved-design-to-welcome-health-access-an",
+  "revision": 1,
+  "dir": "handoff",
+  "requirements": {
+    "path": "handoff/requirements.md",
+    "sha256": "sha256:75701d45b061e13c358b9606cac8d9b34023c723fa4ca700b278c45e65694e52"
+  },
+  "ticket": "linear:RUN-18",
+  "contentHash": "sha256:75701d45b061e13c358b9606cac8d9b34023c723fa4ca700b278c45e65694e52",
+  "readinessRecord": {
+    "path": "context/readiness/RUN-18.json",
+    "sha256": "sha256:e8e0450997a1911763a45985496f8aaf38523e1e3737c757230b9b98388b8dff"
+  },
+  "docs": {
+    "context/product/nfr.md": "sha256:815078d64f9dfef5ea07954f95a5d98be736136c859fbbf0b0627316422cba95",
+    "context/product/prd.md": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c",
+    "context/product/releases/mvp.md": "sha256:813e32b403525b8e22165cae7e6bff30bf5b8dc964ecc48e88a6fad227fb4072"
+  },
+  "approval": null,
+  "dependencies": [
+    "RUN-17",
+    "RUN-9",
+    "RUN-8"
+  ],
+  "adrs": [],
+  "frozenAt": "2026-12-15T16:13:07.418Z"
+}

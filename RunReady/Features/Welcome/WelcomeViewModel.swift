@@ -2,9 +2,11 @@ import Observation
 
 @Observable
 final class WelcomeViewModel {
-    let title = "RunReady"
-    let pitch = "A daily keep, reduce or rest call for your run, from your recovery."
-    let tryDemoLabel = "Try Demo"
+    let title = "Run Ready"
+    /// The title one word per line, as the frame sets it.
+    var titleLines: [String] { title.split(separator: " ").map(String.init) }
+    let pitch = "Know if today is a day to run, go easy or rest."
+    let tryDemoLabel = "Try the demo"
     let useHealthLabel = "Use my Health data"
-    let demoNote = "Demo Mode uses synthetic data. No Apple Health access or profile is needed."
+    let demoNote = "The demo uses made-up data and needs no Health access."
 }

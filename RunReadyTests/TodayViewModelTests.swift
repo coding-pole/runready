@@ -3,6 +3,7 @@ import DemoData
 import Dependencies
 import Domain
 import Foundation
+import SwiftUI
 import Testing
 
 @testable import RunReady
@@ -27,6 +28,19 @@ private func waitForCalls(_ repository: GatedRecoveryInputsRepository, count: In
 }
 
 @Suite struct TodayViewModelTests {}
+
+private func countingViewModel() -> (TodayViewModel, GatedRecoveryInputsRepository) {
+    let repository = GatedRecoveryInputsRepository(inputs: demoInputs(.keep), isOpen: true)
+    let viewModel = withDependencies {
+        $0.appClock = DemoClock.clock
+        $0.plannedWorkoutSource = DemoFixtureWorkoutSource(fixture: .keep)
+        $0.recoveryInputsRepository = repository
+        $0.recommendationDecider = DemoRecommendationDecider()
+    } operation: {
+        TodayViewModel(isDemo: true)
+    }
+    return (viewModel, repository)
+}
 
 extension TodayViewModelTests {
     // Regression: the fixed Demo clock's calendar has an empty root locale, which rendered "M12 1, Tue".
@@ -56,6 +70,20 @@ extension TodayViewModelTests {
         #expect(readyDisplay(viewModel) != nil)
     }
 
+    // Launch activation and inactive to active must not run a second load; only a trip through the background does.
+    @Test(arguments: [
+        ([ScenePhase.active], 1),
+        ([.inactive, .active], 1),
+        ([.background, .inactive, .active], 2),
+        ([.background, .inactive, .active, .active], 2),
+    ])
+    func sceneActivationReloadsOnlyAfterTheBackground(phases: [ScenePhase], loads: Int) async {
+        let (viewModel, repository) = countingViewModel()
+        await viewModel.load()
+        for phase in phases { await viewModel.scenePhaseChanged(to: phase) }
+        #expect(await repository.callCount == loads)
+    }
+
     // AC-1
     @Test func keepFixtureShowsCategoryWorkoutKeepRationaleAndFactors() async throws {
         let viewModel = demoViewModel(.keep)
@@ -64,7 +92,7 @@ extension TodayViewModelTests {
 
         let display = try #require(readyDisplay(viewModel))
         #expect(display.category == "High readiness")
-        #expect(display.plannedWorkout == "Easy · 40 min")
+        #expect(display.plannedWorkout == "Easy run, 40 min")
         #expect(display.suggestion == "Keep today's session")
         #expect(display.alternative == nil)
         #expect(!display.factors.isEmpty)
@@ -80,9 +108,9 @@ extension TodayViewModelTests {
 
         let display = try #require(readyDisplay(viewModel))
         #expect(display.category == "Moderate readiness")
-        #expect(display.plannedWorkout == "Tempo · 30 min")
+        #expect(display.plannedWorkout == "Tempo run, 30 min")
         #expect(display.suggestion == "Reduce: run easy instead")
-        #expect(display.alternative == "Easy · 20 min")
+        #expect(display.alternative == "Easy run, 20 min")
     }
 
     // AC-3
@@ -95,8 +123,8 @@ extension TodayViewModelTests {
             Issue.record("Expected incomplete data, got \(viewModel.state)")
             return
         }
-        #expect(completeness.message == "Not enough data for today's readiness yet.")
-        #expect(completeness.missingItems.contains("Today's sleep"))
+        #expect(completeness.message == "Not enough data for a recommendation.")
+        #expect(completeness.chips.contains("Missing: sleep"))
         #expect(readyDisplay(viewModel) == nil)
     }
 
@@ -153,7 +181,7 @@ extension TodayViewModelTests {
         let display = try #require(readyDisplay(viewModel))
         #expect(display.category == "Low readiness")
         #expect(display.suggestion == "Rest: skip today's run")
-        #expect(display.plannedWorkout == "Intervals · 45 min")
+        #expect(display.plannedWorkout == "Intervals session, 45 min")
         #expect(display.alternative == nil)
     }
 
@@ -273,6 +301,100 @@ extension TodayViewModelTests {
         await viewModel.load()
 
         let display = try #require(readyDisplay(viewModel))
-        #expect(display.plannedWorkout == "Easy \u{00B7} 30 min")
+        #expect(display.plannedWorkout == "Easy run, 30 min")
+    }
+
+    // AC-3: the theme follows the suggestion and the headline copy of S-07 to S-09.
+    @Test(arguments: [
+        (DemoFixture.keep, DesignTheme.go, "Go run.", "You\u{2019}ve got this."),
+        (.reduce, .easy, "Go easy.", "Short and relaxed today."),
+        (.rest, .rest, "Rest up.", "No run today."),
+    ])
+    func readyFixturesTakeTheThemeAndHeadlineOfTheirSuggestion(
+        fixture: DemoFixture, theme: DesignTheme, headline: String, cheer: String
+    ) async throws {
+        let viewModel = demoViewModel(fixture)
+
+        await viewModel.load()
+
+        let display = try #require(readyDisplay(viewModel))
+        #expect(display.theme == theme)
+        #expect(viewModel.theme == theme)
+        #expect(display.headline == headline)
+        #expect(display.cheer == cheer)
+    }
+
+    // AC-3: when the model answers Rest for a high-readiness day, the theme follows the suggestion, not the category.
+    @Test func themeFollowsTheSuggestionWhenItDiffersFromTheCategory() async throws {
+        let inputs = demoInputs(.keep)
+        let viewModel = withDependencies {
+            $0.appClock = DemoClock.clock
+            $0.plannedWorkoutSource = DemoFixtureWorkoutSource(fixture: .keep)
+            $0.recoveryInputsRepository = GatedRecoveryInputsRepository(inputs: inputs, isOpen: true)
+            $0.recommendationDecider = FixedOutcomeDecider(
+                outcome: .decided(AIDecision(suggestion: .rest, citedFactors: [.hrv], explanation: "Rest")))
+        } operation: {
+            TodayViewModel(isDemo: true)
+        }
+
+        await viewModel.load()
+
+        let display = try #require(readyDisplay(viewModel))
+        #expect(display.category == "High readiness")
+        #expect(display.theme == .rest)
+        #expect(viewModel.backdrop == .circle)
+    }
+
+    // AC-5
+    @Test func missingSleepShowsTheCompletenessPresentationWithNoCategory() async throws {
+        let viewModel = demoViewModel(.missingSleep)
+
+        await viewModel.load()
+
+        guard case let .incompleteData(completeness) = viewModel.state else {
+            Issue.record("Expected incomplete data, got \(viewModel.state)")
+            return
+        }
+        #expect(completeness.headline == "Your call.")
+        #expect(completeness.message == "Not enough data for a recommendation.")
+        #expect(completeness.chips == ["Missing: sleep"])
+        #expect(completeness.explanation.contains("Last night\u{2019}s sleep is missing."))
+        #expect(completeness.explanation.contains("not a bad sign"))
+        #expect(completeness.plannedWorkout == "Planned: easy run, 40 min")
+        #expect(readyDisplay(viewModel) == nil)
+        #expect(viewModel.theme == .neutral)
+        #expect(viewModel.backdrop == .dottedRing)
+    }
+
+    // AC-5
+    @Test func notEnoughHistoryShowsTheBaselinePresentationWithNoCategory() async throws {
+        let viewModel = demoViewModel(.notEnoughHistory)
+
+        await viewModel.load()
+
+        guard case let .incompleteData(completeness) = viewModel.state else {
+            Issue.record("Expected incomplete data, got \(viewModel.state)")
+            return
+        }
+        #expect(completeness.message == "Still learning your normal.")
+        #expect(!completeness.chips.isEmpty)
+        #expect(completeness.chips.allSatisfy { $0.hasSuffix(" history") })
+        #expect(completeness.explanation.contains("at least 14 days"))
+        #expect(readyDisplay(viewModel) == nil)
+    }
+
+    @Test func loadingAndHealthGuidanceAndFailedUseTheNeutralTheme() async {
+        let loading = demoViewModel(.keep)
+        #expect(loading.theme == .neutral)
+
+        let guidance = demoViewModel(.healthGuidance)
+        await guidance.load()
+        #expect(guidance.theme == .neutral)
+        #expect(guidance.usesQuietStyle)
+        #expect(guidance.backdrop == nil)
+
+        let failed = demoViewModel(.retry)
+        await failed.load()
+        #expect(failed.theme == .neutral)
     }
 }

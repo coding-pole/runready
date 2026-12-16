@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-18-apply-the-approved-design-to-welcome-health-access-an",
+  "step": "plan-review",
+  "attempt": 2,
+  "skill": "cp-plan-review",
+  "skillHash": "sha256:bfe73439a6830b66cd074fe04ee68e35ab9d2e0e6e112d6e18f976de879f5334",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:3bfbe2aa798978c8d6101f64a1cea10daad27865baf8d66dd3859101491f9b38"
+    },
+    {
+      "path": "plan-brief.md",
+      "sha256": "sha256:ba9b811e3f9e8aab0722e939a74a7fe704019de7b6fbf01cf67689dc8be0e945"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:75701d45b061e13c358b9606cac8d9b34023c723fa4ca700b278c45e65694e52"
+    },
+    {
+      "path": "handoff/docs/product/nfr.md",
+      "sha256": "sha256:815078d64f9dfef5ea07954f95a5d98be736136c859fbbf0b0627316422cba95"
+    },
+    {
+      "path": "handoff/docs/product/prd.md",
+      "sha256": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c"
+    },
+    {
+      "path": "handoff/docs/product/releases/mvp.md",
+      "sha256": "sha256:813e32b403525b8e22165cae7e6bff30bf5b8dc964ecc48e88a6fad227fb4072"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:b9d054978a73fbaae681048bc4eadb4ff0b8deb301567c7b693a3d07856a3997"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:10dd502a08fb8835321a939995126f5e8f7b663453d86f009d8ea7febaa66c27"
+    },
+    {
+      "path": "reviews/plan-review-r1.md",
+      "sha256": "sha256:ef06f1190ad4c468e55884c8d2ebb1d1b93f205dde707f7e2d0b5f37813c0866"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reviews/plan-review-r2.md",
+      "sha256": "sha256:5c3b139770ad0dd3fbe56f9f3b7c80bd41dd94b06e5108457ed13922f486db0e"
+    }
+  ],
+  "status": "completed",
+  "summary": "Round 2, plan revision 2: REVISE, 0 critical, 1 warning, 1 observation; blocking F6. Riskiest claim verified: that the P2 edit list covers every old-format workout test string; it misses TodayViewModelTests.swift:276 (escaped middle dot), so checks 2.4 to 2.6 fail as written. Prior F1 to F5 all resolved (TodayViewModel split, frame copy and AC-1 difference list, loading regex, 13 pairs plus check 2.10, Scenario.baselineDays); none persists or was accepted. F7 is an observation on S-24 chip count in the AC-1 note.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

@@ -32,6 +32,8 @@ enum A11yID {
         static let unscheduled = "today.unscheduled"
         static let nextSession = "today.nextSession"
         static let weekLink = "today.weekLink"
+        static let headline = "today.headline"
+        static let healthGuidanceRetry = "today.healthGuidanceRetry"
     }
 
     enum Onboarding {

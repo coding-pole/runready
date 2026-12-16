@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-18-apply-the-approved-design-to-welcome-health-access-an",
+  "step": "impl-review",
+  "attempt": 2,
+  "skill": "cp-impl-review",
+  "skillHash": "sha256:b5b78969db8b81cc53a894204a173d47e2eb4727db450f7f79dfd02cec4bee55",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:d40bc02773de7b9e3f82c5f12acf16939b6e7c2b0f42b766c0c0f99bb04e0c4c"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:75701d45b061e13c358b9606cac8d9b34023c723fa4ca700b278c45e65694e52"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:b9d054978a73fbaae681048bc4eadb4ff0b8deb301567c7b693a3d07856a3997"
+    },
+    {
+      "path": "evidence/publication.json",
+      "sha256": "sha256:16c05c9104753ef568109ee3c447d76858af182ee89afadd98e85931f87b5d05"
+    },
+    {
+      "path": "evidence/local-check-ee12f62.json",
+      "sha256": "sha256:8ef99f4658adb5cb1747c6daa441c5a25823c1107e594ddb7caf0f8aaf6bcbe7"
+    },
+    {
+      "path": "evidence/ci-f8281af.json",
+      "sha256": "sha256:b055e30d848aa8f694b6dd226bf0f05c2ef54d035799d7615d3a683715c80b1b"
+    },
+    {
+      "path": "evidence/checkpoints/P1.json",
+      "sha256": "sha256:6563f23bea6917467470c55a4c9a53b2c175481b00c84431c4eb58a58251e8cb"
+    },
+    {
+      "path": "evidence/checkpoints/P2.json",
+      "sha256": "sha256:35ee019c943a5e28cd5efe93b8e9818d108a9e109c67f7f8f8ad534e3a59a3e7"
+    },
+    {
+      "path": "evidence/checkpoints/P3.json",
+      "sha256": "sha256:e7a1ecfe14913425049f47e2db9ac9eb0db7b1e7592f39c0ff016547fcedc717"
+    },
+    {
+      "path": "evidence/targeted/P1-a1.json",
+      "sha256": "sha256:df4c48f0033ad923dac25e1b8f7af04142f53e23b1b29971d8653eaaf3c30e31"
+    },
+    {
+      "path": "evidence/targeted/P2-a1.json",
+      "sha256": "sha256:f4b6f7b00bececb70f42c2e5163b654c9d88cf570c175b6717c2410dd939062f"
+    },
+    {
+      "path": "evidence/targeted/P3-a1.json",
+      "sha256": "sha256:e7cbb2effc8689659da18fcdbae0612a734d783e07023bf59805947c627ca554"
+    },
+    {
+      "path": "evidence/targeted/P3-a2.json",
+      "sha256": "sha256:bd92cff135cb73d70be8daf62bf4b86de0f5132bfc0b89f797ee871608856300"
+    },
+    {
+      "path": "evidence/targeted/R1-a1.json",
+      "sha256": "sha256:c851305e9e590b8a748acd8fb96193008de81aaeff3962b8f109a5c475fef39e"
+    },
+    {
+      "path": "reviews/impl-review-34eace7.md",
+      "sha256": "sha256:40a31563ca7b0c6896024bdd3a8b2ccbcbc80e78b803561df97a7a46378ff95b"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:10dd502a08fb8835321a939995126f5e8f7b663453d86f009d8ea7febaa66c27"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reviews/impl-review-f8281af.md",
+      "sha256": "sha256:ac1c3a4e6f4c324a070dddb8746912547676f498d942c0a5f168ca4e021756b7"
+    }
+  ],
+  "status": "completed",
+  "summary": "APPROVED, 0 critical, 0 warnings, 1 observation (F3), no blocking IDs. Re-review after R1: F1 and F2 resolved (both tests restored with original bodies); no base test function removed, only copy and refresh() to scenePhaseChanged assertions changed. The loadGeneration guard in TodayViewModel.load() covers success and error paths and has a deterministic stale-load test with a recorded red break check. Spec axis: clean (manual ACs await QA captures). Standards axis: clean. Riskiest claim verified: no removed or weakened base test (function-name diff empty, removed-line diff read). F3: no green xcodebuild run of the app tests recorded at this head after R1. No lesson candidate.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

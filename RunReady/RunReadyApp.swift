@@ -4,9 +4,16 @@ import SwiftUI
 
 @main
 struct RunReadyApp: App {
-    @State private var router = AppRouter(
-        phase: LaunchConfiguration(arguments: ProcessInfo.processInfo.arguments).initialPhase,
-        tab: LaunchConfiguration(arguments: ProcessInfo.processInfo.arguments).initialTab)
+    @State private var router: AppRouter
+
+    /// The synthetic Health access outcome of `-healthAccess`, or `nil` for the real Health prompt.
+    private let healthAccessOutcome: DemoHealthAccessRepository.Outcome?
+
+    init() {
+        let launch = LaunchConfiguration(arguments: ProcessInfo.processInfo.arguments)
+        _router = State(initialValue: AppRouter(phase: launch.initialPhase, tab: launch.initialTab))
+        healthAccessOutcome = launch.healthAccessOutcome
+    }
 
     /// One in-memory plan store per Demo session. It is root state, not router state (FR-014).
     @State private var demoRepository = DemoTrainingPlanRepository()
@@ -23,7 +30,10 @@ struct RunReadyApp: App {
                 WelcomeView(
                     onTryDemo: { router.beginDemoOnboarding() }, onUseHealth: { router.enterHealthAccess() })
             case .healthAccess:
-                HealthAccessView(viewModel: HealthAccessViewModel(), onContinue: { router.beginLiveOnboarding() })
+                HealthAccessView(
+                    viewModel: healthAccessOutcome.map { DemoDependencies.healthAccessViewModel(outcome: $0) }
+                        ?? HealthAccessViewModel(),
+                    onContinue: { router.beginLiveOnboarding() })
             case let .onboarding(mode):
                 onboarding(mode)
             case .live:

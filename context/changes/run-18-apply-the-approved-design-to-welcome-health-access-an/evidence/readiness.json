@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-18-apply-the-approved-design-to-welcome-health-access-an",
+  "reviewedHead": "f8281afdfe44476f10fd8543cea3d26510809680",
+  "codeTreeHash": "sha256:c52dbc7a8f634109c8216136743608298341aa35c5506e3355b44a25039000b9",
+  "budgets": {
+    "checkRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "reviewRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "qaRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "repairTotal": {
+      "used": 1,
+      "max": 8
+    }
+  },
+  "at": "2026-12-16T17:25:27.283Z"
+}

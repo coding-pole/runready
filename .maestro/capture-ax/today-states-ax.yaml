@@ -1,0 +1,129 @@
+appId: dev.runready.app
+---
+# Largest text size (AC-6). Run with -e MODE=light|dark -e SHOTS=<dir> after setting content_size.
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: keep
+- assertVisible:
+    id: "today.headline"
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-20-keep-top-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-20-keep-mid1-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-20-keep-mid2-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-20-keep-mid3-${MODE}
+- scroll
+- scroll
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-20-keep-end-${MODE}
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: reduce
+- assertVisible:
+    id: "today.headline"
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-20-reduce-top-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-20-reduce-mid1-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-20-reduce-mid2-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-20-reduce-mid3-${MODE}
+- scroll
+- scroll
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-20-reduce-end-${MODE}
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: rest
+- assertVisible:
+    id: "today.headline"
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-20-rest-top-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-20-rest-mid1-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-20-rest-mid2-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-20-rest-mid3-${MODE}
+- scroll
+- scroll
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-20-rest-end-${MODE}
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: missingSleep
+- assertVisible:
+    id: "today.headline"
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-20-missingSleep-top-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-20-missingSleep-mid1-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-20-missingSleep-mid2-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-20-missingSleep-mid3-${MODE}
+- scroll
+- scroll
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-20-missingSleep-end-${MODE}
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "welcome.title"
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-20-welcome-top-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-20-welcome-mid1-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-20-welcome-mid2-${MODE}
+- scroll
+- scroll
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-20-welcome-end-${MODE}
+- tapOn:
+    id: "welcome.useHealth"
+- assertVisible:
+    id: "healthAccess.title"
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-20-healthAccess-top-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-20-healthAccess-mid1-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-20-healthAccess-mid2-${MODE}
+- scroll
+- scroll
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-20-healthAccess-end-${MODE}

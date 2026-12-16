@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-18-apply-the-approved-design-to-welcome-health-access-an",
+  "step": "P2",
+  "commitSha": "069547d3fb7cca32dbfc8e22757c9cf5807d3927",
+  "parentSha": "3b7a0934d90408d6817a16355fe22656ee135117",
+  "planHash": "sha256:5ace7f67d34a07fc28de68c0d6c380ae705ba5524c7585b5410a20a4c5a8daaf",
+  "requirementsHash": "sha256:75701d45b061e13c358b9606cac8d9b34023c723fa4ca700b278c45e65694e52",
+  "phaseHash": "sha256:3de1c52af5301d5a33227321b5357e14585826723286fc09f1a70e546003c286",
+  "codeTreeHash": "sha256:3a38db3109d69b29ea94e3c14d49ea0ce4310feced52e7b114b2b832f1546ece",
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/DemoData/DemoFixture.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoRecoveryHistory.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoRecoveryInputsRepository.swift",
+    "Packages/RunReadyKit/Tests/DemoDataTests/DemoFixtureTests.swift",
+    "RunReady/Composition/A11yID.swift",
+    "RunReady/Design/DesignChip.swift",
+    "RunReady/Design/DesignChipFlow.swift",
+    "RunReady/Design/DesignShape.swift",
+    "RunReady/Design/DesignTheme+Suggestion.swift",
+    "RunReady/Design/DesignTokens.swift",
+    "RunReady/Features/Today/QuietTodayContent.swift",
+    "RunReady/Features/Today/RecommendationTodayContent.swift",
+    "RunReady/Features/Today/TodayHeader.swift",
+    "RunReady/Features/Today/TodayView.swift",
+    "RunReady/Features/Today/TodayViewModel+Display.swift",
+    "RunReady/Features/Today/TodayViewModel.swift",
+    "RunReadyTests/DemoCompositionTests.swift",
+    "RunReadyTests/DesignThemeTests.swift",
+    "RunReadyTests/TodayLiveStatesTests.swift",
+    "RunReadyTests/TodayViewModelTests.swift",
+    "RunReadyTests/WelcomeFlowTests.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": "Packages/RunReadyKit/Sources/DemoData/DemoFixture.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/DemoData/DemoRecoveryHistory.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/DemoData/DemoRecoveryInputsRepository.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DemoDataTests/DemoFixtureTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Composition/A11yID.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Design/DesignChip.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Design/DesignChipFlow.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Design/DesignShape.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Design/DesignTheme+Suggestion.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Design/DesignTokens.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/QuietTodayContent.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/RecommendationTodayContent.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/TodayHeader.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/TodayView.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/TodayViewModel+Display.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/TodayViewModel.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/DemoCompositionTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/DesignThemeTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/TodayLiveStatesTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/TodayViewModelTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/WelcomeFlowTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/P2-a1.json",
+    "sha256": "sha256:4fd55861875fc05fed35950432322f0d6fcb9ec4f4b5b967f4a3c58afe41f40e"
+  },
+  "adopted": false,
+  "at": "2026-12-16T15:10:04.285Z",
+  "carried": [
+    {
+      "planHash": "sha256:d40bc02773de7b9e3f82c5f12acf16939b6e7c2b0f42b766c0c0f99bb04e0c4c",
+      "approval": "approvals/004-plan.json",
+      "requirementsHash": "sha256:75701d45b061e13c358b9606cac8d9b34023c723fa4ca700b278c45e65694e52"
+    }
+  ]
+}

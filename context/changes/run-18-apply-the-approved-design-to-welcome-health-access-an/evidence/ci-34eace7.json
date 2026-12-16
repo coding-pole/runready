@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-18-apply-the-approved-design-to-welcome-health-access-an",
+  "headSha": "34eace7f183cd0e591a7f7bc07a61936c026a9db",
+  "requiredChecks": [],
+  "checks": [],
+  "missing": [],
+  "ignoredForOtherHeads": 0,
+  "result": "passed",
+  "at": "2026-12-16T17:06:55.663Z"
+}

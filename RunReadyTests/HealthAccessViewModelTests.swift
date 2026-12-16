@@ -50,3 +50,33 @@ extension HealthAccessViewModelTests {
         }
     }
 }
+
+extension HealthAccessViewModelTests {
+    // S-02
+    @Test func explanationAndRequestingLabelMatchTheFrames() {
+        let model = viewModel(access: CountingHealthAccessRepository())
+
+        #expect(
+            model.explanation
+                == "RunReady uses four things from Apple Health. It only reads them, and they stay on your device.")
+        #expect(model.requestingLabel == "Waiting for Apple Health")
+    }
+
+    // S-22
+    @Test func aReadFailureShowsTheFrameMessage() async {
+        let model = viewModel(access: CountingHealthAccessRepository(error: .readFailed))
+
+        _ = await model.requestAccess()
+
+        #expect(model.state == .failed(message: "Health access couldn\u{2019}t be requested."))
+    }
+
+    // S-23
+    @Test func anUnavailableHealthStoreShowsTheFrameMessage() async {
+        let model = viewModel(access: CountingHealthAccessRepository(error: .unavailable))
+
+        _ = await model.requestAccess()
+
+        #expect(model.state == .failed(message: "Apple Health isn\u{2019}t available on this device."))
+    }
+}

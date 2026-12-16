@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-18-apply-the-approved-design-to-welcome-health-access-an",
+  "step": "P3",
+  "attempt": 2,
+  "skill": "cp-implement",
+  "skillHash": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+  "mode": "resume",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:d40bc02773de7b9e3f82c5f12acf16939b6e7c2b0f42b766c0c0f99bb04e0c4c"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:75701d45b061e13c358b9606cac8d9b34023c723fa4ca700b278c45e65694e52"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:10dd502a08fb8835321a939995126f5e8f7b663453d86f009d8ea7febaa66c27"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:d40bc02773de7b9e3f82c5f12acf16939b6e7c2b0f42b766c0c0f99bb04e0c4c"
+    },
+    {
+      "path": "evidence/targeted/P3-a2.json",
+      "sha256": "sha256:bd92cff135cb73d70be8daf62bf4b86de0f5132bfc0b89f797ee871608856300"
+    }
+  ],
+  "status": "completed",
+  "summary": "P3 done: Today loads once at launch. Confirmed at run time with temporary NSLog (removed): a launch showed load, then scenePhase -> active with loadedDay set, then a second load. Fix: TodayViewModel.scenePhaseChanged(to:) reloads on active only after a background was seen (mark cleared on load); TodayView passes the phase; refresh() removed and its test in TodayLiveStatesTests moved to background then active. Parameterized reload test in TodayViewModelTests (4 cases); deliberate-break on TodayViewModel.swift went red (pass). Also fixed S-24/S-11 explanation wrap (vertical fixedSize), chip wider than row (DesignChipFlow limits to row width, DesignChip wraps) and stacked TodayHeader at accessibility sizes. Maestro: today-demo.yaml updated, new today-fixtures, welcome-health-access flows, capture and capture-ax flows (S-12, S-21..S-23 wait for their state element). Rows 3.1-3.6, 3.12, 3.13 passed in the last round (3.1 failed once earlier because the simulator held a deliberately broken build). Manual rows 3.7-3.11 left for humans; S-14 not compared (preview only).",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    ".maestro/capture-ax/today-states-ax.yaml",
+    ".maestro/capture/today-states.yaml",
+    ".maestro/capture/welcome-health-access.yaml",
+    ".maestro/flows/today-demo.yaml",
+    ".maestro/flows/today-fixtures.yaml",
+    ".maestro/flows/welcome-health-access.yaml",
+    "RunReady/Design/DesignChip.swift",
+    "RunReady/Design/DesignChipFlow.swift",
+    "RunReady/Features/Today/RecommendationTodayContent.swift",
+    "RunReady/Features/Today/TodayHeader.swift",
+    "RunReady/Features/Today/TodayView.swift",
+    "RunReady/Features/Today/TodayViewModel.swift",
+    "RunReadyTests/TodayLiveStatesTests.swift",
+    "RunReadyTests/TodayViewModelTests.swift"
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.1",
+      "target": "maestro test .maestro/flows",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 3,
+      "log": "evidence/targeted/P3-a2-r3.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.2",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 3,
+      "log": "evidence/targeted/P3-a2-r3.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.3",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 3,
+      "log": "evidence/targeted/P3-a2-r3.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.4",
+      "target": "sh -c 'for m in light dark; do xcrun simctl ui booted appearance $m && maestro test -e MODE=$m -e SHOTS=.build/qa/run-18 .maestro/capture || exit 1; done'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 3,
+      "log": "evidence/targeted/P3-a2-r3.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.5",
+      "target": "sh -c 'xcrun simctl ui booted content_size accessibility-extra-extra-extra-large && for m in light dark; do xcrun simctl ui booted appearance $m && maestro test -e MODE=$m -e SHOTS=.build/qa/run-18 .maestro/capture-ax || exit 1; done; xcrun simctl ui booted content_size large'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 3,
+      "log": "evidence/targeted/P3-a2-r3.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.6",
+      "target": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 3,
+      "log": "evidence/targeted/P3-a2-r3.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.12",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/TodayViewModelTests test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 3,
+      "log": "evidence/targeted/P3-a2-r3.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.13",
+      "target": "sh -c '! grep -rnE \"Color\\(|UIColor\\(|#[0-9A-Fa-f]{6}|\\.(red|orange|blue|green|gray|white|black|primary|secondary)([^A-Za-z]|$)\" RunReady/Features/Welcome RunReady/Features/HealthAccess RunReady/Features/Today'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 3,
+      "log": "evidence/targeted/P3-a2-r3.log"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-18-apply-the-approved-design-to-welcome-health-access-an",
+  "step": "P3",
+  "commitSha": "a3c66a780675bb98ee53d268d5772cc1cfe07761",
+  "parentSha": "069547d3fb7cca32dbfc8e22757c9cf5807d3927",
+  "planHash": "sha256:d40bc02773de7b9e3f82c5f12acf16939b6e7c2b0f42b766c0c0f99bb04e0c4c",
+  "requirementsHash": "sha256:75701d45b061e13c358b9606cac8d9b34023c723fa4ca700b278c45e65694e52",
+  "phaseHash": "sha256:f621d2f42edc462b484ff291feb8a2a8a71f9187244e2e869305e9a21842ff0b",
+  "codeTreeHash": "sha256:679dc74ecb24f79ec9e6d7693f0e19f968eb45eb88ebbd71e06acd9ebc32e11b",
+  "changedFiles": [
+    ".maestro/capture-ax/today-states-ax.yaml",
+    ".maestro/capture/today-states.yaml",
+    ".maestro/capture/welcome-health-access.yaml",
+    ".maestro/flows/today-demo.yaml",
+    ".maestro/flows/today-fixtures.yaml",
+    ".maestro/flows/welcome-health-access.yaml",
+    "RunReady/Design/DesignChip.swift",
+    "RunReady/Design/DesignChipFlow.swift",
+    "RunReady/Features/Today/RecommendationTodayContent.swift",
+    "RunReady/Features/Today/TodayHeader.swift",
+    "RunReady/Features/Today/TodayView.swift",
+    "RunReady/Features/Today/TodayViewModel.swift",
+    "RunReadyTests/TodayLiveStatesTests.swift",
+    "RunReadyTests/TodayViewModelTests.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": ".maestro/capture-ax/today-states-ax.yaml",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": ".maestro/capture/today-states.yaml",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": ".maestro/capture/welcome-health-access.yaml",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": ".maestro/flows/today-demo.yaml",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": ".maestro/flows/today-fixtures.yaml",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": ".maestro/flows/welcome-health-access.yaml",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Design/DesignChip.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Design/DesignChipFlow.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/RecommendationTodayContent.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/TodayHeader.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/TodayView.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/TodayViewModel.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/TodayLiveStatesTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/TodayViewModelTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/P3-a2.json",
+    "sha256": "sha256:3439d79c8b2e93e72de4dcb9574cf22cf0c625f6b7dc9a57675119dff3807d4d"
+  },
+  "adopted": false,
+  "at": "2026-12-16T17:06:01.663Z"
+}

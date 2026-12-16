@@ -94,8 +94,10 @@ extension TodayLiveStatesTests {
         let model = liveViewModel(repository: DemoFailingRecoveryInputsRepository(error: .healthUnavailable))
 
         #expect(!model.disclaimer.localizedCaseInsensitiveContains("synthetic"))
+        #expect(model.disclaimer == "Experimental guidance, not medical advice.")
         let demo = DemoDependencies.todayViewModel(fixture: .keep, repository: DemoTrainingPlanRepository())
         #expect(demo.disclaimer.contains("synthetic"))
+        #expect(demo.disclaimer == "Experimental guidance from synthetic data, not medical advice.")
     }
 
     // With no planned workout, so Today says there is no training plan yet.
@@ -141,8 +143,32 @@ extension TodayLiveStatesTests {
         let model = liveViewModel(repository: repository)
 
         await model.load()
-        await model.refresh()
+        await model.scenePhaseChanged(to: .background)
+        await model.scenePhaseChanged(to: .active)
 
         #expect(await repository.days.count == 2)
+    }
+
+    @Test func guidanceMessageIsTheFrameTextAndRetryReloads() async {
+        let repository = ScriptedRecoveryInputsRepository([.failure(.healthUnavailable), .success(demoInputs(.keep))])
+        let model = liveViewModel(repository: repository)
+
+        await model.load()
+        guard case let .healthAccessGuidance(display) = model.state else {
+            Issue.record("Expected Health access guidance, got \(model.state)")
+            return
+        }
+        #expect(
+            display.message
+                == "RunReady found no heart rate variability, resting heart rate, sleep or running data. "
+                + "Check in the Health app that RunReady can read them.")
+        #expect(!display.message.localizedCaseInsensitiveContains("denied"))
+
+        await model.retry()
+
+        guard case .ready = model.state else {
+            Issue.record("Expected a ready state after retry, got \(model.state)")
+            return
+        }
     }
 }

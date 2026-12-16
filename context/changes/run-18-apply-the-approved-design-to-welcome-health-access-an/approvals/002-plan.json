@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-18-apply-the-approved-design-to-welcome-health-access-an",
+  "seq": 2,
+  "subject": "plan",
+  "decision": "rejected",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:3bfbe2aa798978c8d6101f64a1cea10daad27865baf8d66dd3859101491f9b38"
+    },
+    {
+      "path": "reviews/plan-review-r2.md",
+      "sha256": "sha256:5c3b139770ad0dd3fbe56f9f3b7c80bd41dd94b06e5108457ed13922f486db0e"
+    }
+  ],
+  "note": "Fix F6 (add TodayViewModelTests.swift:276, five strings, search also covers the escaped middle dot) and F7 (chip count may differ in AC-1 evidence). Nothing else changes. Decided by the orchestrating agent under the user's delegation.",
+  "at": "2026-12-15T16:36:07.511Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "8632c501bf2ec941",
+    "kind": "plan"
+  }
+}

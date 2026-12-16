@@ -42,6 +42,15 @@ enum DemoDependencies {
         }
     }
 
+    /// The Health access ViewModel for `-healthAccess <outcome>`: a synthetic repository, so no system prompt appears.
+    static func healthAccessViewModel(outcome: DemoHealthAccessRepository.Outcome) -> HealthAccessViewModel {
+        withDependencies {
+            $0.healthAccessRepository = DemoHealthAccessRepository(outcome: outcome)
+        } operation: {
+            HealthAccessViewModel()
+        }
+    }
+
     /// The onboarding ViewModel for Demo Mode. It saves into the shared demo repository, never the live store.
     static func onboardingViewModel(
         repository: any TrainingPlanRepository, onSaved: @escaping () -> Void = {}

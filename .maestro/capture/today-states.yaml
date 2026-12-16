@@ -1,0 +1,77 @@
+appId: dev.runready.app
+---
+# Capture flow for AC-1, AC-4, AC-8. Run with -e MODE=light|dark -e SHOTS=<dir>.
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: keep
+- assertVisible:
+    id: "today.headline"
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-07-${MODE}
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: reduce
+- assertVisible:
+    id: "today.headline"
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-08-${MODE}
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: rest
+- assertVisible:
+    id: "today.headline"
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-09-${MODE}
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: loading
+- assertVisible:
+    id: "today.loading"
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-10-${MODE}
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: missingSleep
+- assertVisible:
+    id: "today.completeness"
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-11-${MODE}
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: healthGuidance
+- assertVisible:
+    id: "today.healthGuidance"
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-13-${MODE}
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: notEnoughHistory
+- assertVisible:
+    id: "today.completeness"
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-24-${MODE}
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: retry
+- extendedWaitUntil:
+    visible:
+      id: "today.error"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-12-${MODE}

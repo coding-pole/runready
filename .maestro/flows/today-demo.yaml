@@ -18,3 +18,7 @@ appId: dev.runready.app
     id: "today.rationale"
 - assertVisible:
     id: "today.disclaimer"
+- assertVisible:
+    id: "today.headline"
+- assertVisible:
+    text: "Go run."

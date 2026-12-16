@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-18-apply-the-approved-design-to-welcome-health-access-an",
+  "step": "R1",
+  "attempt": 1,
+  "mode": "fix-review",
+  "parentSha": "34eace7f183cd0e591a7f7bc07a61936c026a9db",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-16T17:22:05.645Z",
+      "worktreeTree": "d9ea9adb9b66e4ac06ab4637be76a7346f126bb6",
+      "log": "evidence/targeted/R1-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": null,
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "profile full_check",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 3963,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": [
+    {
+      "at": "2026-12-16T17:10:48.574Z",
+      "file": "RunReady/Features/Today/TodayViewModel.swift",
+      "test": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/TodayViewModelLoadTests test",
+      "brokeFile": true,
+      "exitCode": 65,
+      "wentRed": true,
+      "restored": true
+    }
+  ]
+}

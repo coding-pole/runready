@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-18-apply-the-approved-design-to-welcome-health-access-an",
+  "repository": "coding-pole/runready",
+  "remote": "origin",
+  "branch": "cp/run-18-apply-the-approved-design-to-welcome-health-access-an",
+  "base": "main",
+  "prNumber": 7,
+  "prUrl": "https://github.com/coding-pole/runready/pull/7",
+  "headSha": "f8281afdfe44476f10fd8543cea3d26510809680",
+  "verifiedSha": "ee12f624fcbf2c688229719ce27c2a58a2d1c3da",
+  "codeTreeHash": "sha256:c52dbc7a8f634109c8216136743608298341aa35c5506e3355b44a25039000b9",
+  "adopted": false,
+  "at": "2026-12-16T17:22:23.353Z"
+}

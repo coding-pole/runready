@@ -1,16 +1,15 @@
 import SwiftUI
 
-/// Today's neutral states: no run planned (S-15, S-25), no plan (S-14) and a failed read (S-12).
+/// Today's neutral states: no run planned (S-15, S-25), no plan (S-14), failed (S-12) and Health guidance (S-13).
 struct QuietTodayContent: View {
     let viewModel: TodayViewModel
     let onShowWeek: () -> Void
-    @Environment(\.designTheme) private var theme
 
     var body: some View {
         GeometryReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: DesignSpace.l) {
-                    header
+                    TodayHeader(viewModel: viewModel)
                     Spacer(minLength: DesignSpace.section)
                     stateContent
                     Spacer(minLength: DesignSpace.section)
@@ -22,20 +21,6 @@ struct QuietTodayContent: View {
             .scrollBounceBehavior(.basedOnSize)
         }
         .themedScreen(.neutral)
-    }
-
-    private var header: some View {
-        HStack {
-            Text(viewModel.dateText)
-                .designFont(.body)
-                .foregroundStyle(theme.colors.textSoft)
-                .accessibilityIdentifier(A11yID.Today.title)
-            Spacer()
-            if viewModel.isDemo {
-                DemoBadge(label: viewModel.demoLabel)
-                    .accessibilityIdentifier(A11yID.Today.demoBadge)
-            }
-        }
     }
 
     @ViewBuilder private var stateContent: some View {
@@ -63,7 +48,15 @@ struct QuietTodayContent: View {
                     .buttonStyle(.designPrimary)
                     .accessibilityIdentifier(A11yID.Today.retry)
             }
-        case .loading, .incompleteData, .ready, .healthAccessGuidance:
+        case let .healthAccessGuidance(display):
+            VStack(alignment: .leading, spacing: DesignSpace.m) {
+                heading(display.title, identifier: A11yID.Today.healthGuidance)
+                Text(display.message).designFont(.body)
+                Button(viewModel.retryLabel) { Task { await viewModel.retry() } }
+                    .buttonStyle(.designPrimary)
+                    .accessibilityIdentifier(A11yID.Today.healthGuidanceRetry)
+            }
+        case .loading, .incompleteData, .ready:
             EmptyView()
         }
     }

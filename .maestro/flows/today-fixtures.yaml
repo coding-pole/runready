@@ -1,0 +1,88 @@
+appId: dev.runready.app
+---
+# One launch per Today state, in Demo Mode (D7: "." matches the typographic apostrophe).
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: reduce
+- assertVisible:
+    id: "today.demoBadge"
+- assertVisible:
+    text: "Go easy."
+- assertVisible:
+    id: "today.category"
+- assertVisible:
+    text: "Reduce: run easy instead"
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: rest
+- assertVisible:
+    id: "today.demoBadge"
+- assertVisible:
+    text: "Rest up."
+- assertVisible:
+    text: "Rest: skip today.s run"
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: missingSleep
+- assertVisible:
+    id: "today.demoBadge"
+- assertVisible:
+    text: "Your call."
+- assertVisible:
+    text: "Not enough data for a recommendation."
+- assertVisible:
+    id: "today.completeness"
+- assertNotVisible:
+    id: "today.category"
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: notEnoughHistory
+- assertVisible:
+    id: "today.demoBadge"
+- assertVisible:
+    text: "Still learning your normal."
+- assertNotVisible:
+    id: "today.category"
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: loading
+- assertVisible:
+    id: "today.demoBadge"
+- assertVisible:
+    id: "today.loading"
+- assertVisible:
+    text: "One sec.*"
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: retry
+- assertVisible:
+    id: "today.demoBadge"
+- assertVisible:
+    id: "today.error"
+- tapOn:
+    id: "today.retry"
+- assertVisible:
+    id: "today.headline"
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: healthGuidance
+- assertVisible:
+    id: "today.demoBadge"
+- assertVisible:
+    id: "today.healthGuidance"
+- assertVisible:
+    id: "today.healthGuidanceRetry"

@@ -13,11 +13,10 @@ final class HealthAccessViewModel {
 
     private(set) var state: State = .ready
     let title = "Read your Health data"
-    let explanation =
-        "RunReady reads these four things from Apple Health to recommend today's training. "
-        + "It only reads, never writes, and the data stays on your device."
+    let explanation = "RunReady uses four things from Apple Health. It only reads them, and they stay on your device."
     let allowLabel = "Continue"
     let retryLabel = "Try again"
+    let requestingLabel = "Waiting for Apple Health"
 
     /// The read-only inputs, shown before any system prompt appears.
     let readTypeLabels: [String] = HealthReadType.allCases.map { HealthAccessViewModel.label($0) }
@@ -34,9 +33,9 @@ final class HealthAccessViewModel {
         } catch {
             switch error {
             case .unavailable:
-                state = .failed(message: "Apple Health isn't available on this device.")
+                state = .failed(message: "Apple Health isn\u{2019}t available on this device.")
             case .readFailed:
-                state = .failed(message: "Health access couldn't be requested. Try again.")
+                state = .failed(message: "Health access couldn\u{2019}t be requested.")
             }
             return false
         }

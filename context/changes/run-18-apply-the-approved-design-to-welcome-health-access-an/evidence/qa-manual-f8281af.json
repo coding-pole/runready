@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-18-apply-the-approved-design-to-welcome-health-access-an",
+  "headSha": "f8281afdfe44476f10fd8543cea3d26510809680",
+  "codeTreeHash": "sha256:c52dbc7a8f634109c8216136743608298341aa35c5506e3355b44a25039000b9",
+  "entries": [
+    {
+      "ac": "AC-1",
+      "result": "pass",
+      "note": "Checked by the orchestrating agent under the user's delegation, not by the user: opened every S-01, S-02, S-07 to S-14 and S-21 to S-24 capture beside its frame, light and dark. Layout, theme and shape match. Accepted copy differences: suggestion line, template rationale and chips, Rest card shows the planned session, S-14 keeps its existing text and has no button. S-14 rendered from the same view in a throwaway test, not the Xcode preview canvas.",
+      "at": "2026-12-16T17:25:14.950Z",
+      "relay": {
+        "via": "agent",
+        "key": "33a27ab6f561d1c5",
+        "kind": "manual-qa"
+      }
+    },
+    {
+      "ac": "AC-2",
+      "result": "pass",
+      "note": "Checked by the orchestrating agent under the user's delegation, not by the user: colour guard clean; all 72 theme colour values in DesignTokens.swift equal tokens.json (script).",
+      "at": "2026-12-16T17:25:22.397Z",
+      "relay": {
+        "via": "agent",
+        "key": "ae4022ed61ba9c9a",
+        "kind": "manual-qa"
+      }
+    },
+    {
+      "ac": "AC-4",
+      "result": "pass",
+      "note": "Checked by the orchestrating agent under the user's delegation, not by the user: S-07, S-08 and S-09 in light and dark all show the readiness chip and the suggestion line as text; the Maestro flows assert them.",
+      "at": "2026-12-16T17:25:23.035Z",
+      "relay": {
+        "via": "agent",
+        "key": "bc5b758b58fb3e72",
+        "kind": "manual-qa"
+      }
+    },
+    {
+      "ac": "AC-6",
+      "result": "pass",
+      "note": "Checked by the orchestrating agent under the user's delegation, not by the user: opened all 40 largest-text captures of Keep, Reduce, Rest and incomplete data. Everything scrolls into view with no ellipsis and nothing left under the tab bar at the end. The word 'recommendation' breaks across lines, as the plan accepts.",
+      "at": "2026-12-16T17:25:23.678Z",
+      "relay": {
+        "via": "agent",
+        "key": "b7c945765478fc7e",
+        "kind": "manual-qa"
+      }
+    },
+    {
+      "ac": "AC-8",
+      "result": "pass",
+      "note": "Checked by the orchestrating agent under the user's delegation, not by the user: Demo badge visible in S-07 to S-13 and S-24, disclaimer visible in S-07, S-08, S-09, S-11 and S-24, light and dark.",
+      "at": "2026-12-16T17:25:24.337Z",
+      "relay": {
+        "via": "agent",
+        "key": "1a7b7e30ab9e253c",
+        "kind": "manual-qa"
+      }
+    }
+  ]
+}

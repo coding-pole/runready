@@ -15,200 +15,23 @@
     "baseBranch": "main",
     "baseSha": "9d103949ede53f5f39cc15ef4ca36d2c7798ba73"
   },
-  "stage": "implementing",
+  "stage": "verifying",
   "status": "active",
-  "currentStep": "R1",
+  "currentStep": null,
   "attempt": {
-    "startedAt": "2026-12-16T19:18:23.931Z",
+    "startedAt": "2026-12-16T19:18:28.204Z",
     "finishedAt": null,
-    "step": "R1",
+    "step": null,
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "715c2d29917e81ad4032c4583ff3cf69724c53a5",
-      "handoff": {
-        "path": "handoffs/R1-a1.json",
-        "sha256": "sha256:63cf0595f37a0f2fb6142ee97070fd1c05f532bca234d50db0568a0610b6c442"
-      },
-      "changedFiles": [
-        "Packages/RunReadyKit/Sources/Data/Dependencies/WorkoutLedgerRepositoryKey.swift",
-        "Packages/RunReadyKit/Sources/Data/Health/LiveWorkoutChangeMonitor.swift",
-        "Packages/RunReadyKit/Sources/Data/Persistence/LiveWorkoutLedgerRepository.swift",
-        "Packages/RunReadyKit/Sources/Data/Persistence/TrackedWorkoutRecord.swift",
-        "Packages/RunReadyKit/Sources/DemoData/DemoWorkoutLedgerRepository.swift",
-        "Packages/RunReadyKit/Sources/Domain/Rating/IngestCompletedRuns.swift",
-        "Packages/RunReadyKit/Sources/Domain/Rating/TrackedWorkout.swift",
-        "Packages/RunReadyKit/Sources/Domain/Rating/WorkoutLedgerRepository.swift",
-        "Packages/RunReadyKit/Tests/DataTests/RemovedLedgerEntryTests.swift",
-        "Packages/RunReadyKit/Tests/DomainTests/LedgerFakes.swift",
-        "Packages/RunReadyKit/Tests/DomainTests/RemovedWorkoutsTests.swift",
-        "RunReady/Composition/A11yID.swift",
-        "RunReady/Design/DemoBadge.swift",
-        "RunReady/Design/DesignChoiceStyle.swift",
-        "RunReady/Design/DesignTokens.swift",
-        "RunReady/Features/Today/CompletedTodayContent.swift",
-        "RunReady/Features/Today/RatingCardView.swift",
-        "RunReady/Features/Today/TodayViewModel+Completed.swift",
-        "RunReady/Features/Week/WeekView.swift",
-        "RunReady/RunReadyApp.swift",
-        "RunReadyTests/RatingTestFakes.swift",
-        "RunReadyTests/TodayRemovedAndGrantTests.swift"
-      ],
-      "scope": [
-        {
-          "path": "Packages/RunReadyKit/Sources/Data/Dependencies/WorkoutLedgerRepositoryKey.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/Data/Health/LiveWorkoutChangeMonitor.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/Data/Persistence/LiveWorkoutLedgerRepository.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/Data/Persistence/TrackedWorkoutRecord.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/DemoData/DemoWorkoutLedgerRepository.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/Domain/Rating/IngestCompletedRuns.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/Domain/Rating/TrackedWorkout.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Sources/Domain/Rating/WorkoutLedgerRepository.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Tests/DataTests/RemovedLedgerEntryTests.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Tests/DomainTests/LedgerFakes.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "Packages/RunReadyKit/Tests/DomainTests/RemovedWorkoutsTests.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Composition/A11yID.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Design/DemoBadge.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Design/DesignChoiceStyle.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Design/DesignTokens.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Today/CompletedTodayContent.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Today/RatingCardView.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Today/TodayViewModel+Completed.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Week/WeekView.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/RunReadyApp.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReadyTests/RatingTestFakes.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReadyTests/TodayRemovedAndGrantTests.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        }
-      ],
-      "skillAttempt": {
-        "startedAt": "2026-12-16T18:57:09.042Z",
-        "finishedAt": null,
-        "step": "R1",
-        "skill": "cp-implement",
-        "mode": "fix-feedback",
-        "details": {
-          "stepKey": "R1",
-          "parent": "715c2d29917e81ad4032c4583ff3cf69724c53a5"
-        },
-        "id": "implement-R1-a1",
-        "kind": "skill",
-        "intent": "cp-implement R1",
-        "number": 1,
-        "handoffRepairs": 0,
-        "repairBaseline": null
-      }
+      "parent": "eb6992dc7cbd71f2bed753a7eb33bf3924805cf3",
+      "tree": "sha256:7b9ead0639ed8af7df501b1d2b84036c101377837806f74238c6b37b5cae2cf5",
+      "reason": "local check record"
     },
-    "id": "checkpoint-R1-1",
-    "kind": "checkpoint",
-    "intent": "checkpoint commit R1"
+    "id": "context-verify-eb6992d",
+    "kind": "context-commit",
+    "intent": "context-only commit with the local check record"
   },
   "budgets": {
     "checkRepairs": {
@@ -243,9 +66,9 @@
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/run-12-iphone-post-run-feedback-and-rating-attribution",
     "branch": "cp/run-12-iphone-post-run-feedback-and-rating-attribution",
-    "lastCheckpoint": "3ad713962cd783fc7fda714052ce97ebec732893",
-    "verifiedSha": "3ad713962cd783fc7fda714052ce97ebec732893",
-    "verifiedTree": "sha256:ab243a648f0f579ed8f00219e5e9330a98bcdc0d7c688521b28dc314fe3a611e"
+    "lastCheckpoint": "eb6992dc7cbd71f2bed753a7eb33bf3924805cf3",
+    "verifiedSha": "eb6992dc7cbd71f2bed753a7eb33bf3924805cf3",
+    "verifiedTree": "sha256:7b9ead0639ed8af7df501b1d2b84036c101377837806f74238c6b37b5cae2cf5"
   },
   "pr": {
     "number": 8,
@@ -253,17 +76,7 @@
     "url": "https://github.com/coding-pole/runready/pull/8",
     "finalSha": null
   },
-  "repair": {
-    "kind": "feedback",
-    "n": 1,
-    "step": "R1",
-    "mode": "fix-feedback",
-    "reason": "Bug-focused code review and frame comparison by the orchestrating agent",
-    "evidence": [
-      "feedback/rev-1.json"
-    ],
-    "revision": 1
-  },
+  "repair": null,
   "handoffRevision": 1,
   "blocker": null,
   "runner": {
@@ -278,5 +91,5 @@
     "cp-impl-review": "sha256:b5b78969db8b81cc53a894204a173d47e2eb4727db450f7f79dfd02cec4bee55"
   },
   "createdAt": "2026-12-16T17:26:32.786Z",
-  "updatedAt": "2026-12-16T19:18:23.931Z"
+  "updatedAt": "2026-12-16T19:18:28.204Z"
 }

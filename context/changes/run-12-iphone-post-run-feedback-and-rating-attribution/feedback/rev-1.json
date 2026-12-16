@@ -11,42 +11,60 @@
       "title": "Keep the HKHealthStore of the observer alive",
       "detail": "The store is a local variable, so nothing retains it after start returns and the observer query can stop. Hold it for the life of the app.",
       "location": "Packages/RunReadyKit/Sources/Data/Health/LiveWorkoutChangeMonitor.swift:12",
-      "status": "open"
+      "status": "fixed",
+      "step": "R1",
+      "commit": "eb6992dc7cbd71f2bed753a7eb33bf3924805cf3",
+      "outcomeDetail": "LiveWorkoutChangeMonitor.swift holds store and query"
     },
     {
       "id": "FB1.2",
       "title": "Workouts deleted in Health stay in the ledger",
       "detail": "Today stays on 'Run done.', the card stays pending and the week count is one too high. Rule: when a read succeeds AND returns at least one run, ledger entries inside the read window that are absent from it, and that do not merely overlap a present recording, are marked removed (a flag, never a row deletion, the rating is kept). Removed entries give no card, no completed state, no count, no rating factor, and do not win the overlap check, so a remaining recording of the same run is ingested. An entry that reappears is unmarked. An EMPTY read never marks anything, because HealthKit returns nothing when access is revoked. A failed read never marks anything. Test each case.",
       "location": "Packages/RunReadyKit/Sources/Domain IngestCompletedRuns",
-      "status": "open"
+      "status": "fixed",
+      "step": "R1",
+      "commit": "eb6992dc7cbd71f2bed753a7eb33bf3924805cf3",
+      "outcomeDetail": "IngestCompletedRuns reconcileRemoved, removed flag in ledger, tests"
     },
     {
       "id": "FB1.3",
       "title": "Completed state shows yesterday's pending run with today's details",
       "detail": "Use the full card only when the pending run is today's completed run. Otherwise show the normal completed summary with the compact 'yesterday' card under it. Test it.",
       "location": "RunReady/Features/Today/TodayViewModel+Completed.swift:25",
-      "status": "open"
+      "status": "fixed",
+      "step": "R1",
+      "commit": "eb6992dc7cbd71f2bed753a7eb33bf3924805cf3",
+      "outcomeDetail": "TodayViewModel+Completed.swift and CompletedTodayContent.swift, TodayRemovedAndGrantTests"
     },
     {
       "id": "FB1.4",
       "title": "Background delivery is enabled only before Health access is granted",
       "detail": "Enable it again after Health access is granted (idempotent, no second observer query), and log a failure through the Domain Logging protocol if one exists; otherwise leave it silent and say so. Test that the grant path triggers it through the Domain protocol.",
       "location": "RunReady/RunReadyApp.swift:16",
-      "status": "open"
+      "status": "fixed",
+      "step": "R1",
+      "commit": "eb6992dc7cbd71f2bed753a7eb33bf3924805cf3",
+      "outcomeDetail": "RunReadyApp.swift onContinue restarts monitor; no Logging protocol so silent"
     },
     {
       "id": "FB1.5",
       "title": "Rating choices are shorter than the frame",
       "detail": "The five choices of the full card are about 44 pt tall; frames S-16 and S-38 show about 56 pt. Match the frame (check context/design/screens/build.py for the exact value). Without a status notice the card and Later must still fit above the tab bar at the default size, or scroll.",
       "location": "RunReady/Features/Today rating card",
-      "status": "open"
+      "status": "fixed",
+      "step": "R1",
+      "commit": "eb6992dc7cbd71f2bed753a7eb33bf3924805cf3",
+      "outcomeDetail": "DesignChoiceStyle minHeight 56 on the full card"
     },
     {
       "id": "FB1.6",
       "title": "Demo badge menu target is under 44 pt",
       "detail": "Extend the hit area to at least 44 pt without changing how the badge looks. Remove the unused A11yID.Today.demoMenu, and the identifier on the hidden Week checkmark if nothing can query it.",
       "location": "RunReady/Design/DemoBadge.swift",
-      "status": "open"
+      "status": "fixed",
+      "step": "R1",
+      "commit": "eb6992dc7cbd71f2bed753a7eb33bf3924805cf3",
+      "outcomeDetail": "DemoBadge.swift hit area, unused IDs removed"
     }
   ],
   "prNumber": 8,

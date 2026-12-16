@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-18-apply-the-approved-design-to-welcome-health-access-an",
+  "step": "R1",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+  "mode": "fix-review",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:d40bc02773de7b9e3f82c5f12acf16939b6e7c2b0f42b766c0c0f99bb04e0c4c"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:75701d45b061e13c358b9606cac8d9b34023c723fa4ca700b278c45e65694e52"
+    },
+    {
+      "path": "reviews/impl-review-34eace7.md",
+      "sha256": "sha256:40a31563ca7b0c6896024bdd3a8b2ccbcbc80e78b803561df97a7a46378ff95b"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:10dd502a08fb8835321a939995126f5e8f7b663453d86f009d8ea7febaa66c27"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:d40bc02773de7b9e3f82c5f12acf16939b6e7c2b0f42b766c0c0f99bb04e0c4c"
+    },
+    {
+      "path": "evidence/targeted/R1-a1.json",
+      "sha256": "sha256:c851305e9e590b8a748acd8fb96193008de81aaeff3962b8f109a5c475fef39e"
+    }
+  ],
+  "status": "completed",
+  "summary": "R1 fix-review. F1: restored dateLineUsesNamedWeekdayAndMonthOnTheDemoClock byte for byte from 8bdd27e. F2: restored dependencyOverrideReachesTheViewModel byte for byte. Extra items 3-7 of the separate code review: (3) DemoCompositionTests asserts the expected state per fixture; (4) TodayViewModel.load() loadGeneration guard plus TodayViewModelLoadTests stale-load test (red without the guard, deliberate break pass); (5) TodayDisplay.plannedWorkoutAccessibilityLabel (Planned: tempo run, 30 min, replaced) applied in ReadyCard, unit-tested, no Maestro flow asserts that text; (6) Headline gap now a ScaledMetric(relativeTo largeTitle) = -52, unchanged at Large; (7) A11yIDTests gains today.headline and today.healthGuidanceRetry, LaunchConfigurationTests gains granted. New tests live in TodayViewModelLoadTests (own suite) because TodayViewModelTests reached the 400-line lint limit with the restored tests. No base test removed or weakened.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "RunReady/Features/Today/RecommendationTodayContent.swift",
+    "RunReady/Features/Today/TodayViewModel+Display.swift",
+    "RunReady/Features/Today/TodayViewModel.swift",
+    "RunReadyTests/A11yIDTests.swift",
+    "RunReadyTests/DemoCompositionTests.swift",
+    "RunReadyTests/LaunchConfigurationTests.swift",
+    "RunReadyTests/TodayViewModelLoadTests.swift",
+    "RunReadyTests/TodayViewModelTests.swift"
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": null,
+      "target": "xcrun swift test --package-path Packages/RunReadyKit",
+      "source": "profile full_check",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/R1-a1-r1.log"
+    }
+  ]
+}

@@ -84,11 +84,25 @@ struct RecommendationTodayContent: View {
 private struct Headline: View {
     let text: String
     let identifier: String?
-    /// Pulls the lines together, as the frame's 0.86 line height does.
-    private let lineGap: CGFloat = -52
 
     var body: some View {
-        let words = text.split(separator: " ").map(String.init)
+        HeadlineLines(words: text.split(separator: " ").map(String.init))
+            .dynamicTypeSize(...DynamicTypeSize.large)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(text)
+            .accessibilityAddTraits(.isHeader)
+            .accessibilityIdentifier(identifier ?? "")
+    }
+}
+
+/// The lines of the headline. The gap scales like the display font, so it stays in proportion below the Large size.
+/// It sits inside the size cap of `Headline`, so it does not grow above Large.
+private struct HeadlineLines: View {
+    let words: [String]
+    /// Pulls the lines together, as the frame's 0.86 line height does (-52 pt at the Large size).
+    @ScaledMetric(relativeTo: .largeTitle) private var lineGap: CGFloat = -52
+
+    var body: some View {
         VStack(alignment: .leading, spacing: lineGap) {
             ForEach(Array(words.enumerated()), id: \.offset) { _, word in
                 Text(word)
@@ -97,11 +111,6 @@ private struct Headline: View {
                     .minimumScaleFactor(0.5)
             }
         }
-        .dynamicTypeSize(...DynamicTypeSize.large)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(text)
-        .accessibilityAddTraits(.isHeader)
-        .accessibilityIdentifier(identifier ?? "")
     }
 }
 
@@ -115,6 +124,7 @@ private struct ReadyCard: View {
                     .designFont(.label)
                     .fixedSize(horizontal: false, vertical: true)
                     .strikethrough()
+                    .accessibilityLabel(display.plannedWorkoutAccessibilityLabel)
                     .accessibilityIdentifier(A11yID.Today.plannedWorkout)
                 Text(alternative)
                     .designFont(.heading)

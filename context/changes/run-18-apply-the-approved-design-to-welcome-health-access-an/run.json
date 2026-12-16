@@ -15,23 +15,102 @@
     "baseBranch": "main",
     "baseSha": "8bdd27e4ecd68def0415514b8a3c00dc9904c638"
   },
-  "stage": "verifying",
+  "stage": "implementing",
   "status": "active",
-  "currentStep": null,
+  "currentStep": "R1",
   "attempt": {
-    "startedAt": "2026-12-16T17:06:08.365Z",
+    "startedAt": "2026-12-16T17:22:10.860Z",
     "finishedAt": null,
-    "step": null,
+    "step": "R1",
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "a3c66a780675bb98ee53d268d5772cc1cfe07761",
-      "tree": "sha256:679dc74ecb24f79ec9e6d7693f0e19f968eb45eb88ebbd71e06acd9ebc32e11b",
-      "reason": "local check record"
+      "parent": "34eace7f183cd0e591a7f7bc07a61936c026a9db",
+      "handoff": {
+        "path": "handoffs/R1-a1.json",
+        "sha256": "sha256:d67ad311a3a81279b4f331c2dbb6e504fe31b6faa7d2735568abe94ef68204a6"
+      },
+      "changedFiles": [
+        "RunReady/Features/Today/RecommendationTodayContent.swift",
+        "RunReady/Features/Today/TodayViewModel+Display.swift",
+        "RunReady/Features/Today/TodayViewModel.swift",
+        "RunReadyTests/A11yIDTests.swift",
+        "RunReadyTests/DemoCompositionTests.swift",
+        "RunReadyTests/LaunchConfigurationTests.swift",
+        "RunReadyTests/TodayViewModelLoadTests.swift",
+        "RunReadyTests/TodayViewModelTests.swift"
+      ],
+      "scope": [
+        {
+          "path": "RunReady/Features/Today/RecommendationTodayContent.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Features/Today/TodayViewModel+Display.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Features/Today/TodayViewModel.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReadyTests/A11yIDTests.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReadyTests/DemoCompositionTests.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReadyTests/LaunchConfigurationTests.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReadyTests/TodayViewModelLoadTests.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReadyTests/TodayViewModelTests.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        }
+      ],
+      "skillAttempt": {
+        "startedAt": "2026-12-16T17:08:50.883Z",
+        "finishedAt": null,
+        "step": "R1",
+        "skill": "cp-implement",
+        "mode": "fix-review",
+        "details": {
+          "stepKey": "R1",
+          "parent": "34eace7f183cd0e591a7f7bc07a61936c026a9db"
+        },
+        "id": "implement-R1-a1",
+        "kind": "skill",
+        "intent": "cp-implement R1",
+        "number": 1,
+        "handoffRepairs": 0,
+        "repairBaseline": null
+      }
     },
-    "id": "context-verify-a3c66a7",
-    "kind": "context-commit",
-    "intent": "context-only commit with the local check record"
+    "id": "checkpoint-R1-1",
+    "kind": "checkpoint",
+    "intent": "checkpoint commit R1"
   },
   "budgets": {
     "checkRepairs": {
@@ -39,7 +118,7 @@
       "max": 2
     },
     "reviewRepairs": {
-      "used": 0,
+      "used": 1,
       "max": 2
     },
     "qaRepairs": {
@@ -47,11 +126,11 @@
       "max": 2
     },
     "repairTotal": {
-      "used": 0,
+      "used": 1,
       "max": 8
     }
   },
-  "repairCount": 0,
+  "repairCount": 1,
   "lastApprovedPlan": "sha256:d40bc02773de7b9e3f82c5f12acf16939b6e7c2b0f42b766c0c0f99bb04e0c4c",
   "pins": {
     "requirements": "sha256:75701d45b061e13c358b9606cac8d9b34023c723fa4ca700b278c45e65694e52",
@@ -71,12 +150,21 @@
     "verifiedTree": "sha256:679dc74ecb24f79ec9e6d7693f0e19f968eb45eb88ebbd71e06acd9ebc32e11b"
   },
   "pr": {
-    "number": null,
-    "headSha": null,
-    "url": null,
+    "number": 7,
+    "headSha": "34eace7f183cd0e591a7f7bc07a61936c026a9db",
+    "url": "https://github.com/coding-pole/runready/pull/7",
     "finalSha": null
   },
-  "repair": null,
+  "repair": {
+    "kind": "review",
+    "n": 1,
+    "step": "R1",
+    "mode": "fix-review",
+    "reason": "blocking review findings F1",
+    "evidence": [
+      "reviews/impl-review-34eace7.md"
+    ]
+  },
   "handoffRevision": 1,
   "blocker": null,
   "runner": {
@@ -86,8 +174,9 @@
   "skillHashes": {
     "cp-plan": "sha256:8b1f0a395c73a8412b99080efd2b9e8887248b8eda7df9f3680fdb92c2069f6b",
     "cp-plan-review": "sha256:bfe73439a6830b66cd074fe04ee68e35ab9d2e0e6e112d6e18f976de879f5334",
-    "cp-implement": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94"
+    "cp-implement": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+    "cp-impl-review": "sha256:b5b78969db8b81cc53a894204a173d47e2eb4727db450f7f79dfd02cec4bee55"
   },
   "createdAt": "2026-12-15T16:12:47.283Z",
-  "updatedAt": "2026-12-16T17:06:08.365Z"
+  "updatedAt": "2026-12-16T17:22:10.860Z"
 }

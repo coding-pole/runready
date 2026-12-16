@@ -28,6 +28,8 @@ final class TodayViewModel {
     private(set) var loadedDay: LocalDay?
     /// Set when the app went to the background after the last load, so the next activation reloads.
     private var wasInBackground = false
+    /// Counts the loads started. A load whose number is no longer current was overtaken and drops its result.
+    private var loadGeneration = 0
 
     @ObservationIgnored @Dependency(\.appClock) private var clock
     @ObservationIgnored @Dependency(\.plannedWorkoutSource) private var plannedWorkouts
@@ -75,20 +77,26 @@ final class TodayViewModel {
     }
 
     func load() async {
+        loadGeneration += 1
+        let generation = loadGeneration
         state = .loading
         loadedDay = currentDay
         wasInBackground = false
         do {
+            let newState: State
             switch try await ResolveTodaySession(clock: clock, source: plannedWorkouts)() {
             case .scheduled:
                 let today = try await LoadTodayRecommendation(clock: clock, repository: repository, decider: decider)()
-                state = Self.state(for: today)
+                newState = Self.state(for: today)
             case let .unscheduled(next):
-                state = .unscheduled(Self.unscheduledDisplay(next: next, calendar: localizedCalendar))
+                newState = .unscheduled(Self.unscheduledDisplay(next: next, calendar: localizedCalendar))
             case .noPlan:
-                state = Self.state(for: .noTrainingPlan)
+                newState = Self.state(for: .noTrainingPlan)
             }
+            guard generation == loadGeneration else { return }
+            state = newState
         } catch {
+            guard generation == loadGeneration else { return }
             state = Self.state(for: error)
         }
     }

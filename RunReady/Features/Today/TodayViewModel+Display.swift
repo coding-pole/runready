@@ -27,6 +27,13 @@ extension TodayViewModel {
         let theme: DesignTheme
         let headline: String
         let cheer: String
+
+        /// What VoiceOver reads for the planned line. With an alternative the line is struck through, which is
+        /// silent, so the label says it was replaced ("Planned: tempo run, 30 min, replaced").
+        var plannedWorkoutAccessibilityLabel: String {
+            let planned = "Planned: " + plannedWorkout.prefix(1).lowercased() + plannedWorkout.dropFirst()
+            return alternative == nil ? planned : planned + ", replaced"
+        }
     }
 
     struct FactorRow: Equatable, Identifiable {

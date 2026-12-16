@@ -43,6 +43,33 @@ private func countingViewModel() -> (TodayViewModel, GatedRecoveryInputsReposito
 }
 
 extension TodayViewModelTests {
+    // Regression: the fixed Demo clock's calendar has an empty root locale, which rendered "M12 1, Tue".
+    @Test func dateLineUsesNamedWeekdayAndMonthOnTheDemoClock() {
+        let viewModel = demoViewModel(.keep)
+
+        #expect(viewModel.dateText.contains("Tuesday"))
+        #expect(viewModel.dateText.contains("December"))
+        #expect(!viewModel.dateText.contains("M12"))
+    }
+
+    // F1 guard: a dependency override must reach a ViewModel created inside it.
+    @Test func dependencyOverrideReachesTheViewModel() async {
+        let repository = GatedRecoveryInputsRepository(inputs: demoInputs(.keep), isOpen: true)
+        let viewModel = withDependencies {
+            $0.appClock = DemoClock.clock
+            $0.plannedWorkoutSource = DemoFixtureWorkoutSource(fixture: .keep)
+            $0.recoveryInputsRepository = repository
+            $0.recommendationDecider = FixedOutcomeDecider(outcome: .failed)
+        } operation: {
+            TodayViewModel(isDemo: false)
+        }
+
+        await viewModel.load()
+
+        #expect(await repository.callCount == 1)
+        #expect(readyDisplay(viewModel) != nil)
+    }
+
     // Launch activation and inactive to active must not run a second load; only a trip through the background does.
     @Test(arguments: [
         ([ScenePhase.active], 1),
@@ -52,10 +79,8 @@ extension TodayViewModelTests {
     ])
     func sceneActivationReloadsOnlyAfterTheBackground(phases: [ScenePhase], loads: Int) async {
         let (viewModel, repository) = countingViewModel()
-
         await viewModel.load()
         for phase in phases { await viewModel.scenePhaseChanged(to: phase) }
-
         #expect(await repository.callCount == loads)
     }
 

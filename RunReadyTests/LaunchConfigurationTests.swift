@@ -7,7 +7,8 @@ import Testing
 
 extension LaunchConfigurationTests {
     @Test(arguments: [
-        ("pending", DemoHealthAccessRepository.Outcome.pending),
+        ("granted", DemoHealthAccessRepository.Outcome.granted),
+        ("pending", .pending),
         ("unavailable", .unavailable),
         ("failed", .failed),
     ])

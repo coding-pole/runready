@@ -49,6 +49,8 @@ extension A11yIDTests {
             ("today.unscheduled", A11yID.Today.unscheduled),
             ("today.nextSession", A11yID.Today.nextSession),
             ("today.weekLink", A11yID.Today.weekLink),
+            ("today.headline", A11yID.Today.headline),
+            ("today.healthGuidanceRetry", A11yID.Today.healthGuidanceRetry),
         ])
     }
 

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-11-weekly-availability-edits-adapt-the-remaining-plan",
+  "seq": 2,
+  "subject": "plan",
+  "decision": "approved",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:4d1390206499f240e33b57810795032b2b7cf1489b140b8ba10ff46013f12e74"
+    },
+    {
+      "path": "reviews/plan-review-r2.md",
+      "sha256": "sha256:24b0609945aaadd96fe9a0be8e15e8fef15d0b9d4335a32051a8b95abf72b26e"
+    }
+  ],
+  "note": "Approved by the orchestrating agent under the user's delegation. Binding notes: F7, P2 adds a concurrent compare-and-save test on Live and Demo that expects exactly one true. F8, checkInDue is set only when the rollover was saved.",
+  "at": "2026-12-16T19:45:49.772Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "b0c5213b12716ca0",
+    "kind": "plan"
+  }
+}

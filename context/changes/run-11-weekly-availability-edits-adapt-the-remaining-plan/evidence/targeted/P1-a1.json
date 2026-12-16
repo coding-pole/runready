@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-11-weekly-availability-edits-adapt-the-remaining-plan",
+  "step": "P1",
+  "attempt": 1,
+  "mode": "initial",
+  "parentSha": "20d1e0469da4de6080fc6d122988133c84293a5e",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-16T19:51:56.557Z",
+      "worktreeTree": "dfcc1c1114afa7212e8f67b7926761a21bad8567",
+      "log": "evidence/targeted/P1-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "1.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DomainTests\\.'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 5100,
+          "result": "passed"
+        },
+        {
+          "row": "1.2",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 4144,
+          "result": "passed"
+        },
+        {
+          "row": "1.3",
+          "command": "sh -c '! git diff --diff-filter=D --name-only 20d1e0469da4de6080fc6d122988133c84293a5e -- Packages/RunReadyKit/Tests RunReadyTests .maestro | grep .'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 58,
+          "result": "passed"
+        },
+        {
+          "row": "1.4",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 637,
+          "result": "passed"
+        },
+        {
+          "row": "1.5",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 42901,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "planHash": "sha256:4d1390206499f240e33b57810795032b2b7cf1489b140b8ba10ff46013f12e74",
+  "tdd": {
+    "runs": [
+      {
+        "run": 1,
+        "kind": "red",
+        "at": "2026-12-16T19:49:37.049Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/WeekReplanTests.swift Packages/RunReadyKit/Tests/DomainTests/WeekProgressTests.swift Packages/RunReadyKit/Tests/DomainTests/WeekPauseTests.swift Packages/RunReadyKit/Tests/DomainTests/CurrentWeekTests.swift Packages/RunReadyKit/Tests/DomainTests/WeekEditTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/WeekReplanTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/WeekProgressTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/WeekPauseTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/CurrentWeekTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/WeekEditTests.swift"
+        ],
+        "exitCode": 1,
+        "timedOut": false,
+        "durationMs": 17357,
+        "valid": true,
+        "log": "evidence/targeted/P1-a1-tdd-1-red.log",
+        "outputHash": "sha256:7cba3150e1df59dab555433eeff75068595050ffc208c824255ce50488a825e1",
+        "worktreeTree": "70b9eaf8ce6900dc207763225757f52b990b44ae",
+        "redTree": "70b9eaf8ce6900dc207763225757f52b990b44ae",
+        "nonTestChanges": [],
+        "createdByRun": []
+      },
+      {
+        "run": 2,
+        "kind": "green",
+        "at": "2026-12-16T19:50:37.984Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/WeekReplanTests.swift Packages/RunReadyKit/Tests/DomainTests/WeekProgressTests.swift Packages/RunReadyKit/Tests/DomainTests/WeekPauseTests.swift Packages/RunReadyKit/Tests/DomainTests/CurrentWeekTests.swift Packages/RunReadyKit/Tests/DomainTests/WeekEditTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/WeekReplanTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/WeekProgressTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/WeekPauseTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/CurrentWeekTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/WeekEditTests.swift"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 3442,
+        "valid": true,
+        "log": "evidence/targeted/P1-a1-tdd-2-green.log",
+        "outputHash": "sha256:25c4e0c5d2bced26c915a40094bda2c46677cad616b59be87b3ab7d2dcd6dd88",
+        "worktreeTree": "89546136cc5556eb7acd120abbf447283c718e72",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Domain/Plan/CalendarWeek.swift",
+          "Packages/RunReadyKit/Sources/Domain/Plan/CurrentWeek.swift",
+          "Packages/RunReadyKit/Sources/Domain/Plan/CurrentWeekSource.swift",
+          "Packages/RunReadyKit/Sources/Domain/Plan/EditWeekAvailability.swift",
+          "Packages/RunReadyKit/Sources/Domain/Plan/PauseWeek.swift",
+          "Packages/RunReadyKit/Sources/Domain/Plan/PlanSketcher.swift",
+          "Packages/RunReadyKit/Sources/Domain/Plan/PrepareCurrentWeek.swift",
+          "Packages/RunReadyKit/Sources/Domain/Plan/RemainingWeekPlanner.swift",
+          "Packages/RunReadyKit/Sources/Domain/Plan/SavedTrainingPlan.swift",
+          "Packages/RunReadyKit/Sources/Domain/Plan/SkipWeekCheckIn.swift",
+          "Packages/RunReadyKit/Sources/Domain/Plan/TrainingPlanRepository.swift",
+          "Packages/RunReadyKit/Sources/Domain/Plan/WeekCheckIn.swift",
+          "Packages/RunReadyKit/Sources/Domain/Plan/WeekProgress.swift"
+        ],
+        "createdByRun": []
+      },
+      {
+        "run": 3,
+        "kind": "green",
+        "at": "2026-12-16T19:50:51.912Z",
+        "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/WeekReplanTests.swift Packages/RunReadyKit/Tests/DomainTests/WeekProgressTests.swift Packages/RunReadyKit/Tests/DomainTests/WeekPauseTests.swift Packages/RunReadyKit/Tests/DomainTests/CurrentWeekTests.swift Packages/RunReadyKit/Tests/DomainTests/WeekEditTests.swift",
+        "testFiles": [
+          "Packages/RunReadyKit/Tests/DomainTests/WeekReplanTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/WeekProgressTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/WeekPauseTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/CurrentWeekTests.swift",
+          "Packages/RunReadyKit/Tests/DomainTests/WeekEditTests.swift"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 5394,
+        "valid": true,
+        "log": "evidence/targeted/P1-a1-tdd-3-green.log",
+        "outputHash": "sha256:2e8ae38aff10ca9c04b45d8f992ee9060f083f3544911cef538238f95f176526",
+        "worktreeTree": "dfcc1c1114afa7212e8f67b7926761a21bad8567",
+        "nonTestChanges": [
+          "Packages/RunReadyKit/Sources/Domain/Plan/CalendarWeek.swift",
+          "Packages/RunReadyKit/Sources/Domain/Plan/CurrentWeek.swift",
+          "Packages/RunReadyKit/Sources/Domain/Plan/CurrentWeekSource.swift",
+          "Packages/RunReadyKit/Sources/Domain/Plan/EditWeekAvailability.swift",
+          "Packages/RunReadyKit/Sources/Domain/Plan/PauseWeek.swift",
+          "Packages/RunReadyKit/Sources/Domain/Plan/PlanSketcher.swift",
+          "Packages/RunReadyKit/Sources/Domain/Plan/PrepareCurrentWeek.swift",
+          "Packages/RunReadyKit/Sources/Domain/Plan/RemainingWeekPlanner.swift",
+          "Packages/RunReadyKit/Sources/Domain/Plan/SavedTrainingPlan.swift",
+          "Packages/RunReadyKit/Sources/Domain/Plan/SkipWeekCheckIn.swift",
+          "Packages/RunReadyKit/Sources/Domain/Plan/TrainingPlanRepository.swift",
+          "Packages/RunReadyKit/Sources/Domain/Plan/WeekCheckIn.swift",
+          "Packages/RunReadyKit/Sources/Domain/Plan/WeekProgress.swift"
+        ],
+        "createdByRun": []
+      }
+    ]
+  }
+}

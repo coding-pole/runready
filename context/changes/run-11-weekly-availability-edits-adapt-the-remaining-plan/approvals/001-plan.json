@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-11-weekly-availability-edits-adapt-the-remaining-plan",
+  "seq": 1,
+  "subject": "plan",
+  "decision": "rejected",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:59efebe54a3e48e26dcea415aef5ff08a5ec1dcee55dc4aaa7b1303dafe4c9bb"
+    },
+    {
+      "path": "reviews/plan-review-r1.md",
+      "sha256": "sha256:9f9fcbc4f3244769f7247fff7a25aff45722b2be7c14fd212be0f42abf1e7412"
+    }
+  ],
+  "note": "Rejected by the orchestrating agent under the user's delegation. Required changes:\nF1: in Demo Mode, once the Demo session holds a saved plan made by onboarding, an edit, a check-in or a pause, Today's session (and the planned workout in its recommendation inputs) comes from that plan, like the live path. The fixture workout applies only while no such plan exists, so existing fixture tests and captures stay valid. Add a test for one continuous Demo session: setup, Today, finish run, rate, next day, recommendation with the wellbeing factor, edit week, Today shows the changed session.\nF2: the week total is the number of runs the runner asked for that week, never less than the runs done. Missed past sessions stay visible as missed and do not raise the total: 3 requested, Monday missed, none done reads 0 of 3. A paused week shows its paused state, not a shortfall. Keep existing assertions valid.\nF3: make the Demo calendar Monday-first to match the frames if no existing test assertion has to change; otherwise keep it and report the difference.\nF4: an edit must never be overwritten. The rollover writes only if the stored plan is still the one it read (checked and saved in one store transaction); if not, it reloads. Test it.\nF5: if completed runs can't be read at rollover, show the new week without saving it and retry on the next load. Test it.\nF6: Week also reloads after a midnight rollover, and the factory parameter has a no-op default so P3 builds alone.",
+  "at": "2026-12-16T19:38:33.166Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "cdcdcf3d7400703e",
+    "kind": "plan"
+  }
+}

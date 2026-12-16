@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-11-weekly-availability-edits-adapt-the-remaining-plan",
+  "step": "P1",
+  "attempt": 1,
+  "skill": "cp-tdd",
+  "skillHash": "sha256:6c2ac698b39d4a17a807823d69db827d3349b66ed688e5b703259436e54dbb34",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:4d1390206499f240e33b57810795032b2b7cf1489b140b8ba10ff46013f12e74"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:4e3b0534fbb6d169813dd8098a95b06752ae19ca69c19a9d0c70c6949851eb3e"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:3d721f3972b1d934b3ba8ad43eba288ef92d460ee7ab5dd08a67ef7dbc5a04e8"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:4d1390206499f240e33b57810795032b2b7cf1489b140b8ba10ff46013f12e74"
+    },
+    {
+      "path": "evidence/targeted/P1-a1.json",
+      "sha256": "sha256:4136e274f06e78e278c562dbe39bd7f72f30c692d5a4f3b2e9eff7f321e15529"
+    }
+  ],
+  "status": "completed",
+  "summary": "P1 done test-first: five new Domain test files (WeekReplanTests, WeekProgressTests, WeekPauseTests, CurrentWeekTests, WeekEditTests plus WeekFakes) failed to compile first (missing RemainingWeekPlanner, PrepareCurrentWeek, PauseWeek, WeekCheckIn, WeekProgress.make(saved:)), then went green after the Domain plan week, replan, rollover with compare-and-save, edit, pause and skip use cases and the new WeekProgress.make. checkInDue-binding approval is covered: a completed-runs read failure at rollover returns the unsaved new week with check-in pending, writes nothing, wroteRollover false, and the next call saves it; skip and pause then fail closed with planLoadFailed. Rows 1.1 to 1.5 passed. ADAPT: RemainingWeekPlanner.replan has the plan's six parameters, which trips SwiftLint function_parameter_count, so it carries one targeted swiftlint:disable:next comment (existing precedent in DecisionSource.swift). ADAPT: ran xcodegen generate in the worktree (generated, git-ignored project) before row 1.5. ADAPT: added WeekProgressTests.swift (new file) for the new WeekProgress.make. No Manual rows.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Domain/Plan/CalendarWeek.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/CurrentWeek.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/CurrentWeekSource.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/EditWeekAvailability.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/PauseWeek.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/PlanSketcher.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/PrepareCurrentWeek.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/RemainingWeekPlanner.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/SavedTrainingPlan.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/SkipWeekCheckIn.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/TrainingPlanRepository.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/WeekCheckIn.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/WeekProgress.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/CurrentWeekTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/WeekEditTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/WeekFakes.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/WeekPauseTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/WeekProgressTests.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/WeekReplanTests.swift"
+  ],
+  "tdd": {
+    "command": "sh -c 'm=$(basename \"$(dirname \"$1\")\"); xcrun swift test --package-path Packages/RunReadyKit --filter \"^$m\\.\"' _ Packages/RunReadyKit/Tests/DomainTests/WeekReplanTests.swift Packages/RunReadyKit/Tests/DomainTests/WeekProgressTests.swift Packages/RunReadyKit/Tests/DomainTests/WeekPauseTests.swift Packages/RunReadyKit/Tests/DomainTests/CurrentWeekTests.swift Packages/RunReadyKit/Tests/DomainTests/WeekEditTests.swift",
+    "testFiles": [
+      "Packages/RunReadyKit/Tests/DomainTests/WeekReplanTests.swift",
+      "Packages/RunReadyKit/Tests/DomainTests/WeekProgressTests.swift",
+      "Packages/RunReadyKit/Tests/DomainTests/WeekPauseTests.swift",
+      "Packages/RunReadyKit/Tests/DomainTests/CurrentWeekTests.swift",
+      "Packages/RunReadyKit/Tests/DomainTests/WeekEditTests.swift"
+    ],
+    "evidence": "evidence/targeted/P1-a1.json",
+    "red": {
+      "run": 1,
+      "exitCode": 1,
+      "outputHash": "sha256:7cba3150e1df59dab555433eeff75068595050ffc208c824255ce50488a825e1",
+      "log": "evidence/targeted/P1-a1-tdd-1-red.log"
+    },
+    "green": {
+      "run": 3,
+      "exitCode": 0,
+      "outputHash": "sha256:2e8ae38aff10ca9c04b45d8f992ee9060f083f3544911cef538238f95f176526",
+      "log": "evidence/targeted/P1-a1-tdd-3-green.log"
+    }
+  },
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "1.1",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DomainTests\\.'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P1-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "1.2",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P1-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "1.3",
+      "target": "sh -c '! git diff --diff-filter=D --name-only 20d1e0469da4de6080fc6d122988133c84293a5e -- Packages/RunReadyKit/Tests RunReadyTests .maestro | grep .'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P1-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "1.4",
+      "target": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P1-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "1.5",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P1-a1-r1.log"
+    }
+  ]
+}

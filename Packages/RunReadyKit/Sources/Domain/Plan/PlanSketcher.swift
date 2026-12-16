@@ -11,6 +11,18 @@ public struct PlanSketcher: Sendable {
             return profile.availability.availableWeekdays.contains(day.weekday(in: calendar))
         }
         let count = min(profile.workoutsPerWeek, eligible.count)
+        let days = Self.spread(count, over: eligible)
+        let sessions = days.enumerated().map { index, dayOffset in
+            let isLong = profile.goal == .raceTraining && days.count >= 2 && index == days.count - 1
+            return Self.session(goal: profile.goal, isLong: isLong, day: from.adding(days: dayOffset, in: calendar))
+        }
+        return WeeklyPlan(sessions: sessions, shortfall: profile.workoutsPerWeek - count)
+    }
+
+    /// Picks `count` of the eligible day offsets: the first one, then each time the one farthest from those picked.
+    /// Returns them in ascending order.
+    public static func spread(_ count: Int, over eligible: [Int]) -> [Int] {
+        let count = min(count, eligible.count)
         var selected: [Int] = []
         if let first = eligible.first, count > 0 {
             selected.append(first)
@@ -26,14 +38,13 @@ public struct PlanSketcher: Sendable {
             else { break }
             selected.append(next)
         }
-        let days = selected.sorted()
-        let sessions = days.enumerated().map { index, dayOffset in
-            let isLong = profile.goal == .raceTraining && days.count >= 2 && index == days.count - 1
-            return PlannedWorkout(
-                kind: isLong ? .long : .easy,
-                plannedMinutes: isLong ? 40 : (profile.goal == .returnToRunning ? 20 : 30),
-                day: from.adding(days: dayOffset, in: calendar))
-        }
-        return WeeklyPlan(sessions: sessions, shortfall: profile.workoutsPerWeek - count)
+        return selected.sorted()
+    }
+
+    public static func session(goal: OnboardingGoal, isLong: Bool, day: LocalDay) -> PlannedWorkout {
+        PlannedWorkout(
+            kind: isLong ? .long : .easy,
+            plannedMinutes: isLong ? 40 : (goal == .returnToRunning ? 20 : 30),
+            day: day)
     }
 }

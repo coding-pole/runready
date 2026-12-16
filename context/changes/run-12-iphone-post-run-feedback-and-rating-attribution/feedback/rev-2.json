@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-12-iphone-post-run-feedback-and-rating-attribution",
+  "revision": 2,
+  "initiatedBy": "agent",
+  "source": "code-review",
+  "reason": "First-install background detection gap (impl-review F2)",
+  "items": [
+    {
+      "id": "FB2.1",
+      "title": "A later start must replace an observer query that began before Health access",
+      "detail": "On a first install the observer query starts before access is granted and may fail. start() then keeps that dead query. On a later start, stop the previous query and execute a fresh one, so there is always exactly one live query. Keep the store. Keep the HealthKit completion handler called exactly once on every path.",
+      "location": "Packages/RunReadyKit/Sources/Data/Health/LiveWorkoutChangeMonitor.swift:20",
+      "status": "open"
+    }
+  ],
+  "prNumber": 8,
+  "prHead": "dc191c489e00e32b7f3ca86cc85214f983e03a3a",
+  "codeTree": "sha256:7b9ead0639ed8af7df501b1d2b84036c101377837806f74238c6b37b5cae2cf5",
+  "planHash": "sha256:d5206f813d53d0995772532a4f3fad191fda93b0d467c932cbe0dd9bab2be908",
+  "withdrewReadiness": true,
+  "at": "2026-12-16T19:21:34.052Z",
+  "repairStep": "R2"
+}

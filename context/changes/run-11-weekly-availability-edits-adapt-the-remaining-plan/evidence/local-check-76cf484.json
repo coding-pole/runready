@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "runner": "cp",
+  "changeId": "run-11-weekly-availability-edits-adapt-the-remaining-plan",
+  "capability": "repository.full_check",
+  "commitSha": "76cf484191c22c042abd10bd39727cd277b04071",
+  "codeTreeHash": "sha256:8b2bae1c8b17d2f7ee351afcb550a181cd709787242249932d743fa2e44d73c8",
+  "profileHash": "sha256:d7bb8c8fe002314c3530e54b2faab78085405ceaf43a12b01521ab4fde5fb0fb",
+  "resolvedCommand": "xcrun swift test --package-path Packages/RunReadyKit",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-16T20:56:05.239Z",
+  "finishedAt": "2026-12-16T20:56:10.005Z",
+  "logArtifact": "evidence/local-check-76cf484.log",
+  "result": "passed",
+  "category": null
+}

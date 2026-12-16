@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-11-weekly-availability-edits-adapt-the-remaining-plan",
+  "step": "P4",
+  "commitSha": "76cf484191c22c042abd10bd39727cd277b04071",
+  "parentSha": "3d5d3fc4223784da8cc786db4e235339dc18ea04",
+  "planHash": "sha256:4d1390206499f240e33b57810795032b2b7cf1489b140b8ba10ff46013f12e74",
+  "requirementsHash": "sha256:4e3b0534fbb6d169813dd8098a95b06752ae19ca69c19a9d0c70c6949851eb3e",
+  "phaseHash": "sha256:33f53ed1c3b390b2a765355c7c7763ef2d47bfac3ebaf8ea84965fd5b291b417",
+  "codeTreeHash": "sha256:8b2bae1c8b17d2f7ee351afcb550a181cd709787242249932d743fa2e44d73c8",
+  "changedFiles": [
+    ".maestro/capture-ax/week-states-ax.yaml",
+    ".maestro/capture/week-states.yaml",
+    ".maestro/flows/week-checkin-demo.yaml",
+    ".maestro/flows/week-edit-demo.yaml",
+    "RunReady/Composition/A11yID.swift",
+    "RunReady/Features/Today/QuietTodayContent.swift",
+    "RunReady/Features/Today/RecommendationTodayContent.swift",
+    "RunReady/Features/Today/TodayHeader.swift",
+    "RunReady/Features/Today/TodayView.swift",
+    "RunReady/Features/Week/EditWeekPreviewSupport.swift",
+    "RunReady/Features/Week/EditWeekView.swift",
+    "RunReady/Features/Week/WeekView.swift",
+    "RunReady/Features/Week/WeekViewModel.swift",
+    "RunReady/RunReadyApp.swift",
+    "RunReadyTests/A11yIDWeekTests.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": ".maestro/capture-ax/week-states-ax.yaml",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": ".maestro/capture/week-states.yaml",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": ".maestro/flows/week-checkin-demo.yaml",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": ".maestro/flows/week-edit-demo.yaml",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Composition/A11yID.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/QuietTodayContent.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/RecommendationTodayContent.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/TodayHeader.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/TodayView.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Week/EditWeekPreviewSupport.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Week/EditWeekView.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Week/WeekView.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Week/WeekViewModel.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/RunReadyApp.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/A11yIDWeekTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/P4-a1.json",
+    "sha256": "sha256:db5f8f0c9e10dacd7c82d59f5032e4cea9f2ffac1f83366294718a8df8e00df3"
+  },
+  "adopted": false,
+  "at": "2026-12-16T20:56:05.101Z"
+}

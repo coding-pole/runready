@@ -366,15 +366,15 @@ Domain logic is test-first (P1) with fakes and a fixed clock. The payload and th
 
 #### Automated
 
-- [x] 4.1 Regenerate the project
-- [x] 4.2 Pass the whole app test target
-- [x] 4.3 Pass the Swift package tests
-- [x] 4.4 Keep every existing accessibility identifier
-- [x] 4.5 Pass the Maestro flows
-- [x] 4.6 Run the capture flows in light and dark
-- [x] 4.7 Run the capture flows at the largest text size
-- [x] 4.8 Delete no test file
-- [x] 4.9 Pass lint and format
+- [x] 4.1 Regenerate the project — 76cf484
+- [x] 4.2 Pass the whole app test target — 76cf484
+- [x] 4.3 Pass the Swift package tests — 76cf484
+- [x] 4.4 Keep every existing accessibility identifier — 76cf484
+- [x] 4.5 Pass the Maestro flows — 76cf484
+- [x] 4.6 Run the capture flows in light and dark — 76cf484
+- [x] 4.7 Run the capture flows at the largest text size — 76cf484
+- [x] 4.8 Delete no test file — 76cf484
+- [x] 4.9 Pass lint and format — 76cf484
 
 #### Manual
 

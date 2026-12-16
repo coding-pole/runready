@@ -15,151 +15,23 @@
     "baseBranch": "main",
     "baseSha": "20d1e0469da4de6080fc6d122988133c84293a5e"
   },
-  "stage": "implementing",
+  "stage": "verifying",
   "status": "active",
-  "currentStep": "P4",
+  "currentStep": null,
   "attempt": {
-    "startedAt": "2026-12-16T20:56:04.881Z",
+    "startedAt": "2026-12-16T20:56:10.025Z",
     "finishedAt": null,
-    "step": "P4",
+    "step": null,
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "3d5d3fc4223784da8cc786db4e235339dc18ea04",
-      "handoff": {
-        "path": "handoffs/P4-a1.json",
-        "sha256": "sha256:db5f8f0c9e10dacd7c82d59f5032e4cea9f2ffac1f83366294718a8df8e00df3"
-      },
-      "changedFiles": [
-        ".maestro/capture-ax/week-states-ax.yaml",
-        ".maestro/capture/week-states.yaml",
-        ".maestro/flows/week-checkin-demo.yaml",
-        ".maestro/flows/week-edit-demo.yaml",
-        "RunReady/Composition/A11yID.swift",
-        "RunReady/Features/Today/QuietTodayContent.swift",
-        "RunReady/Features/Today/RecommendationTodayContent.swift",
-        "RunReady/Features/Today/TodayHeader.swift",
-        "RunReady/Features/Today/TodayView.swift",
-        "RunReady/Features/Week/EditWeekPreviewSupport.swift",
-        "RunReady/Features/Week/EditWeekView.swift",
-        "RunReady/Features/Week/WeekView.swift",
-        "RunReady/Features/Week/WeekViewModel.swift",
-        "RunReady/RunReadyApp.swift",
-        "RunReadyTests/A11yIDWeekTests.swift"
-      ],
-      "scope": [
-        {
-          "path": ".maestro/capture-ax/week-states-ax.yaml",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": ".maestro/capture/week-states.yaml",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": ".maestro/flows/week-checkin-demo.yaml",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": ".maestro/flows/week-edit-demo.yaml",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Composition/A11yID.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Today/QuietTodayContent.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Today/RecommendationTodayContent.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Today/TodayHeader.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Today/TodayView.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Week/EditWeekPreviewSupport.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Week/EditWeekView.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Week/WeekView.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Week/WeekViewModel.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/RunReadyApp.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReadyTests/A11yIDWeekTests.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        }
-      ],
-      "skillAttempt": {
-        "startedAt": "2026-12-16T20:14:25.251Z",
-        "finishedAt": null,
-        "step": "P4",
-        "skill": "cp-implement",
-        "mode": "initial",
-        "details": {
-          "stepKey": "P4",
-          "parent": "3d5d3fc4223784da8cc786db4e235339dc18ea04"
-        },
-        "id": "implement-P4-a1",
-        "kind": "skill",
-        "intent": "cp-implement P4",
-        "number": 1,
-        "handoffRepairs": 0,
-        "repairBaseline": null
-      }
+      "parent": "76cf484191c22c042abd10bd39727cd277b04071",
+      "tree": "sha256:8b2bae1c8b17d2f7ee351afcb550a181cd709787242249932d743fa2e44d73c8",
+      "reason": "local check record"
     },
-    "id": "checkpoint-P4-1",
-    "kind": "checkpoint",
-    "intent": "checkpoint commit P4"
+    "id": "context-verify-76cf484",
+    "kind": "context-commit",
+    "intent": "context-only commit with the local check record"
   },
   "budgets": {
     "checkRepairs": {
@@ -194,9 +66,9 @@
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/run-11-weekly-availability-edits-adapt-the-remaining-plan",
     "branch": "cp/run-11-weekly-availability-edits-adapt-the-remaining-plan",
-    "lastCheckpoint": "3d5d3fc4223784da8cc786db4e235339dc18ea04",
-    "verifiedSha": null,
-    "verifiedTree": null
+    "lastCheckpoint": "76cf484191c22c042abd10bd39727cd277b04071",
+    "verifiedSha": "76cf484191c22c042abd10bd39727cd277b04071",
+    "verifiedTree": "sha256:8b2bae1c8b17d2f7ee351afcb550a181cd709787242249932d743fa2e44d73c8"
   },
   "pr": {
     "number": null,
@@ -218,5 +90,5 @@
     "cp-implement": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94"
   },
   "createdAt": "2026-12-16T19:24:21.426Z",
-  "updatedAt": "2026-12-16T20:56:04.881Z"
+  "updatedAt": "2026-12-16T20:56:10.025Z"
 }

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-18-apply-the-approved-design-to-welcome-health-access-an",
+  "step": "R1",
+  "commitSha": "ee12f624fcbf2c688229719ce27c2a58a2d1c3da",
+  "parentSha": "34eace7f183cd0e591a7f7bc07a61936c026a9db",
+  "planHash": "sha256:d40bc02773de7b9e3f82c5f12acf16939b6e7c2b0f42b766c0c0f99bb04e0c4c",
+  "requirementsHash": "sha256:75701d45b061e13c358b9606cac8d9b34023c723fa4ca700b278c45e65694e52",
+  "codeTreeHash": "sha256:c52dbc7a8f634109c8216136743608298341aa35c5506e3355b44a25039000b9",
+  "changedFiles": [
+    "RunReady/Features/Today/RecommendationTodayContent.swift",
+    "RunReady/Features/Today/TodayViewModel+Display.swift",
+    "RunReady/Features/Today/TodayViewModel.swift",
+    "RunReadyTests/A11yIDTests.swift",
+    "RunReadyTests/DemoCompositionTests.swift",
+    "RunReadyTests/LaunchConfigurationTests.swift",
+    "RunReadyTests/TodayViewModelLoadTests.swift",
+    "RunReadyTests/TodayViewModelTests.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": "RunReady/Features/Today/RecommendationTodayContent.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/TodayViewModel+Display.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/TodayViewModel.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/A11yIDTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/DemoCompositionTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/LaunchConfigurationTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/TodayViewModelLoadTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/TodayViewModelTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/R1-a1.json",
+    "sha256": "sha256:d67ad311a3a81279b4f331c2dbb6e504fe31b6faa7d2735568abe94ef68204a6"
+  },
+  "adopted": false,
+  "at": "2026-12-16T17:22:11.082Z"
+}

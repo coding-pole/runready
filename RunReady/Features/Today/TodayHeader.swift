@@ -32,8 +32,20 @@ struct TodayHeader: View {
 
     @ViewBuilder private var badge: some View {
         if viewModel.isDemo {
-            DemoBadge(label: viewModel.demoLabel)
+            if viewModel.demoActions != nil {
+                Menu {
+                    Button("Finish a run") { Task { await viewModel.finishDemoRun() } }
+                        .accessibilityIdentifier(A11yID.Today.demoFinishRun)
+                    Button("Next day") { Task { await viewModel.advanceDemoDay() } }
+                        .accessibilityIdentifier(A11yID.Today.demoNextDay)
+                } label: {
+                    DemoBadge(label: viewModel.demoLabel)
+                }
                 .accessibilityIdentifier(A11yID.Today.demoBadge)
+            } else {
+                DemoBadge(label: viewModel.demoLabel)
+                    .accessibilityIdentifier(A11yID.Today.demoBadge)
+            }
         }
     }
 }

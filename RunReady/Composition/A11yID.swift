@@ -34,6 +34,18 @@ enum A11yID {
         static let weekLink = "today.weekLink"
         static let headline = "today.headline"
         static let healthGuidanceRetry = "today.healthGuidanceRetry"
+        static let ratingCard = "today.ratingCard"
+        static let ratingLater = "today.ratingLater"
+        static let rateRun = "today.rateRun"
+        static let ratingError = "today.ratingError"
+        static let completed = "today.completed"
+        static let completedRating = "today.completedRating"
+        static let demoMenu = "today.demoMenu"
+        static let demoFinishRun = "today.demoFinishRun"
+        static let demoNextDay = "today.demoNextDay"
+
+        /// `score` runs from 1 (Wrecked) to 5 (Flying).
+        static func rating(_ score: Int) -> String { "today.rating.\(score)" }
     }
 
     enum Onboarding {
@@ -67,6 +79,7 @@ enum A11yID {
         static let shortfall = "week.shortfall"
 
         static func session(_ index: Int) -> String { "week.session.\(index)" }
+        static func sessionDone(_ index: Int) -> String { "week.sessionDone.\(index)" }
     }
 
     enum Launch {

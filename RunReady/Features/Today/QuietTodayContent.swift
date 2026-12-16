@@ -12,6 +12,7 @@ struct QuietTodayContent: View {
                     TodayHeader(viewModel: viewModel)
                     Spacer(minLength: DesignSpace.section)
                     stateContent
+                    compactRating
                     Spacer(minLength: DesignSpace.section)
                 }
                 .padding(.horizontal, DesignSpace.xxl)
@@ -58,6 +59,13 @@ struct QuietTodayContent: View {
             }
         case .loading, .incompleteData, .ready, .completed:
             EmptyView()
+        }
+    }
+
+    /// An unrated run under the neutral state's own content (S-36 pattern), once loaded and not sent to Later.
+    @ViewBuilder private var compactRating: some View {
+        if let card = viewModel.rating, card.isCompact, !card.isDismissed {
+            RatingCardView(viewModel: card)
         }
     }
 

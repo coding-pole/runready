@@ -1,0 +1,115 @@
+appId: dev.runready.app
+---
+# Rating states at the largest text size. Run with -e MODE=light|dark -e SHOTS=<dir> after setting content_size.
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: runDone
+- extendedWaitUntil:
+    visible:
+      id: "today.ratingCard"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-39-top-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-39-mid1-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-39-mid2-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-39-mid3-${MODE}
+- scroll
+- scroll
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-39-end-${MODE}
+- tapOn:
+    id: "today.ratingLater"
+- extendedWaitUntil:
+    visible:
+      id: "today.rateRun"
+    timeout: 10000
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      id: "today.completed"
+    direction: UP
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-37-ax-top-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-37-ax-mid1-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-37-ax-mid2-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-37-ax-mid3-${MODE}
+- scroll
+- scroll
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-37-ax-end-${MODE}
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: rateYesterday
+- extendedWaitUntil:
+    visible:
+      id: "today.headline"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-36-ax-top-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-36-ax-mid1-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-36-ax-mid2-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-36-ax-mid3-${MODE}
+- scroll
+- scroll
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-36-ax-end-${MODE}
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: ratingSaveFails
+- extendedWaitUntil:
+    visible:
+      id: "today.completed"
+    timeout: 10000
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      id: "today.rating.4"
+- tapOn:
+    id: "today.rating.4"
+- scrollUntilVisible:
+    element:
+      id: "today.ratingError"
+    direction: UP
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-38-ax-top-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-38-ax-mid1-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-38-ax-mid2-${MODE}
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-38-ax-mid3-${MODE}
+- scroll
+- scroll
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-38-ax-end-${MODE}

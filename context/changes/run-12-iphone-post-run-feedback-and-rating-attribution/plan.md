@@ -330,28 +330,28 @@ Domain logic is test-first (P1) with fakes and a fixed clock. Store behaviour is
 
 #### Automated
 
-- [x] 3.1 Regenerate the project
-- [x] 3.2 Pass the rating tests
-- [x] 3.3 Pass the ingestion and completed-state tests
-- [x] 3.4 Pass the whole app test target
-- [x] 3.5 Pass the Swift package tests
-- [x] 3.6 Keep Demo code out of the live composition
-- [x] 3.7 Delete no test file
-- [x] 3.8 Pass lint and format
+- [x] 3.1 Regenerate the project — 667d83f
+- [x] 3.2 Pass the rating tests — 667d83f
+- [x] 3.3 Pass the ingestion and completed-state tests — 667d83f
+- [x] 3.4 Pass the whole app test target — 667d83f
+- [x] 3.5 Pass the Swift package tests — 667d83f
+- [x] 3.6 Keep Demo code out of the live composition — 667d83f
+- [x] 3.7 Delete no test file — 667d83f
+- [x] 3.8 Pass lint and format — 667d83f
 
 ### Phase 4: Rating and completed views, Demo controls, Maestro and frame check
 
 #### Automated
 
-- [ ] 4.1 Regenerate the project
-- [ ] 4.2 Pass the whole app test target
-- [ ] 4.3 Pass the Swift package tests
-- [ ] 4.4 Keep every existing accessibility identifier
-- [ ] 4.5 Pass the Maestro flows
-- [ ] 4.6 Run the capture flows in light and dark
-- [ ] 4.7 Run the capture flows at the largest text size
-- [ ] 4.8 Delete no test file
-- [ ] 4.9 Pass lint and format
+- [x] 4.1 Regenerate the project
+- [x] 4.2 Pass the whole app test target
+- [x] 4.3 Pass the Swift package tests
+- [x] 4.4 Keep every existing accessibility identifier
+- [x] 4.5 Pass the Maestro flows
+- [x] 4.6 Run the capture flows in light and dark
+- [x] 4.7 Run the capture flows at the largest text size
+- [x] 4.8 Delete no test file
+- [x] 4.9 Pass lint and format
 
 #### Manual
 

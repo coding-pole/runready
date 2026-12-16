@@ -1,0 +1,52 @@
+appId: dev.runready.app
+---
+# The Demo loop for FR-010: finish a run, ask Later, rate it Heavy, move to the next day and see the rating count.
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: keep
+- assertVisible:
+    id: "today.headline"
+- tapOn:
+    id: "today.demoBadge"
+- tapOn:
+    text: "Finish a run"
+- extendedWaitUntil:
+    visible:
+      id: "today.ratingCard"
+    timeout: 10000
+- assertVisible:
+    text: "Run done."
+- tapOn:
+    id: "today.ratingLater"
+- extendedWaitUntil:
+    visible:
+      id: "today.rateRun"
+    timeout: 10000
+- tapOn:
+    id: "today.rateRun"
+- extendedWaitUntil:
+    visible:
+      id: "today.rating.2"
+    timeout: 10000
+- tapOn:
+    id: "today.rating.2"
+- extendedWaitUntil:
+    visible:
+      id: "today.completedRating"
+    timeout: 10000
+- assertVisible:
+    text: "Felt heavy"
+- tapOn:
+    id: "today.demoBadge"
+- tapOn:
+    text: "Next day"
+- extendedWaitUntil:
+    visible:
+      id: "today.factors"
+    timeout: 10000
+- assertVisible:
+    text: "Go easy."
+- assertVisible:
+    text: "Yesterday felt heavy.*"

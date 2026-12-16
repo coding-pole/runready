@@ -72,8 +72,7 @@ extension TodayViewModel {
             case .neutral: nil
             }
         case .loading, .incompleteData: .dottedRing
-        case .failed, .healthAccessGuidance, .noTrainingPlan, .unscheduled: nil
-        case .completed: .arrow
+        case .failed, .healthAccessGuidance, .noTrainingPlan, .unscheduled, .completed: nil
         }
     }
 

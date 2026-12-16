@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-11-weekly-availability-edits-adapt-the-remaining-plan",
+  "step": "P3",
+  "attempt": 1,
+  "mode": "initial",
+  "parentSha": "f6122ce89b7de749b79055bb2f99535dc715fdda",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-16T20:11:58.310Z",
+      "worktreeTree": "457497f1745853096f56b8f65f0791510bb79b14",
+      "log": "evidence/targeted/P3-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "3.1",
+          "command": "xcodegen generate",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 147,
+          "result": "passed"
+        },
+        {
+          "row": "3.2",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/WeekAvailabilityTests test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 11245,
+          "result": "passed"
+        },
+        {
+          "row": "3.3",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/EditWeekViewModelTests test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 33062,
+          "result": "passed"
+        },
+        {
+          "row": "3.4",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/WeekCheckInTests test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 34583,
+          "result": "passed"
+        },
+        {
+          "row": "3.5",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/TodayWeekRefreshTests test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 14069,
+          "result": "passed"
+        },
+        {
+          "row": "3.6",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 65,
+          "timedOut": false,
+          "durationMs": 29865,
+          "result": "failed"
+        },
+        {
+          "row": "3.7",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 4943,
+          "result": "passed"
+        },
+        {
+          "row": "3.8",
+          "command": "sh -c '! grep -n \"import DemoData\" RunReady/Composition/LiveDependencies.swift'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 49,
+          "result": "passed"
+        },
+        {
+          "row": "3.9",
+          "command": "sh -c '! git diff --diff-filter=D --name-only 20d1e0469da4de6080fc6d122988133c84293a5e -- Packages/RunReadyKit/Tests RunReadyTests .maestro | grep .'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 53,
+          "result": "passed"
+        },
+        {
+          "row": "3.10",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 975,
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "at": "2026-12-16T20:13:48.480Z",
+      "worktreeTree": "1eb020263755cf612a10c3d3e9c56a6deb7f15e5",
+      "log": "evidence/targeted/P3-a1-r2.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "3.1",
+          "command": "xcodegen generate",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 80,
+          "result": "passed"
+        },
+        {
+          "row": "3.2",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/WeekAvailabilityTests test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 10970,
+          "result": "passed"
+        },
+        {
+          "row": "3.3",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/EditWeekViewModelTests test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 6266,
+          "result": "passed"
+        },
+        {
+          "row": "3.4",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/WeekCheckInTests test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 5842,
+          "result": "passed"
+        },
+        {
+          "row": "3.5",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/TodayWeekRefreshTests test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 7991,
+          "result": "passed"
+        },
+        {
+          "row": "3.6",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 6255,
+          "result": "passed"
+        },
+        {
+          "row": "3.7",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 4315,
+          "result": "passed"
+        },
+        {
+          "row": "3.8",
+          "command": "sh -c '! grep -n \"import DemoData\" RunReady/Composition/LiveDependencies.swift'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 52,
+          "result": "passed"
+        },
+        {
+          "row": "3.9",
+          "command": "sh -c '! git diff --diff-filter=D --name-only 20d1e0469da4de6080fc6d122988133c84293a5e -- Packages/RunReadyKit/Tests RunReadyTests .maestro | grep .'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 61,
+          "result": "passed"
+        },
+        {
+          "row": "3.10",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 791,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": [
+    {
+      "at": "2026-12-16T20:09:41.915Z",
+      "file": "RunReady/Features/Today/TodayViewModel.swift",
+      "test": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/WeekCheckInTests test",
+      "brokeFile": true,
+      "exitCode": 65,
+      "wentRed": true,
+      "restored": true
+    }
+  ]
+}

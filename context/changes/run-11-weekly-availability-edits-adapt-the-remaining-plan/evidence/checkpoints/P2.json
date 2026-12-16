@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-11-weekly-availability-edits-adapt-the-remaining-plan",
+  "step": "P2",
+  "commitSha": "f6122ce89b7de749b79055bb2f99535dc715fdda",
+  "parentSha": "d7b5dccea98ffa9696f6cc28c19e5bed5ce9b460",
+  "planHash": "sha256:4d1390206499f240e33b57810795032b2b7cf1489b140b8ba10ff46013f12e74",
+  "requirementsHash": "sha256:4e3b0534fbb6d169813dd8098a95b06752ae19ca69c19a9d0c70c6949851eb3e",
+  "phaseHash": "sha256:45f85b88671ddec1a9af4dbdae74d38b22c66e4b959be48a65edf6a80d5c1249",
+  "codeTreeHash": "sha256:c35afbe3368b0763b47907fc837df266cb3ad22581290da99cec20368c5a9aac",
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Data/Dependencies/CurrentWeekSourceKey.swift",
+    "Packages/RunReadyKit/Sources/Data/Persistence/LiveTrainingPlanRepository.swift",
+    "Packages/RunReadyKit/Sources/Data/Persistence/TrainingPlanRecord.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoClock.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoFixture.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoFixtureWorkoutSource.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoRecoveryHistory.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoRecoveryInputsRepository.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoSession.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoTrainingPlanRepository.swift",
+    "Packages/RunReadyKit/Tests/DataTests/CompareAndSaveConcurrencyTests.swift",
+    "Packages/RunReadyKit/Tests/DataTests/WeekPlanStoreTests.swift",
+    "Packages/RunReadyKit/Tests/DemoDataTests/DemoCompareAndSaveConcurrencyTests.swift",
+    "Packages/RunReadyKit/Tests/DemoDataTests/DemoWeekFixturesTests.swift",
+    "RunReady/Composition/DemoDependencies.swift",
+    "RunReady/Composition/DemoRoot.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Dependencies/CurrentWeekSourceKey.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Persistence/LiveTrainingPlanRepository.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Data/Persistence/TrainingPlanRecord.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/DemoData/DemoClock.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/DemoData/DemoFixture.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/DemoData/DemoFixtureWorkoutSource.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/DemoData/DemoRecoveryHistory.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/DemoData/DemoRecoveryInputsRepository.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/DemoData/DemoSession.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/DemoData/DemoTrainingPlanRepository.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DataTests/CompareAndSaveConcurrencyTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DataTests/WeekPlanStoreTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DemoDataTests/DemoCompareAndSaveConcurrencyTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DemoDataTests/DemoWeekFixturesTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Composition/DemoDependencies.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Composition/DemoRoot.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/P2-a1.json",
+    "sha256": "sha256:d187c6748b224bace9117433500b067efa94eeb55c559eeb08044cf56ffffbb9"
+  },
+  "adopted": false,
+  "at": "2026-12-16T20:01:02.236Z"
+}

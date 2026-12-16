@@ -1,0 +1,89 @@
+appId: dev.runready.app
+---
+# Week states (FR-002, FR-004). Run with -e MODE=light|dark -e SHOTS=<dir>.
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: weekInProgress
+- extendedWaitUntil:
+    visible:
+      id: "today.editWeek"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-26-${MODE}
+- tapOn: "Week"
+- extendedWaitUntil:
+    visible:
+      id: "week.editWeek"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-18-${MODE}
+- tapOn:
+    id: "week.editWeek"
+- extendedWaitUntil:
+    visible:
+      id: "editWeek.note"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-19-${MODE}
+- tapOn:
+    id: "editWeek.weekday.2"
+- tapOn:
+    id: "editWeek.weekday.3"
+- tapOn:
+    id: "editWeek.weekday.7"
+- extendedWaitUntil:
+    visible:
+      id: "editWeek.correction"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-31-${MODE}
+- tapOn:
+    id: "editWeek.weekday.2"
+- tapOn:
+    id: "editWeek.weekday.7"
+- tapOn:
+    id: "editWeek.weekday.4"
+- tapOn:
+    id: "editWeek.runs.4"
+- extendedWaitUntil:
+    visible: "Pick one more day, or plan 3 runs."
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-32-${MODE}
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: weekShortfall
+      -route: week
+- extendedWaitUntil:
+    visible:
+      id: "week.shortfall"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-33-${MODE}
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: weekPaused
+      -route: week
+- extendedWaitUntil:
+    visible:
+      id: "week.paused"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-34-${MODE}
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: newWeek
+- extendedWaitUntil:
+    visible:
+      id: "editWeek.skip"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/S-35-${MODE}

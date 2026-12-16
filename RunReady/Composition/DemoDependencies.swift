@@ -7,7 +7,7 @@ import Domain
 enum DemoDependencies {
     /// `repository` is the one in-memory plan store of a Demo session; every factory receives it, none creates its own.
     /// Without a `session`, one is made for the fixture. A seeded fixture needs a `repository` seeded with the
-    /// session's plan (`DemoSession.seedPlan`).
+    /// session's plan (`DemoSession.initialPlan`).
     static func apply(
         _ values: inout DependencyValues, fixture: DemoFixture, repository: any TrainingPlanRepository,
         session: DemoSession? = nil
@@ -15,12 +15,15 @@ enum DemoDependencies {
         let session = session ?? DemoSession(fixture: fixture)
         values.appClock = session.clock
         values.trainingPlanRepository = repository
+        values.currentWeekSource = PrepareCurrentWeek(
+            clock: session.clock, repository: repository, completedRuns: session.ledger)
         if session.seedPlan == nil {
-            values.plannedWorkoutSource = DemoFixtureWorkoutSource(fixture: fixture)
+            values.plannedWorkoutSource = DemoFixtureWorkoutSource(fixture: fixture, plans: repository)
         } else {
             values.plannedWorkoutSource = SavedPlanWorkoutSource(repository: repository)
         }
-        values.recoveryInputsRepository = DemoRecoveryInputsRepository(fixture: fixture, ratings: session.ledger)
+        values.recoveryInputsRepository = DemoRecoveryInputsRepository(
+            fixture: fixture, ratings: session.ledger, plans: repository)
         values.recommendationDecider = DemoRecommendationDecider()
         values.workoutLedgerRepository = session.ledger
         values.healthWorkoutRepository = session.health
@@ -30,7 +33,7 @@ enum DemoDependencies {
     /// The Today ViewModel for a Demo fixture, created inside the Demo override so its dependencies are captured.
     static func todayViewModel(
         fixture: DemoFixture, repository: any TrainingPlanRepository, isDemo: Bool = true,
-        session: DemoSession? = nil
+        session: DemoSession? = nil, onPlanChanged: @escaping () -> Void = {}
     ) -> TodayViewModel {
         let session = session ?? DemoSession(fixture: fixture)
         let actions = DemoActions(
@@ -38,7 +41,7 @@ enum DemoDependencies {
         return withDependencies {
             apply(&$0, fixture: fixture, repository: repository, session: session)
         } operation: {
-            TodayViewModel(isDemo: isDemo, demoActions: isDemo ? actions : nil)
+            TodayViewModel(isDemo: isDemo, demoActions: isDemo ? actions : nil, onPlanChanged: onPlanChanged)
         }
     }
 
@@ -82,14 +85,30 @@ enum DemoDependencies {
 
     /// The Week ViewModel for Demo Mode. It reads the shared demo repository, never the live store.
     static func weekViewModel(
-        repository: any TrainingPlanRepository, session: DemoSession? = nil
+        repository: any TrainingPlanRepository, session: DemoSession? = nil,
+        onPlanChanged: @escaping () -> Void = {}
     ) -> WeekViewModel {
         withDependencies {
             $0.appClock = session?.clock ?? DemoClock.clock
             $0.trainingPlanRepository = repository
             $0.workoutLedgerRepository = session?.ledger ?? DemoWorkoutLedgerRepository()
         } operation: {
-            WeekViewModel(isDemo: true)
+            WeekViewModel(isDemo: true, onPlanChanged: onPlanChanged)
+        }
+    }
+
+    /// The Edit week and check-in ViewModel for Demo Mode. It saves into the shared demo repository.
+    static func editWeekViewModel(
+        mode: EditWeekViewModel.Mode, repository: any TrainingPlanRepository, session: DemoSession? = nil,
+        onFinished: @escaping () -> Void = {}, onCancel: @escaping () -> Void = {},
+        onRolledOver: @escaping () -> Void = {}
+    ) -> EditWeekViewModel {
+        withDependencies {
+            $0.appClock = session?.clock ?? DemoClock.clock
+            $0.trainingPlanRepository = repository
+            $0.workoutLedgerRepository = session?.ledger ?? DemoWorkoutLedgerRepository()
+        } operation: {
+            EditWeekViewModel(mode: mode, onFinished: onFinished, onCancel: onCancel, onRolledOver: onRolledOver)
         }
     }
 }

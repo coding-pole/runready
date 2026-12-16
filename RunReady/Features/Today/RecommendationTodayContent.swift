@@ -4,12 +4,13 @@ import SwiftUI
 /// shape, the card and the disclaimer. Everything scrolls together, so nothing hides behind a pinned bar.
 struct RecommendationTodayContent: View {
     let viewModel: TodayViewModel
+    var onEditWeek: () -> Void = {}
 
     var body: some View {
         GeometryReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: DesignSpace.m) {
-                    TodayHeader(viewModel: viewModel)
+                    TodayHeader(viewModel: viewModel, onEditWeek: onEditWeek)
                     stateContent
                 }
                 .padding(.horizontal, DesignSpace.xxl)

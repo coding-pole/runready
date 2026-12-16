@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-11-weekly-availability-edits-adapt-the-remaining-plan",
+  "step": "P2",
+  "attempt": 1,
+  "mode": "initial",
+  "parentSha": "d7b5dccea98ffa9696f6cc28c19e5bed5ce9b460",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-16T20:00:10.060Z",
+      "worktreeTree": "ee66339b3634df593eecc9d89ff2ee395056f91b",
+      "log": "evidence/targeted/P2-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "2.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DataTests\\.'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 4014,
+          "result": "passed"
+        },
+        {
+          "row": "2.2",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DemoDataTests\\.'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 3507,
+          "result": "passed"
+        },
+        {
+          "row": "2.3",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 3959,
+          "result": "passed"
+        },
+        {
+          "row": "2.4",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 14391,
+          "result": "passed"
+        },
+        {
+          "row": "2.5",
+          "command": "sh -c '! git diff --diff-filter=D --name-only 20d1e0469da4de6080fc6d122988133c84293a5e -- Packages/RunReadyKit/Tests RunReadyTests .maestro | grep .'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 62,
+          "result": "passed"
+        },
+        {
+          "row": "2.6",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+          "source": "agent",
+          "exitCode": 2,
+          "timedOut": false,
+          "durationMs": 242,
+          "result": "failed"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "at": "2026-12-16T20:00:52.707Z",
+      "worktreeTree": "a213d9d97890b8e35d0b1df5c7be7f9c9d6fd0ba",
+      "log": "evidence/targeted/P2-a1-r2.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "2.1",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DataTests\\.'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 3823,
+          "result": "passed"
+        },
+        {
+          "row": "2.2",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DemoDataTests\\.'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 3531,
+          "result": "passed"
+        },
+        {
+          "row": "2.3",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 3873,
+          "result": "passed"
+        },
+        {
+          "row": "2.4",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 6244,
+          "result": "passed"
+        },
+        {
+          "row": "2.5",
+          "command": "sh -c '! git diff --diff-filter=D --name-only 20d1e0469da4de6080fc6d122988133c84293a5e -- Packages/RunReadyKit/Tests RunReadyTests .maestro | grep .'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 59,
+          "result": "passed"
+        },
+        {
+          "row": "2.6",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 673,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": [
+    {
+      "at": "2026-12-16T19:57:23.287Z",
+      "file": "Packages/RunReadyKit/Sources/DemoData/DemoTrainingPlanRepository.swift",
+      "test": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DemoDataTests\\.DemoCompareAndSaveConcurrencyTests'",
+      "brokeFile": true,
+      "exitCode": 0,
+      "wentRed": false,
+      "restored": true
+    },
+    {
+      "at": "2026-12-16T19:57:33.689Z",
+      "file": "Packages/RunReadyKit/Sources/DemoData/DemoTrainingPlanRepository.swift",
+      "test": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DemoDataTests\\.DemoCompareAndSaveConcurrencyTests'",
+      "brokeFile": true,
+      "exitCode": 1,
+      "wentRed": true,
+      "restored": true
+    },
+    {
+      "at": "2026-12-16T19:57:43.743Z",
+      "file": "Packages/RunReadyKit/Sources/DemoData/DemoTrainingPlanRepository.swift",
+      "test": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DemoDataTests\\.DemoCompareAndSaveConcurrencyTests'",
+      "brokeFile": true,
+      "exitCode": 1,
+      "wentRed": true,
+      "restored": true
+    },
+    {
+      "at": "2026-12-16T19:57:55.542Z",
+      "file": "Packages/RunReadyKit/Sources/Data/Persistence/LiveTrainingPlanRepository.swift",
+      "test": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DataTests\\.CompareAndSaveConcurrencyTests'",
+      "brokeFile": true,
+      "exitCode": 1,
+      "wentRed": true,
+      "restored": true
+    },
+    {
+      "at": "2026-12-16T19:58:01.900Z",
+      "file": "Packages/RunReadyKit/Sources/Data/Persistence/LiveTrainingPlanRepository.swift",
+      "test": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DataTests\\.CompareAndSaveConcurrencyTests'",
+      "brokeFile": true,
+      "exitCode": 1,
+      "wentRed": true,
+      "restored": true
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-11-weekly-availability-edits-adapt-the-remaining-plan",
+  "step": "R1",
+  "commitSha": "577ce40b91977788ee12e16d1b388f4cb1b88c20",
+  "parentSha": "3b00ca21ba2eb04837e1163fbee1dc9961736a87",
+  "planHash": "sha256:4d1390206499f240e33b57810795032b2b7cf1489b140b8ba10ff46013f12e74",
+  "requirementsHash": "sha256:4e3b0534fbb6d169813dd8098a95b06752ae19ca69c19a9d0c70c6949851eb3e",
+  "codeTreeHash": "sha256:fd31ec8f048b21f9ad58eed7605150b9cf902ee6b1c8627361eded3801c64c70",
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/Domain/Plan/CurrentWeek.swift",
+    "Packages/RunReadyKit/Sources/Domain/Plan/PrepareCurrentWeek.swift",
+    "Packages/RunReadyKit/Tests/DomainTests/CurrentWeekTests.swift",
+    "RunReady/Composition/A11yID.swift",
+    "RunReady/Composition/DemoDependencies.swift",
+    "RunReady/Composition/LiveDependencies.swift",
+    "RunReady/Features/Onboarding/OnboardingViewModel.swift",
+    "RunReady/Features/Today/TodayViewModel.swift",
+    "RunReady/Features/Week/EditWeekView.swift",
+    "RunReady/Features/Week/EditWeekViewModel.swift",
+    "RunReady/Features/Week/WeekView.swift",
+    "RunReady/Features/Week/WeekViewModel+Display.swift",
+    "RunReady/Features/Week/WeekViewModel.swift",
+    "RunReady/RunReadyApp.swift",
+    "RunReadyTests/TodayWeekRefreshTests.swift",
+    "RunReadyTests/WeekRepairTests.swift",
+    "RunReadyTests/WeekTestFakes.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Plan/CurrentWeek.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Sources/Domain/Plan/PrepareCurrentWeek.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DomainTests/CurrentWeekTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Composition/A11yID.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Composition/DemoDependencies.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Composition/LiveDependencies.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Onboarding/OnboardingViewModel.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/TodayViewModel.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Week/EditWeekView.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Week/EditWeekViewModel.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Week/WeekView.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Week/WeekViewModel+Display.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Week/WeekViewModel.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/RunReadyApp.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/TodayWeekRefreshTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/WeekRepairTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/WeekTestFakes.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/R1-a1.json",
+    "sha256": "sha256:22f80f2d9d42cb9f23548f48a89da4a2757a13947d0cb19dcc73653c7d1618b1"
+  },
+  "adopted": false,
+  "at": "2026-12-16T21:59:45.669Z"
+}

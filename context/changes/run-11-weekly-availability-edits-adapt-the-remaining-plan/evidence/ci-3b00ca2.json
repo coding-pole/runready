@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-11-weekly-availability-edits-adapt-the-remaining-plan",
+  "headSha": "3b00ca21ba2eb04837e1163fbee1dc9961736a87",
+  "requiredChecks": [],
+  "checks": [],
+  "missing": [],
+  "ignoredForOtherHeads": 0,
+  "result": "passed",
+  "at": "2026-12-16T20:56:42.639Z"
+}

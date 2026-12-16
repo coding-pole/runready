@@ -27,4 +27,19 @@ public struct WeekProgress: Sendable, Equatable {
             planned: inWeek.count,
             completedDays: completedDays)
     }
+
+    /// Progress of the saved plan's week: done is the days with a completed run, planned the runs requested
+    /// (never less than done). Missed past sessions stay in the plan and do not raise the total.
+    public static func make(
+        saved: SavedTrainingPlan, completedDays: Set<LocalDay>, calendar: Calendar
+    ) -> WeekProgress {
+        guard let start = saved.resolvedWeekStart(calendar: calendar) else {
+            return WeekProgress(weekStart: nil, done: 0, planned: 0, completedDays: completedDays)
+        }
+        let end = start.adding(days: 6, in: calendar)
+        let done = completedDays.filter { $0 >= start && $0 <= end }.count
+        return WeekProgress(
+            weekStart: start, done: done, planned: max(saved.profile.workoutsPerWeek, done),
+            completedDays: completedDays)
+    }
 }

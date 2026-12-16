@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-11-weekly-availability-edits-adapt-the-remaining-plan",
+  "step": "P3",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:4d1390206499f240e33b57810795032b2b7cf1489b140b8ba10ff46013f12e74"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:4e3b0534fbb6d169813dd8098a95b06752ae19ca69c19a9d0c70c6949851eb3e"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:3d721f3972b1d934b3ba8ad43eba288ef92d460ee7ab5dd08a67ef7dbc5a04e8"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:4d1390206499f240e33b57810795032b2b7cf1489b140b8ba10ff46013f12e74"
+    },
+    {
+      "path": "evidence/targeted/P3-a1.json",
+      "sha256": "sha256:409446ebf0a2b24eae8060d16c7ff87f0fe007b51350a3e47094b858097f4aae"
+    }
+  ],
+  "status": "completed",
+  "summary": "P3 done: EditWeekViewModel (edit and check-in), Week actions (pause, paused display, missed, unscheduled, done Run row, rollover callback, generation guard), Today (currentWeekSource first in load, showsEditWeek, checkInDue only when the pending plan is the stored one, onPlanChanged only when a rollover wrote), AppRouter sheet, live and Demo composition factories and Demo current-week source. Rows 3.1-3.10 passed (AC-1, AC-4, AC-5, AC-6, AC-7, AC-9). Deliberate break of Today's stored-check-in test went red. ADAPT: Week subtitle reads 'x of y runs done' when done>0 or sessions exceed the requested runs, so existing 'N runs planned' tests hold while a missed Monday beside three new sessions reads '0 of 3'. No requires_approval file. No manual rows.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "RunReady/Composition/DemoDependencies.swift",
+    "RunReady/Composition/LiveDependencies.swift",
+    "RunReady/Features/Onboarding/OnboardingViewModel.swift",
+    "RunReady/Features/Today/TodayViewModel+Completed.swift",
+    "RunReady/Features/Today/TodayViewModel.swift",
+    "RunReady/Features/Week/EditWeekViewModel.swift",
+    "RunReady/Features/Week/WeekViewModel+Display.swift",
+    "RunReady/Features/Week/WeekViewModel.swift",
+    "RunReady/Navigation/AppRouter.swift",
+    "RunReadyTests/AppRouterSheetTests.swift",
+    "RunReadyTests/EditWeekViewModelTests.swift",
+    "RunReadyTests/TodayWeekRefreshTests.swift",
+    "RunReadyTests/WeekAvailabilityTests.swift",
+    "RunReadyTests/WeekCheckInTests.swift",
+    "RunReadyTests/WeekTestFakes.swift"
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.1",
+      "target": "xcodegen generate",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P3-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.2",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/WeekAvailabilityTests test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P3-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.3",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/EditWeekViewModelTests test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P3-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.4",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/WeekCheckInTests test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P3-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.5",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/TodayWeekRefreshTests test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P3-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.6",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P3-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.7",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P3-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.8",
+      "target": "sh -c '! grep -n \"import DemoData\" RunReady/Composition/LiveDependencies.swift'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P3-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.9",
+      "target": "sh -c '! git diff --diff-filter=D --name-only 20d1e0469da4de6080fc6d122988133c84293a5e -- Packages/RunReadyKit/Tests RunReadyTests .maestro | grep .'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P3-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.10",
+      "target": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P3-a1-r2.log"
+    }
+  ]
+}

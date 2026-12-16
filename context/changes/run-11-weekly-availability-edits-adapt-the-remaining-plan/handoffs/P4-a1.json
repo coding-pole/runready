@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-11-weekly-availability-edits-adapt-the-remaining-plan",
+  "step": "P4",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:4d1390206499f240e33b57810795032b2b7cf1489b140b8ba10ff46013f12e74"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:4e3b0534fbb6d169813dd8098a95b06752ae19ca69c19a9d0c70c6949851eb3e"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:3d721f3972b1d934b3ba8ad43eba288ef92d460ee7ab5dd08a67ef7dbc5a04e8"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:4d1390206499f240e33b57810795032b2b7cf1489b140b8ba10ff46013f12e74"
+    },
+    {
+      "path": "evidence/targeted/P4-a1.json",
+      "sha256": "sha256:13abc70896d173e1eac8fb699e2d1518bcbc52ea26846ea2fa933ce5c2a814e6"
+    }
+  ],
+  "status": "completed",
+  "summary": "P4 done: EditWeekView (S-19, S-31, S-32, S-35) with previews, Week actions/paused/done-row styling (S-18, S-33, S-34), Today Edit week link (S-26), root planRevision and full-screen cover wiring, A11yID additions (plus EditWeek.loading/error/retry), A11yIDWeekTests, week-edit-demo and week-checkin-demo flows, week capture flows (normal and largest text). Rows 4.1-4.9 passed in round 1; ACs evidenced: AC-1, AC-4, AC-5, AC-7, AC-9 (flows, captures). Compared with frames in light and dark; at accessibility-extra-extra-extra-large actions scroll inline and day labels stack above session cards. Frame differences: Demo calendar Tuesday not Wednesday (rows order/Today label), S-33 shortfall copy is RUN-10 text, no decision card in Week today row, Nunito stand-in vs SF Rounded wraps S-35 title differently, floating iOS 27 tab bar. Manual rows 4.10-4.12 left for humans. No test names removed vs 20d1e04.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    ".maestro/capture-ax/week-states-ax.yaml",
+    ".maestro/capture/week-states.yaml",
+    ".maestro/flows/week-checkin-demo.yaml",
+    ".maestro/flows/week-edit-demo.yaml",
+    "RunReady/Composition/A11yID.swift",
+    "RunReady/Features/Today/QuietTodayContent.swift",
+    "RunReady/Features/Today/RecommendationTodayContent.swift",
+    "RunReady/Features/Today/TodayHeader.swift",
+    "RunReady/Features/Today/TodayView.swift",
+    "RunReady/Features/Week/EditWeekPreviewSupport.swift",
+    "RunReady/Features/Week/EditWeekView.swift",
+    "RunReady/Features/Week/WeekView.swift",
+    "RunReady/Features/Week/WeekViewModel.swift",
+    "RunReady/RunReadyApp.swift",
+    "RunReadyTests/A11yIDWeekTests.swift"
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "4.1",
+      "target": "xcodegen generate",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P4-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "4.2",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P4-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "4.3",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P4-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "4.4",
+      "target": "sh -c '! git diff --unified=0 20d1e0469da4de6080fc6d122988133c84293a5e -- RunReady/Composition/A11yID.swift | grep -qE \"^-[^-]\"'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P4-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "4.5",
+      "target": "maestro test .maestro/flows",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P4-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "4.6",
+      "target": "sh -c 'for m in light dark; do xcrun simctl ui booted appearance $m && maestro test -e MODE=$m -e SHOTS=.build/qa/run-11 .maestro/capture || exit 1; done'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P4-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "4.7",
+      "target": "sh -c 'xcrun simctl ui booted content_size accessibility-extra-extra-extra-large && for m in light dark; do xcrun simctl ui booted appearance $m && maestro test -e MODE=$m -e SHOTS=.build/qa/run-11 .maestro/capture-ax || exit 1; done; xcrun simctl ui booted content_size large'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P4-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "4.8",
+      "target": "sh -c '! git diff --diff-filter=D --name-only 20d1e0469da4de6080fc6d122988133c84293a5e -- Packages/RunReadyKit/Tests RunReadyTests .maestro | grep .'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P4-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "4.9",
+      "target": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P4-a1-r1.log"
+    }
+  ]
+}

@@ -51,7 +51,8 @@ public enum DemoRecoveryHistory {
 
         init(_ fixture: DemoFixture) {
             switch fixture {
-            case .keep, .loading, .retry, .healthGuidance, .runDone, .ratingCounted, .ratingSaveFails:
+            case .keep, .loading, .retry, .healthGuidance, .runDone, .ratingCounted, .ratingSaveFails, .weekInProgress,
+                .weekShortfall, .weekPaused, .newWeek:
                 break
             case .reduce, .rateYesterday:
                 // One mildly low signal: a single non-strong negative factor.

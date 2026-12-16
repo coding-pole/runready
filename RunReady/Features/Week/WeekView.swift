@@ -5,10 +5,20 @@ import SwiftUI
 /// The read-only Week screen: the saved sessions by weekday, in the neutral Week style of S-18.
 struct WeekView: View {
     @State private var viewModel: WeekViewModel
+    let planRevision: Int
+    let onEditWeek: () -> Void
+    let onCheckInDue: () -> Void
     @Environment(\.designTheme) private var theme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-    init(viewModel: WeekViewModel) {
+    init(
+        viewModel: WeekViewModel, planRevision: Int = 0, onEditWeek: @escaping () -> Void = {},
+        onCheckInDue: @escaping () -> Void = {}
+    ) {
         _viewModel = State(initialValue: viewModel)
+        self.planRevision = planRevision
+        self.onEditWeek = onEditWeek
+        self.onCheckInDue = onCheckInDue
     }
 
     var body: some View {
@@ -16,19 +26,56 @@ struct WeekView: View {
             VStack(alignment: .leading, spacing: DesignSpace.l) {
                 header
                 content
+                // At accessibility sizes the buttons stack and are tall, so they scroll with the week instead of
+                // taking the screen.
+                if dynamicTypeSize.isAccessibilitySize { actions }
             }
             .padding(.horizontal, DesignSpace.xxl)
             .padding(.top, DesignSpace.s)
+            .padding(.bottom, DesignSpace.l)
+        }
+        .safeAreaInset(edge: .bottom) {
+            if !dynamicTypeSize.isAccessibilitySize { actions.padding(.bottom, DesignSpace.s) }
         }
         .themedScreen(.neutral)
         .task { await viewModel.load() }
+        .onChange(of: planRevision) { Task { await viewModel.load() } }
+        .onChange(of: viewModel.isCheckInDue) { _, due in if due { onCheckInDue() } }
+    }
+
+    /// Edit week and Pause week (S-18, S-33); a paused week keeps only Edit week (S-34).
+    @ViewBuilder private var actions: some View {
+        if case let .ready(display) = viewModel.state {
+            VStack(alignment: .leading, spacing: DesignSpace.m) {
+                if let message = viewModel.actionError {
+                    DesignNotice(message: message)
+                        .accessibilityIdentifier(A11yID.Week.actionError)
+                }
+                let layout =
+                    dynamicTypeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(spacing: DesignSpace.m)) : AnyLayout(HStackLayout(spacing: DesignSpace.m))
+                layout {
+                    Button(viewModel.editLabel, action: onEditWeek)
+                        .buttonStyle(.designPrimary)
+                        .accessibilityIdentifier(A11yID.Week.editWeek)
+                    if !display.isPaused {
+                        Button(viewModel.pauseLabel) { Task { await viewModel.pause() } }
+                            .buttonStyle(.designSecondary)
+                            .accessibilityIdentifier(A11yID.Week.pauseWeek)
+                    }
+                }
+            }
+            .padding(.horizontal, dynamicTypeSize.isAccessibilitySize ? 0 : DesignSpace.xxl)
+            .background(dynamicTypeSize.isAccessibilitySize ? Color.clear : theme.colors.bg)
+        }
     }
 
     private var header: some View {
         VStack(alignment: .leading, spacing: DesignSpace.xs) {
-            HStack(alignment: .firstTextBaseline) {
-                Text(viewModel.title)
+            HStack(alignment: .center) {
+                Text(viewModel.headerTitle)
                     .designFont(.title)
+                    .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier(A11yID.Week.title)
                 Spacer()
@@ -41,6 +88,8 @@ struct WeekView: View {
                 Text(display.subtitle)
                     .designFont(.body)
                     .foregroundStyle(theme.colors.textSoft)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier(display.isPaused ? A11yID.Week.paused : "")
             }
         }
     }
@@ -63,9 +112,10 @@ struct WeekView: View {
                     .accessibilityIdentifier(A11yID.Week.retry)
             }
         case let .ready(display):
-            VStack(alignment: .leading, spacing: DesignSpace.m) {
+            VStack(alignment: .leading, spacing: DesignSpace.s) {
                 if let note = display.shortfallMessage {
                     DesignNotice(message: note)
+                        .padding(.bottom, DesignSpace.s)
                         .accessibilityIdentifier(A11yID.Week.shortfall)
                 }
                 ForEach(display.rows) { row in
@@ -93,9 +143,19 @@ private struct WeekDayRow: View {
     let row: WeekViewModel.DayRow
     let todayLabel: String
     @Environment(\.designTheme) private var theme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// A session card needs the full width at accessibility sizes, so its day label goes above it.
+    private var layout: AnyLayout {
+        if dynamicTypeSize.isAccessibilitySize, row.session != nil {
+            return AnyLayout(VStackLayout(alignment: .leading, spacing: DesignSpace.xs))
+        }
+        return AnyLayout(
+            HStackLayout(alignment: row.session == nil ? .center : .firstTextBaseline, spacing: DesignSpace.m))
+    }
 
     var body: some View {
-        HStack(alignment: row.session == nil ? .center : .firstTextBaseline, spacing: DesignSpace.m) {
+        layout {
             Text(row.isToday ? todayLabel : row.dayTitle)
                 .designFont(row.session == nil ? .label : .item)
                 .foregroundStyle(row.session == nil ? theme.colors.textSoft : theme.colors.text)
@@ -103,7 +163,7 @@ private struct WeekDayRow: View {
                 .frame(minWidth: 60, alignment: .leading)
                 .accessibilityHidden(true)
             if let session = row.session {
-                HStack(alignment: .firstTextBaseline, spacing: DesignSpace.m) {
+                HStack(alignment: .center, spacing: DesignSpace.m) {
                     VStack(alignment: .leading, spacing: 0) {
                         Text(session.kindTitle).designFont(.item)
                         Text(session.minutesTitle).designFont(.label).foregroundStyle(theme.colors.textSoft)
@@ -118,12 +178,22 @@ private struct WeekDayRow: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(DesignSpace.l)
-                .overlay {
+                .background {
+                    // A done session is a filled panel, a session still to run is an outline (S-18).
                     RoundedRectangle(cornerRadius: DesignRadius.card, style: .continuous)
-                        .strokeBorder(theme.colors.line, lineWidth: 1.5)
+                        .fill(session.isDone ? theme.colors.panel : Color.clear)
+                }
+                .overlay {
+                    if !session.isDone {
+                        RoundedRectangle(cornerRadius: DesignRadius.card, style: .continuous)
+                            .strokeBorder(theme.colors.line, lineWidth: 1.5)
+                    }
                 }
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("\(row.dayTitle), \(session.kindTitle), \(session.minutesTitle)")
+                .accessibilityLabel(
+                    "\(row.dayTitle), \(session.kindTitle), \(session.minutesTitle)"
+                        + (row.isToday ? ", today" : "") + (session.isMissed ? ", missed" : "")
+                )
                 .accessibilityIdentifier(A11yID.Week.session(session.index))
             } else {
                 Rectangle()
@@ -133,6 +203,7 @@ private struct WeekDayRow: View {
                     .accessibilityHidden(true)
             }
         }
+        .frame(minHeight: 38)
     }
 }
 
@@ -159,6 +230,7 @@ private func savedPlan() -> SavedTrainingPlan? {
 }
 
 private struct SeededHost: View {
+    var plan: SavedTrainingPlan? = savedPlan()
     @State private var repository: DemoTrainingPlanRepository?
     var body: some View {
         Group {
@@ -166,13 +238,15 @@ private struct SeededHost: View {
         }
         .task {
             let seeded = DemoTrainingPlanRepository()
-            if let plan = savedPlan() { try? await seeded.save(plan) }
+            if let plan { try? await seeded.save(plan) }
             repository = seeded
         }
     }
 }
 
 #Preview("Ready") { SeededHost() }
+#Preview("Paused") { SeededHost(plan: DemoSession(fixture: .weekPaused).initialPlan) }
+#Preview("Shortfall") { SeededHost(plan: DemoSession(fixture: .weekShortfall).initialPlan) }
 #Preview("Loading") { PreviewHost(repository: PendingTrainingPlanRepository()) }
 #Preview("Empty") { PreviewHost(repository: DemoTrainingPlanRepository()) }
 #Preview("Failed") { PreviewHost(repository: DemoFailingTrainingPlanRepository(error: .loadFailed)) }

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-11-weekly-availability-edits-adapt-the-remaining-plan",
+  "reviewedHead": "ba07b4b3892c473aeeb44af3000c1de1c611edbb",
+  "codeTreeHash": "sha256:fd31ec8f048b21f9ad58eed7605150b9cf902ee6b1c8627361eded3801c64c70",
+  "budgets": {
+    "checkRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "reviewRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "qaRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "repairTotal": {
+      "used": 1,
+      "max": 8
+    }
+  },
+  "at": "2026-12-16T22:02:48.507Z"
+}

@@ -21,5 +21,14 @@ public enum DemoFixture: String, CaseIterable, Sendable, Hashable, Codable {
     /// As `runDone`, but the first save fails (Today S-38).
     case ratingSaveFails
 
+    /// Mid-week: yesterday's run is done and today and a Saturday long run are planned (Week S-18).
+    case weekInProgress
+    /// A 3-run week with one run that did not fit (Week S-33).
+    case weekShortfall
+    /// The rest of the week is paused after Monday's run (Week S-34).
+    case weekPaused
+    /// Last week's plan, so the first load rolls over and opens the check-in (S-35).
+    case newWeek
+
     public static let defaultFixture: DemoFixture = .keep
 }

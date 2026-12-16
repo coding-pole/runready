@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-11-weekly-availability-edits-adapt-the-remaining-plan",
+  "seq": 3,
+  "subject": "publish",
+  "decision": "approved",
+  "repository": "coding-pole/runready",
+  "base": "main",
+  "branch": "cp/run-11-weekly-availability-edits-adapt-the-remaining-plan",
+  "refs": [],
+  "note": "Approved by the orchestrating agent under the user's standing delegation to decide on and merge the MVP PRs (RUN-11).",
+  "at": "2026-12-16T20:56:29.305Z",
+  "source": "cp decide",
+  "stage": "publishing",
+  "relay": {
+    "via": "agent",
+    "key": "b7156ab498501e61",
+    "kind": "publish"
+  }
+}

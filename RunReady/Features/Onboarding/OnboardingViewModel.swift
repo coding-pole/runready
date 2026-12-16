@@ -261,10 +261,14 @@ final class OnboardingViewModel {
 
     /// Also used by Week, so a saved plan explains its shortfall in the preview's words.
     static func shortfallMessage(plan: WeeklyPlan, requested: Int) -> String {
-        "Only \(plan.sessions.count) of your \(requested) runs fit in the days left this week."
+        shortfallMessage(fit: plan.sessions.count, requested: requested)
     }
 
-    private static func correction(for error: OnboardingProfileError) -> String {
+    static func shortfallMessage(fit: Int, requested: Int) -> String {
+        "Only \(fit) of your \(requested) runs fit in the days left this week."
+    }
+
+    static func correction(for error: OnboardingProfileError) -> String {
         switch error {
         case .noAvailableDays: "Pick at least one day."
         case .noWorkoutsPerWeek: "Choose at least one run per week."

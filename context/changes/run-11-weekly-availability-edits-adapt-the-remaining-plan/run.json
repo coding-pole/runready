@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 2,
+  "changeId": "run-11-weekly-availability-edits-adapt-the-remaining-plan",
+  "workflowVersion": "cp-workflow@2",
+  "title": "Weekly availability edits adapt the remaining plan",
+  "source": {
+    "kind": "ticket",
+    "ref": "linear:RUN-11",
+    "revision": "sha256:4e3b0534fbb6d169813dd8098a95b06752ae19ca69c19a9d0c70c6949851eb3e"
+  },
+  "lightRoute": null,
+  "repository": {
+    "id": "coding-pole/runready",
+    "profileHash": "sha256:d7bb8c8fe002314c3530e54b2faab78085405ceaf43a12b01521ab4fde5fb0fb",
+    "baseBranch": "main",
+    "baseSha": "20d1e0469da4de6080fc6d122988133c84293a5e"
+  },
+  "stage": "pr-checks",
+  "status": "active",
+  "currentStep": "impl-review",
+  "attempt": {
+    "startedAt": "2026-12-16T22:02:48.512Z",
+    "finishedAt": null,
+    "step": null,
+    "skill": null,
+    "mode": null,
+    "details": {
+      "parent": "ba07b4b3892c473aeeb44af3000c1de1c611edbb",
+      "tree": "sha256:fd31ec8f048b21f9ad58eed7605150b9cf902ee6b1c8627361eded3801c64c70",
+      "reason": "readiness records"
+    },
+    "id": "context-ready-ba07b4b",
+    "kind": "context-commit",
+    "intent": "final context-only commit"
+  },
+  "budgets": {
+    "checkRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "reviewRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "qaRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "repairTotal": {
+      "used": 1,
+      "max": 8
+    }
+  },
+  "repairCount": 1,
+  "lastApprovedPlan": "sha256:4d1390206499f240e33b57810795032b2b7cf1489b140b8ba10ff46013f12e74",
+  "pins": {
+    "requirements": "sha256:4e3b0534fbb6d169813dd8098a95b06752ae19ca69c19a9d0c70c6949851eb3e",
+    "docs": {
+      "context/product/nfr.md": "sha256:815078d64f9dfef5ea07954f95a5d98be736136c859fbbf0b0627316422cba95",
+      "context/product/prd.md": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c",
+      "context/product/releases/mvp.md": "sha256:813e32b403525b8e22165cae7e6bff30bf5b8dc964ecc48e88a6fad227fb4072"
+    },
+    "plan": "sha256:4d1390206499f240e33b57810795032b2b7cf1489b140b8ba10ff46013f12e74",
+    "planReview": "sha256:24b0609945aaadd96fe9a0be8e15e8fef15d0b9d4335a32051a8b95abf72b26e"
+  },
+  "worktree": {
+    "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/run-11-weekly-availability-edits-adapt-the-remaining-plan",
+    "branch": "cp/run-11-weekly-availability-edits-adapt-the-remaining-plan",
+    "lastCheckpoint": "577ce40b91977788ee12e16d1b388f4cb1b88c20",
+    "verifiedSha": "577ce40b91977788ee12e16d1b388f4cb1b88c20",
+    "verifiedTree": "sha256:fd31ec8f048b21f9ad58eed7605150b9cf902ee6b1c8627361eded3801c64c70"
+  },
+  "pr": {
+    "number": 9,
+    "headSha": "ba07b4b3892c473aeeb44af3000c1de1c611edbb",
+    "url": "https://github.com/coding-pole/runready/pull/9",
+    "finalSha": null
+  },
+  "repair": null,
+  "handoffRevision": 1,
+  "blocker": null,
+  "runner": {
+    "version": "0.6.0",
+    "hash": "sha256:dd4f60f70a50c0f35d4a50e154d546ee6172ba43fc3d53ae0c0c38766646ddf5"
+  },
+  "skillHashes": {
+    "cp-plan": "sha256:8b1f0a395c73a8412b99080efd2b9e8887248b8eda7df9f3680fdb92c2069f6b",
+    "cp-plan-review": "sha256:bfe73439a6830b66cd074fe04ee68e35ab9d2e0e6e112d6e18f976de879f5334",
+    "cp-tdd": "sha256:6c2ac698b39d4a17a807823d69db827d3349b66ed688e5b703259436e54dbb34",
+    "cp-implement": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+    "cp-impl-review": "sha256:b5b78969db8b81cc53a894204a173d47e2eb4727db450f7f79dfd02cec4bee55"
+  },
+  "createdAt": "2026-12-16T19:24:21.426Z",
+  "updatedAt": "2026-12-16T22:02:48.512Z"
+}

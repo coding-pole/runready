@@ -42,6 +42,7 @@ enum A11yID {
         static let completedRating = "today.completedRating"
         static let demoFinishRun = "today.demoFinishRun"
         static let demoNextDay = "today.demoNextDay"
+        static let editWeek = "today.editWeek"
 
         /// `score` runs from 1 (Wrecked) to 5 (Flying).
         static func rating(_ score: Int) -> String { "today.rating.\(score)" }
@@ -76,8 +77,33 @@ enum A11yID {
         static let retry = "week.retry"
         static let list = "week.list"
         static let shortfall = "week.shortfall"
+        static let editWeek = "week.editWeek"
+        static let pauseWeek = "week.pauseWeek"
+        static let paused = "week.paused"
+        static let actionError = "week.actionError"
 
         static func session(_ index: Int) -> String { "week.session.\(index)" }
+        /// A run that was asked for and has no day yet.
+        static func unplannedRun(_ offset: Int) -> String { "week.unplannedRun.\(offset)" }
+    }
+
+    /// Edit week and the new week's check-in share one screen.
+    enum EditWeek {
+        static let title = "editWeek.title"
+        static let note = "editWeek.note"
+        static let correction = "editWeek.correction"
+        static let saveError = "editWeek.saveError"
+        static let save = "editWeek.save"
+        static let cancel = "editWeek.cancel"
+        static let skip = "editWeek.skip"
+        static let notNow = "editWeek.notNow"
+        static let loading = "editWeek.loading"
+        static let error = "editWeek.error"
+        static let retry = "editWeek.retry"
+
+        static func runs(_ count: Int) -> String { "editWeek.runs.\(count)" }
+        /// `number` uses Calendar numbering (Sunday = 1).
+        static func weekday(_ number: Int) -> String { "editWeek.weekday.\(number)" }
     }
 
     enum Launch {

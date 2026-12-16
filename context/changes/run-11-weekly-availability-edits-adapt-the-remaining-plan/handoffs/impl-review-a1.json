@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-11-weekly-availability-edits-adapt-the-remaining-plan",
+  "step": "impl-review",
+  "attempt": 1,
+  "skill": "cp-impl-review",
+  "skillHash": "sha256:b5b78969db8b81cc53a894204a173d47e2eb4727db450f7f79dfd02cec4bee55",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:4d1390206499f240e33b57810795032b2b7cf1489b140b8ba10ff46013f12e74"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:4e3b0534fbb6d169813dd8098a95b06752ae19ca69c19a9d0c70c6949851eb3e"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:f908ab828d2433615d8e9de5eee686dacd0cfd3961091cf0bfef0c6055c3761a"
+    },
+    {
+      "path": "evidence/publication.json",
+      "sha256": "sha256:5e5324ed0136178a966f14d952fb4ed0b3b5ba03cbf34fa83bf51293bf1e2197"
+    },
+    {
+      "path": "evidence/local-check-76cf484.json",
+      "sha256": "sha256:f4ff9d8e7e86d9ca71a7d1efd0ad9bf3131de0ae05aa47365dce1dda8ae34774"
+    },
+    {
+      "path": "evidence/ci-3b00ca2.json",
+      "sha256": "sha256:7de117763377a0b1f175ad1b6ea0445d0004de4df0153e1aa24184bab74384fc"
+    },
+    {
+      "path": "evidence/checkpoints/P1.json",
+      "sha256": "sha256:8554cd80542e40fb57803f71bf42f90002299d6ff984bbf520d864e399617dd6"
+    },
+    {
+      "path": "evidence/checkpoints/P2.json",
+      "sha256": "sha256:20905d9bf63a1bac5308f170fca446260933f4b3ec50b0d230e48236fbcff561"
+    },
+    {
+      "path": "evidence/checkpoints/P3.json",
+      "sha256": "sha256:12fb01bb5327ced2108c74e15e7d83119d5808bdd3381f576904d5639ced7429"
+    },
+    {
+      "path": "evidence/checkpoints/P4.json",
+      "sha256": "sha256:28e12c543503dad175b1546368ba41a6b96c077f2ca8e24e8f5caae91b5781d3"
+    },
+    {
+      "path": "evidence/targeted/P1-a1.json",
+      "sha256": "sha256:4136e274f06e78e278c562dbe39bd7f72f30c692d5a4f3b2e9eff7f321e15529"
+    },
+    {
+      "path": "evidence/targeted/P2-a1.json",
+      "sha256": "sha256:6144a909450c1cd3155a695b4120e6a1744704cf0f774132426b3954ebfab11f"
+    },
+    {
+      "path": "evidence/targeted/P3-a1.json",
+      "sha256": "sha256:409446ebf0a2b24eae8060d16c7ff87f0fe007b51350a3e47094b858097f4aae"
+    },
+    {
+      "path": "evidence/targeted/P4-a1.json",
+      "sha256": "sha256:13abc70896d173e1eac8fb699e2d1518bcbc52ea26846ea2fa933ce5c2a814e6"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:3d721f3972b1d934b3ba8ad43eba288ef92d460ee7ab5dd08a67ef7dbc5a04e8"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reviews/impl-review-3b00ca2.md",
+      "sha256": "sha256:a5d099921665f10ed29d4572631df42955bff0fc1652154e32d8f4295ab598eb"
+    }
+  ],
+  "status": "completed",
+  "summary": "NEEDS ATTENTION: 0 critical, 1 warning, 3 observations; blocking F1. Worst in Spec axis: F4 (observation, an edit also becomes the usual availability); worst in Standards axis: F2 (observation, one targeted swiftlint disable with precedent). F1 (warning, Safety and Quality): in check-in mode a failed load leaves only Try again, because skip() returns in the failed state and the cover cannot be dismissed. Riskiest claim verified: AC-1 to AC-9 each have an asserting test that would fail on regression, and no test, flow or file under Tests, RunReadyTests or .maestro that existed at 20d1e04 was removed or modified (all additions). First review, no prior findings. Lesson candidate: a non-dismissable cover needs an exit in every state.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

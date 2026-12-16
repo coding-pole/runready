@@ -37,14 +37,18 @@ public struct IngestCompletedRuns: Sendable {
         let entries: [TrackedWorkout]
         do {
             workouts = try await health.runningWorkouts(from: windowStart, through: now)
-            entries = try await ledger.completedRuns(
+            entries = try await ledger.trackedRuns(
                 from: first.adding(days: -1, in: calendar), through: today)
         } catch {
             throw .ingestionFailed
         }
+        var active = entries
+        if !workouts.isEmpty {
+            active = try await reconcileRemoved(workouts, entries: entries, windowStart: windowStart, now: now)
+        }
         let detection = known ?? now
         let yesterday = today.adding(days: -1, in: calendar)
-        let fresh = newWorkouts(workouts, entries: entries).map { workout -> TrackedWorkout in
+        let fresh = newWorkouts(workouts, entries: active).map { workout -> TrackedWorkout in
             let day = LocalDay(date: workout.end, calendar: calendar)
             let isRatable = known != nil && workout.end > detection && day >= yesterday && day <= today
             return TrackedWorkout(
@@ -56,6 +60,37 @@ public struct IngestCompletedRuns: Sendable {
         } catch {
             throw .ingestionFailed
         }
+    }
+
+    /// Marks ledger entries inside the read window that Health no longer returns, and unmarks the ones that came
+    /// back. Only a successful read that returned at least one run gets here: an empty read is what HealthKit gives
+    /// when access is revoked, so it never marks anything. Returns the entries that still count.
+    private func reconcileRemoved(
+        _ workouts: [HealthWorkout], entries: [TrackedWorkout], windowStart: Date, now: Date
+    ) async throws(DomainError) -> [TrackedWorkout] {
+        let present = Set(workouts.map(\.id))
+        func overlapsPresent(_ entry: TrackedWorkout) -> Bool {
+            workouts.contains {
+                $0.duration > 0 && RunOverlap.overlapsMoreThanHalf(entry.start, entry.end, $0.start, $0.end)
+            }
+        }
+        let inWindow = entries.filter { $0.end >= windowStart && $0.end <= now }
+        let removed = inWindow.filter {
+            !$0.isRemoved && !present.contains($0.id) && !overlapsPresent($0)
+        }.map(\.id)
+        // A run that reappears counts again unless another live entry already stands for the same run.
+        let counting = entries.filter { !$0.isRemoved && !removed.contains($0.id) }
+        let restored = inWindow.filter { entry in
+            entry.isRemoved && present.contains(entry.id)
+                && !counting.contains { RunOverlap.overlapsMoreThanHalf($0.start, $0.end, entry.start, entry.end) }
+        }.map(\.id)
+        guard !removed.isEmpty || !restored.isEmpty else { return counting }
+        do {
+            try await ledger.setRemoved(removed, restored: restored)
+        } catch {
+            throw .ingestionFailed
+        }
+        return counting + entries.filter { restored.contains($0.id) }
     }
 
     /// Drops known IDs and recordings of a run the ledger or the batch already holds. The first to arrive wins.

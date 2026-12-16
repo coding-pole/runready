@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-12-iphone-post-run-feedback-and-rating-attribution",
+  "step": "R1",
+  "attempt": 1,
+  "mode": "fix-feedback",
+  "parentSha": "715c2d29917e81ad4032c4583ff3cf69724c53a5",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-16T19:18:17.564Z",
+      "worktreeTree": "c4de89ea88dceafe0be1d758b7ad286935a30cd8",
+      "log": "evidence/targeted/R1-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": null,
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "profile full_check",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 6830,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": []
+}

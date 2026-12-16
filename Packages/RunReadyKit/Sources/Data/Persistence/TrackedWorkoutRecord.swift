@@ -14,6 +14,8 @@
         var isRatable: Bool
         var score: Int?
         var ratedAt: Date?
+        /// Deleted in Health. The default lets a store written before this flag open unchanged.
+        var isRemoved: Bool = false
 
         init(_ workout: TrackedWorkout) {
             workoutID = workout.id
@@ -23,12 +25,14 @@
             completionMonth = workout.completionDay.month
             completionDay = workout.completionDay.day
             isRatable = workout.isRatable
+            isRemoved = workout.isRemoved
         }
 
         var day: LocalDay { LocalDay(year: completionYear, month: completionMonth, day: completionDay) }
 
         var tracked: TrackedWorkout {
-            TrackedWorkout(id: workoutID, start: start, end: end, completionDay: day, isRatable: isRatable)
+            TrackedWorkout(
+                id: workoutID, start: start, end: end, completionDay: day, isRatable: isRatable, isRemoved: isRemoved)
         }
     }
 #endif

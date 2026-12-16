@@ -30,7 +30,7 @@ struct RatingCardView: View {
             }
             VStack(spacing: DesignSpace.s) {
                 ForEach(viewModel.choices) { choice in
-                    choiceButton(choice, isCompact: false)
+                    choiceButton(choice, isCompact: false, height: DesignSize.choice)
                 }
             }
         }
@@ -92,7 +92,10 @@ struct RatingCardView: View {
             .accessibilityIdentifier(A11yID.Today.ratingLater)
     }
 
-    private func choiceButton(_ choice: RatingCardViewModel.Choice, isCompact: Bool, fitsLine: Bool = false)
+    private func choiceButton(
+        _ choice: RatingCardViewModel.Choice, isCompact: Bool, fitsLine: Bool = false,
+        height: CGFloat = DesignSize.target
+    )
         -> some View
     {
         Button {
@@ -101,7 +104,7 @@ struct RatingCardView: View {
             Text(choice.title)
                 .fixedSize(horizontal: fitsLine, vertical: true)
         }
-        .buttonStyle(DesignChoiceStyle(isSelected: false, isCompact: isCompact))
+        .buttonStyle(DesignChoiceStyle(isSelected: false, isCompact: isCompact, minHeight: height))
         .disabled(viewModel.isSaving)
         .accessibilityLabel(choice.accessibilityLabel)
         .accessibilityIdentifier(A11yID.Today.rating(choice.score))

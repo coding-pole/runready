@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Today once the scheduled run is done (S-16, S-17, S-37, S-38, S-39). With a pending rating that is open it shows
 /// the full card and Later; after Later the run is summarised with "Rate this run"; once rated, with its chip.
+/// A pending run from yesterday shows the compact card under that summary instead.
 struct CompletedTodayContent: View {
     let viewModel: TodayViewModel
     let display: TodayViewModel.CompletedDisplay
@@ -55,10 +56,13 @@ struct CompletedTodayContent: View {
                     .accessibilityIdentifier(A11yID.Today.completedRating)
                 }
             }
-            if let card {
+            if let card, !card.isCompact {
                 Button(card.rateLabel) { card.reopen() }
                     .buttonStyle(.designPrimary)
                     .accessibilityIdentifier(A11yID.Today.rateRun)
+            } else if let card, !card.isDismissed {
+                // Yesterday's unrated run, under today's summary (S-36).
+                RatingCardView(viewModel: card)
             }
         }
     }

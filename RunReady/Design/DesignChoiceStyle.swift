@@ -6,7 +6,13 @@ struct DesignChoiceStyle: ButtonStyle {
     /// List choices align their label to the leading edge and use roomy padding; number and letter choices are compact.
     var isCompact = false
     @Environment(\.designTheme) private var theme
-    @ScaledMetric(relativeTo: .headline) private var minHeight = DesignSize.target
+    @ScaledMetric private var minHeight: CGFloat
+
+    init(isSelected: Bool, isCompact: Bool = false, minHeight: CGFloat = DesignSize.target) {
+        self.isSelected = isSelected
+        self.isCompact = isCompact
+        _minHeight = ScaledMetric(wrappedValue: minHeight, relativeTo: .headline)
+    }
 
     func makeBody(configuration: Configuration) -> some View {
         let colors = theme.colors

@@ -40,7 +40,6 @@ enum A11yID {
         static let ratingError = "today.ratingError"
         static let completed = "today.completed"
         static let completedRating = "today.completedRating"
-        static let demoMenu = "today.demoMenu"
         static let demoFinishRun = "today.demoFinishRun"
         static let demoNextDay = "today.demoNextDay"
 
@@ -79,7 +78,6 @@ enum A11yID {
         static let shortfall = "week.shortfall"
 
         static func session(_ index: Int) -> String { "week.session.\(index)" }
-        static func sessionDone(_ index: Int) -> String { "week.sessionDone.\(index)" }
     }
 
     enum Launch {

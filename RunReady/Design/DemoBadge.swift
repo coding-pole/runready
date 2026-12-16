@@ -12,5 +12,10 @@ struct DemoBadge: View {
             .padding(.horizontal, DesignSpace.m)
             .padding(.vertical, DesignSpace.xs)
             .background(theme.colors.text, in: Capsule())
+            // The badge opens the Demo menu. It is about 26 pt tall, so extend the hit area to 44 pt or more and
+            // take the padding back out of the layout: the badge looks and sits as before.
+            .padding(.vertical, DesignSpace.m)
+            .contentShape(Rectangle())
+            .padding(.vertical, -DesignSpace.m)
     }
 }

@@ -30,11 +30,14 @@ func ledgerRun(_ id: String, start: Date, minutes: Double) -> HealthWorkout {
     HealthWorkout(id: id, start: start, duration: minutes * 60)
 }
 
-func trackedRun(_ id: String, start: Date, minutes: Double, isRatable: Bool = true) -> TrackedWorkout {
+func trackedRun(
+    _ id: String, start: Date, minutes: Double, isRatable: Bool = true, isRemoved: Bool = false
+) -> TrackedWorkout {
     let end = start.addingTimeInterval(minutes * 60)
     return TrackedWorkout(
         id: id, start: start, end: end,
-        completionDay: LocalDay(date: end, calendar: recoveryCalendar()), isRatable: isRatable)
+        completionDay: LocalDay(date: end, calendar: recoveryCalendar()), isRatable: isRatable,
+        isRemoved: isRemoved)
 }
 
 func scoredRating(_ workout: TrackedWorkout, _ score: Int) -> WorkoutRating {
@@ -57,6 +60,7 @@ actor FakeWorkoutLedger: WorkoutLedgerRepository {
     func failRecords(_ value: Bool = true) { recordsFail = value }
 
     func allEntries() -> [TrackedWorkout] { entries }
+    func seed(_ workouts: [TrackedWorkout]) { entries = workouts }
     func allRatings() -> [WorkoutRating] { saved }
 
     func detectionStart() async throws(PersistenceError) -> Date? {
@@ -82,7 +86,7 @@ actor FakeWorkoutLedger: WorkoutLedgerRepository {
         return
             entries
             .filter { entry in
-                entry.isRatable && entry.completionDay >= since
+                !entry.isRemoved && entry.isRatable && entry.completionDay >= since
                     && !saved.contains { $0.workoutID == entry.id }
             }
             .sorted { $0.end > $1.end }
@@ -96,12 +100,28 @@ actor FakeWorkoutLedger: WorkoutLedgerRepository {
 
     func completedRuns(from: LocalDay, through: LocalDay) async throws(PersistenceError) -> [TrackedWorkout] {
         if readsFail { throw .loadFailed }
+        return entries.filter { !$0.isRemoved && $0.completionDay >= from && $0.completionDay <= through }
+    }
+
+    func trackedRuns(from: LocalDay, through: LocalDay) async throws(PersistenceError) -> [TrackedWorkout] {
+        if readsFail { throw .loadFailed }
         return entries.filter { $0.completionDay >= from && $0.completionDay <= through }
+    }
+
+    func setRemoved(_ removed: [String], restored: [String]) async throws(PersistenceError) {
+        if recordsFail { throw .saveFailed }
+        entries = entries.map { entry in
+            if removed.contains(entry.id) { return entry.withRemoved(true) }
+            if restored.contains(entry.id) { return entry.withRemoved(false) }
+            return entry
+        }
     }
 
     func ratings(since: LocalDay) async throws(PersistenceError) -> [WorkoutRating] {
         if readsFail { throw .loadFailed }
-        return saved.filter { $0.day >= since }
+        return saved.filter { rating in
+            rating.day >= since && !entries.contains { $0.id == rating.workoutID && $0.isRemoved }
+        }
     }
 }
 

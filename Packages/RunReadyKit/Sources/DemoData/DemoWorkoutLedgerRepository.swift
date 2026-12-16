@@ -35,7 +35,7 @@ public actor DemoWorkoutLedgerRepository: WorkoutLedgerRepository {
 
     public func pending(since: LocalDay) async throws(PersistenceError) -> [TrackedWorkout] {
         entries
-            .filter { $0.isRatable && $0.completionDay >= since && rated[$0.id] == nil }
+            .filter { !$0.isRemoved && $0.isRatable && $0.completionDay >= since && rated[$0.id] == nil }
             .sorted { $0.end > $1.end }
     }
 
@@ -49,10 +49,25 @@ public actor DemoWorkoutLedgerRepository: WorkoutLedgerRepository {
     }
 
     public func completedRuns(from: LocalDay, through: LocalDay) async throws(PersistenceError) -> [TrackedWorkout] {
+        entries.filter { !$0.isRemoved && $0.completionDay >= from && $0.completionDay <= through }
+            .sorted { $0.end < $1.end }
+    }
+
+    public func trackedRuns(from: LocalDay, through: LocalDay) async throws(PersistenceError) -> [TrackedWorkout] {
         entries.filter { $0.completionDay >= from && $0.completionDay <= through }.sorted { $0.end < $1.end }
     }
 
+    public func setRemoved(_ removed: [String], restored: [String]) async throws(PersistenceError) {
+        entries = entries.map { entry in
+            if removed.contains(entry.id) { return entry.withRemoved(true) }
+            if restored.contains(entry.id) { return entry.withRemoved(false) }
+            return entry
+        }
+    }
+
     public func ratings(since: LocalDay) async throws(PersistenceError) -> [WorkoutRating] {
-        rated.values.filter { $0.day >= since }.sorted { $0.workoutID < $1.workoutID }
+        rated.values.filter { rating in
+            rating.day >= since && !entries.contains { $0.id == rating.workoutID && $0.isRemoved }
+        }.sorted { $0.workoutID < $1.workoutID }
     }
 }

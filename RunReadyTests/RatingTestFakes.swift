@@ -50,6 +50,15 @@ actor FlakyLedger: WorkoutLedgerRepository {
         if readsFail { throw .loadFailed }
         return try await base.ratings(since: since)
     }
+
+    func trackedRuns(from: LocalDay, through: LocalDay) async throws(PersistenceError) -> [TrackedWorkout] {
+        if readsFail { throw .loadFailed }
+        return try await base.trackedRuns(from: from, through: through)
+    }
+
+    func setRemoved(_ removed: [String], restored: [String]) async throws(PersistenceError) {
+        try await base.setRemoved(removed, restored: restored)
+    }
 }
 
 let ratingToday = LocalDay(date: DemoClock.clock.now, calendar: DemoClock.clock.calendar)

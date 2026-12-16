@@ -114,7 +114,6 @@ private struct WeekDayRow: View {
                             .designFont(.heading)
                             .foregroundStyle(theme.colors.text)
                             .accessibilityHidden(true)
-                            .accessibilityIdentifier(A11yID.Week.sessionDone(session.index))
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)

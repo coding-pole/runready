@@ -39,7 +39,11 @@ struct RunReadyApp: App {
                 HealthAccessView(
                     viewModel: healthAccessOutcome.map { DemoDependencies.healthAccessViewModel(outcome: $0) }
                         ?? HealthAccessViewModel(),
-                    onContinue: { router.beginLiveOnboarding() })
+                    onContinue: {
+                        // Health access was just granted: background delivery needs it, so ask again (idempotent).
+                        Task { await LiveDependencies.monitorCompletedRuns()() }
+                        router.beginLiveOnboarding()
+                    })
             case let .onboarding(mode):
                 onboarding(mode)
             case .live:

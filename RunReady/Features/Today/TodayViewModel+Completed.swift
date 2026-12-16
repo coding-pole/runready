@@ -27,9 +27,11 @@ extension TodayViewModel {
         let isCompleted: Bool
         if case .completed = state { isCompleted = true } else { isCompleted = false }
         let today = currentDay
+        // The full card belongs to today's completed run; yesterday's run gets the compact card under any state.
+        let isTodays = workout.completionDay == today
         return withDependencies(from: self) {
             RatingCardViewModel(
-                workout: workout, isToday: workout.completionDay == today, isCompact: !isCompleted,
+                workout: workout, isToday: isTodays, isCompact: !(isCompleted && isTodays),
                 onSaved: { [weak self] in await self?.load() })
         }
     }

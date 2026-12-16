@@ -37,6 +37,8 @@ extension WelcomeFlowTests {
         (["RunReady", "-demoMode"], AppRouter.Phase.demo(.keep)),
         (["RunReady", "-demoMode", "-fixture", "reduce"], .demo(.reduce)),
         (["RunReady", "-demoMode", "-fixture", "missingSleep"], .demo(.missingSleep)),
+        (["RunReady", "-demoMode", "-fixture", "healthGuidance"], .demo(.healthGuidance)),
+        (["RunReady", "-demoMode", "-fixture", "notEnoughHistory"], .demo(.notEnoughHistory)),
         (["RunReady", "-demoMode", "-fixture", "unknown"], .demo(.keep)),
         (["RunReady", "-fixture", "rest"], .launchGate),
     ])

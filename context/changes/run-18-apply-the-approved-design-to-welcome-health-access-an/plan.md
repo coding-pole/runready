@@ -370,28 +370,28 @@ How each state is reached, and which screenshot proves each criterion. Screensho
 
 #### Automated
 
-- [x] 1.1 Add the new files to the Xcode project
-- [x] 1.2 Pass the Swift package tests
-- [x] 1.3 Pass the Demo Health access repository tests
-- [x] 1.4 Pass the Welcome, Health access, launch and identifier tests
-- [x] 1.5 Pass the whole app test target
-- [x] 1.6 Find no colour literal or system colour in Welcome and Health access
-- [x] 1.7 Pass lint and format
+- [x] 1.1 Add the new files to the Xcode project — 3b7a093
+- [x] 1.2 Pass the Swift package tests — 3b7a093
+- [x] 1.3 Pass the Demo Health access repository tests — 3b7a093
+- [x] 1.4 Pass the Welcome, Health access, launch and identifier tests — 3b7a093
+- [x] 1.5 Pass the whole app test target — 3b7a093
+- [x] 1.6 Find no colour literal or system colour in Welcome and Health access — 3b7a093
+- [x] 1.7 Pass lint and format — 3b7a093
 
 ### Phase 2: Today states, themes and the completeness presentation
 
 #### Automated
 
-- [ ] 2.1 Add the new files to the Xcode project
-- [ ] 2.2 Pass the Swift package tests
-- [ ] 2.3 Pass the Demo fixture tests
-- [ ] 2.4 Pass the theme and Today view model tests
-- [ ] 2.5 Pass the completeness and Demo composition tests
-- [ ] 2.6 Pass the whole app test target
-- [ ] 2.7 Keep every existing accessibility identifier
-- [ ] 2.8 Find no colour literal or system colour in the three feature folders
-- [ ] 2.9 Pass lint and format
-- [ ] 2.10 Pass the Maestro regression flows
+- [x] 2.1 Add the new files to the Xcode project
+- [x] 2.2 Pass the Swift package tests
+- [x] 2.3 Pass the Demo fixture tests
+- [x] 2.4 Pass the theme and Today view model tests
+- [x] 2.5 Pass the completeness and Demo composition tests
+- [x] 2.6 Pass the whole app test target
+- [x] 2.7 Keep every existing accessibility identifier
+- [x] 2.8 Find no colour literal or system colour in the three feature folders
+- [x] 2.9 Pass lint and format
+- [x] 2.10 Pass the Maestro regression flows
 
 ### Phase 3: Maestro regression and screenshot capture
 

@@ -98,3 +98,27 @@ func fixturesAreDeterministic(fixture: DemoFixture) async throws {
 
     #expect(first == second)
 }
+
+@Test func healthGuidanceFixtureThrowsHealthUnavailable() async {
+    do {
+        _ = try await load(.healthGuidance)
+        Issue.record("Expected healthUnavailable")
+    } catch {
+        #expect(error == .healthUnavailable)
+    }
+}
+
+@Test func notEnoughHistoryFixtureIsIncompleteWithOnlyBaselineInputsMissing() async throws {
+    let today = try await load(.notEnoughHistory)
+
+    guard case let .incompleteData(completeness) = today.result else {
+        Issue.record("Expected incomplete data, got \(today.result)")
+        return
+    }
+    #expect(!completeness.missing.isEmpty)
+    #expect(
+        completeness.missing.allSatisfy {
+            if case .baseline = $0 { return true }
+            return false
+        })
+}

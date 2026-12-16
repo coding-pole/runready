@@ -14,7 +14,7 @@ public enum DemoRecoveryHistory {
         calendar: Calendar
     ) -> RecommendationInputs {
         let scenario = Scenario(fixture)
-        let priorDays = (1...baselineDays).map { day.adding(days: -$0, in: calendar) }
+        let priorDays = (1...scenario.baselineDays).map { day.adding(days: -$0, in: calendar) }
         func samples(baseline: Double, today: Double?) -> [SignalSample] {
             let prior = priorDays.map { sample(day: $0, value: baseline, calendar: calendar) }
             guard let today else { return prior }
@@ -47,10 +47,11 @@ public enum DemoRecoveryHistory {
         var sleepToday: Double? = DemoRecoveryHistory.sleepBaselineHours
         var workoutKind: WorkoutKind = .easy
         var plannedMinutes = 40
+        var baselineDays = DemoRecoveryHistory.baselineDays
 
         init(_ fixture: DemoFixture) {
             switch fixture {
-            case .keep, .loading, .retry:
+            case .keep, .loading, .retry, .healthGuidance:
                 break
             case .reduce:
                 // One mildly low signal: a single non-strong negative factor.
@@ -64,6 +65,8 @@ public enum DemoRecoveryHistory {
                 plannedMinutes = 45
             case .missingSleep:
                 sleepToday = nil
+            case .notEnoughHistory:
+                baselineDays = 5
             }
         }
     }

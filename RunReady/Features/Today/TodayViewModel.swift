@@ -18,41 +18,6 @@ final class TodayViewModel {
         case unscheduled(UnscheduledDisplay)
     }
 
-    struct UnscheduledDisplay: Equatable {
-        let title: String
-        let message: String
-        let weekLinkLabel: String
-        /// `false` when no session is left this week, so the message names no next run.
-        let hasNextSession: Bool
-    }
-
-    struct MessageDisplay: Equatable {
-        let title: String
-        let message: String
-    }
-
-    struct TodayDisplay: Equatable {
-        let category: String
-        let plannedWorkout: String
-        let suggestion: String
-        /// The session to run instead, shown beside the original. `nil` when the original stands or the run is skipped.
-        let alternative: String?
-        let rationale: String
-        let factors: [FactorRow]
-    }
-
-    struct FactorRow: Equatable, Identifiable {
-        let id: String
-        let name: String
-        let impact: String
-    }
-
-    struct CompletenessDisplay: Equatable {
-        let message: String
-        let missingItems: [String]
-        let plannedWorkout: String
-    }
-
     private(set) var state: State = .loading
     let isDemo: Bool
     let title = "Today"
@@ -70,11 +35,11 @@ final class TodayViewModel {
         self.isDemo = isDemo
     }
 
-    /// The unscheduled, no-plan and failed states use the quiet neutral style; recommendations keep theirs.
+    /// The unscheduled, no-plan, failed and Health guidance states use the quiet layout; recommendations keep theirs.
     var usesQuietStyle: Bool {
         switch state {
-        case .unscheduled, .noTrainingPlan, .failed: true
-        case .loading, .incompleteData, .ready, .healthAccessGuidance: false
+        case .unscheduled, .noTrainingPlan, .failed, .healthAccessGuidance: true
+        case .loading, .incompleteData, .ready: false
         }
     }
 
@@ -90,7 +55,7 @@ final class TodayViewModel {
 
     /// The clock's calendar, with the runner's language when the clock sets none. The fixed Demo clock's
     /// Gregorian calendar carries an empty root locale, not `nil`, which formats as "M12 1, Tue".
-    private var localizedCalendar: Calendar {
+    var localizedCalendar: Calendar {
         var calendar = clock.calendar
         if calendar.locale?.identifier.isEmpty ?? true { calendar.locale = .autoupdatingCurrent }
         return calendar
@@ -98,8 +63,8 @@ final class TodayViewModel {
 
     var disclaimer: String {
         isDemo
-            ? "Experimental guidance from synthetic data. It is not medical advice."
-            : "Experimental guidance from your Apple Health data. It is not medical advice."
+            ? "Experimental guidance from synthetic data, not medical advice."
+            : "Experimental guidance, not medical advice."
     }
 
     private var currentDay: LocalDay {
@@ -137,127 +102,5 @@ final class TodayViewModel {
 
     func retry() async {
         await load()
-    }
-
-    private static func state(for error: DomainError) -> State {
-        switch error {
-        case .healthUnavailable:
-            return .healthAccessGuidance(
-                MessageDisplay(
-                    title: "Check Health access",
-                    message:
-                        "RunReady found no heart rate variability, resting heart rate, sleep or running data to read. "
-                        + "Check in the Health app that RunReady can read them, then try again."))
-        case .noTrainingPlan:
-            return .noTrainingPlan(
-                MessageDisplay(
-                    title: "No training plan yet",
-                    message: "Today's call compares your recovery with a planned run. Add a plan to get one."))
-        case .planLoadFailed:
-            return .failed(message: "Your saved plan couldn\u{2019}t be read.")
-        case .healthReadFailed, .inputsUnavailable, .planSaveFailed:
-            return .failed(message: "Today\u{2019}s data couldn\u{2019}t be loaded.")
-        }
-    }
-
-    private static func unscheduledDisplay(next: PlannedWorkout?, calendar: Calendar) -> UnscheduledDisplay {
-        let message: String
-        if let next {
-            let weekday = calendar.weekdaySymbols[max(next.day.weekday(in: calendar) - 1, 0)]
-            message = "Next up is your \(runText(next.kind)) on \(weekday), \(next.plannedMinutes) min."
-        } else {
-            message = "There are no more runs planned this week."
-        }
-        return UnscheduledDisplay(
-            title: "No run planned today", message: message, weekLinkLabel: "See my week",
-            hasNextSession: next != nil)
-    }
-
-    private static func state(for today: TodayRecommendation) -> State {
-        switch today.result {
-        case let .incompleteData(completeness):
-            return .incompleteData(
-                CompletenessDisplay(
-                    message: "Not enough data for today's readiness yet.",
-                    missingItems: completeness.missing.map(missingText),
-                    plannedWorkout: workoutText(today.workout)))
-        case let .recommendation(recommendation):
-            return .ready(
-                TodayDisplay(
-                    category: categoryText(recommendation.category),
-                    plannedWorkout: workoutText(today.workout),
-                    suggestion: suggestionText(recommendation.suggestion),
-                    alternative: alternativeText(today.adjustment),
-                    rationale: recommendation.rationale.text,
-                    factors: recommendation.factors.map(factorRow)))
-        }
-    }
-
-    private static func categoryText(_ category: ReadinessCategory) -> String {
-        switch category {
-        case .high: "High readiness"
-        case .moderate: "Moderate readiness"
-        case .low: "Low readiness"
-        }
-    }
-
-    private static func suggestionText(_ suggestion: Suggestion) -> String {
-        switch suggestion {
-        case .keep: "Keep today's session"
-        case .reduce: "Reduce: run easy instead"
-        case .rest: "Rest: skip today's run"
-        }
-    }
-
-    private static func alternativeText(_ adjustment: WorkoutAdjustment?) -> String? {
-        guard case let .reduce(_, alternative) = adjustment else { return nil }
-        return workoutText(alternative)
-    }
-
-    private static func workoutText(_ workout: PlannedWorkout) -> String {
-        "\(kindText(workout.kind)) · \(workout.plannedMinutes) min"
-    }
-
-    private static func runText(_ kind: WorkoutKind) -> String {
-        switch kind {
-        case .easy: "easy run"
-        case .recovery: "recovery run"
-        case .long: "long run"
-        case .tempo: "tempo run"
-        case .intervals: "intervals session"
-        }
-    }
-
-    private static func kindText(_ kind: WorkoutKind) -> String {
-        switch kind {
-        case .easy: "Easy"
-        case .recovery: "Recovery"
-        case .long: "Long run"
-        case .tempo: "Tempo"
-        case .intervals: "Intervals"
-        }
-    }
-
-    private static func factorRow(_ factor: ReadinessFactor) -> FactorRow {
-        let impact =
-            switch factor.impact {
-            case .negative: "Lowering readiness"
-            case .neutral: "Within your normal range"
-            case .positive: "Supporting readiness"
-            }
-        return FactorRow(id: factor.key, name: signalName(factor.signal), impact: impact)
-    }
-
-    private static func signalName(_ signal: ReadinessSignal) -> String {
-        let name = signal.displayName
-        guard let first = name.first else { return name }
-        return first.uppercased() + name.dropFirst()
-    }
-
-    private static func missingText(_ input: MissingInput) -> String {
-        switch input {
-        case let .today(signal): "Today's \(signal.displayName)"
-        case let .baseline(signal): "\(signalName(signal)) history (at least 14 days)"
-        }
     }
 }

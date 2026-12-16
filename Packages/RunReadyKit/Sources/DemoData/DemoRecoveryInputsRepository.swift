@@ -24,7 +24,9 @@ public actor DemoRecoveryInputsRepository: RecoveryInputsRepository {
             // The first load fails; every later load returns the Keep scenario.
             guard loadCount > 1 else { throw .inputsUnavailable }
             return DemoRecoveryHistory.inputs(for: .keep, on: day, calendar: calendar)
-        case .keep, .reduce, .rest, .missingSleep:
+        case .healthGuidance:
+            throw .healthUnavailable
+        case .keep, .reduce, .rest, .missingSleep, .notEnoughHistory:
             return DemoRecoveryHistory.inputs(for: fixture, on: day, calendar: calendar)
         }
     }

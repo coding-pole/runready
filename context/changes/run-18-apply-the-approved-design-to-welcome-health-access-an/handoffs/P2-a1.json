@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-18-apply-the-approved-design-to-welcome-health-access-an",
+  "step": "P2",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:5ace7f67d34a07fc28de68c0d6c380ae705ba5524c7585b5410a20a4c5a8daaf"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:75701d45b061e13c358b9606cac8d9b34023c723fa4ca700b278c45e65694e52"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:10dd502a08fb8835321a939995126f5e8f7b663453d86f009d8ea7febaa66c27"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:5ace7f67d34a07fc28de68c0d6c380ae705ba5524c7585b5410a20a4c5a8daaf"
+    },
+    {
+      "path": "evidence/targeted/P2-a1.json",
+      "sha256": "sha256:f4b6f7b00bececb70f42c2e5163b654c9d88cf570c175b6717c2410dd939062f"
+    }
+  ],
+  "status": "completed",
+  "summary": "P2 done: easy/rest themes, pill radius, suggestion-driven theme, chip, chip flow, backdrop shapes, Today restyle (recommendation and quiet layouts incl. S-13), completeness presentation (S-11/S-24), healthGuidance and notEnoughHistory Demo fixtures, tests. Rows 2.1-2.10 passed; evidences AC-3, AC-5, AC-7. Maestro needs JAVA_HOME=openjdk@21. Light screenshots compared with S-07/S-08/S-11 frames, dark with S-09; a truncated heading found in the Rest card was fixed.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/DemoData/DemoFixture.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoRecoveryHistory.swift",
+    "Packages/RunReadyKit/Sources/DemoData/DemoRecoveryInputsRepository.swift",
+    "Packages/RunReadyKit/Tests/DemoDataTests/DemoFixtureTests.swift",
+    "RunReady/Composition/A11yID.swift",
+    "RunReady/Design/DesignChip.swift",
+    "RunReady/Design/DesignChipFlow.swift",
+    "RunReady/Design/DesignShape.swift",
+    "RunReady/Design/DesignTheme+Suggestion.swift",
+    "RunReady/Design/DesignTokens.swift",
+    "RunReady/Features/Today/QuietTodayContent.swift",
+    "RunReady/Features/Today/RecommendationTodayContent.swift",
+    "RunReady/Features/Today/TodayHeader.swift",
+    "RunReady/Features/Today/TodayView.swift",
+    "RunReady/Features/Today/TodayViewModel+Display.swift",
+    "RunReady/Features/Today/TodayViewModel.swift",
+    "RunReadyTests/DemoCompositionTests.swift",
+    "RunReadyTests/DesignThemeTests.swift",
+    "RunReadyTests/TodayLiveStatesTests.swift",
+    "RunReadyTests/TodayViewModelTests.swift",
+    "RunReadyTests/WelcomeFlowTests.swift"
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.1",
+      "target": "xcodegen generate",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P2-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.2",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P2-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.3",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit --filter '^DemoDataTests\\.'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P2-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.4",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/DesignThemeTests -only-testing:RunReadyTests/TodayViewModelTests test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P2-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.5",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/TodayViewModelTests -only-testing:RunReadyTests/DemoCompositionTests test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P2-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.6",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P2-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.7",
+      "target": "sh -c '! git diff --unified=0 8bdd27e4ecd68def0415514b8a3c00dc9904c638 -- RunReady/Composition/A11yID.swift | grep -qE \"^-[^-]\"'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P2-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.8",
+      "target": "sh -c '! grep -rnE \"Color\\(|UIColor\\(|#[0-9A-Fa-f]{6}|\\.(red|orange|blue|green|gray|white|black|primary|secondary)([^A-Za-z]|$)\" RunReady/Features/Welcome RunReady/Features/HealthAccess RunReady/Features/Today'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P2-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.9",
+      "target": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P2-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.10",
+      "target": "maestro test .maestro/flows",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P2-a1-r2.log"
+    }
+  ]
+}

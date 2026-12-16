@@ -10,12 +10,18 @@ import SwiftUI
 enum DesignTheme: Hashable {
     /// Brand moments: Welcome, Health access and onboarding.
     case go
+    /// Today when the suggestion is to reduce.
+    case easy
+    /// Today when the suggestion is to rest.
+    case rest
     /// Quiet screens: Week, loading, errors, missing data and no run planned.
     case neutral
 
     var colors: ThemeColors {
         switch self {
         case .go: Self.goColors
+        case .easy: Self.easyColors
+        case .rest: Self.restColors
         case .neutral: Self.neutralColors
         }
     }
@@ -30,6 +36,28 @@ enum DesignTheme: Hashable {
         button: Color(light: 0xFFF7_EC, dark: 0x5B3D_F5),
         onButton: Color(light: 0x4224_CC, dark: 0xFFF7_EC),
         buttonEdge: Color(light: 0x2A15_90, dark: 0x3820_B0))
+
+    private static let easyColors = ThemeColors(
+        bg: Color(light: 0xFFB3_8A, dark: 0x3517_0F),
+        text: Color(light: 0x1E1A_17, dark: 0xFFF7_EC),
+        textSoft: Color(light: 0x4A30_22, dark: 0xF0CD_BA),
+        shape: Color(light: 0xFF9A_66, dark: 0x6E37_26),
+        panel: Color(light: 0xFFCD_B0, dark: 0x4A25_18),
+        line: Color(light: 0xC97B_50, dark: 0xA869_4A),
+        button: Color(light: 0x3B24_18, dark: 0xFFB3_8A),
+        onButton: Color(light: 0xFFF7_EC, dark: 0x1E1A_17),
+        buttonEdge: Color(light: 0x180C_06, dark: 0xB868_3D))
+
+    private static let restColors = ThemeColors(
+        bg: Color(light: 0x0E4A_55, dark: 0x0626_2D),
+        text: Color(light: 0xFFF7_EC, dark: 0xFFF7_EC),
+        textSoft: Color(light: 0xCDE6_E7, dark: 0xB9DA_DC),
+        shape: Color(light: 0x1962_6F, dark: 0x1354_61),
+        panel: Color(light: 0x0A3A_44, dark: 0x0C35_3E),
+        line: Color(light: 0x3F89_92, dark: 0x3F89_92),
+        button: Color(light: 0xFFF7_EC, dark: 0x5CC6_CF),
+        onButton: Color(light: 0x0A3A_44, dark: 0x1E1A_17),
+        buttonEdge: Color(light: 0x0522_27, dark: 0x2E7F_88))
 
     private static let neutralColors = ThemeColors(
         bg: Color(light: 0xFFF7_EC, dark: 0x1713_1E),
@@ -70,6 +98,7 @@ enum DesignRadius {
     static let control: CGFloat = 20
     static let card: CGFloat = 22
     static let panel: CGFloat = 28
+    static let pill: CGFloat = 999
 }
 
 enum DesignSize {

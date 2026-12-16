@@ -33,16 +33,16 @@ extension DemoCompositionTests {
     }
 
     // AC-5
-    @Test(arguments: [DemoFixture.keep, .reduce, .rest, .missingSleep])
+    @Test(arguments: [DemoFixture.keep, .reduce, .rest, .missingSleep, .notEnoughHistory, .healthGuidance])
     func demoLoadCompletesWithoutAnyLiveDependency(fixture: DemoFixture) async {
         let viewModel = DemoDependencies.todayViewModel(fixture: fixture, repository: DemoTrainingPlanRepository())
 
         await viewModel.load()
 
         switch viewModel.state {
-        case .ready, .incompleteData:
+        case .ready, .incompleteData, .healthAccessGuidance:
             break
-        case .loading, .failed, .healthAccessGuidance, .noTrainingPlan, .unscheduled:
+        case .loading, .failed, .noTrainingPlan, .unscheduled:
             Issue.record("Expected a Demo result, got \(viewModel.state)")
         }
     }

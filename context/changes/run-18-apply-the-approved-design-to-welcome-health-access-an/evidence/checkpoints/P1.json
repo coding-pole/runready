@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-18-apply-the-approved-design-to-welcome-health-access-an",
+  "step": "P1",
+  "commitSha": "3b7a0934d90408d6817a16355fe22656ee135117",
+  "parentSha": "8bdd27e4ecd68def0415514b8a3c00dc9904c638",
+  "planHash": "sha256:5ace7f67d34a07fc28de68c0d6c380ae705ba5524c7585b5410a20a4c5a8daaf",
+  "requirementsHash": "sha256:75701d45b061e13c358b9606cac8d9b34023c723fa4ca700b278c45e65694e52",
+  "phaseHash": "sha256:6fdce0bfb27852a998be9aac80d8a3c55170556d2d2c3bfce3ec6fe0301723aa",
+  "codeTreeHash": "sha256:d773811fd5e1e04ade066be9381b72410a76157290f2c62d9052c5a73d13fd47",
+  "changedFiles": [
+    "Packages/RunReadyKit/Sources/DemoData/DemoHealthAccessRepository.swift",
+    "Packages/RunReadyKit/Tests/DemoDataTests/DemoHealthAccessRepositoryTests.swift",
+    "RunReady/Composition/DemoDependencies.swift",
+    "RunReady/Composition/LaunchConfiguration.swift",
+    "RunReady/Design/DesignCard.swift",
+    "RunReady/Features/HealthAccess/HealthAccessView.swift",
+    "RunReady/Features/HealthAccess/HealthAccessViewModel.swift",
+    "RunReady/Features/Welcome/WelcomeView.swift",
+    "RunReady/Features/Welcome/WelcomeViewModel.swift",
+    "RunReady/RunReadyApp.swift",
+    "RunReadyTests/A11yIDTests.swift",
+    "RunReadyTests/HealthAccessViewModelTests.swift",
+    "RunReadyTests/LaunchConfigurationTests.swift",
+    "RunReadyTests/WelcomeViewModelTests.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": "Packages/RunReadyKit/Sources/DemoData/DemoHealthAccessRepository.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "Packages/RunReadyKit/Tests/DemoDataTests/DemoHealthAccessRepositoryTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Composition/DemoDependencies.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Composition/LaunchConfiguration.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Design/DesignCard.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/HealthAccess/HealthAccessView.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/HealthAccess/HealthAccessViewModel.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Welcome/WelcomeView.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Welcome/WelcomeViewModel.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/RunReadyApp.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/A11yIDTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/HealthAccessViewModelTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/LaunchConfigurationTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/WelcomeViewModelTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/P1-a1.json",
+    "sha256": "sha256:82ace8311acc63ca672c50fc9f0f3e05c4ab3271d14d51f678f456e0a101dfe9"
+  },
+  "adopted": false,
+  "at": "2026-12-15T17:07:42.807Z"
+}

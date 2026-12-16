@@ -414,14 +414,14 @@ How each state is reached, and which screenshot proves each criterion. Screensho
 
 #### Automated
 
-- [x] 3.1 Pass the Maestro regression flows
-- [x] 3.2 Pass the whole app test target
-- [x] 3.3 Pass the Swift package tests
-- [x] 3.4 Run the capture flows in light and dark
-- [x] 3.5 Run the capture flows at the largest text size
-- [x] 3.6 Pass lint and format
-- [x] 3.12 Pass the Today reload rule tests
-- [x] 3.13 Find no colour literal or system colour in the three feature folders
+- [x] 3.1 Pass the Maestro regression flows — a3c66a7
+- [x] 3.2 Pass the whole app test target — a3c66a7
+- [x] 3.3 Pass the Swift package tests — a3c66a7
+- [x] 3.4 Run the capture flows in light and dark — a3c66a7
+- [x] 3.5 Run the capture flows at the largest text size — a3c66a7
+- [x] 3.6 Pass lint and format — a3c66a7
+- [x] 3.12 Pass the Today reload rule tests — a3c66a7
+- [x] 3.13 Find no colour literal or system colour in the three feature folders — a3c66a7
 
 #### Manual
 

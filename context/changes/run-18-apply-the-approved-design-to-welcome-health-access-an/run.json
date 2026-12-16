@@ -15,144 +15,23 @@
     "baseBranch": "main",
     "baseSha": "8bdd27e4ecd68def0415514b8a3c00dc9904c638"
   },
-  "stage": "implementing",
+  "stage": "verifying",
   "status": "active",
-  "currentStep": "P3",
+  "currentStep": null,
   "attempt": {
-    "startedAt": "2026-12-16T17:06:01.404Z",
+    "startedAt": "2026-12-16T17:06:08.365Z",
     "finishedAt": null,
-    "step": "P3",
+    "step": null,
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "069547d3fb7cca32dbfc8e22757c9cf5807d3927",
-      "handoff": {
-        "path": "handoffs/P3-a2.json",
-        "sha256": "sha256:3439d79c8b2e93e72de4dcb9574cf22cf0c625f6b7dc9a57675119dff3807d4d"
-      },
-      "changedFiles": [
-        ".maestro/capture-ax/today-states-ax.yaml",
-        ".maestro/capture/today-states.yaml",
-        ".maestro/capture/welcome-health-access.yaml",
-        ".maestro/flows/today-demo.yaml",
-        ".maestro/flows/today-fixtures.yaml",
-        ".maestro/flows/welcome-health-access.yaml",
-        "RunReady/Design/DesignChip.swift",
-        "RunReady/Design/DesignChipFlow.swift",
-        "RunReady/Features/Today/RecommendationTodayContent.swift",
-        "RunReady/Features/Today/TodayHeader.swift",
-        "RunReady/Features/Today/TodayView.swift",
-        "RunReady/Features/Today/TodayViewModel.swift",
-        "RunReadyTests/TodayLiveStatesTests.swift",
-        "RunReadyTests/TodayViewModelTests.swift"
-      ],
-      "scope": [
-        {
-          "path": ".maestro/capture-ax/today-states-ax.yaml",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": ".maestro/capture/today-states.yaml",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": ".maestro/capture/welcome-health-access.yaml",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": ".maestro/flows/today-demo.yaml",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": ".maestro/flows/today-fixtures.yaml",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": ".maestro/flows/welcome-health-access.yaml",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Design/DesignChip.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Design/DesignChipFlow.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Today/RecommendationTodayContent.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Today/TodayHeader.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Today/TodayView.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Today/TodayViewModel.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReadyTests/TodayLiveStatesTests.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReadyTests/TodayViewModelTests.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        }
-      ],
-      "skillAttempt": {
-        "startedAt": "2026-12-16T15:56:10.455Z",
-        "finishedAt": null,
-        "step": "P3",
-        "skill": "cp-implement",
-        "mode": "resume",
-        "details": {
-          "stepKey": "P3",
-          "parent": "069547d3fb7cca32dbfc8e22757c9cf5807d3927"
-        },
-        "id": "implement-P3-a2",
-        "kind": "skill",
-        "intent": "cp-implement P3",
-        "number": 2,
-        "handoffRepairs": 0,
-        "repairBaseline": null
-      }
+      "parent": "a3c66a780675bb98ee53d268d5772cc1cfe07761",
+      "tree": "sha256:679dc74ecb24f79ec9e6d7693f0e19f968eb45eb88ebbd71e06acd9ebc32e11b",
+      "reason": "local check record"
     },
-    "id": "checkpoint-P3-2",
-    "kind": "checkpoint",
-    "intent": "checkpoint commit P3"
+    "id": "context-verify-a3c66a7",
+    "kind": "context-commit",
+    "intent": "context-only commit with the local check record"
   },
   "budgets": {
     "checkRepairs": {
@@ -187,9 +66,9 @@
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/run-18-apply-the-approved-design-to-welcome-health-access-an",
     "branch": "cp/run-18-apply-the-approved-design-to-welcome-health-access-an",
-    "lastCheckpoint": "069547d3fb7cca32dbfc8e22757c9cf5807d3927",
-    "verifiedSha": null,
-    "verifiedTree": null
+    "lastCheckpoint": "a3c66a780675bb98ee53d268d5772cc1cfe07761",
+    "verifiedSha": "a3c66a780675bb98ee53d268d5772cc1cfe07761",
+    "verifiedTree": "sha256:679dc74ecb24f79ec9e6d7693f0e19f968eb45eb88ebbd71e06acd9ebc32e11b"
   },
   "pr": {
     "number": null,
@@ -210,5 +89,5 @@
     "cp-implement": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94"
   },
   "createdAt": "2026-12-15T16:12:47.283Z",
-  "updatedAt": "2026-12-16T17:06:01.404Z"
+  "updatedAt": "2026-12-16T17:06:08.365Z"
 }

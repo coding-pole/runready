@@ -1,7 +1,7 @@
 ---
 change_id: run-12-iphone-post-run-feedback-and-rating-attribution
 title: "iPhone post-run feedback and rating attribution"
-status: verifying
+status: pr-checks
 created: 2026-12-16
 updated: 2026-12-16
 archived_at: null

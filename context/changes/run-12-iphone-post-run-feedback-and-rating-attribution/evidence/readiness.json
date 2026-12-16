@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "changeId": "run-12-iphone-post-run-feedback-and-rating-attribution",
-  "reviewedHead": "ba83e272fce07d458b2b3bb81d70aed03611661c",
-  "codeTreeHash": "sha256:7b9ead0639ed8af7df501b1d2b84036c101377837806f74238c6b37b5cae2cf5",
+  "reviewedHead": "db4f6f0f0b3bd71bc7a7a4fbaec033f93bd3066a",
+  "codeTreeHash": "sha256:2ad0a5334011bda3d21c8b34198267a582465e3f5d03d623b10906a3288f2e35",
   "budgets": {
     "checkRepairs": {
       "used": 0,
@@ -17,9 +17,9 @@
       "max": 2
     },
     "repairTotal": {
-      "used": 1,
+      "used": 2,
       "max": 8
     }
   },
-  "at": "2026-12-16T19:21:02.648Z"
+  "at": "2026-12-16T19:23:45.308Z"
 }

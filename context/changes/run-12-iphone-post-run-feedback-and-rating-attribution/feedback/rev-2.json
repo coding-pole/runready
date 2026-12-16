@@ -11,10 +11,12 @@
       "title": "A later start must replace an observer query that began before Health access",
       "detail": "On a first install the observer query starts before access is granted and may fail. start() then keeps that dead query. On a later start, stop the previous query and execute a fresh one, so there is always exactly one live query. Keep the store. Keep the HealthKit completion handler called exactly once on every path.",
       "location": "Packages/RunReadyKit/Sources/Data/Health/LiveWorkoutChangeMonitor.swift:20",
-      "status": "fixed",
+      "status": "verified",
       "step": "R2",
       "commit": "0207ccbbec929d3affe99ddd296c215d738eeca3",
-      "outcomeDetail": "LiveWorkoutChangeMonitor.start now stops the previous HKObserverQuery and executes a fresh one under the existing Mutex; comments updated. Not unit-tested: needs real HealthKit."
+      "outcomeDetail": "LiveWorkoutChangeMonitor.start now stops the previous HKObserverQuery and executes a fresh one under the existing Mutex; comments updated. Not unit-tested: needs real HealthKit.",
+      "verifiedTree": "sha256:2ad0a5334011bda3d21c8b34198267a582465e3f5d03d623b10906a3288f2e35",
+      "report": "reviews/impl-review-db4f6f0.md"
     }
   ],
   "prNumber": 8,

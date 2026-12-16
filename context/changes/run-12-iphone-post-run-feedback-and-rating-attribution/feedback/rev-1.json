@@ -15,8 +15,8 @@
       "step": "R1",
       "commit": "eb6992dc7cbd71f2bed753a7eb33bf3924805cf3",
       "outcomeDetail": "LiveWorkoutChangeMonitor.swift holds store and query",
-      "verifiedTree": "sha256:7b9ead0639ed8af7df501b1d2b84036c101377837806f74238c6b37b5cae2cf5",
-      "report": "reviews/impl-review-ba83e27.md"
+      "verifiedTree": "sha256:2ad0a5334011bda3d21c8b34198267a582465e3f5d03d623b10906a3288f2e35",
+      "report": "reviews/impl-review-db4f6f0.md"
     },
     {
       "id": "FB1.2",
@@ -27,8 +27,8 @@
       "step": "R1",
       "commit": "eb6992dc7cbd71f2bed753a7eb33bf3924805cf3",
       "outcomeDetail": "IngestCompletedRuns reconcileRemoved, removed flag in ledger, tests",
-      "verifiedTree": "sha256:7b9ead0639ed8af7df501b1d2b84036c101377837806f74238c6b37b5cae2cf5",
-      "report": "reviews/impl-review-ba83e27.md"
+      "verifiedTree": "sha256:2ad0a5334011bda3d21c8b34198267a582465e3f5d03d623b10906a3288f2e35",
+      "report": "reviews/impl-review-db4f6f0.md"
     },
     {
       "id": "FB1.3",
@@ -39,8 +39,8 @@
       "step": "R1",
       "commit": "eb6992dc7cbd71f2bed753a7eb33bf3924805cf3",
       "outcomeDetail": "TodayViewModel+Completed.swift and CompletedTodayContent.swift, TodayRemovedAndGrantTests",
-      "verifiedTree": "sha256:7b9ead0639ed8af7df501b1d2b84036c101377837806f74238c6b37b5cae2cf5",
-      "report": "reviews/impl-review-ba83e27.md"
+      "verifiedTree": "sha256:2ad0a5334011bda3d21c8b34198267a582465e3f5d03d623b10906a3288f2e35",
+      "report": "reviews/impl-review-db4f6f0.md"
     },
     {
       "id": "FB1.4",
@@ -51,8 +51,8 @@
       "step": "R1",
       "commit": "eb6992dc7cbd71f2bed753a7eb33bf3924805cf3",
       "outcomeDetail": "RunReadyApp.swift onContinue restarts monitor; no Logging protocol so silent",
-      "verifiedTree": "sha256:7b9ead0639ed8af7df501b1d2b84036c101377837806f74238c6b37b5cae2cf5",
-      "report": "reviews/impl-review-ba83e27.md"
+      "verifiedTree": "sha256:2ad0a5334011bda3d21c8b34198267a582465e3f5d03d623b10906a3288f2e35",
+      "report": "reviews/impl-review-db4f6f0.md"
     },
     {
       "id": "FB1.5",
@@ -63,8 +63,8 @@
       "step": "R1",
       "commit": "eb6992dc7cbd71f2bed753a7eb33bf3924805cf3",
       "outcomeDetail": "DesignChoiceStyle minHeight 56 on the full card",
-      "verifiedTree": "sha256:7b9ead0639ed8af7df501b1d2b84036c101377837806f74238c6b37b5cae2cf5",
-      "report": "reviews/impl-review-ba83e27.md"
+      "verifiedTree": "sha256:2ad0a5334011bda3d21c8b34198267a582465e3f5d03d623b10906a3288f2e35",
+      "report": "reviews/impl-review-db4f6f0.md"
     },
     {
       "id": "FB1.6",
@@ -75,8 +75,8 @@
       "step": "R1",
       "commit": "eb6992dc7cbd71f2bed753a7eb33bf3924805cf3",
       "outcomeDetail": "DemoBadge.swift hit area, unused IDs removed",
-      "verifiedTree": "sha256:7b9ead0639ed8af7df501b1d2b84036c101377837806f74238c6b37b5cae2cf5",
-      "report": "reviews/impl-review-ba83e27.md"
+      "verifiedTree": "sha256:2ad0a5334011bda3d21c8b34198267a582465e3f5d03d623b10906a3288f2e35",
+      "report": "reviews/impl-review-db4f6f0.md"
     }
   ],
   "prNumber": 8,

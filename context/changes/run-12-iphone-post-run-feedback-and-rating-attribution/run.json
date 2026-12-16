@@ -15,53 +15,23 @@
     "baseBranch": "main",
     "baseSha": "9d103949ede53f5f39cc15ef4ca36d2c7798ba73"
   },
-  "stage": "implementing",
+  "stage": "verifying",
   "status": "active",
-  "currentStep": "R2",
+  "currentStep": null,
   "attempt": {
-    "startedAt": "2026-12-16T19:22:27.659Z",
+    "startedAt": "2026-12-16T19:22:32.144Z",
     "finishedAt": null,
-    "step": "R2",
+    "step": null,
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "dc191c489e00e32b7f3ca86cc85214f983e03a3a",
-      "handoff": {
-        "path": "handoffs/R2-a1.json",
-        "sha256": "sha256:558b4ce8f10436f5a2e3c735372509ae2bf5312eb722f399fb4d98a72601b9ac"
-      },
-      "changedFiles": [
-        "Packages/RunReadyKit/Sources/Data/Health/LiveWorkoutChangeMonitor.swift"
-      ],
-      "scope": [
-        {
-          "path": "Packages/RunReadyKit/Sources/Data/Health/LiveWorkoutChangeMonitor.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        }
-      ],
-      "skillAttempt": {
-        "startedAt": "2026-12-16T19:21:42.294Z",
-        "finishedAt": null,
-        "step": "R2",
-        "skill": "cp-implement",
-        "mode": "fix-feedback",
-        "details": {
-          "stepKey": "R2",
-          "parent": "dc191c489e00e32b7f3ca86cc85214f983e03a3a"
-        },
-        "id": "implement-R2-a1",
-        "kind": "skill",
-        "intent": "cp-implement R2",
-        "number": 1,
-        "handoffRepairs": 0,
-        "repairBaseline": null
-      }
+      "parent": "0207ccbbec929d3affe99ddd296c215d738eeca3",
+      "tree": "sha256:2ad0a5334011bda3d21c8b34198267a582465e3f5d03d623b10906a3288f2e35",
+      "reason": "local check record"
     },
-    "id": "checkpoint-R2-1",
-    "kind": "checkpoint",
-    "intent": "checkpoint commit R2"
+    "id": "context-verify-0207ccb",
+    "kind": "context-commit",
+    "intent": "context-only commit with the local check record"
   },
   "budgets": {
     "checkRepairs": {
@@ -96,9 +66,9 @@
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/run-12-iphone-post-run-feedback-and-rating-attribution",
     "branch": "cp/run-12-iphone-post-run-feedback-and-rating-attribution",
-    "lastCheckpoint": "eb6992dc7cbd71f2bed753a7eb33bf3924805cf3",
-    "verifiedSha": "eb6992dc7cbd71f2bed753a7eb33bf3924805cf3",
-    "verifiedTree": "sha256:7b9ead0639ed8af7df501b1d2b84036c101377837806f74238c6b37b5cae2cf5"
+    "lastCheckpoint": "0207ccbbec929d3affe99ddd296c215d738eeca3",
+    "verifiedSha": "0207ccbbec929d3affe99ddd296c215d738eeca3",
+    "verifiedTree": "sha256:2ad0a5334011bda3d21c8b34198267a582465e3f5d03d623b10906a3288f2e35"
   },
   "pr": {
     "number": 8,
@@ -106,17 +76,7 @@
     "url": "https://github.com/coding-pole/runready/pull/8",
     "finalSha": null
   },
-  "repair": {
-    "kind": "feedback",
-    "n": 2,
-    "step": "R2",
-    "mode": "fix-feedback",
-    "reason": "First-install background detection gap (impl-review F2)",
-    "evidence": [
-      "feedback/rev-2.json"
-    ],
-    "revision": 2
-  },
+  "repair": null,
   "handoffRevision": 1,
   "blocker": null,
   "runner": {
@@ -131,5 +91,5 @@
     "cp-impl-review": "sha256:b5b78969db8b81cc53a894204a173d47e2eb4727db450f7f79dfd02cec4bee55"
   },
   "createdAt": "2026-12-16T17:26:32.786Z",
-  "updatedAt": "2026-12-16T19:22:27.659Z"
+  "updatedAt": "2026-12-16T19:22:32.144Z"
 }

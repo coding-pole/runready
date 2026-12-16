@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "runner": "cp",
+  "changeId": "run-12-iphone-post-run-feedback-and-rating-attribution",
+  "capability": "repository.full_check",
+  "commitSha": "0207ccbbec929d3affe99ddd296c215d738eeca3",
+  "codeTreeHash": "sha256:2ad0a5334011bda3d21c8b34198267a582465e3f5d03d623b10906a3288f2e35",
+  "profileHash": "sha256:d7bb8c8fe002314c3530e54b2faab78085405ceaf43a12b01521ab4fde5fb0fb",
+  "resolvedCommand": "xcrun swift test --package-path Packages/RunReadyKit",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-16T19:22:28.073Z",
+  "finishedAt": "2026-12-16T19:22:32.110Z",
+  "logArtifact": "evidence/local-check-0207ccb.log",
+  "result": "passed",
+  "category": null
+}

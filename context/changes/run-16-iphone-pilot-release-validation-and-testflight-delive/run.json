@@ -15,60 +15,23 @@
     "baseBranch": "main",
     "baseSha": "a49512c9fb357d033d43294738a2c43e504e043a"
   },
-  "stage": "implementing",
+  "stage": "verifying",
   "status": "active",
-  "currentStep": "R1",
+  "currentStep": null,
   "attempt": {
-    "startedAt": "2026-12-16T23:27:23.123Z",
+    "startedAt": "2026-12-16T23:27:27.393Z",
     "finishedAt": null,
-    "step": "R1",
+    "step": null,
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "c5f17ccc66e27e96ab74c53ed5c70ba53079b639",
-      "handoff": {
-        "path": "handoffs/R1-a1.json",
-        "sha256": "sha256:8187662a90b1e3619e5dfd36490829604f403c141c9c565099d7a5acbfbaaeed"
-      },
-      "changedFiles": [
-        "context/release/pilot-checklist.md",
-        "scripts/release/verify-release-config.sh"
-      ],
-      "scope": [
-        {
-          "path": "context/release/pilot-checklist.md",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "scripts/release/verify-release-config.sh",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        }
-      ],
-      "skillAttempt": {
-        "startedAt": "2026-12-16T23:16:13.793Z",
-        "finishedAt": null,
-        "step": "R1",
-        "skill": "cp-implement",
-        "mode": "fix-feedback",
-        "details": {
-          "stepKey": "R1",
-          "parent": "c5f17ccc66e27e96ab74c53ed5c70ba53079b639"
-        },
-        "id": "implement-R1-a1",
-        "kind": "skill",
-        "intent": "cp-implement R1",
-        "number": 1,
-        "handoffRepairs": 0,
-        "repairBaseline": null
-      }
+      "parent": "e7e3d9613b2782f4784b1b9ee906c577223c2b8a",
+      "tree": "sha256:3b0210e63d9d393d1d4b7a73872ab62f9cc886752f97f746709251984fcb792f",
+      "reason": "local check record"
     },
-    "id": "checkpoint-R1-1",
-    "kind": "checkpoint",
-    "intent": "checkpoint commit R1"
+    "id": "context-verify-e7e3d96",
+    "kind": "context-commit",
+    "intent": "context-only commit with the local check record"
   },
   "budgets": {
     "checkRepairs": {
@@ -103,9 +66,9 @@
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/run-16-iphone-pilot-release-validation-and-testflight-delive",
     "branch": "cp/run-16-iphone-pilot-release-validation-and-testflight-delive",
-    "lastCheckpoint": "56ca03cb3e605bfd6b8e4b62407fea4e077e7a88",
-    "verifiedSha": "56ca03cb3e605bfd6b8e4b62407fea4e077e7a88",
-    "verifiedTree": "sha256:5b59a0762840e06f2f53e6a1115712ccc3a10e556b01d041c8162d4bc44247a2"
+    "lastCheckpoint": "e7e3d9613b2782f4784b1b9ee906c577223c2b8a",
+    "verifiedSha": "e7e3d9613b2782f4784b1b9ee906c577223c2b8a",
+    "verifiedTree": "sha256:3b0210e63d9d393d1d4b7a73872ab62f9cc886752f97f746709251984fcb792f"
   },
   "pr": {
     "number": 10,
@@ -113,17 +76,7 @@
     "url": "https://github.com/coding-pole/runready/pull/10",
     "finalSha": null
   },
-  "repair": {
-    "kind": "feedback",
-    "n": 1,
-    "step": "R1",
-    "mode": "fix-feedback",
-    "reason": "Bug-focused review of PR 10: checklist steps that cannot pass as written, and two release checks that cannot fail",
-    "evidence": [
-      "feedback/rev-1.json"
-    ],
-    "revision": 1
-  },
+  "repair": null,
   "handoffRevision": 1,
   "blocker": null,
   "runner": {
@@ -137,5 +90,5 @@
     "cp-impl-review": "sha256:b5b78969db8b81cc53a894204a173d47e2eb4727db450f7f79dfd02cec4bee55"
   },
   "createdAt": "2026-12-16T22:03:38.140Z",
-  "updatedAt": "2026-12-16T23:27:23.123Z"
+  "updatedAt": "2026-12-16T23:27:27.393Z"
 }

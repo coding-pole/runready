@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "step": "P2",
+  "attempt": 1,
+  "mode": "initial",
+  "parentSha": "bb82effaafd7256928bf72abed1cba1a46b18492",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-17T12:50:47.419Z",
+      "worktreeTree": "955c1f6792309eb5a32d414b9188c39210667dfb",
+      "log": "evidence/targeted/P2-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "2.1",
+          "command": "xcodegen generate",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 85,
+          "result": "passed"
+        },
+        {
+          "row": "2.2",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/TodayEntranceTests -only-testing:RunReadyTests/DesignMotionTests test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 14579,
+          "result": "passed"
+        },
+        {
+          "row": "2.3",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/TodayViewModelTests -only-testing:RunReadyTests/TodayLiveStatesTests test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 6774,
+          "result": "passed"
+        },
+        {
+          "row": "2.4",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 6711,
+          "result": "passed"
+        },
+        {
+          "row": "2.5",
+          "command": "sh -c '! { git diff --unified=0 57c23d1c73a95923fe05f8de1b788ce159b360ef -- RunReady \":(exclude)RunReady/Design/DesignMotion.swift\" \":(exclude)*PreviewSupport.swift\" \":(exclude)*PreviewScenario.swift\"; git ls-files -o --exclude-standard RunReady | grep -vE \"DesignMotion.swift|PreviewSupport.swift|PreviewScenario.swift\" | xargs -I{} sed \"s/^/+/\" {}; } | grep -E \"^\\+[^+].*(\\.spring\\(|\\.easeIn|\\.easeOut|\\.linear\\(|\\.interpolatingSpring|Task\\.sleep|DispatchQueue|Timer\\.scheduledTimer|\\.bouncy|\\.snappy|\\.smooth)\"'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 116,
+          "result": "passed"
+        },
+        {
+          "row": "2.6",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 991,
+          "result": "passed"
+        },
+        {
+          "row": "2.7",
+          "command": "maestro test .maestro/flows",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 269151,
+          "result": "passed"
+        },
+        {
+          "row": "2.8",
+          "command": "sh -c '! { git diff -w --unified=0 57c23d1c73a95923fe05f8de1b788ce159b360ef -- RunReady \":(exclude)RunReady/Design/DesignMotion.swift\" \":(exclude)*PreviewSupport.swift\" \":(exclude)*PreviewScenario.swift\" \":(exclude)RunReady/Design/DesignShape.swift\"; git ls-files -o --exclude-standard RunReady | grep -vE \"DesignMotion.swift|PreviewSupport.swift|PreviewScenario.swift|DesignShape.swift\" | xargs -I{} sed \"s/^/+/\" {}; } | grep -vF \".disabled(viewModel.isSaving)\" | grep -E \"^\\+[^+].*(allowsHitTesting\\(false\\)|\\.disabled\\()\"'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 141,
+          "result": "passed"
+        },
+        {
+          "row": "2.9",
+          "command": "maestro test .maestro/flows/today-tap-during-entrance.yaml",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 24903,
+          "result": "passed"
+        },
+        {
+          "row": "2.10",
+          "command": "sh -c 'echo \"+    .disabled(isAnimating)\" | grep -vF \".disabled(viewModel.isSaving)\" | grep -qE \"^\\+[^+].*(allowsHitTesting\\(false\\)|\\.disabled\\()\"'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 56,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": []
+}

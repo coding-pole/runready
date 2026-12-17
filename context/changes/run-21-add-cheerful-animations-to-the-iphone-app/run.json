@@ -17,29 +17,42 @@
   },
   "stage": "implementing",
   "status": "active",
-  "currentStep": "P1",
+  "currentStep": "P2",
   "attempt": {
-    "startedAt": "2026-12-17T12:20:26.970Z",
+    "startedAt": "2026-12-17T12:51:14.398Z",
     "finishedAt": null,
-    "step": "P1",
+    "step": "P2",
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "57c23d1c73a95923fe05f8de1b788ce159b360ef",
+      "parent": "bb82effaafd7256928bf72abed1cba1a46b18492",
       "handoff": {
-        "path": "handoffs/P1-a1.json",
-        "sha256": "sha256:b8209a42cda8718e2d053cd14ca8815819da2e5889bace060cf4eff7826170f1"
+        "path": "handoffs/P2-a1.json",
+        "sha256": "sha256:e83f8a6e9268883ccaf5ee13c5c044617dacdbe99a09cefbcb4db8407100c0a2"
       },
       "changedFiles": [
+        ".maestro/flows/today-tap-during-entrance.yaml",
         "RunReady/Design/DesignButtonStyle.swift",
-        "RunReady/Design/DesignChoiceStyle.swift",
-        "RunReady/Design/DesignFeedback.swift",
+        "RunReady/Design/DesignEntrance.swift",
         "RunReady/Design/DesignMotion.swift",
-        "RunReadyTests/DesignMotionTests.swift",
-        "context/design/motion/README.md",
-        "context/design/motion/motion-batch-1.html"
+        "RunReady/Design/DesignShape.swift",
+        "RunReady/Features/Today/CompletedTodayContent.swift",
+        "RunReady/Features/Today/QuietTodayContent.swift",
+        "RunReady/Features/Today/RecommendationTodayContent.swift",
+        "RunReady/Features/Today/TodayEntrance.swift",
+        "RunReady/Features/Today/TodayEntranceID.swift",
+        "RunReady/Features/Today/TodayView.swift",
+        "RunReady/Features/Today/TodayViewModel+Display.swift",
+        "RunReady/Features/Today/TodayViewModel.swift",
+        "RunReadyTests/TodayEntranceTests.swift"
       ],
       "scope": [
+        {
+          "path": ".maestro/flows/today-tap-during-entrance.yaml",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
         {
           "path": "RunReady/Design/DesignButtonStyle.swift",
           "status": "M",
@@ -47,63 +60,99 @@
           "why": "plan scope"
         },
         {
-          "path": "RunReady/Design/DesignChoiceStyle.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Design/DesignFeedback.swift",
+          "path": "RunReady/Design/DesignEntrance.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
           "path": "RunReady/Design/DesignMotion.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Design/DesignShape.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Features/Today/CompletedTodayContent.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Features/Today/QuietTodayContent.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Features/Today/RecommendationTodayContent.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Features/Today/TodayEntrance.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "RunReadyTests/DesignMotionTests.swift",
+          "path": "RunReady/Features/Today/TodayEntranceID.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "context/design/motion/README.md",
-          "status": "A",
+          "path": "RunReady/Features/Today/TodayView.swift",
+          "status": "M",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "context/design/motion/motion-batch-1.html",
+          "path": "RunReady/Features/Today/TodayViewModel+Display.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Features/Today/TodayViewModel.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReadyTests/TodayEntranceTests.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         }
       ],
       "skillAttempt": {
-        "startedAt": "2026-12-17T12:17:40.165Z",
+        "startedAt": "2026-12-17T12:20:43.511Z",
         "finishedAt": null,
-        "step": "P1",
+        "step": "P2",
         "skill": "cp-implement",
         "mode": "initial",
         "details": {
-          "stepKey": "P1",
-          "parent": "57c23d1c73a95923fe05f8de1b788ce159b360ef"
+          "stepKey": "P2",
+          "parent": "bb82effaafd7256928bf72abed1cba1a46b18492"
         },
-        "id": "implement-P1-a1",
+        "id": "implement-P2-a1",
         "kind": "skill",
-        "intent": "cp-implement P1",
+        "intent": "cp-implement P2",
         "number": 1,
         "handoffRepairs": 0,
         "repairBaseline": null
       }
     },
-    "id": "checkpoint-P1-1",
+    "id": "checkpoint-P2-1",
     "kind": "checkpoint",
-    "intent": "checkpoint commit P1"
+    "intent": "checkpoint commit P2"
   },
   "budgets": {
     "checkRepairs": {
@@ -137,7 +186,7 @@
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/run-21-add-cheerful-animations-to-the-iphone-app",
     "branch": "cp/run-21-add-cheerful-animations-to-the-iphone-app",
-    "lastCheckpoint": null,
+    "lastCheckpoint": "bb82effaafd7256928bf72abed1cba1a46b18492",
     "verifiedSha": null,
     "verifiedTree": null
   },
@@ -161,5 +210,5 @@
     "cp-implement": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94"
   },
   "createdAt": "2026-12-17T12:01:38.777Z",
-  "updatedAt": "2026-12-17T12:20:26.970Z"
+  "updatedAt": "2026-12-17T12:51:14.398Z"
 }

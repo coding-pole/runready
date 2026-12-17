@@ -110,6 +110,40 @@ enum DesignMotion {
     /// The one non-spring exception: the loading ring's endless slow turn, in seconds per revolution.
     static let loadingRingTurn = 12.0
 
+    /// The loading ring's endless turn. Under Reduce Motion the ring is still and this is not used.
+    static var loadingRing: Animation { .linear(duration: loadingRingTurn).repeatForever(autoreverses: false) }
+
+    // MARK: Today scene (one state flows into the next)
+
+    enum Scene {
+        /// A background shape that leaves, and the ring before the first decision: it fades while the next one enters.
+        static let shapeFade = Spring(0.35, 0)
+        /// Content of the state that leaves fades out under the incoming one, as fast as a press goes down, so two
+        /// headlines never sit on top of each other for more than a moment.
+        static let contentOut = Press.down
+        /// Calm content (loading, missing data, errors, no run) fades in from this opacity.
+        static let contentIn = Hop.fade
+        static let contentFrom = Reduced.fromOpacity
+    }
+
+    /// The entrance spring of a background shape. The dotted ring has none: it only fades.
+    static func shapeEntrance(_ kind: DesignShape.Kind) -> Spring? {
+        switch kind {
+        case .arrow: Launch.arrow
+        case .wave: RollIn.wave
+        case .circle: Settle.circle
+        case .dottedRing: nil
+        }
+    }
+
+    /// The theme colours change together with the incoming shape: the same duration, with no bounce so a colour
+    /// never overshoots. Under Reduce Motion it is the short fade.
+    static func sceneChange(to kind: DesignShape.Kind?, reduceMotion: Bool) -> Spring {
+        guard !reduceMotion else { return Reduced.fade }
+        let duration = kind.flatMap(shapeEntrance)?.duration ?? Scene.shapeFade.duration
+        return Spring(duration, 0)
+    }
+
     // MARK: First-frame rules (AC-5)
 
     enum FirstFrame {

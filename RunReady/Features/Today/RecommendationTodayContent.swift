@@ -20,13 +20,11 @@ struct RecommendationTodayContent: View {
             }
             .scrollBounceBehavior(.basedOnSize)
         }
-        .designBackdrop(viewModel.backdrop)
-        .themedScreen(viewModel.theme)
-        .environment(\.designTheme, viewModel.theme)
     }
 
+    /// The background shape and the theme live in `TodayView`, above this switch, so they persist across states.
     @ViewBuilder private var stateContent: some View {
-        switch viewModel.state {
+        switch viewModel.displayState {
         case .loading:
             VStack(alignment: .leading, spacing: DesignSpace.l) {
                 Headline(text: viewModel.loadingHeadline, identifier: nil)
@@ -56,10 +54,13 @@ struct RecommendationTodayContent: View {
             compactRating
             disclaimer
         case let .ready(display):
-            Headline(text: display.headline, identifier: A11yID.Today.headline)
+            let entrance = viewModel.entrance
+            Headline(text: display.headline, identifier: A11yID.Today.headline, entrance: entrance)
             cheer(display.cheer)
+                .designEntrance(entrance?.cheer(words: display.headline.split(separator: " ").count))
             Spacer(minLength: DesignSpace.l)
-            ReadyCard(display: display)
+            ReadyCard(display: display, entrance: entrance)
+                .designEntrance(entrance?.card)
             compactRating
             disclaimer
         case .failed, .healthAccessGuidance, .noTrainingPlan, .unscheduled:
@@ -71,7 +72,7 @@ struct RecommendationTodayContent: View {
 
     /// Yesterday's (or today's) unrated run under the decision, once loaded and not sent to Later (S-36).
     @ViewBuilder private var compactRating: some View {
-        if let card = viewModel.rating, card.isCompact, !card.isDismissed {
+        if let card = viewModel.displayedRating, card.isCompact, !card.isDismissed {
             RatingCardView(viewModel: card)
         }
     }
@@ -96,9 +97,11 @@ struct RecommendationTodayContent: View {
 struct Headline: View {
     let text: String
     let identifier: String?
+    /// A decision's entrance moves each word on its own; the words keep their layout, wrapping and scaling.
+    var entrance: TodayEntrance?
 
     var body: some View {
-        HeadlineLines(words: text.split(separator: " ").map(String.init))
+        HeadlineLines(words: text.split(separator: " ").map(String.init), entrance: entrance)
             .dynamicTypeSize(...DynamicTypeSize.large)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(text)
@@ -111,16 +114,18 @@ struct Headline: View {
 /// It sits inside the size cap of `Headline`, so it does not grow above Large.
 private struct HeadlineLines: View {
     let words: [String]
+    let entrance: TodayEntrance?
     /// Pulls the lines together, as the frame's 0.86 line height does (-52 pt at the Large size).
     @ScaledMetric(relativeTo: .largeTitle) private var lineGap: CGFloat = -52
 
     var body: some View {
         VStack(alignment: .leading, spacing: lineGap) {
-            ForEach(Array(words.enumerated()), id: \.offset) { _, word in
+            ForEach(Array(words.enumerated()), id: \.offset) { index, word in
                 Text(word)
                     .designFont(.display)
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
+                    .designEntrance(entrance?.word(index))
             }
         }
     }
@@ -128,6 +133,7 @@ private struct HeadlineLines: View {
 
 private struct ReadyCard: View {
     let display: TodayViewModel.TodayDisplay
+    let entrance: TodayEntrance?
 
     var body: some View {
         DesignCard {
@@ -158,9 +164,11 @@ private struct ReadyCard: View {
                 .accessibilityIdentifier(A11yID.Today.rationale)
             DesignChipFlow {
                 DesignChip(text: display.category)
+                    .designEntrance(entrance?.chip(0))
                     .accessibilityIdentifier(A11yID.Today.category)
-                ForEach(display.factors) { factor in
+                ForEach(Array(display.factors.enumerated()), id: \.element.id) { index, factor in
                     DesignChip(text: factor.name)
+                        .designEntrance(entrance?.chip(index + 1))
                         .accessibilityLabel("\(factor.name), \(factor.impact.lowercased())")
                 }
             }

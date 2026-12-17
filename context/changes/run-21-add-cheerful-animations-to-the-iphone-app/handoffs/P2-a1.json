@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "step": "P2",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:43d9aaa609a8e6b09559019691ec301953ef55534789ee68eb254a6d954a8468"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:3da180c2f694699b04cfdeaf06dfe44fcc12647bf194333128ca78b0a4bc9cfa"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f1faccd11e03ea2b327c66f12c395f1ac23dbcda61b8c1b0d4459726a46e6fb0"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:43d9aaa609a8e6b09559019691ec301953ef55534789ee68eb254a6d954a8468"
+    },
+    {
+      "path": "evidence/targeted/P2-a1.json",
+      "sha256": "sha256:1222f5dc6039cc29ab5d7eb3cca006a324e8cc9076381ad6e5a0dce1dbdd810e"
+    }
+  ],
+  "status": "completed",
+  "summary": "P2 done: Today is one scene. TodayView holds the theme and a persistent DesignShapeHost above the quiet/recommendation switch; content is keyed by TodayViewModel.sceneKey and the old content fades out (80 ms) over the new one, while the old shape fades (0.35 s) as the new one plays its entrance and the theme colours animate with the incoming shape's duration (no bounce). Entrances (TodayEntrance, DesignEntrance): Launch (arrow -430 to 0 with tail -200, words -18 staggered, card +13, chips 0.8), Roll in (wave control points swell from flat via an Animatable WaveShape, words and cheer +16, card +13), Settle (circle -150, head -10, card 0.7 fade, no bounce). Loading ring turns slowly (still under Reduce Motion). ViewModel: displayState, displayedRating and entranceID hold the shown content and its identity through a reload; showsEditWeek, theme, backdrop and usesQuietStyle follow displayState; checkInDue keeps the raw-state rule; raw state and rating unchanged. P1 leftover fixed: DesignButtonStyle edge layer stays still under Reduce Motion. New Maestro flow today-tap-during-entrance taps today.demoBadge and today.demoFinishRun by identifier (identifier worked, no text fallback needed). Rows 2.1-2.10 passed (AC-5). Simulator check: keep/reduce/rest recorded from launch, frames every 50 ms; final screenshots of keep, reduce, rest, retry and healthGuidance in light and dark, Large and AX5 text sizes, are pixel-identical to bb82eff; loading and missingSleep differ only by the ring's rotation. ADAPT: TodayDisplay gained decision: Suggestion (its existing suggestion field is display text). ADAPT: shape entrance is driven by onAppear state inside DesignShape rather than an environment progress, because a main-actor-isolated Animatable conformance is not found by SwiftUI (the entrance jumped); WaveShape is nonisolated for the same reason - proposed lesson. ADAPT: designBackdrop removed (only Today used it). Note: the ring also turns slowly on the missing-data state (same shape as loading). Manual rows: none in P2. Maestro needs JAVA_HOME=openjdk@21 in the environment.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    ".maestro/flows/today-tap-during-entrance.yaml",
+    "RunReady/Design/DesignButtonStyle.swift",
+    "RunReady/Design/DesignEntrance.swift",
+    "RunReady/Design/DesignMotion.swift",
+    "RunReady/Design/DesignShape.swift",
+    "RunReady/Features/Today/CompletedTodayContent.swift",
+    "RunReady/Features/Today/QuietTodayContent.swift",
+    "RunReady/Features/Today/RecommendationTodayContent.swift",
+    "RunReady/Features/Today/TodayEntrance.swift",
+    "RunReady/Features/Today/TodayEntranceID.swift",
+    "RunReady/Features/Today/TodayView.swift",
+    "RunReady/Features/Today/TodayViewModel+Display.swift",
+    "RunReady/Features/Today/TodayViewModel.swift",
+    "RunReadyTests/TodayEntranceTests.swift"
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.1",
+      "target": "xcodegen generate",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P2-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.2",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/TodayEntranceTests -only-testing:RunReadyTests/DesignMotionTests test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P2-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.3",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/TodayViewModelTests -only-testing:RunReadyTests/TodayLiveStatesTests test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P2-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.4",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P2-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.5",
+      "target": "sh -c '! { git diff --unified=0 57c23d1c73a95923fe05f8de1b788ce159b360ef -- RunReady \":(exclude)RunReady/Design/DesignMotion.swift\" \":(exclude)*PreviewSupport.swift\" \":(exclude)*PreviewScenario.swift\"; git ls-files -o --exclude-standard RunReady | grep -vE \"DesignMotion.swift|PreviewSupport.swift|PreviewScenario.swift\" | xargs -I{} sed \"s/^/+/\" {}; } | grep -E \"^\\+[^+].*(\\.spring\\(|\\.easeIn|\\.easeOut|\\.linear\\(|\\.interpolatingSpring|Task\\.sleep|DispatchQueue|Timer\\.scheduledTimer|\\.bouncy|\\.snappy|\\.smooth)\"'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P2-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.6",
+      "target": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P2-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.7",
+      "target": "maestro test .maestro/flows",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P2-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.8",
+      "target": "sh -c '! { git diff -w --unified=0 57c23d1c73a95923fe05f8de1b788ce159b360ef -- RunReady \":(exclude)RunReady/Design/DesignMotion.swift\" \":(exclude)*PreviewSupport.swift\" \":(exclude)*PreviewScenario.swift\" \":(exclude)RunReady/Design/DesignShape.swift\"; git ls-files -o --exclude-standard RunReady | grep -vE \"DesignMotion.swift|PreviewSupport.swift|PreviewScenario.swift|DesignShape.swift\" | xargs -I{} sed \"s/^/+/\" {}; } | grep -vF \".disabled(viewModel.isSaving)\" | grep -E \"^\\+[^+].*(allowsHitTesting\\(false\\)|\\.disabled\\()\"'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P2-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.9",
+      "target": "maestro test .maestro/flows/today-tap-during-entrance.yaml",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P2-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "2.10",
+      "target": "sh -c 'echo \"+    .disabled(isAnimating)\" | grep -vF \".disabled(viewModel.isSaving)\" | grep -qE \"^\\+[^+].*(allowsHitTesting\\(false\\)|\\.disabled\\()\"'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P2-a1-r1.log"
+    }
+  ]
+}

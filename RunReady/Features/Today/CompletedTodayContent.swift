@@ -9,10 +9,10 @@ struct CompletedTodayContent: View {
     @Environment(\.designTheme) private var theme
 
     var body: some View {
-        if let card = viewModel.rating, !card.isCompact, !card.isDismissed {
+        if let card = viewModel.displayedRating, !card.isCompact, !card.isDismissed {
             pending(card)
         } else {
-            summary(card: viewModel.rating)
+            summary(card: viewModel.displayedRating)
         }
     }
 

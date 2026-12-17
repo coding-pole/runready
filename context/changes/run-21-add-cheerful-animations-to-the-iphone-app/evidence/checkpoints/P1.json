@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "step": "P1",
+  "commitSha": "bb82effaafd7256928bf72abed1cba1a46b18492",
+  "parentSha": "57c23d1c73a95923fe05f8de1b788ce159b360ef",
+  "planHash": "sha256:43d9aaa609a8e6b09559019691ec301953ef55534789ee68eb254a6d954a8468",
+  "requirementsHash": "sha256:3da180c2f694699b04cfdeaf06dfe44fcc12647bf194333128ca78b0a4bc9cfa",
+  "phaseHash": "sha256:ba3371158f432b60cb05105b9df89518535d078618a5f7fb6d3f9622c7b2b04d",
+  "codeTreeHash": "sha256:9972c4ae804bd1215cbd65483cb3848e0207d347c24834b62eb9d236bf6f5f37",
+  "changedFiles": [
+    "RunReady/Design/DesignButtonStyle.swift",
+    "RunReady/Design/DesignChoiceStyle.swift",
+    "RunReady/Design/DesignFeedback.swift",
+    "RunReady/Design/DesignMotion.swift",
+    "RunReadyTests/DesignMotionTests.swift",
+    "context/design/motion/README.md",
+    "context/design/motion/motion-batch-1.html"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": "RunReady/Design/DesignButtonStyle.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Design/DesignChoiceStyle.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Design/DesignFeedback.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Design/DesignMotion.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/DesignMotionTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "context/design/motion/README.md",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "context/design/motion/motion-batch-1.html",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/P1-a1.json",
+    "sha256": "sha256:b8209a42cda8718e2d053cd14ca8815819da2e5889bace060cf4eff7826170f1"
+  },
+  "adopted": false,
+  "at": "2026-12-17T12:20:27.190Z"
+}

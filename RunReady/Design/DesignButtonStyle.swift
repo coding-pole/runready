@@ -29,7 +29,7 @@ struct DesignButtonStyle: ButtonStyle {
             .padding(.horizontal, DesignSpace.l)
             .frame(maxWidth: .infinity, minHeight: height)
             .background { shape.fill(fill(colors)) }
-            .background { shape.fill(edge(colors)).offset(y: pressed ? 0 : depth) }
+            .background { shape.fill(edge(colors)).offset(y: pressed && !reduceMotion ? 0 : depth) }
             .offset(y: pressed ? travel : 0)
             .opacity(reduceMotion && pressed ? 0.85 : 1)
             .animation(pressed ? DesignMotion.Press.down.animation : DesignMotion.Press.back.animation, value: pressed)

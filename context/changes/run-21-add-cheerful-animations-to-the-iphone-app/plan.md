@@ -339,28 +339,28 @@ Pure motion rules (Reduce Motion resolution, rating energy, first-frame limits, 
 
 #### Automated
 
-- [x] 1.1 Add the new files to the Xcode project
-- [x] 1.2 Pass the motion tests
-- [x] 1.3 Pass the whole app test target
-- [x] 1.4 Find no literal timing outside DesignMotion
-- [x] 1.5 Pass lint and format
-- [x] 1.6 Show the timing guard can fail
-- [x] 1.7 Keep the approved prototype in the repository
+- [x] 1.1 Add the new files to the Xcode project — bb82eff
+- [x] 1.2 Pass the motion tests — bb82eff
+- [x] 1.3 Pass the whole app test target — bb82eff
+- [x] 1.4 Find no literal timing outside DesignMotion — bb82eff
+- [x] 1.5 Pass lint and format — bb82eff
+- [x] 1.6 Show the timing guard can fail — bb82eff
+- [x] 1.7 Keep the approved prototype in the repository — bb82eff
 
 ### Phase 2: Today entrances, loading and continuity
 
 #### Automated
 
-- [ ] 2.1 Add the new files to the Xcode project
-- [ ] 2.2 Pass the Today entrance and motion tests
-- [ ] 2.3 Pass the Today view model tests
-- [ ] 2.4 Pass the whole app test target
-- [ ] 2.5 Find no literal timing in views
-- [ ] 2.6 Pass lint and format
-- [ ] 2.7 Pass the Maestro regression flows
-- [ ] 2.8 Find no entrance code that blocks input
-- [ ] 2.9 Pass the tap-during-entrance flow
-- [ ] 2.10 Show the input-blocking guard can fail
+- [x] 2.1 Add the new files to the Xcode project
+- [x] 2.2 Pass the Today entrance and motion tests
+- [x] 2.3 Pass the Today view model tests
+- [x] 2.4 Pass the whole app test target
+- [x] 2.5 Find no literal timing in views
+- [x] 2.6 Pass lint and format
+- [x] 2.7 Pass the Maestro regression flows
+- [x] 2.8 Find no entrance code that blocks input
+- [x] 2.9 Pass the tap-during-entrance flow
+- [x] 2.10 Show the input-blocking guard can fail
 
 ### Phase 3: Finished run and rating
 

@@ -22,11 +22,11 @@ struct QuietTodayContent: View {
             }
             .scrollBounceBehavior(.basedOnSize)
         }
-        .themedScreen(.neutral)
     }
 
+    /// The neutral theme and the background are set by `TodayView`, above this switch.
     @ViewBuilder private var stateContent: some View {
-        switch viewModel.state {
+        switch viewModel.displayState {
         case let .unscheduled(display):
             VStack(alignment: .leading, spacing: DesignSpace.m) {
                 heading(display.title, identifier: A11yID.Today.unscheduled)
@@ -65,7 +65,7 @@ struct QuietTodayContent: View {
 
     /// An unrated run under the neutral state's own content (S-36 pattern), once loaded and not sent to Later.
     @ViewBuilder private var compactRating: some View {
-        if let card = viewModel.rating, card.isCompact, !card.isDismissed {
+        if let card = viewModel.displayedRating, card.isCompact, !card.isDismissed {
             RatingCardView(viewModel: card)
         }
     }

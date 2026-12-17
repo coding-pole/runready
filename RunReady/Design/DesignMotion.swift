@@ -16,6 +16,9 @@ enum DesignMotion {
 
         var animation: Animation { .spring(duration: duration, bounce: bounce) }
 
+        /// The same spring as SwiftUI's own value, for keyframes.
+        var spring: SwiftUI.Spring { SwiftUI.Spring(duration: duration, bounce: bounce) }
+
         /// The same spring starting `seconds` later.
         func delayed(_ seconds: Double) -> Animation { animation.delay(seconds) }
     }
@@ -151,6 +154,44 @@ enum DesignMotion {
     enum Stagger {
         static let step = 0.060
         static let row = 0.040
+    }
+
+    // MARK: Welcome and setup
+
+    enum Setup {
+        /// The cheer line and the buttons of Welcome rise this far with a small bounce, after the title words.
+        static let rise = Spring(0.5, 0.4)
+        static let riseFrom: CGFloat = 13
+        static let cheerDelay = 0.14
+        static let buttonDelay = 0.19
+        static let buttonGap = 0.05
+        /// Welcome, Health access and setup overlap and move this far in the direction of travel, with no bounce so
+        /// the screens never leave a gap.
+        static let phase = Spring(0.42, 0)
+        static let phaseDistance: CGFloat = 40
+        /// The question content slides this far and fades.
+        static let slide = Spring(0.42, 0)
+        static let slideDistance: CGFloat = 40
+        /// The content that leaves is quicker than the content that arrives.
+        static let slideOut = Spring(0.2, 0)
+        /// The progress bar's next segment fills.
+        static let fill = Spring(0.45, 0.25)
+        /// A chosen number or day pops: up quickly, then settles with a bounce.
+        static let popPeak: CGFloat = 1.08
+        static let popUp = Spring(0.12, 0)
+        static let popSettle = Spring(0.35, 0.5)
+        /// Plan reveal: the day rows arrive top to bottom, `Stagger.row` apart, and are done well inside 900 ms.
+        static let row = Spring(0.45, 0.3)
+        static let rowFrom: CGFloat = 13
+        static let revealLimit = 0.9
+
+        /// The pop's scale over time: it rises to `popPeak` when `selected`, and settles back to 1.
+        static func pop(selected: Bool) -> some Keyframes<CGFloat> {
+            KeyframeTrack {
+                SpringKeyframe(selected ? popPeak : 1, duration: popUp.duration, spring: popUp.spring)
+                SpringKeyframe(1, spring: popSettle.spring)
+            }
+        }
     }
 
     // MARK: Reduce Motion

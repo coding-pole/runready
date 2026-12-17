@@ -17,42 +17,36 @@
   },
   "stage": "implementing",
   "status": "active",
-  "currentStep": "P3",
+  "currentStep": "P4",
   "attempt": {
-    "startedAt": "2026-12-17T13:37:26.687Z",
+    "startedAt": "2026-12-17T14:37:05.404Z",
     "finishedAt": null,
-    "step": "P3",
+    "step": "P4",
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "90536d80f5b050e9c294d7f6cf2af8235d71d33e",
+      "parent": "b61744a6c7a70972c4ef3e95bd10ba4be1e4aa6a",
       "handoff": {
-        "path": "handoffs/P3-a1.json",
-        "sha256": "sha256:582131c63f5de4737a64702a04e03f801b6a3d8d25da0e37723fe992ce5a9c62"
+        "path": "handoffs/P4-a1.json",
+        "sha256": "sha256:3c15f61a8f04f28ad717b60be26ef38fd47b04616f2ff2012e873faccc6d5f24"
       },
       "changedFiles": [
-        ".maestro/flows/rating-tap-during-hop.yaml",
         "RunReady/Design/DesignChoiceStyle.swift",
-        "RunReady/Design/DesignLetterHop.swift",
+        "RunReady/Design/DesignHeadlineFlow.swift",
         "RunReady/Design/DesignMotion.swift",
-        "RunReady/Design/DesignShape.swift",
-        "RunReady/Design/DesignTokens.swift",
-        "RunReady/Design/DesignType.swift",
+        "RunReady/Design/DesignSlide.swift",
+        "RunReady/Design/ProgressSegments.swift",
+        "RunReady/Features/HealthAccess/HealthAccessView.swift",
+        "RunReady/Features/Onboarding/OnboardingView.swift",
+        "RunReady/Features/Onboarding/OnboardingViewModel.swift",
+        "RunReady/Features/Onboarding/PlanPreviewView.swift",
         "RunReady/Features/Today/CompletedTodayContent.swift",
-        "RunReady/Features/Today/RatingCardView.swift",
-        "RunReady/Features/Today/RatingCardViewModel.swift",
         "RunReady/Features/Today/RecommendationTodayContent.swift",
-        "RunReady/Features/Today/TodayView.swift",
-        "RunReady/Features/Today/TodayViewModel+Display.swift",
-        "RunReadyTests/RatingMotionTests.swift"
+        "RunReady/Features/Welcome/WelcomeView.swift",
+        "RunReady/RunReadyApp.swift",
+        "RunReadyTests/OnboardingMotionTests.swift"
       ],
       "scope": [
-        {
-          "path": ".maestro/flows/rating-tap-during-hop.yaml",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
         {
           "path": "RunReady/Design/DesignChoiceStyle.swift",
           "status": "M",
@@ -60,7 +54,7 @@
           "why": "plan scope"
         },
         {
-          "path": "RunReady/Design/DesignLetterHop.swift",
+          "path": "RunReady/Design/DesignHeadlineFlow.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
@@ -72,19 +66,37 @@
           "why": "plan scope"
         },
         {
-          "path": "RunReady/Design/DesignShape.swift",
+          "path": "RunReady/Design/DesignSlide.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Design/ProgressSegments.swift",
           "status": "M",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "RunReady/Design/DesignTokens.swift",
+          "path": "RunReady/Features/HealthAccess/HealthAccessView.swift",
           "status": "M",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "RunReady/Design/DesignType.swift",
+          "path": "RunReady/Features/Onboarding/OnboardingView.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Features/Onboarding/OnboardingViewModel.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Features/Onboarding/PlanPreviewView.swift",
           "status": "M",
           "cls": "allowed",
           "why": "plan scope"
@@ -96,63 +108,51 @@
           "why": "plan scope"
         },
         {
-          "path": "RunReady/Features/Today/RatingCardView.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Today/RatingCardViewModel.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
           "path": "RunReady/Features/Today/RecommendationTodayContent.swift",
           "status": "M",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "RunReady/Features/Today/TodayView.swift",
+          "path": "RunReady/Features/Welcome/WelcomeView.swift",
           "status": "M",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "RunReady/Features/Today/TodayViewModel+Display.swift",
+          "path": "RunReady/RunReadyApp.swift",
           "status": "M",
           "cls": "allowed",
           "why": "plan scope"
         },
         {
-          "path": "RunReadyTests/RatingMotionTests.swift",
+          "path": "RunReadyTests/OnboardingMotionTests.swift",
           "status": "A",
           "cls": "allowed",
           "why": "plan scope"
         }
       ],
       "skillAttempt": {
-        "startedAt": "2026-12-17T12:51:39.785Z",
+        "startedAt": "2026-12-17T13:37:49.882Z",
         "finishedAt": null,
-        "step": "P3",
+        "step": "P4",
         "skill": "cp-implement",
         "mode": "initial",
         "details": {
-          "stepKey": "P3",
-          "parent": "90536d80f5b050e9c294d7f6cf2af8235d71d33e"
+          "stepKey": "P4",
+          "parent": "b61744a6c7a70972c4ef3e95bd10ba4be1e4aa6a"
         },
-        "id": "implement-P3-a1",
+        "id": "implement-P4-a1",
         "kind": "skill",
-        "intent": "cp-implement P3",
+        "intent": "cp-implement P4",
         "number": 1,
         "handoffRepairs": 0,
         "repairBaseline": null
       }
     },
-    "id": "checkpoint-P3-1",
+    "id": "checkpoint-P4-1",
     "kind": "checkpoint",
-    "intent": "checkpoint commit P3"
+    "intent": "checkpoint commit P4"
   },
   "budgets": {
     "checkRepairs": {
@@ -186,7 +186,7 @@
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/run-21-add-cheerful-animations-to-the-iphone-app",
     "branch": "cp/run-21-add-cheerful-animations-to-the-iphone-app",
-    "lastCheckpoint": "90536d80f5b050e9c294d7f6cf2af8235d71d33e",
+    "lastCheckpoint": "b61744a6c7a70972c4ef3e95bd10ba4be1e4aa6a",
     "verifiedSha": null,
     "verifiedTree": null
   },
@@ -210,5 +210,5 @@
     "cp-implement": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94"
   },
   "createdAt": "2026-12-17T12:01:38.777Z",
-  "updatedAt": "2026-12-17T13:37:26.687Z"
+  "updatedAt": "2026-12-17T14:37:05.404Z"
 }

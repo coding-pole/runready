@@ -8,6 +8,7 @@ struct HealthAccessView: View {
     @State private var viewModel: HealthAccessViewModel
     let onContinue: () -> Void
     private let theme = DesignTheme.go
+    @Environment(\.designMotionReduced) private var reduceMotion
 
     init(viewModel: HealthAccessViewModel, onContinue: @escaping () -> Void) {
         _viewModel = State(initialValue: viewModel)
@@ -37,17 +38,26 @@ struct HealthAccessView: View {
                     if case let .failed(message) = viewModel.state {
                         DesignNotice(message: message)
                             .accessibilityIdentifier(A11yID.HealthAccess.error)
+                            .transition(.opacity.animation(DesignMotion.Reduced.fade.animation))
                     }
                     Spacer(minLength: DesignSpace.section)
-                    Button(buttonLabel) {
+                    Button {
                         Task {
                             if await viewModel.requestAccess() { onContinue() }
                         }
+                    } label: {
+                        Text(buttonLabel).contentTransition(.opacity)
                     }
                     .buttonStyle(.designPrimary)
                     .disabled(viewModel.state == .requesting)
                     .accessibilityIdentifier(A11yID.HealthAccess.allow)
                 }
+                // The outcome fades in calmly and the notice makes room smoothly; the button keeps its place and only
+                // its label changes. Under Reduce Motion nothing moves.
+                .animation(
+                    reduceMotion ? DesignMotion.Reduced.fade.animation : DesignMotion.Hop.settle.animation,
+                    value: viewModel.state
+                )
                 .padding(.horizontal, DesignSpace.xxl)
                 .padding(.vertical, DesignSpace.l)
                 .frame(maxWidth: .infinity, minHeight: proxy.size.height, alignment: .leading)

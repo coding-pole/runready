@@ -101,14 +101,21 @@ struct Headline: View {
     var entrance: TodayEntrance?
     /// The letters hop once, as one line across the words ("Run done." after a rating).
     var hop: DesignLetterHop?
+    /// The headline replaces a one-line title: its words travel from their places in that line to their own lines.
+    var growsFromTitle = false
+    /// How far the words have travelled from the title to their own lines: 0 is the title, 1 the headline.
+    var growth: CGFloat = 1
 
     var body: some View {
-        HeadlineLines(words: text.split(separator: " ").map(String.init), entrance: entrance, hop: hop)
-            .dynamicTypeSize(...DynamicTypeSize.large)
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(text)
-            .accessibilityAddTraits(.isHeader)
-            .accessibilityIdentifier(identifier ?? "")
+        HeadlineLines(
+            words: text.split(separator: " ").map(String.init), entrance: entrance, hop: hop,
+            growsFromTitle: growsFromTitle, growth: growth
+        )
+        .dynamicTypeSize(...DynamicTypeSize.large)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(text)
+        .accessibilityAddTraits(.isHeader)
+        .accessibilityIdentifier(identifier ?? "")
     }
 }
 
@@ -118,19 +125,33 @@ private struct HeadlineLines: View {
     let words: [String]
     let entrance: TodayEntrance?
     let hop: DesignLetterHop?
+    let growsFromTitle: Bool
+    let growth: CGFloat
     /// Pulls the lines together, as the frame's 0.86 line height does (-52 pt at the Large size).
     @ScaledMetric(relativeTo: .largeTitle) private var lineGap: CGFloat = -52
 
     var body: some View {
-        VStack(alignment: .leading, spacing: lineGap) {
-            ForEach(Array(words.enumerated()), id: \.offset) { index, word in
-                Text(word)
+        if growsFromTitle {
+            DesignHeadlineFlow(lineGap: lineGap, progress: growth) {
+                lines
+                // Measures a space, so the words know where they sit in the one-line title.
+                Text("\u{00A0}")
                     .designFont(.display)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.5)
-                    .designLetterHop(hop, firstLetter: words[..<index].reduce(0) { $0 + $1.count }, letters: word.count)
-                    .designEntrance(entrance?.word(index))
+                    .hidden()
             }
+        } else {
+            VStack(alignment: .leading, spacing: lineGap) { lines }
+        }
+    }
+
+    @ViewBuilder private var lines: some View {
+        ForEach(Array(words.enumerated()), id: \.offset) { index, word in
+            Text(word)
+                .designFont(.display)
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+                .designLetterHop(hop, firstLetter: words[..<index].reduce(0) { $0 + $1.count }, letters: word.count)
+                .designEntrance(entrance?.word(index))
         }
     }
 }

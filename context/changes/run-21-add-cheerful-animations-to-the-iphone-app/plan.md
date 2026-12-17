@@ -366,25 +366,25 @@ Pure motion rules (Reduce Motion resolution, rating energy, first-frame limits, 
 
 #### Automated
 
-- [x] 3.1 Pass the rating motion and rating tests
-- [x] 3.2 Pass the whole app test target
-- [x] 3.3 Find no literal timing in views
-- [x] 3.4 Pass lint and format
-- [x] 3.5 Pass the Maestro regression flows
-- [x] 3.6 Find no entrance code that blocks input
-- [x] 3.7 Pass the tap-during-hop flow
-- [x] 3.8 Show the input-blocking guard ignores re-indented and existing lines
+- [x] 3.1 Pass the rating motion and rating tests — b61744a
+- [x] 3.2 Pass the whole app test target — b61744a
+- [x] 3.3 Find no literal timing in views — b61744a
+- [x] 3.4 Pass lint and format — b61744a
+- [x] 3.5 Pass the Maestro regression flows — b61744a
+- [x] 3.6 Find no entrance code that blocks input — b61744a
+- [x] 3.7 Pass the tap-during-hop flow — b61744a
+- [x] 3.8 Show the input-blocking guard ignores re-indented and existing lines — b61744a
 
 ### Phase 4: Welcome and setup
 
 #### Automated
 
-- [ ] 4.1 Add the new files to the Xcode project
-- [ ] 4.2 Pass the onboarding motion and onboarding tests
-- [ ] 4.3 Pass the whole app test target
-- [ ] 4.4 Find no literal timing in views
-- [ ] 4.5 Pass lint and format
-- [ ] 4.6 Pass the Maestro regression flows
+- [x] 4.1 Add the new files to the Xcode project
+- [x] 4.2 Pass the onboarding motion and onboarding tests
+- [x] 4.3 Pass the whole app test target
+- [x] 4.4 Find no literal timing in views
+- [x] 4.5 Pass lint and format
+- [x] 4.6 Pass the Maestro regression flows
 
 ### Phase 5: Week, Edit week, motion documentation and evidence
 

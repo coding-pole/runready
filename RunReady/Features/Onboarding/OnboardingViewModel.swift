@@ -60,6 +60,9 @@ final class OnboardingViewModel {
         let shortfallMessage: String?
     }
 
+    /// Which way the last move went: the question content slides in from the side it travels towards. A display
+    /// value only.
+    private(set) var travel = Travel.forward
     private(set) var state: State = .editing(correction: nil)
     private(set) var step: Step = .goal
     private(set) var goal: OnboardingGoal = .generalFitness
@@ -111,15 +114,6 @@ final class OnboardingViewModel {
         validationError == nil
     }
 
-    /// The answers as three lines, for the save-failed screen.
-    var answerSummary: [String] {
-        [
-            Self.goalTitle(goal),
-            "\(workoutsPerWeek) \(workoutsPerWeek == 1 ? "run" : "runs") a week",
-            weekdayOptions.filter(\.isSelected).map(\.title).joined(separator: ", "),
-        ]
-    }
-
     private var validationError: OnboardingProfileError? {
         do {
             _ = try OnboardingProfile(
@@ -167,12 +161,14 @@ final class OnboardingViewModel {
     }
 
     func continueToWeek() {
+        travel = .forward
         step = .week
         state = .editing(correction: validationError.map(Self.correction(for:)))
     }
 
     /// Validates the answers and shows the preview, or stays in editing with a correction message.
     func showPreview() {
+        travel = .forward
         do {
             let profile = try OnboardingProfile(
                 goal: goal, workoutsPerWeek: workoutsPerWeek, availableWeekdays: selectedWeekdays)
@@ -186,6 +182,7 @@ final class OnboardingViewModel {
 
     /// Returns to the questions with the answers unchanged.
     func back() {
+        travel = .back
         switch (state, step) {
         case (.preview, _), (.saveFailed, _):
             state = .editing(correction: nil)
@@ -305,5 +302,21 @@ final class OnboardingViewModel {
         case .tempo: "Tempo run"
         case .intervals: "Intervals"
         }
+    }
+}
+
+extension OnboardingViewModel {
+    enum Travel: Equatable {
+        case forward
+        case back
+    }
+
+    /// The answers as three lines, for the save-failed screen.
+    var answerSummary: [String] {
+        [
+            Self.goalTitle(goal),
+            "\(workoutsPerWeek) \(workoutsPerWeek == 1 ? "run" : "runs") a week",
+            weekdayOptions.filter(\.isSelected).map(\.title).joined(separator: ", "),
+        ]
     }
 }

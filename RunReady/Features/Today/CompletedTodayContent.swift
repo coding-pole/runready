@@ -20,6 +20,7 @@ struct CompletedTodayContent: View {
     @State private var labelProgress: CGFloat = 0
     @State private var summaryHop: DesignLetterHop?
     @State private var arrivalPlayed = false
+    @State private var headlineGrew = false
 
     private static let space = "today.completed.travel"
 
@@ -71,8 +72,13 @@ struct CompletedTodayContent: View {
     }
 
     @ViewBuilder private func summary(card: RatingCardViewModel?) -> some View {
-        Headline(text: display.headline, identifier: A11yID.Today.completed, hop: summaryHop)
-            .transition(.asymmetric(insertion: headlineInsertion, removal: calmFade))
+        Headline(
+            text: display.headline, identifier: A11yID.Today.completed, hop: summaryHop, growsFromTitle: true,
+            growth: headlineGrown ? 1 : 0
+        )
+        // The title and the headline both start at the top leading corner; the headline starts at the title's size.
+        .scaleEffect(headlineGrown ? 1 : titleScale, anchor: .topLeading)
+        .transition(.asymmetric(insertion: headlineInsertion, removal: calmFade))
         if let progress = display.progress {
             Text(progress)
                 .designFont(.cheer)
@@ -147,6 +153,7 @@ struct CompletedTodayContent: View {
             landIfReady()
             return
         }
+        headlineGrew = false
         withAnimation(DesignMotion.Hop.othersFade.animation, completionCriteria: .logicallyComplete) {
             travel = RatingTravel(card: card, score: score)
         } completion: {
@@ -172,6 +179,8 @@ struct CompletedTodayContent: View {
     private func lift() {
         guard let travel, travel.stage == .lifted else { return }
         withAnimation(flySpring(travel.score).animation) { self.travel?.stage = .flying }
+        // The title grows into the headline in the same movement, starting together with the row's flight.
+        withAnimation(DesignMotion.Hop.title(score: travel.score).animation) { headlineGrew = true }
     }
 
     /// The chip has its place: the element flies there and becomes the chip, then the chip takes over.
@@ -215,12 +224,16 @@ struct CompletedTodayContent: View {
             removal: isTravelling ? .opacity.animation(DesignMotion.Hop.out.animation) : calmFade)
     }
 
-    /// The headline grows from the title's place, with the rating's energy.
-    private var headlineInsertion: AnyTransition {
-        guard isTravelling, let score = travel?.score else { return calmFade }
-        let scale = min(1, max(DesignType.title.baseSize, titleSize) / DesignType.display.baseSize)
-        return .modifier(active: GrowFrom(scale: scale), identity: GrowFrom(scale: 1))
-            .animation(DesignMotion.Hop.title(score: score).animation)
+    /// The headline is there at the title's place at once (the title hands over to it) and grows from there when the
+    /// row lifts off (`lift`), with the rating's energy.
+    private var headlineInsertion: AnyTransition { isTravelling ? .identity : calmFade }
+
+    /// Whether the headline has grown to its size: always, but while the title's growth is still to come.
+    private var headlineGrown: Bool { !isTravelling || headlineGrew }
+
+    /// The headline's size in the title's place, as a fraction of its own.
+    private var titleScale: CGFloat {
+        min(1, max(DesignType.title.baseSize, titleSize) / DesignType.display.baseSize)
     }
 
     /// The progress line and the card fade in from 0.6 while the row flies.
@@ -244,15 +257,6 @@ private struct RatingTravel {
     let score: Int
     var stage = Stage.chosen
     var othersOut = false
-}
-
-/// Grows from the top leading corner, where the title and the headline both start.
-private struct GrowFrom: ViewModifier {
-    let scale: CGFloat
-
-    func body(content: Content) -> some View {
-        content.scaleEffect(scale, anchor: .topLeading)
-    }
 }
 
 /// The travelling element: at `progress` 0 the chosen row (`onButton` on `button` over its raised edge), at 1 the

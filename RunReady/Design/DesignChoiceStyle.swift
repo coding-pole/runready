@@ -8,14 +8,18 @@ struct DesignChoiceStyle: ButtonStyle {
     /// A selected choice sits on a raised edge. `false` draws the edge without making room for it, for a choice
     /// that turns selected in place (the rating rows), so the rows around it never move.
     var reservesDepth = true
+    /// A choice that pops lightly when it turns selected (the number and day choices of setup).
+    var pops = false
     @Environment(\.designTheme) private var theme
     @Environment(\.designMotionReduced) private var reduceMotion
     @ScaledMetric private var minHeight: CGFloat
 
     init(
-        isSelected: Bool, isCompact: Bool = false, minHeight: CGFloat = DesignSize.target, reservesDepth: Bool = true
+        isSelected: Bool, isCompact: Bool = false, minHeight: CGFloat = DesignSize.target, reservesDepth: Bool = true,
+        pops: Bool = false
     ) {
         self.isSelected = isSelected
+        self.pops = pops
         self.isCompact = isCompact
         self.reservesDepth = reservesDepth
         _minHeight = ScaledMetric(wrappedValue: minHeight, relativeTo: .headline)
@@ -44,5 +48,26 @@ struct DesignChoiceStyle: ButtonStyle {
             .padding(.bottom, reservesDepth ? depth : 0)
             .contentShape(shape)
             .designSelectionFeedback(pressed: pressed)
+            .modifier(ChoicePop(isSelected: isSelected, isActive: pops))
+    }
+}
+
+/// The light pop of a choice that was just chosen. Only drawing changes, so the layout and the taps stay put.
+private struct ChoicePop: ViewModifier {
+    let isSelected: Bool
+    let isActive: Bool
+    @Environment(\.designMotionReduced) private var reduceMotion
+
+    func body(content: Content) -> some View {
+        if isActive, !reduceMotion {
+            content.keyframeAnimator(initialValue: CGFloat(1), trigger: isSelected) { view, scale in
+                // Only while it pops: at rest the choice draws exactly as it does without the pop.
+                if scale == 1 { view } else { view.scaleEffect(scale) }
+            } keyframes: { _ in
+                DesignMotion.Setup.pop(selected: isSelected)
+            }
+        } else {
+            content
+        }
     }
 }

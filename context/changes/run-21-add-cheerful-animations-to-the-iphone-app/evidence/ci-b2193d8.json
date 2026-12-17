@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "headSha": "b2193d86e18a4d9ae1c19775fb079f66a4c6d2ef",
+  "requiredChecks": [],
+  "checks": [],
+  "missing": [],
+  "ignoredForOtherHeads": 0,
+  "result": "passed",
+  "at": "2026-12-17T17:10:26.104Z"
+}

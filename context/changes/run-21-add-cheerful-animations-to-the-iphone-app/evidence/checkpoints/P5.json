@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "step": "P5",
+  "commitSha": "f8fba72169b160501d23d8b8811ad56ce7c462f7",
+  "parentSha": "fd8b39042c43cad3256973ae55578d863f1645cc",
+  "planHash": "sha256:80f23bbb8c91109068c01c83ea440236335fcebb3e2bbaad3f0fd95cfc971c5a",
+  "requirementsHash": "sha256:3da180c2f694699b04cfdeaf06dfe44fcc12647bf194333128ca78b0a4bc9cfa",
+  "phaseHash": "sha256:81dafb9dd34fe39ba993518269f5fc1248dc7a9289a6104aa59764881bef6fda",
+  "codeTreeHash": "sha256:7d6c45fbc7b7e2fd06a4b3cc13b9d6262df81909d14c0b7efcc24afd1686f1fd",
+  "changedFiles": [
+    ".maestro/capture/motion-states.yaml",
+    "RunReady/Design/DesignMotion.swift",
+    "RunReady/Features/Week/EditWeekView.swift",
+    "RunReady/Features/Week/WeekView.swift",
+    "RunReady/Features/Week/WeekViewModel+Display.swift",
+    "RunReady/Features/Week/WeekViewModel.swift",
+    "RunReadyTests/WeekMotionTests.swift",
+    "context/design/README.md",
+    "context/design/motion/README.md"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": ".maestro/capture/motion-states.yaml",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Design/DesignMotion.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Week/EditWeekView.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Week/WeekView.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Week/WeekViewModel+Display.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Week/WeekViewModel.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/WeekMotionTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "context/design/README.md",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "context/design/motion/README.md",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/P5-a3.json",
+    "sha256": "sha256:a5fed707f5a0055c19bcc053ee24423212867351ecb7bc425721738d2a3d84b9"
+  },
+  "adopted": false,
+  "at": "2026-12-17T16:05:36.048Z"
+}

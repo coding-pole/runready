@@ -392,14 +392,14 @@ Pure motion rules (Reduce Motion resolution, rating energy, first-frame limits, 
 
 #### Automated
 
-- [x] 5.1 Add the new files to the Xcode project
-- [x] 5.2 Pass the Week motion and Week tests
-- [x] 5.3 Pass the whole app test target
-- [x] 5.4 Pass the Swift package tests
-- [x] 5.5 Find no literal timing outside DesignMotion
-- [x] 5.6 Pass lint and format
-- [x] 5.7 Pass the Maestro regression flows
-- [x] 5.8 Record the synthetic Demo Mode run
+- [x] 5.1 Add the new files to the Xcode project — f8fba72
+- [x] 5.2 Pass the Week motion and Week tests — f8fba72
+- [x] 5.3 Pass the whole app test target — f8fba72
+- [x] 5.4 Pass the Swift package tests — f8fba72
+- [x] 5.5 Find no literal timing outside DesignMotion — f8fba72
+- [x] 5.6 Pass lint and format — f8fba72
+- [x] 5.7 Pass the Maestro regression flows — f8fba72
+- [x] 5.8 Record the synthetic Demo Mode run — f8fba72
 
 #### Manual
 

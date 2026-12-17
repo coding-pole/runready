@@ -15,109 +15,23 @@
     "baseBranch": "main",
     "baseSha": "57c23d1c73a95923fe05f8de1b788ce159b360ef"
   },
-  "stage": "implementing",
+  "stage": "verifying",
   "status": "active",
-  "currentStep": "P5",
+  "currentStep": null,
   "attempt": {
-    "startedAt": "2026-12-17T16:05:35.834Z",
+    "startedAt": "2026-12-17T16:05:42.764Z",
     "finishedAt": null,
-    "step": "P5",
+    "step": null,
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "fd8b39042c43cad3256973ae55578d863f1645cc",
-      "handoff": {
-        "path": "handoffs/P5-a3.json",
-        "sha256": "sha256:a5fed707f5a0055c19bcc053ee24423212867351ecb7bc425721738d2a3d84b9"
-      },
-      "changedFiles": [
-        ".maestro/capture/motion-states.yaml",
-        "RunReady/Design/DesignMotion.swift",
-        "RunReady/Features/Week/EditWeekView.swift",
-        "RunReady/Features/Week/WeekView.swift",
-        "RunReady/Features/Week/WeekViewModel+Display.swift",
-        "RunReady/Features/Week/WeekViewModel.swift",
-        "RunReadyTests/WeekMotionTests.swift",
-        "context/design/README.md",
-        "context/design/motion/README.md"
-      ],
-      "scope": [
-        {
-          "path": ".maestro/capture/motion-states.yaml",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Design/DesignMotion.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Week/EditWeekView.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Week/WeekView.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Week/WeekViewModel+Display.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Week/WeekViewModel.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReadyTests/WeekMotionTests.swift",
-          "status": "A",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "context/design/README.md",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "context/design/motion/README.md",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        }
-      ],
-      "skillAttempt": {
-        "startedAt": "2026-12-17T15:55:42.135Z",
-        "finishedAt": null,
-        "step": "P5",
-        "skill": "cp-implement",
-        "mode": "resume",
-        "details": {
-          "stepKey": "P5",
-          "parent": "fd8b39042c43cad3256973ae55578d863f1645cc"
-        },
-        "id": "implement-P5-a3",
-        "kind": "skill",
-        "intent": "cp-implement P5",
-        "number": 3,
-        "handoffRepairs": 0,
-        "repairBaseline": null
-      }
+      "parent": "f8fba72169b160501d23d8b8811ad56ce7c462f7",
+      "tree": "sha256:7d6c45fbc7b7e2fd06a4b3cc13b9d6262df81909d14c0b7efcc24afd1686f1fd",
+      "reason": "local check record"
     },
-    "id": "checkpoint-P5-3",
-    "kind": "checkpoint",
-    "intent": "checkpoint commit P5"
+    "id": "context-verify-f8fba72",
+    "kind": "context-commit",
+    "intent": "context-only commit with the local check record"
   },
   "budgets": {
     "checkRepairs": {
@@ -151,9 +65,9 @@
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/run-21-add-cheerful-animations-to-the-iphone-app",
     "branch": "cp/run-21-add-cheerful-animations-to-the-iphone-app",
-    "lastCheckpoint": "fd8b39042c43cad3256973ae55578d863f1645cc",
-    "verifiedSha": null,
-    "verifiedTree": null
+    "lastCheckpoint": "f8fba72169b160501d23d8b8811ad56ce7c462f7",
+    "verifiedSha": "f8fba72169b160501d23d8b8811ad56ce7c462f7",
+    "verifiedTree": "sha256:7d6c45fbc7b7e2fd06a4b3cc13b9d6262df81909d14c0b7efcc24afd1686f1fd"
   },
   "pr": {
     "number": null,
@@ -175,5 +89,5 @@
     "cp-implement": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94"
   },
   "createdAt": "2026-12-17T12:01:38.777Z",
-  "updatedAt": "2026-12-17T16:05:35.834Z"
+  "updatedAt": "2026-12-17T16:05:42.764Z"
 }

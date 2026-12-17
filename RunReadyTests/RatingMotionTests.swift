@@ -58,6 +58,13 @@ extension RatingMotionTests {
         #expect(good.start == DesignMotion.Hop.hopAt)
     }
 
+    // The arrival hop waits for the decision it replaces to fade out, so its first glyph drawing (which can stall
+    // on first use) never freezes the old and the new text on top of each other (FB2.1). The rated hop does not.
+    @Test func theArrivalHopWaitsForTheOldContentToLeave() throws {
+        #expect(DesignLetterHop.arrival.after == DesignMotion.Scene.contentOut)
+        #expect(try #require(DesignLetterHop.rated(score: 4)).after == nil)
+    }
+
     // A letter is at rest before its hop, at full lift after the ramp, and back at rest once settled.
     @Test func aLetterRisesThenSettles() {
         let spring = DesignMotion.Hop.spring

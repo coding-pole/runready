@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "step": "R2",
+  "attempt": 1,
+  "mode": "fix-feedback",
+  "parentSha": "12127a979f7f7e4ef05e4b62d937c6102bb28c89",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-17T17:00:33.052Z",
+      "worktreeTree": "7effcdf1b4793f851b4f6000224209472bff2302",
+      "log": "evidence/targeted/R2-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": null,
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 13397,
+          "result": "passed"
+        },
+        {
+          "row": null,
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 772,
+          "result": "passed"
+        },
+        {
+          "row": null,
+          "command": "sh -c '! { git diff --unified=0 57c23d1c73a95923fe05f8de1b788ce159b360ef -- RunReady \":(exclude)RunReady/Design/DesignMotion.swift\" \":(exclude)*PreviewSupport.swift\" \":(exclude)*PreviewScenario.swift\"; git ls-files -o --exclude-standard RunReady | grep -vE \"DesignMotion.swift|PreviewSupport.swift|PreviewScenario.swift\" | xargs -I{} sed \"s/^/+/\" {}; } | grep -E \"^\\+[^+].*(\\.spring\\(|\\.easeIn|\\.easeOut|\\.linear\\(|\\.interpolatingSpring|Task\\.sleep|DispatchQueue|Timer\\.scheduledTimer|\\.bouncy|\\.snappy|\\.smooth)\"'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 105,
+          "result": "passed"
+        },
+        {
+          "row": null,
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 4322,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": []
+}

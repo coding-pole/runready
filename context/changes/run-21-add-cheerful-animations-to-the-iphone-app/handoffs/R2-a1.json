@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "step": "R2",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+  "mode": "fix-feedback",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:80f23bbb8c91109068c01c83ea440236335fcebb3e2bbaad3f0fd95cfc971c5a"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:3da180c2f694699b04cfdeaf06dfe44fcc12647bf194333128ca78b0a4bc9cfa"
+    },
+    {
+      "path": "feedback/rev-2.json",
+      "sha256": "sha256:38d6b0ed20aaef7bbbba7c73d7835a7e886d64d5be11542cd55f6c4b82032034"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f1faccd11e03ea2b327c66f12c395f1ac23dbcda61b8c1b0d4459726a46e6fb0"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:80f23bbb8c91109068c01c83ea440236335fcebb3e2bbaad3f0fd95cfc971c5a"
+    },
+    {
+      "path": "evidence/targeted/R2-a1.json",
+      "sha256": "sha256:13b4cff9a6c1a6bbd8f3ae0d2fbaa83e337331ca765ed5d27da6d14864ce9656"
+    }
+  ],
+  "status": "completed",
+  "summary": "Repair R2 (fix-feedback) fixes FB2.1 and FB2.2. FB2.1: measured (CADisplayLink gap probe, process log, sample, A/B launch args, all removed): the ~330-400 ms main-thread stall is RenderBox setting up its Metal device and compiling shaders on the first glyph drawing of the arrival letter hop's TextRenderer. It happens only with an empty shader cache (Maestro clearState wipes the container; simulator has no precompiled RenderBox metallib archive); with a warm cache there are 0 compiles and no freeze. Not haptics (no feedback fires on finish), not the menu (menu with a no-op action: no stall), not the demo action (finishRun+load ~30 ms); first layout of the rating card is a separate ~100 ms hold. Hop disabled: no stall. Fix in RunReady/Design/DesignLetterHop.swift: DesignLetterHop.arrival now waits for Scene.contentOut (the old content's fade) on the animation clock before its clock starts, and the renderer draws only from the hop's start, so the first glyph drawing can no longer fall in a frame where both texts are visible. New frames: old content gone ~50-75 ms after the first transition frame; on a fresh install the remaining stall freezes a clean Run done. screen. A warm-up glyph at launch was tried and rejected (it moved the freeze onto the loading-to-decision transition). FB2.2: RunReady/Features/Onboarding/OnboardingView.swift: under Reduce Motion the actions bar no longer animates layout and the main button is keyed by panel with an opacity transition, so it cross-fades at its final place instead of sliding 17 pt. Test RatingMotionTests.theArrivalHopWaitsForTheOldContentToLeave added. Checks: whole app test target, lint+format, timing guard, full_check all pass; maestro test .maestro/flows 11/11. Follow-ups: input-blocking guard flags two .disabled lines P4 added in OnboardingView (pre-existing at HEAD, not in later rows); on a fresh simulator install the arrival hop is swallowed by the stall; the arrival hop now starts ~80 ms later.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "RunReady/Design/DesignLetterHop.swift",
+    "RunReady/Features/Onboarding/OnboardingView.swift",
+    "RunReadyTests/RatingMotionTests.swift"
+  ],
+  "feedbackOutcomes": [
+    {
+      "item": "FB2.1",
+      "outcome": "fixed",
+      "detail": "RunReady/Design/DesignLetterHop.swift: the arrival hop's first glyph drawing (cause of the stall: RenderBox Metal shader compile on first use with an empty cache) now waits until the outgoing content has faded, so old and new text never freeze on top of each other; outgoing content gone within ~50-75 ms"
+    },
+    {
+      "item": "FB2.2",
+      "outcome": "fixed",
+      "detail": "RunReady/Features/Onboarding/OnboardingView.swift: under Reduce Motion the main button no longer slides when Change answers appears; it cross-fades at its final place"
+    }
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": null,
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/R2-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": null,
+      "target": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/R2-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": null,
+      "target": "sh -c '! { git diff --unified=0 57c23d1c73a95923fe05f8de1b788ce159b360ef -- RunReady \":(exclude)RunReady/Design/DesignMotion.swift\" \":(exclude)*PreviewSupport.swift\" \":(exclude)*PreviewScenario.swift\"; git ls-files -o --exclude-standard RunReady | grep -vE \"DesignMotion.swift|PreviewSupport.swift|PreviewScenario.swift\" | xargs -I{} sed \"s/^/+/\" {}; } | grep -E \"^\\+[^+].*(\\.spring\\(|\\.easeIn|\\.easeOut|\\.linear\\(|\\.interpolatingSpring|Task\\.sleep|DispatchQueue|Timer\\.scheduledTimer|\\.bouncy|\\.snappy|\\.smooth)\"'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/R2-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": null,
+      "target": "xcrun swift test --package-path Packages/RunReadyKit",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/R2-a1-r1.log"
+    }
+  ]
+}

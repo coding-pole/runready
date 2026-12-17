@@ -180,17 +180,23 @@ struct OnboardingView: View {
     private var actions: some View {
         let preview = panel == .preview ? PlanPreviewViewModel(onboarding: viewModel) : nil
         return VStack(spacing: DesignSpace.m) {
-            Button(action: primaryAction) {
-                if preview?.mode == .saving {
-                    ProgressView().tint(DesignTheme.go.colors.onButton)
-                } else {
-                    Text(primaryLabel(preview))
-                        .contentTransition(.opacity)
+            // Under Reduce Motion the button does not slide up when "Change answers" arrives: it cross-fades at its
+            // new place.
+            ZStack {
+                Button(action: primaryAction) {
+                    if preview?.mode == .saving {
+                        ProgressView().tint(DesignTheme.go.colors.onButton)
+                    } else {
+                        Text(primaryLabel(preview))
+                            .contentTransition(.opacity)
+                    }
                 }
+                .buttonStyle(.designPrimary)
+                .disabled(isPrimaryDisabled(preview))
+                .accessibilityIdentifier(primaryIdentifier(preview))
+                .id(reduceMotion ? panel : nil)
+                .transition(calmFade)
             }
-            .buttonStyle(.designPrimary)
-            .disabled(isPrimaryDisabled(preview))
-            .accessibilityIdentifier(primaryIdentifier(preview))
             if let preview {
                 Button(preview.changeAnswersLabel) { viewModel.back() }
                     .buttonStyle(.designSecondary)
@@ -199,7 +205,7 @@ struct OnboardingView: View {
                     .transition(calmFade)
             }
         }
-        .animation(calm.animation, value: panel)
+        .animation(reduceMotion ? nil : calm.animation, value: panel)
     }
 
     private func primaryAction() {

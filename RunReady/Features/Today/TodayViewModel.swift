@@ -120,6 +120,11 @@ final class TodayViewModel {
         let generation = loadGeneration
         let day = currentDay
         state = .loading
+        // A retry shows the loading ring at once. Only a known decision stays on screen while a reload runs.
+        switch displayState {
+        case .failed, .healthAccessGuidance: displayState = .loading
+        default: break
+        }
         rating = nil
         loadedDay = currentDay
         wasInBackground = false

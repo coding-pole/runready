@@ -41,7 +41,7 @@ struct WeekView: View {
         }
         .themedScreen(.neutral)
         .animation(
-            reduceMotion ? DesignMotion.Reduced.fade.animation : DesignMotion.Week.move.animation,
+            reduceMotion ? nil : DesignMotion.Week.move.animation,
             value: viewModel.state
         )
         .task { await viewModel.load() }
@@ -107,7 +107,7 @@ struct WeekView: View {
                 .tint(theme.colors.text)
                 .frame(maxWidth: .infinity)
                 .padding(.top, DesignSpace.section)
-                .transition(.opacity)
+                .transition(reduceMotion ? .opacity.animation(DesignMotion.Reduced.fade.animation) : .opacity)
                 .accessibilityIdentifier(A11yID.Week.loading)
         case .empty:
             message(title: viewModel.emptyTitle, body: viewModel.emptyMessage, identifier: A11yID.Week.empty)
@@ -131,7 +131,7 @@ struct WeekView: View {
                         justCompleted: viewModel.newlyCompleted.contains(row.id))
                 }
             }
-            .transition(.opacity)
+            .transition(reduceMotion ? .opacity.animation(DesignMotion.Reduced.fade.animation) : .opacity)
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier(A11yID.Week.list)
         }

@@ -27,7 +27,7 @@ struct RatingCardView: View {
         // Under Reduce Motion nothing slides: the notice only fades in.
         .animation(reduceMotion ? nil : DesignMotion.Hop.settle.animation, value: viewModel.errorMessage)
         .animation(
-            viewModel.chosenScore == nil ? calm.animation : DesignMotion.Hop.choose.animation,
+            reduceMotion ? nil : viewModel.chosenScore == nil ? calm.animation : DesignMotion.Hop.choose.animation,
             value: viewModel.chosenScore
         )
         .designSuccessFeedback(trigger: successScore)

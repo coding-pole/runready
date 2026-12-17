@@ -22,8 +22,9 @@ extension View {
         sensoryFeedback(.selection, trigger: pressed) { _, isPressed in isPressed }
     }
 
-    /// Success feedback each time `trigger` changes: a saved Flying or Good rating.
-    func designSuccessFeedback<T: Equatable>(trigger: T) -> some View {
-        sensoryFeedback(.success, trigger: trigger)
+    /// Success feedback each time `trigger` changes to a value: a saved Flying or Good rating. A change back to
+    /// `nil` stays silent.
+    func designSuccessFeedback<T: Equatable>(trigger: T?) -> some View {
+        sensoryFeedback(.success, trigger: trigger) { _, new in new != nil }
     }
 }

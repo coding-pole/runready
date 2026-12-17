@@ -42,7 +42,7 @@ struct EditWeekView: View {
         }
         .themedScreen(.neutral)
         .animation(
-            reduceMotion ? DesignMotion.Reduced.fade.animation : DesignMotion.Hop.settle.animation,
+            reduceMotion ? nil : DesignMotion.Hop.settle.animation,
             value: viewModel.state
         )
         .task {
@@ -58,7 +58,7 @@ struct EditWeekView: View {
                 .tint(theme.colors.text)
                 .frame(maxWidth: .infinity)
                 .padding(.top, DesignSpace.section)
-                .transition(.opacity)
+                .transition(reduceMotion ? .opacity.animation(DesignMotion.Reduced.fade.animation) : .opacity)
                 .accessibilityIdentifier(A11yID.EditWeek.loading)
         case let .failed(message):
             VStack(alignment: .leading, spacing: DesignSpace.m) {
@@ -110,12 +110,12 @@ struct EditWeekView: View {
             }
             if case let .editing(correction: .some(message)) = viewModel.state {
                 DesignNotice(message: message)
-                    .transition(.opacity)
+                    .transition(reduceMotion ? .opacity.animation(DesignMotion.Reduced.fade.animation) : .opacity)
                     .accessibilityIdentifier(A11yID.EditWeek.correction)
             }
             if case let .saveFailed(message) = viewModel.state {
                 DesignNotice(message: message)
-                    .transition(.opacity)
+                    .transition(reduceMotion ? .opacity.animation(DesignMotion.Reduced.fade.animation) : .opacity)
                     .accessibilityIdentifier(A11yID.EditWeek.saveError)
             }
         }

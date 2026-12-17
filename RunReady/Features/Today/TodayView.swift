@@ -69,7 +69,10 @@ extension AnyTransition {
     /// own entrance (a short fade under Reduce Motion), so its headline is readable from the first frame; calm states
     /// fade in from 0.6 (AC-7).
     static func todayContent(isDecision: Bool, reduceMotion: Bool) -> AnyTransition {
-        let removal = AnyTransition.opacity.animation(DesignMotion.Scene.contentOut.animation)
+        let removal = AnyTransition.modifier(
+            active: DesignFadeOut(isActive: true), identity: DesignFadeOut(isActive: false)
+        )
+        .animation(DesignMotion.Scene.contentOut.animation)
         guard !isDecision else { return .asymmetric(insertion: .identity, removal: removal) }
         let fade = reduceMotion ? DesignMotion.Reduced.fade : DesignMotion.Scene.contentIn
         return .asymmetric(

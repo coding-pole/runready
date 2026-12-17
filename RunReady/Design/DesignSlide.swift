@@ -26,6 +26,7 @@ struct DesignFadeOut: ViewModifier {
         content
             .opacity(isActive ? 0 : 1)
             .allowsHitTesting(!isActive)
+            .accessibilityHidden(isActive)
     }
 }
 

@@ -10,6 +10,32 @@ import Testing
 @Suite struct TodayViewModelLoadTests {}
 
 extension TodayViewModelLoadTests {
+    // FB1.1: a retry from the failed screen shows the loading ring at once, not the old failure.
+    @Test func retryShowsLoadingAtOnceFromAFailedScreen() async {
+        let repository = GatedRecoveryInputsRepository(inputs: demoInputs(.keep), isOpen: true)
+        let viewModel = withDependencies {
+            $0.appClock = DemoClock.clock
+            $0.plannedWorkoutSource = DemoFixtureWorkoutSource(fixture: .keep)
+            $0.recoveryInputsRepository = FailsOnceRecoveryInputsRepository(then: repository)
+            $0.recommendationDecider = DemoRecommendationDecider()
+        } operation: {
+            TodayViewModel(isDemo: true)
+        }
+        await viewModel.load()
+        guard case .failed = viewModel.displayState else {
+            Issue.record("Expected a failed screen, got \(viewModel.displayState)")
+            return
+        }
+        await repository.close()
+
+        let retry = Task { await viewModel.retry() }
+        while await repository.callCount < 1 { await Task.yield() }
+
+        #expect(viewModel.displayState == .loading)
+        await repository.open()
+        await retry.value
+    }
+
     // An older load that finishes after a newer one must not overwrite the newer result.
     @Test func anOlderLoadThatFinishesLastDoesNotOverwriteTheNewerResult() async throws {
         let first = GatedRecoveryInputsRepository(inputs: demoInputs(.missingSleep))
@@ -77,5 +103,21 @@ private actor SwitchingRecoveryInputsRepository: RecoveryInputsRepository {
     func inputs(for day: LocalDay) async throws(DomainError) -> RecommendationInputs {
         calls += 1
         return try await (calls == 1 ? first : second).inputs(for: day)
+    }
+}
+
+/// Fails the first read, then answers through the gated repository.
+actor FailsOnceRecoveryInputsRepository: RecoveryInputsRepository {
+    private let next: GatedRecoveryInputsRepository
+    private var hasFailed = false
+
+    init(then next: GatedRecoveryInputsRepository) { self.next = next }
+
+    func inputs(for day: LocalDay) async throws(DomainError) -> RecommendationInputs {
+        if !hasFailed {
+            hasFailed = true
+            throw .healthReadFailed
+        }
+        return try await next.inputs(for: day)
     }
 }

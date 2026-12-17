@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "step": "impl-review",
+  "attempt": 1,
+  "skill": "cp-impl-review",
+  "skillHash": "sha256:b5b78969db8b81cc53a894204a173d47e2eb4727db450f7f79dfd02cec4bee55",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:80f23bbb8c91109068c01c83ea440236335fcebb3e2bbaad3f0fd95cfc971c5a"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:3da180c2f694699b04cfdeaf06dfe44fcc12647bf194333128ca78b0a4bc9cfa"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:15a19f2738d4f5d8728a5c65726680ea2a58afc736271dac3c4b0817aff775b4"
+    },
+    {
+      "path": "evidence/publication.json",
+      "sha256": "sha256:9341b0ef5ba3334c39c9d56535517354248651f319759d89253ff4375279344c"
+    },
+    {
+      "path": "evidence/local-check-f8fba72.json",
+      "sha256": "sha256:f71097e7e492997323e946e173ab41a89a89369dac7fa7f1f6c7a59e2576ab4b"
+    },
+    {
+      "path": "evidence/ci-a8ad035.json",
+      "sha256": "sha256:0aaba359de44210959e9dee1af6c6e92b24b62834e633e4f705ba17ca4388a8c"
+    },
+    {
+      "path": "evidence/checkpoints/P1.json",
+      "sha256": "sha256:d8afae4c30f7bfa6d03649f8a83ee537129899fe31b0f0d71835a5113057e9b8"
+    },
+    {
+      "path": "evidence/checkpoints/P2.json",
+      "sha256": "sha256:46880a5be1011b794cb4f179b41c80fb7ea9c50e38e37b825dc52f31451fed0c"
+    },
+    {
+      "path": "evidence/checkpoints/P3.json",
+      "sha256": "sha256:1373f878393c76b7161c5622cf17d382737ef379fb42c5cf4a07987ae3a3070f"
+    },
+    {
+      "path": "evidence/checkpoints/P4.json",
+      "sha256": "sha256:215011384e9b5847d68baa427f45325cb60c9f95c7cabf23b9a82beb055beebe"
+    },
+    {
+      "path": "evidence/checkpoints/P5.json",
+      "sha256": "sha256:d265f6455f7f433b9138388a7906a98251ca2d0a34743e8894cc2b13d97eb15d"
+    },
+    {
+      "path": "evidence/targeted/P1-a1.json",
+      "sha256": "sha256:c0738cc4d8870f289c95e8a2102ae5b084dfd169aec35d1696b82fb380afa08c"
+    },
+    {
+      "path": "evidence/targeted/P2-a1.json",
+      "sha256": "sha256:1222f5dc6039cc29ab5d7eb3cca006a324e8cc9076381ad6e5a0dce1dbdd810e"
+    },
+    {
+      "path": "evidence/targeted/P3-a1.json",
+      "sha256": "sha256:997d6596cfed295fce2793bd819e8597911a3990d3780d3d55c1c9347bf54e09"
+    },
+    {
+      "path": "evidence/targeted/P4-a1.json",
+      "sha256": "sha256:0cfbdd8bff603a7d7ee000946ff3f81963befbe5ee9794b7acb967244ead8694"
+    },
+    {
+      "path": "evidence/targeted/P5-a1.json",
+      "sha256": "sha256:38ebc1b41a684bb18b859245b6aac0477eb84979b89cae9aeb0a46f276a6289c"
+    },
+    {
+      "path": "evidence/targeted/P5-a3.json",
+      "sha256": "sha256:b7cb0ec878f48e18ad6c60c7a404411761cad500497bda97b198be7d2d5f4f80"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f1faccd11e03ea2b327c66f12c395f1ac23dbcda61b8c1b0d4459726a46e6fb0"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reviews/impl-review-a8ad035.md",
+      "sha256": "sha256:27abdd04bd6cd5d636470868f6e76e59b5eb74db9d0d156c9a2c72e450f89a88"
+    }
+  ],
+  "status": "completed",
+  "summary": "APPROVED, 0 critical, 0 warnings, 2 observations, no blocking IDs. Spec axis: clean (F1 observation: manual motion ACs have no recorded device sign-off). Standards axis: clean (F2 observation: 21 small unplanned supporting files, in scope). Riskiest claim verified: AC-5, entrance animates drawing only (DesignEntrance.swift:15, first-frame limits in DesignMotion.swift:289) with a Maestro flow tapping with no settle wait. First review, no prior findings. No lesson candidate.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

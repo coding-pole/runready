@@ -55,7 +55,7 @@ struct HealthAccessView: View {
                 // The outcome fades in calmly and the notice makes room smoothly; the button keeps its place and only
                 // its label changes. Under Reduce Motion nothing moves.
                 .animation(
-                    reduceMotion ? DesignMotion.Reduced.fade.animation : DesignMotion.Hop.settle.animation,
+                    reduceMotion ? nil : DesignMotion.Hop.settle.animation,
                     value: viewModel.state
                 )
                 .padding(.horizontal, DesignSpace.xxl)

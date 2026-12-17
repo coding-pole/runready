@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-16-iphone-pilot-release-validation-and-testflight-delive",
+  "step": "impl-review",
+  "attempt": 2,
+  "skill": "cp-impl-review",
+  "skillHash": "sha256:b5b78969db8b81cc53a894204a173d47e2eb4727db450f7f79dfd02cec4bee55",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:c2293659f5e4c911f4d00b97e41dbcdac2d84a2817db1e93da95c7bccc4aedbc"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:d19def597577103a2b0fa524d19467bb923d188d313797a86c297c313ba50258"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:1fe3b3ae82fb0a2e92ab2a9cfdf6fff2bcd6dedd52281a8bd4d429d5db427f23"
+    },
+    {
+      "path": "evidence/publication.json",
+      "sha256": "sha256:4025293b9a7336e5300dd9e99537c8d9b89d9c83bb942b367a154f4e1370e7a6"
+    },
+    {
+      "path": "evidence/local-check-7599a7a.json",
+      "sha256": "sha256:eb5d52a33e8091120e9ab48484f66aa492e2a3ddb9fc53ceadf2355a9261b8a4"
+    },
+    {
+      "path": "evidence/ci-b520047.json",
+      "sha256": "sha256:68762885c475fd3076c21bfac9df0a5f0de775fe872222be1e778c6c07184d84"
+    },
+    {
+      "path": "evidence/checkpoints/P1.json",
+      "sha256": "sha256:7cd0e22f288ee313be58437e5f484fce3fc858a05940318028fc6a36ef79dc16"
+    },
+    {
+      "path": "evidence/checkpoints/P2.json",
+      "sha256": "sha256:ce8673081b934a6604bfabd828a6611e8ff9e21bd17db5e583fd8815774b21f3"
+    },
+    {
+      "path": "evidence/checkpoints/P3.json",
+      "sha256": "sha256:fab8510b8646d9b0d3f09d74d6b4ea5db9b43edbd07d6b1975ad48f439e5a0c4"
+    },
+    {
+      "path": "evidence/targeted/P1-a1.json",
+      "sha256": "sha256:d3d74f7ff7c06a21018aa447260d30f5b9ff383ed242c6a4baccaa2fbf83934b"
+    },
+    {
+      "path": "evidence/targeted/P2-a1.json",
+      "sha256": "sha256:d0f09ffea48941e560b375502017fc1eff11044e0338737b9670df6f27d8ab85"
+    },
+    {
+      "path": "evidence/targeted/P3-a1.json",
+      "sha256": "sha256:9befbc1a014e530448bbdf5099bdc39b8475a3286dfc144b65c039c6aab1a5e0"
+    },
+    {
+      "path": "evidence/targeted/R1-a1.json",
+      "sha256": "sha256:8fba3efc2746e01f80a7cac82c1b131939c37faa034703641a58b0e0ffc8312e"
+    },
+    {
+      "path": "evidence/targeted/R2-a1.json",
+      "sha256": "sha256:5d494cba29cea4ce58917a46d79f7a1509fa50b63108fb7c1274770c04fbb052"
+    },
+    {
+      "path": "reviews/impl-review-c5f17cc.md",
+      "sha256": "sha256:5040810ef48c6c35bbbd1f5e2206afa06dbf878af94a6487ffe856c79031a806"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f12374afc7705b0580e19b46d279faf90af2dd68947a3fc4e96baf6931694ffb"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reviews/impl-review-b520047.md",
+      "sha256": "sha256:46dfd5ea1ba1d8c58210de8a8b7eddfc2e139d116979494c246c755ab215b073"
+    }
+  ],
+  "status": "completed",
+  "summary": "APPROVED, 0 critical, 0 warnings, 1 observation (F1 carried, owner icon). Spec: clean; checklist steps 4, 13, N2 traced against source and match. Standards: clean. Riskiest claim verified: N2 deletion is noticed because the second run keeps the Health read non-empty (IngestCompletedRuns.swift:46-47) and removed runs drop out of ratings. FB1.1-1.5 and FB2.1 verified. F1 persists. verify-release-config.sh ran once: all PASS except icon PENDING-HUMAN. No lesson candidate.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

@@ -15,23 +15,24 @@
     "baseBranch": "main",
     "baseSha": "a49512c9fb357d033d43294738a2c43e504e043a"
   },
-  "stage": "verifying",
+  "stage": "pr-checks",
   "status": "active",
-  "currentStep": null,
+  "currentStep": "impl-review",
   "attempt": {
-    "startedAt": "2026-12-16T23:30:25.896Z",
-    "finishedAt": null,
-    "step": null,
-    "skill": null,
+    "startedAt": "2026-12-16T23:30:45.345Z",
+    "finishedAt": "2026-12-16T23:33:23.529Z",
+    "step": "impl-review",
+    "skill": "cp-impl-review",
     "mode": null,
     "details": {
-      "parent": "7599a7a7d09b322d4db79ecaaf0cb401999b6475",
-      "tree": "sha256:692ccb9e60e4b0bbc1ccada4a38c82f7d256dc1225de21bdbf48d9be7a123ca8",
-      "reason": "local check record"
+      "stepKey": "impl-review",
+      "headSha": "b5200474634ff8333861da4be710190edd1bbd2d"
     },
-    "id": "context-verify-7599a7a",
-    "kind": "context-commit",
-    "intent": "context-only commit with the local check record"
+    "id": "impl-review-impl-review-a2",
+    "kind": "skill",
+    "intent": "cp-impl-review",
+    "number": 2,
+    "handoffRepairs": 0
   },
   "budgets": {
     "checkRepairs": {
@@ -72,7 +73,7 @@
   },
   "pr": {
     "number": 10,
-    "headSha": "14d7f437d69025f4e7da852e681e6b06bf90de32",
+    "headSha": "b5200474634ff8333861da4be710190edd1bbd2d",
     "url": "https://github.com/coding-pole/runready/pull/10",
     "finalSha": null
   },
@@ -90,5 +91,5 @@
     "cp-impl-review": "sha256:b5b78969db8b81cc53a894204a173d47e2eb4727db450f7f79dfd02cec4bee55"
   },
   "createdAt": "2026-12-16T22:03:38.140Z",
-  "updatedAt": "2026-12-16T23:30:25.896Z"
+  "updatedAt": "2026-12-16T23:33:23.529Z"
 }

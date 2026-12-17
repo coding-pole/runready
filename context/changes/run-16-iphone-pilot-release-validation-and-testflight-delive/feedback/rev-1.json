@@ -11,50 +11,60 @@
       "title": "Checklist setup steps must match the app and choose workable days",
       "detail": "Steps 1-2: the Health prompt appears only after Welcome > Use my Health data > Continue, and is followed by setup (goal, runs, days), then Today. Describe that path. Tell the owner to pick today and tomorrow as available days, since a day without a run shows No run planned today and never reads Health, and not to start on the last day of the week (the weekly check-in opens next morning). State that an Apple Watch history of HRV, resting heart rate and sleep is needed for steps 4 and N1, and what Today shows without it. Trace every label against the app source and quote it exactly.",
       "location": "context/release/pilot-checklist.md:24",
-      "status": "fixed",
+      "status": "verified",
       "step": "R1",
       "commit": "e7e3d9613b2782f4784b1b9ee906c577223c2b8a",
-      "outcomeDetail": "pilot-checklist.md: step 4 describes Welcome > Use my Health data > Continue > Health prompt > setup > Today with quoted labels; owner picks today and tomorrow, not the last day of the week; 14 days of Watch HRV, resting HR and sleep stated with the Today messages shown without them"
+      "outcomeDetail": "pilot-checklist.md: step 4 describes Welcome > Use my Health data > Continue > Health prompt > setup > Today with quoted labels; owner picks today and tomorrow, not the last day of the week; 14 days of Watch HRV, resting HR and sleep stated with the Today messages shown without them",
+      "verifiedTree": "sha256:692ccb9e60e4b0bbc1ccada4a38c82f7d256dc1225de21bdbf48d9be7a123ca8",
+      "report": "reviews/impl-review-b520047.md"
     },
     {
       "id": "FB1.2",
       "title": "Checklist expects the wrong text after Health access is denied",
       "detail": "With access denied Today shows the Check Health access message, not the gap wording. Correct the expected text of step 2, keep the AC-6 points (missing inputs named, no stale result, no poor-recovery wording), and make step 3 name the real button (Try again).",
       "location": "context/release/pilot-checklist.md:28",
-      "status": "fixed",
+      "status": "verified",
       "step": "R1",
       "commit": "e7e3d9613b2782f4784b1b9ee906c577223c2b8a",
-      "outcomeDetail": "pilot-checklist.md step 4 expects the Check Health access message (names HRV, resting heart rate, sleep, running data; no stale result or poor-recovery wording); step 5 uses Try again"
+      "outcomeDetail": "pilot-checklist.md step 4 expects the Check Health access message (names HRV, resting heart rate, sleep, running data; no stale result or poor-recovery wording); step 5 uses Try again",
+      "verifiedTree": "sha256:692ccb9e60e4b0bbc1ccada4a38c82f7d256dc1225de21bdbf48d9be7a123ca8",
+      "report": "reviews/impl-review-b520047.md"
     },
     {
       "id": "FB1.3",
       "title": "Checklist order makes later steps impossible",
       "detail": "(a) Deleting the rated run before N1 removes the rating N1 checks: move the deletion after N1. (b) A deletion is only noticed when Health still returns another run from the last 7 days: require one. (c) Welcome, so Try the demo, is unreachable once a live plan is saved: do the Demo badge step and the runner sessions before live setup on a fresh install, or after everything else with a delete and reinstall, and say how to leave Demo. (d) After today's run is recorded Today shows Run done with no recommendation: check the recommendation's VoiceOver order, largest text and text source before the run, and the rating card after it. (e) The second run gets a card only if it finished today or yesterday: give that deadline. (f) TestFlight may auto-update to build 2 before step 9: upload build 2 only at that step. (g) Step 11 asks to note a path it says cannot be told apart: drop that. Keep every AC covered, keep pass or fail only, and update the AC-to-step table, Step 0 and all step references. Do not add steps that are not needed.",
       "location": "context/release/pilot-checklist.md:20",
-      "status": "fixed",
+      "status": "verified",
       "step": "R1",
       "commit": "e7e3d9613b2782f4784b1b9ee906c577223c2b8a",
-      "outcomeDetail": "pilot-checklist.md reordered: demo badge and runner sessions first (leave demo by force-quit); recommendation VoiceOver, text size and text source before run 1; rating card checks after; deletion moved to N2 after N1 with run 2 kept; run 2 deadline stated; build 2 upload moved to step 13; path-note dropped; AC table, Step 0 and references updated"
+      "outcomeDetail": "pilot-checklist.md reordered: demo badge and runner sessions first (leave demo by force-quit); recommendation VoiceOver, text size and text source before run 1; rating card checks after; deletion moved to N2 after N1 with run 2 kept; run 2 deadline stated; build 2 upload moved to step 13; path-note dropped; AC table, Step 0 and references updated",
+      "verifiedTree": "sha256:692ccb9e60e4b0bbc1ccada4a38c82f7d256dc1225de21bdbf48d9be7a123ca8",
+      "report": "reviews/impl-review-b520047.md"
     },
     {
       "id": "FB1.4",
       "title": "Watch reference check cannot fail on a binary plist",
       "detail": "grep -I skips the binary Info.plist, so a Watch reference there is missed. Convert the plist to XML on stdout and search that too. Prove it by planting a reference in a scratch copy.",
       "location": "scripts/release/verify-release-config.sh:30",
-      "status": "fixed",
+      "status": "verified",
       "step": "R1",
       "commit": "e7e3d9613b2782f4784b1b9ee906c577223c2b8a",
-      "outcomeDetail": "verify-release-config.sh: every plist in the app is converted to XML on stdout and searched for watchkitapp; planted binary-plist copy detected (grep -I found 0)"
+      "outcomeDetail": "verify-release-config.sh: every plist in the app is converted to XML on stdout and searched for watchkitapp; planted binary-plist copy detected (grep -I found 0)",
+      "verifiedTree": "sha256:692ccb9e60e4b0bbc1ccada4a38c82f7d256dc1225de21bdbf48d9be7a123ca8",
+      "report": "reviews/impl-review-b520047.md"
     },
     {
       "id": "FB1.5",
       "title": "App icon check passes without a usable icon",
       "detail": "Any PNG in the folder passes even when Contents.json does not name it. Pass only when the built Info.plist names the AppIcon icon; with no PNG keep PENDING-HUMAN; with a PNG that the build did not use, FAIL. Step 0.1 must say the image has no transparency. Prove the PASS and FAIL branches with a temporary generated PNG, then remove it. Do not commit an icon.",
       "location": "scripts/release/verify-release-config.sh:64",
-      "status": "fixed",
+      "status": "verified",
       "step": "R1",
       "commit": "e7e3d9613b2782f4784b1b9ee906c577223c2b8a",
-      "outcomeDetail": "verify-release-config.sh: no PNG stays PENDING-HUMAN; PNG passes only if built Info.plist names AppIcon with Assets.car, else FAIL; proved with a temporary generated PNG, removed; step 0.1 says no transparency"
+      "outcomeDetail": "verify-release-config.sh: no PNG stays PENDING-HUMAN; PNG passes only if built Info.plist names AppIcon with Assets.car, else FAIL; proved with a temporary generated PNG, removed; step 0.1 says no transparency",
+      "verifiedTree": "sha256:692ccb9e60e4b0bbc1ccada4a38c82f7d256dc1225de21bdbf48d9be7a123ca8",
+      "report": "reviews/impl-review-b520047.md"
     }
   ],
   "prNumber": 10,

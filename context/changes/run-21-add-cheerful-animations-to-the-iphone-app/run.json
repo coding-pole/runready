@@ -15,109 +15,23 @@
     "baseBranch": "main",
     "baseSha": "57c23d1c73a95923fe05f8de1b788ce159b360ef"
   },
-  "stage": "implementing",
+  "stage": "verifying",
   "status": "active",
-  "currentStep": "R1",
+  "currentStep": null,
   "attempt": {
-    "startedAt": "2026-12-17T16:18:53.340Z",
+    "startedAt": "2026-12-17T16:18:57.392Z",
     "finishedAt": null,
-    "step": "R1",
+    "step": null,
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "a8ad03588f5eee8d9fa1fb87ca31f87ae204ab0a",
-      "handoff": {
-        "path": "handoffs/R1-a1.json",
-        "sha256": "sha256:e72f244ea525d298a11ba4571e066fdcec6bd41acf45b93695054609c74d9ab8"
-      },
-      "changedFiles": [
-        "RunReady/Design/DesignFeedback.swift",
-        "RunReady/Design/DesignSlide.swift",
-        "RunReady/Features/HealthAccess/HealthAccessView.swift",
-        "RunReady/Features/Today/RatingCardView.swift",
-        "RunReady/Features/Today/TodayView.swift",
-        "RunReady/Features/Today/TodayViewModel.swift",
-        "RunReady/Features/Week/EditWeekView.swift",
-        "RunReady/Features/Week/WeekView.swift",
-        "RunReadyTests/TodayViewModelLoadTests.swift"
-      ],
-      "scope": [
-        {
-          "path": "RunReady/Design/DesignFeedback.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Design/DesignSlide.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/HealthAccess/HealthAccessView.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Today/RatingCardView.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Today/TodayView.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Today/TodayViewModel.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Week/EditWeekView.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Week/WeekView.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReadyTests/TodayViewModelLoadTests.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        }
-      ],
-      "skillAttempt": {
-        "startedAt": "2026-12-17T16:10:20.005Z",
-        "finishedAt": null,
-        "step": "R1",
-        "skill": "cp-implement",
-        "mode": "fix-feedback",
-        "details": {
-          "stepKey": "R1",
-          "parent": "a8ad03588f5eee8d9fa1fb87ca31f87ae204ab0a"
-        },
-        "id": "implement-R1-a1",
-        "kind": "skill",
-        "intent": "cp-implement R1",
-        "number": 1,
-        "handoffRepairs": 0,
-        "repairBaseline": null
-      }
+      "parent": "f40469ec6bf21002db3ad7d55242fb0581634179",
+      "tree": "sha256:6e7968f98a9681cad049de7d1be72de1b4182b5a006ebf13e5ce3760dd50bfad",
+      "reason": "local check record"
     },
-    "id": "checkpoint-R1-1",
-    "kind": "checkpoint",
-    "intent": "checkpoint commit R1"
+    "id": "context-verify-f40469e",
+    "kind": "context-commit",
+    "intent": "context-only commit with the local check record"
   },
   "budgets": {
     "checkRepairs": {
@@ -151,9 +65,9 @@
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/run-21-add-cheerful-animations-to-the-iphone-app",
     "branch": "cp/run-21-add-cheerful-animations-to-the-iphone-app",
-    "lastCheckpoint": "f8fba72169b160501d23d8b8811ad56ce7c462f7",
-    "verifiedSha": "f8fba72169b160501d23d8b8811ad56ce7c462f7",
-    "verifiedTree": "sha256:7d6c45fbc7b7e2fd06a4b3cc13b9d6262df81909d14c0b7efcc24afd1686f1fd"
+    "lastCheckpoint": "f40469ec6bf21002db3ad7d55242fb0581634179",
+    "verifiedSha": "f40469ec6bf21002db3ad7d55242fb0581634179",
+    "verifiedTree": "sha256:6e7968f98a9681cad049de7d1be72de1b4182b5a006ebf13e5ce3760dd50bfad"
   },
   "pr": {
     "number": 11,
@@ -161,17 +75,7 @@
     "url": "https://github.com/coding-pole/runready/pull/11",
     "finalSha": null
   },
-  "repair": {
-    "kind": "feedback",
-    "n": 1,
-    "step": "R1",
-    "mode": "fix-feedback",
-    "reason": "Bug review of PR 11: retry feedback, Reduce Motion, haptic, leaving content",
-    "evidence": [
-      "feedback/rev-1.json"
-    ],
-    "revision": 1
-  },
+  "repair": null,
   "handoffRevision": 1,
   "blocker": null,
   "runner": {
@@ -186,5 +90,5 @@
     "cp-impl-review": "sha256:b5b78969db8b81cc53a894204a173d47e2eb4727db450f7f79dfd02cec4bee55"
   },
   "createdAt": "2026-12-17T12:01:38.777Z",
-  "updatedAt": "2026-12-17T16:18:53.340Z"
+  "updatedAt": "2026-12-17T16:18:57.392Z"
 }

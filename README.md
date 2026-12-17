@@ -8,19 +8,21 @@
 
 ## Keep, reduce, or rest
 
-| Keep the plan | Reduce the effort | Rest today |
+| Go run | Go easy | Rest up |
 | :---: | :---: | :---: |
-| <img src="context/design/screens/png/S-07-light.png" width="230" alt="Purple design preview with Go run headline and an easy run recommendation"> | <img src="context/design/screens/png/S-08-dark.png" width="230" alt="Dark terracotta design preview with Go easy headline and a shorter run recommendation"> | <img src="context/design/screens/png/S-09-light.png" width="230" alt="Teal design preview with Rest up headline and a recommendation to skip the planned run"> |
+| <img src="context/portfolio/animations/go-run.gif" width="230" alt="Go run screen: a large arrow shoots in from the left and pushes the headline into place on a violet background"> | <img src="context/portfolio/animations/go-easy.gif" width="230" alt="Go easy screen: a flat wave swells across a peach background while the headline rises with it"> | <img src="context/portfolio/animations/rest-up.gif" width="230" alt="Rest up screen: a large circle sinks slowly into place on a teal background"> |
 
-*Approved design previews for the Today screen.*
+Each recommendation has its own entrance: energetic, relaxed, or calm. The screen moves once, then stays still.
 
-## Screenshots from the prototype
+## One state flows into the next
 
-| Today’s recommendation | Plan preview | Weekly schedule |
+| Rate a run | Set up a week | Change the plan |
 | :---: | :---: | :---: |
-| <img src="context/portfolio/screenshots/today.png" width="195" alt="Demo Today screen recommending that the runner keep the planned workout, with an explanation"> | <img src="context/portfolio/screenshots/plan-preview.png" width="195" alt="Demo onboarding preview of a weekly schedule before saving"> | <img src="context/portfolio/screenshots/week.png" width="195" alt="Demo Week screen showing the saved running schedule"> |
+| <img src="context/portfolio/animations/rate-run.gif" width="230" alt="The Good rating travels from the list into the finished run card while the Run done title grows into the headline"> | <img src="context/portfolio/animations/setup.gif" width="230" alt="Setup steps slide from Welcome through the goal and available days to a plan that appears day by day"> | <img src="context/portfolio/animations/week-edit.gif" width="230" alt="After the available days are edited, a run moves from Tuesday to Wednesday in the weekly plan"> |
 
-*Captured on an iPhone 18 Pro simulator in Demo Mode using synthetic data.*
+The motion uses native SwiftUI springs. A hard run gets a calmer response than a good one, and Reduce Motion replaces the app’s movement with short fades. [Motion style](context/design/motion/README.md)
+
+*Recorded on an iPhone 18 Pro simulator in Demo Mode using synthetic data.*
 
 ## How it works
 
@@ -34,7 +36,7 @@ Health data stays on the device. RunReady requires no account or backend. Demo M
 
 RunReady is a solo portfolio project intended for open-source release. It tests **cp-harness**, an agentic delivery workflow that turns approved requirements into scoped changes with recorded plans, reviews, and verification evidence. Integrating HealthKit and Apple Foundation Models gave the harness two native Apple frameworks to work with. [cp-harness](https://github.com/coding-pole/cp-agentic-harness) · [Example delivery record](context/changes/run-10-onboarding-creates-a-saved-weekly-plan/)
 
-The iPhone prototype includes the daily recommendation, Apple Health access, onboarding, and a read-only weekly plan. Weekly availability edits and post-run ratings are in the MVP scope. The Apple Watch companion and external activity imports are planned for later releases. [MVP scope](context/product/releases/mvp.md) · [Design gallery](context/design/screens/SCREENS.md)
+The iPhone prototype includes the daily recommendation, Apple Health access, onboarding, a weekly plan with availability edits, and post-run ratings. The Apple Watch companion and external activity imports are planned for later releases. [MVP scope](context/product/releases/mvp.md) · [Design gallery](context/design/screens/SCREENS.md)
 
 ## Run locally
 

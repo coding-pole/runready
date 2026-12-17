@@ -15,67 +15,23 @@
     "baseBranch": "main",
     "baseSha": "57c23d1c73a95923fe05f8de1b788ce159b360ef"
   },
-  "stage": "implementing",
+  "stage": "verifying",
   "status": "active",
-  "currentStep": "R2",
+  "currentStep": null,
   "attempt": {
-    "startedAt": "2026-12-17T17:10:09.139Z",
+    "startedAt": "2026-12-17T17:10:13.734Z",
     "finishedAt": null,
-    "step": "R2",
+    "step": null,
     "skill": null,
     "mode": null,
     "details": {
-      "parent": "12127a979f7f7e4ef05e4b62d937c6102bb28c89",
-      "handoff": {
-        "path": "handoffs/R2-a1.json",
-        "sha256": "sha256:655e3c976e63d5606b48fd9b67e694fd70008aa08ed3988ca880c487e98ef1bf"
-      },
-      "changedFiles": [
-        "RunReady/Design/DesignLetterHop.swift",
-        "RunReady/Features/Onboarding/OnboardingView.swift",
-        "RunReadyTests/RatingMotionTests.swift"
-      ],
-      "scope": [
-        {
-          "path": "RunReady/Design/DesignLetterHop.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReady/Features/Onboarding/OnboardingView.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        },
-        {
-          "path": "RunReadyTests/RatingMotionTests.swift",
-          "status": "M",
-          "cls": "allowed",
-          "why": "plan scope"
-        }
-      ],
-      "skillAttempt": {
-        "startedAt": "2026-12-17T16:31:56.512Z",
-        "finishedAt": null,
-        "step": "R2",
-        "skill": "cp-implement",
-        "mode": "fix-feedback",
-        "details": {
-          "stepKey": "R2",
-          "parent": "12127a979f7f7e4ef05e4b62d937c6102bb28c89"
-        },
-        "id": "implement-R2-a1",
-        "kind": "skill",
-        "intent": "cp-implement R2",
-        "number": 1,
-        "handoffRepairs": 0,
-        "repairBaseline": null
-      }
+      "parent": "da4745bf1ca5ab5def32eb5398486aefd643cc71",
+      "tree": "sha256:9c6521229a772a6c090af3c20f9348255baf00b86d79662e75dc45e9936eaf5b",
+      "reason": "local check record"
     },
-    "id": "checkpoint-R2-1",
-    "kind": "checkpoint",
-    "intent": "checkpoint commit R2"
+    "id": "context-verify-da4745b",
+    "kind": "context-commit",
+    "intent": "context-only commit with the local check record"
   },
   "budgets": {
     "checkRepairs": {
@@ -109,9 +65,9 @@
   "worktree": {
     "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/run-21-add-cheerful-animations-to-the-iphone-app",
     "branch": "cp/run-21-add-cheerful-animations-to-the-iphone-app",
-    "lastCheckpoint": "f40469ec6bf21002db3ad7d55242fb0581634179",
-    "verifiedSha": "f40469ec6bf21002db3ad7d55242fb0581634179",
-    "verifiedTree": "sha256:6e7968f98a9681cad049de7d1be72de1b4182b5a006ebf13e5ce3760dd50bfad"
+    "lastCheckpoint": "da4745bf1ca5ab5def32eb5398486aefd643cc71",
+    "verifiedSha": "da4745bf1ca5ab5def32eb5398486aefd643cc71",
+    "verifiedTree": "sha256:9c6521229a772a6c090af3c20f9348255baf00b86d79662e75dc45e9936eaf5b"
   },
   "pr": {
     "number": 11,
@@ -119,17 +75,7 @@
     "url": "https://github.com/coding-pole/runready/pull/11",
     "finalSha": null
   },
-  "repair": {
-    "kind": "feedback",
-    "n": 2,
-    "step": "R2",
-    "mode": "fix-feedback",
-    "reason": "Manual check of the final recordings: a frozen overlap when a run is finished, and a sliding button under Reduce Motion",
-    "evidence": [
-      "feedback/rev-2.json"
-    ],
-    "revision": 2
-  },
+  "repair": null,
   "handoffRevision": 1,
   "blocker": null,
   "runner": {
@@ -144,5 +90,5 @@
     "cp-impl-review": "sha256:b5b78969db8b81cc53a894204a173d47e2eb4727db450f7f79dfd02cec4bee55"
   },
   "createdAt": "2026-12-17T12:01:38.777Z",
-  "updatedAt": "2026-12-17T17:10:09.139Z"
+  "updatedAt": "2026-12-17T17:10:13.734Z"
 }

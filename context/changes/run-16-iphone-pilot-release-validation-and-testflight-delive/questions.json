@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-16-iphone-pilot-release-validation-and-testflight-delive",
+  "questions": [
+    {
+      "id": "Q-1",
+      "text": "The repo has no app icon: no asset catalog, no AppIcon, and context/design has no approved icon. App Store Connect rejects a build without a 1024 pt icon. Which icon does the pilot ship with?",
+      "recommendedAnswer": "The owner supplies or approves a 1024x1024 PNG (a plain wordmark or glyph on the design-system background, in the existing tokens) and drops it into RunReady/Assets.xcassets/AppIcon.appiconset; the plan creates the catalog slot and a readiness check that reports the missing image. The agent does not design an icon.",
+      "blocking": false,
+      "status": "open",
+      "owner": "cp-plan",
+      "askedAt": "2026-12-16T22:05:54.013Z",
+      "answer": null,
+      "resolvedAt": null
+    },
+    {
+      "id": "Q-2",
+      "text": "Launch arguments -demoMode, -fixture, -route and -healthAccess are read in every build (RunReady/Composition/LaunchConfiguration.swift). TestFlight users cannot pass launch arguments, but should Release builds ignore them so no development-only sample session can start on the live path (AC-15)?",
+      "recommendedAnswer": "Keep them. Maestro runs against the same build, and the Welcome Try Demo button (FR-014) is a shipped feature, so Demo Mode is not development-only. AC-15 is proved by tests that the live path (LaunchGate, LiveDependencies, Data) never resolves DemoData and that no argument gives a Demo session without -demoMode. Gate them with #if DEBUG only if the owner wants the TestFlight binary to carry no fixture switches.",
+      "blocking": false,
+      "status": "open",
+      "owner": "cp-plan",
+      "askedAt": "2026-12-16T22:05:54.220Z",
+      "answer": null,
+      "resolvedAt": null
+    },
+    {
+      "id": "Q-3",
+      "text": "Where does the human release checklist live? The change folder is runner-owned, and AGENTS.md puts every documentation artifact under context/.",
+      "recommendedAnswer": "context/release/pilot-checklist.md, outside context/changes/, pass/fail only. It is committed as a template with empty result boxes, and filled in by the human.",
+      "blocking": false,
+      "status": "open",
+      "owner": "cp-plan",
+      "askedAt": "2026-12-16T22:05:54.401Z",
+      "answer": null,
+      "resolvedAt": null
+    }
+  ]
+}

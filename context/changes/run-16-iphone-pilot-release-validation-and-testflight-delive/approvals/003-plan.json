@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-16-iphone-pilot-release-validation-and-testflight-delive",
+  "seq": 3,
+  "subject": "plan",
+  "decision": "approved",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:c2293659f5e4c911f4d00b97e41dbcdac2d84a2817db1e93da95c7bccc4aedbc"
+    },
+    {
+      "path": "reviews/plan-review-r3.md",
+      "sha256": "sha256:6d1c29a1921bac3c74f33f8f43cb37c02eca9100e99747bf58655966d604ec99"
+    }
+  ],
+  "note": "Approved by the orchestrating agent under the user's delegation. It covers no signing, upload or device install.",
+  "at": "2026-12-16T22:21:11.739Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "2f1b696030b51dc2",
+    "kind": "plan"
+  }
+}

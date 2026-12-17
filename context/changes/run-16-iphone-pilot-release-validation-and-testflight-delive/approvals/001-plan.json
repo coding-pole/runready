@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-16-iphone-pilot-release-validation-and-testflight-delive",
+  "seq": 1,
+  "subject": "plan",
+  "decision": "rejected",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:498d26bbea3d1c18cb2a944dd2c60d4dc141fe335213552f6457fc4ba3fe6b8b"
+    },
+    {
+      "path": "reviews/plan-review-r1.md",
+      "sha256": "sha256:81169860efbfd7a184fb2758f332fd5a37aeec735dacb3691a5bbf184aa50f80"
+    }
+  ],
+  "note": "Rejected by the orchestrating agent under the user's delegation. Required changes:\nF1: the static guard covers Packages/RunReadyKit/Sources/Data and the live composition files; DemoData use in RunReady/Features is allowed only inside previews, and the existing preview import in LaunchGateView stays. The main proof is a Swift test: with no launch arguments the app starts on the live path, and every live dependency resolves to a Live type, never a Demo one; it also covers LaunchConfiguration and the routing in RunReadyApp as far as they are testable. Show that both the guard and the test can fail.\nF2: reorder the checklist for one person and one iPhone. Step 0 prepares everything, including a second build number for the returning-install check. Then: clean install, deny Health first and see missing inputs explained, grant in Settings and refresh, read history, rating card on a real completed run (then VoiceOver and largest text on that card), airplane mode, update to the second build and relaunch. The next morning is its own section, runner sessions another. Give an explicit AC-to-step table; an AC may span steps.\nF3: the journey names the exact onboarding answers, the day the Demo clock is on after Next day, the edit made, and asserts by text that Today shows a different session (or none) after the edit, in the same Demo session. Work it out from the code now.\nF4: planted scan samples are built at run time in a temp folder so the script never matches itself.\nF5: run the Watch smoke test, not only build it; if no watch simulator can run, report it as not run.\nQ-1, Q-2 and Q-3: the recommended answers are accepted. The owner supplies the app icon.",
+  "at": "2026-12-16T22:13:02.795Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "2ddac5abed2ea69a",
+    "kind": "plan"
+  }
+}

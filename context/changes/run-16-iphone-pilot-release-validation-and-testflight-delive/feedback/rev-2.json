@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-16-iphone-pilot-release-validation-and-testflight-delive",
+  "revision": 2,
+  "initiatedBy": "agent",
+  "source": "code-review",
+  "reason": "Orchestrator read-through of the rewritten pilot checklist",
+  "items": [
+    {
+      "id": "FB2.1",
+      "title": "Runner sessions cannot check missing-data confusion, and can land on a day with no action",
+      "detail": "The Demo has no missing-data screen, so AC-11 could not be judged: show each runner the last screen of the walkthrough recording and ask what it says about their recovery. The Demo day is always Tuesday, so without Tuesday among the chosen days Today shows no action to name: say to include Tuesday. The Walkthrough recording section is also duplicated: keep one, before the runner sessions. Mention on N1 that a small card for the unrated second run may also show.",
+      "location": "context/release/pilot-checklist.md:46",
+      "status": "fixed",
+      "step": "R2",
+      "commit": "7599a7a7d09b322d4db79ecaaf0cb401999b6475",
+      "outcomeDetail": "context/release/pilot-checklist.md: missing-data question using the walkthrough's last screen, Tuesday instruction, duplicate section removed, N1 note"
+    }
+  ],
+  "prNumber": 10,
+  "prHead": "14d7f437d69025f4e7da852e681e6b06bf90de32",
+  "codeTree": "sha256:3b0210e63d9d393d1d4b7a73872ab62f9cc886752f97f746709251984fcb792f",
+  "planHash": "sha256:c2293659f5e4c911f4d00b97e41dbcdac2d84a2817db1e93da95c7bccc4aedbc",
+  "withdrewReadiness": false,
+  "at": "2026-12-16T23:28:08.479Z",
+  "repairStep": "R2"
+}

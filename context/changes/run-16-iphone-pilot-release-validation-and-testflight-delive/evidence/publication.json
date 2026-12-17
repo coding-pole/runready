@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-16-iphone-pilot-release-validation-and-testflight-delive",
+  "repository": "coding-pole/runready",
+  "remote": "origin",
+  "branch": "cp/run-16-iphone-pilot-release-validation-and-testflight-delive",
+  "base": "main",
+  "prNumber": 10,
+  "prUrl": "https://github.com/coding-pole/runready/pull/10",
+  "headSha": "14d7f437d69025f4e7da852e681e6b06bf90de32",
+  "verifiedSha": "e7e3d9613b2782f4784b1b9ee906c577223c2b8a",
+  "codeTreeHash": "sha256:3b0210e63d9d393d1d4b7a73872ab62f9cc886752f97f746709251984fcb792f",
+  "adopted": false,
+  "at": "2026-12-16T23:27:34.654Z"
+}

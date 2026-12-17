@@ -8,4 +8,5 @@ DerivedData/
 xcuserdata/
 # Secrets
 Config/Secrets.xcconfig
+Config/Signing.xcconfig
 context/tracker-cache/

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-16-iphone-pilot-release-validation-and-testflight-delive",
+  "headSha": "c5f17ccc66e27e96ab74c53ed5c70ba53079b639",
+  "requiredChecks": [],
+  "checks": [],
+  "missing": [],
+  "ignoredForOtherHeads": 0,
+  "result": "passed",
+  "at": "2026-12-16T23:05:08.091Z"
+}

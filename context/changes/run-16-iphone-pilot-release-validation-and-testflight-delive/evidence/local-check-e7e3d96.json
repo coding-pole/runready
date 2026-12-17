@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "runner": "cp",
+  "changeId": "run-16-iphone-pilot-release-validation-and-testflight-delive",
+  "capability": "repository.full_check",
+  "commitSha": "e7e3d9613b2782f4784b1b9ee906c577223c2b8a",
+  "codeTreeHash": "sha256:3b0210e63d9d393d1d4b7a73872ab62f9cc886752f97f746709251984fcb792f",
+  "profileHash": "sha256:d7bb8c8fe002314c3530e54b2faab78085405ceaf43a12b01521ab4fde5fb0fb",
+  "resolvedCommand": "xcrun swift test --package-path Packages/RunReadyKit",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-16T23:27:23.508Z",
+  "finishedAt": "2026-12-16T23:27:27.368Z",
+  "logArtifact": "evidence/local-check-e7e3d96.log",
+  "result": "passed",
+  "category": null
+}

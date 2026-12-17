@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-16-iphone-pilot-release-validation-and-testflight-delive",
+  "step": "P1",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:c2293659f5e4c911f4d00b97e41dbcdac2d84a2817db1e93da95c7bccc4aedbc"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:d19def597577103a2b0fa524d19467bb923d188d313797a86c297c313ba50258"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f12374afc7705b0580e19b46d279faf90af2dd68947a3fc4e96baf6931694ffb"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:c2293659f5e4c911f4d00b97e41dbcdac2d84a2817db1e93da95c7bccc4aedbc"
+    },
+    {
+      "path": "evidence/targeted/P1-a1.json",
+      "sha256": "sha256:d3d74f7ff7c06a21018aa447260d30f5b9ff383ed242c6a4baccaa2fbf83934b"
+    }
+  ],
+  "status": "completed",
+  "summary": "P1 done: removed the RunReadyWatch dependency from RunReady; added TARGETED_DEVICE_FAMILY 1, ITSAppUsesNonExemptEncryption NO, AppIcon name, automatic signing style; Signing.xcconfig include/example/gitignore; PrivacyInfo.xcprivacy; empty AppIcon slot (no image); scripts/release/verify-release-config.sh. Rows 1.1-1.4 passed; evidences AC-2. Unsigned archive proved no Watch folder, no watchkitapp, iPhone-only, export-compliance false, privacy manifest present; Watch smoke test ran and passed. ADAPT: an unsigned archive embeds no entitlements (no .xcent, no __entitlements section; ad-hoc signing is refused by the SDK), so the HealthKit and background-delivery entitlements are checked in the Release entitlements file the build points at, not in the archive; labelled as a source check in the output. AppIcon image prints PENDING-HUMAN (Q-1). Script shown able to fail: re-adding the Watch dependency made it print FAIL no Watch folder; restored. No test deleted.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    ".gitignore",
+    "Config/Base.xcconfig",
+    "Config/Signing.example.xcconfig",
+    "RunReady/Assets.xcassets/AppIcon.appiconset/Contents.json",
+    "RunReady/Assets.xcassets/Contents.json",
+    "RunReady/PrivacyInfo.xcprivacy",
+    "project.yml",
+    "scripts/release/verify-release-config.sh"
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "1.1",
+      "target": "xcodegen generate",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P1-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "1.2",
+      "target": "sh scripts/release/verify-release-config.sh",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P1-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "1.3",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P1-a1-r1.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "1.4",
+      "target": "sh -c '! git diff --diff-filter=D --name-only a49512c9fb357d033d43294738a2c43e504e043a -- Packages/RunReadyKit/Tests RunReadyTests RunReadyWatchUITests .maestro | grep .'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 1,
+      "log": "evidence/targeted/P1-a1-r1.log"
+    }
+  ]
+}

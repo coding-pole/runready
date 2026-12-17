@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "headSha": "b2193d86e18a4d9ae1c19775fb079f66a4c6d2ef",
+  "codeTreeHash": "sha256:9c6521229a772a6c090af3c20f9348255baf00b86d79662e75dc45e9936eaf5b",
+  "entries": [
+    {
+      "ac": "AC-1",
+      "result": "pass",
+      "note": "Checked by the orchestrating agent: the prototype file exists and the motion README cites the owner's message.",
+      "at": "2026-12-17T17:12:15.930Z",
+      "relay": {
+        "via": "agent",
+        "key": "df2359d9aee1979a",
+        "kind": "manual-qa"
+      }
+    },
+    {
+      "ac": "AC-2",
+      "result": "pass",
+      "note": "Checked by the orchestrating agent under the user's delegation, on the iPhone 18 Pro simulator, from recordings and frame sheets. Not checked on a physical iPhone. Today, rating, Welcome, setup, Week and Edit week all move in the approved style.",
+      "at": "2026-12-17T17:12:16.587Z",
+      "relay": {
+        "via": "agent",
+        "key": "79a0b0912755e32c",
+        "kind": "manual-qa"
+      }
+    },
+    {
+      "ac": "AC-3",
+      "result": "pass",
+      "note": "Checked by the orchestrating agent under the user's delegation, on the iPhone 18 Pro simulator, from recordings and frame sheets. Not checked on a physical iPhone. The arrow launch, the rolling wave and the settling circle are clearly different.",
+      "at": "2026-12-17T17:12:17.231Z",
+      "relay": {
+        "via": "agent",
+        "key": "043c0a1238274941",
+        "kind": "manual-qa"
+      }
+    },
+    {
+      "ac": "AC-4",
+      "result": "pass",
+      "note": "Checked by the orchestrating agent under the user's delegation, on the iPhone 18 Pro simulator, from recordings and frame sheets. Not checked on a physical iPhone. With Reduce Motion on, the app's own screens only cross-fade; the plan preview button was fixed in R2. The Edit week sheet keeps the system's own sheet presentation.",
+      "at": "2026-12-17T17:12:17.903Z",
+      "relay": {
+        "via": "agent",
+        "key": "06bdd81a4534c7e5",
+        "kind": "manual-qa"
+      }
+    }
+  ]
+}

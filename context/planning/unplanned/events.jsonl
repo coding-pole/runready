@@ -22,3 +22,7 @@
 {"type":"TRACKER_WRITE_COMPLETED","at":"2026-12-17T08:47:00.327Z","release":"unplanned","op":"ensureRelease","id":"unplanned"}
 {"type":"TRACKER_WRITE_INTENDED","at":"2026-12-17T08:47:00.327Z","release":"unplanned","op":"createTicket","clientId":"cheerful-animations-2026-12-17"}
 {"type":"TRACKER_WRITE_COMPLETED","at":"2026-12-17T08:47:02.875Z","release":"unplanned","op":"createTicket","clientId":"cheerful-animations-2026-12-17"}
+{"type":"TRACKER_WRITE_INTENDED","at":"2026-12-17T12:02:08.076Z","release":"unplanned","op":"updateTicket","ticket":"linear:RUN-21"}
+{"type":"TRACKER_WRITE_COMPLETED","at":"2026-12-17T12:02:09.083Z","release":"unplanned","op":"updateTicket","ticket":"linear:RUN-21"}
+{"type":"TRACKER_WRITE_INTENDED","at":"2026-12-17T12:02:19.010Z","release":"unplanned","op":"sync","event":"ticket-ready","ticket":"linear:RUN-21","status":"ready","ord":1}
+{"type":"TRACKER_WRITE_COMPLETED","at":"2026-12-17T12:02:21.069Z","release":"unplanned","op":"sync","event":"ticket-ready","ticket":"linear:RUN-21","status":"ready","ord":1}

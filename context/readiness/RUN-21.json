@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "ticket": "linear:RUN-21",
+  "contentHash": "sha256:3da180c2f694699b04cfdeaf06dfe44fcc12647bf194333128ca78b0a4bc9cfa",
+  "acIds": [
+    "AC-1",
+    "AC-2",
+    "AC-3",
+    "AC-4",
+    "AC-5",
+    "AC-6",
+    "AC-7",
+    "AC-8",
+    "AC-9"
+  ],
+  "approvedAt": "2026-12-17T12:02:18.944Z",
+  "source": "cp ticket ready",
+  "relay": "conversation",
+  "snapshot": "readiness/RUN-21.md"
+}

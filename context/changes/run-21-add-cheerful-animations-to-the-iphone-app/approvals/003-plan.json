@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "seq": 3,
+  "subject": "plan",
+  "decision": "rejected",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:788f79f35215ab7d2ba0df135769faaa72eacd14de10bd0b7624e485a4ca3b9e"
+    },
+    {
+      "path": "reviews/plan-review-r3.md",
+      "sha256": "sha256:2edaccd55a1f3151c56c8782c103f29a9e41cbcaa07e09edb91d0d664ec1df11"
+    }
+  ],
+  "note": "Rejected by the orchestrating agent under the user's delegation. F9: the AC-5 tap during the entrance is today.demoBadge (it must open the menu), then today.demoFinishRun; the P3 flow opens the same menu first and then taps a rating row during the arrival hop. Both taps use waitToSettleTimeoutMs 0. Change nothing else.",
+  "at": "2026-12-17T12:14:50.195Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "22a7726b3cfd0a34",
+    "kind": "plan"
+  }
+}

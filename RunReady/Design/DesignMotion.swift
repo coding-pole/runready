@@ -1,0 +1,171 @@
+import SwiftUI
+
+/// The one home of motion timing. Every number comes from the approved prototype's `MOTION` constant
+/// (`context/design/motion/motion-batch-1.html`, variants A). Views never hold a literal timing.
+/// All animation is `.spring(duration:bounce:)`, so an interrupted animation keeps its velocity.
+enum DesignMotion {
+    /// A spring as `.spring(duration:bounce:)` takes it, in seconds.
+    struct Spring: Equatable, Sendable {
+        let duration: Double
+        let bounce: Double
+
+        init(_ duration: Double, _ bounce: Double) {
+            self.duration = duration
+            self.bounce = bounce
+        }
+
+        var animation: Animation { .spring(duration: duration, bounce: bounce) }
+
+        /// The same spring starting `seconds` later.
+        func delayed(_ seconds: Double) -> Animation { animation.delay(seconds) }
+    }
+
+    // MARK: Go run (Launch)
+
+    enum Launch {
+        static let arrow = Spring(0.55, 0.32)
+        static let arrowFrom: CGFloat = -430
+        /// The arrow's tail reaches this far left so overshoot shows no gap.
+        static let arrowTail: CGFloat = -200
+        static let word = Spring(0.45, 0.45)
+        static let wordFrom: CGFloat = -18
+        static let wordAt = 0.060
+        static let wordGap = 0.050
+        static let card = Spring(0.5, 0.45)
+        static let cardFrom: CGFloat = 13
+        static let cardDelay = 0.090
+        static let chip = Spring(0.35, 0.45)
+        static let chipFrom: CGFloat = 0.8
+        static let chipDelay = 0.220
+        static let chipGap = 0.045
+    }
+
+    // MARK: Go easy (Roll in)
+
+    enum RollIn {
+        static let wave = Spring(0.95, 0.12)
+        static let waveShift: CGFloat = 90
+        static let waveFlat: CGFloat = 0.06
+        static let waveFlatY: CGFloat = 450
+        static let word = Spring(0.8, 0.18)
+        static let wordFrom: CGFloat = 16
+        static let wordGap = 0.110
+        static let card = Spring(0.9, 0.1)
+        static let cardFrom: CGFloat = 13
+        static let cardDelay = 0.120
+    }
+
+    // MARK: Rest up (Settle)
+
+    enum Settle {
+        static let circle = Spring(1.15, 0)
+        static let circleFrom: CGFloat = -150
+        static let head = Spring(1.0, 0)
+        static let headFrom: CGFloat = -10
+        /// The card fades in from `cardFrom` opacity over this many seconds.
+        static let cardFade = Spring(0.6, 0)
+        static let cardFrom = 0.7
+    }
+
+    // MARK: Rated run (Hop into place)
+
+    enum Hop {
+        static let fly = Spring(0.5, 0.28)
+        static let title = Spring(0.5, 0.3)
+        static let othersFade = Spring(0.15, 0)
+        static let lift: CGFloat = 12
+        static let okayLift: CGFloat = 6
+        static let gap = 0.030
+        static let spring = Spring(0.4, 0.4)
+        static let hopAt = 0.250
+        static let fade = Spring(0.2, 0)
+        static let out = Spring(0.12, 0)
+    }
+
+    // MARK: Press
+
+    enum Press {
+        /// Down in 80 ms. A spring with no bounce, so a quick tap that lets go early reverses from where it is.
+        static let down = Spring(0.08, 0)
+        static let back = Spring(0.3, 0.45)
+        static let downDuration = 0.080
+        static let buttonDistance: CGFloat = 6
+        static let rowDistance: CGFloat = 4
+    }
+
+    // MARK: Staggers used by setup and Week
+
+    enum Stagger {
+        static let step = 0.060
+        static let row = 0.040
+    }
+
+    // MARK: Reduce Motion
+
+    enum Reduced {
+        static let fade = Spring(0.2, 0)
+        static let fromOpacity = 0.6
+    }
+
+    /// The one non-spring exception: the loading ring's endless slow turn, in seconds per revolution.
+    static let loadingRingTurn = 12.0
+
+    // MARK: First-frame rules (AC-5)
+
+    enum FirstFrame {
+        static let minimumTitleOpacity = 0.6
+        static let maximumCardTravel: CGFloat = 13
+    }
+
+    // MARK: Rating energy
+
+    /// How a rating changes a spring: Flying and Good as given, Okay softer, Heavy and Wrecked flat and slower.
+    enum RatingEnergy {
+        static let okayBounceLimit = 0.15
+        static let heavyDurationFactor = 1.3
+
+        /// `score` is 5 (Flying) down to 1 (Wrecked).
+        static func spring(_ base: Spring, score: Int) -> Spring {
+            switch score {
+            case 4...: base
+            case 3: Spring(base.duration, min(base.bounce, okayBounceLimit))
+            default: Spring(base.duration * heavyDurationFactor, 0)
+            }
+        }
+
+        /// Whether the letters of "Run done." hop. Heavy and Wrecked do not hop.
+        static func lettersHop(score: Int) -> Bool { score >= 3 }
+
+        /// How far the letters lift: full for Flying and Good, half for Okay, none for Heavy and Wrecked.
+        static func lift(score: Int) -> CGFloat {
+            switch score {
+            case 4...: Hop.lift
+            case 3: Hop.okayLift
+            default: 0
+            }
+        }
+    }
+
+    // MARK: Reduce Motion resolution
+
+    /// A movement a view plays: where it starts and which spring carries it.
+    struct Movement: Equatable, Sendable {
+        var offset: CGSize = .zero
+        var scale: CGFloat = 1
+        var opacity: Double = 1
+        var pathShift: CGFloat = 0
+        var spring: Spring
+    }
+
+    /// Under Reduce Motion: a short opacity fade from 0.6, with no offset, scale or path change.
+    static func resolve(_ movement: Movement, reduceMotion: Bool) -> Movement {
+        guard reduceMotion else { return movement }
+        return Movement(
+            offset: .zero, scale: 1, opacity: Reduced.fromOpacity, pathShift: 0, spring: Reduced.fade)
+    }
+}
+
+extension EnvironmentValues {
+    /// True when the system Reduce Motion setting is on.
+    var designMotionReduced: Bool { accessibilityReduceMotion }
+}

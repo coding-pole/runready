@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 2,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "workflowVersion": "cp-workflow@2",
+  "title": "Add cheerful animations to the iPhone app",
+  "source": {
+    "kind": "ticket",
+    "ref": "linear:RUN-21",
+    "revision": "sha256:3da180c2f694699b04cfdeaf06dfe44fcc12647bf194333128ca78b0a4bc9cfa"
+  },
+  "lightRoute": null,
+  "repository": {
+    "id": "coding-pole/runready",
+    "profileHash": "sha256:d7bb8c8fe002314c3530e54b2faab78085405ceaf43a12b01521ab4fde5fb0fb",
+    "baseBranch": "main",
+    "baseSha": "57c23d1c73a95923fe05f8de1b788ce159b360ef"
+  },
+  "stage": "implementing",
+  "status": "active",
+  "currentStep": "P1",
+  "attempt": {
+    "startedAt": "2026-12-17T12:20:26.970Z",
+    "finishedAt": null,
+    "step": "P1",
+    "skill": null,
+    "mode": null,
+    "details": {
+      "parent": "57c23d1c73a95923fe05f8de1b788ce159b360ef",
+      "handoff": {
+        "path": "handoffs/P1-a1.json",
+        "sha256": "sha256:b8209a42cda8718e2d053cd14ca8815819da2e5889bace060cf4eff7826170f1"
+      },
+      "changedFiles": [
+        "RunReady/Design/DesignButtonStyle.swift",
+        "RunReady/Design/DesignChoiceStyle.swift",
+        "RunReady/Design/DesignFeedback.swift",
+        "RunReady/Design/DesignMotion.swift",
+        "RunReadyTests/DesignMotionTests.swift",
+        "context/design/motion/README.md",
+        "context/design/motion/motion-batch-1.html"
+      ],
+      "scope": [
+        {
+          "path": "RunReady/Design/DesignButtonStyle.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Design/DesignChoiceStyle.swift",
+          "status": "M",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Design/DesignFeedback.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReady/Design/DesignMotion.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "RunReadyTests/DesignMotionTests.swift",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "context/design/motion/README.md",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        },
+        {
+          "path": "context/design/motion/motion-batch-1.html",
+          "status": "A",
+          "cls": "allowed",
+          "why": "plan scope"
+        }
+      ],
+      "skillAttempt": {
+        "startedAt": "2026-12-17T12:17:40.165Z",
+        "finishedAt": null,
+        "step": "P1",
+        "skill": "cp-implement",
+        "mode": "initial",
+        "details": {
+          "stepKey": "P1",
+          "parent": "57c23d1c73a95923fe05f8de1b788ce159b360ef"
+        },
+        "id": "implement-P1-a1",
+        "kind": "skill",
+        "intent": "cp-implement P1",
+        "number": 1,
+        "handoffRepairs": 0,
+        "repairBaseline": null
+      }
+    },
+    "id": "checkpoint-P1-1",
+    "kind": "checkpoint",
+    "intent": "checkpoint commit P1"
+  },
+  "budgets": {
+    "checkRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "reviewRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "qaRepairs": {
+      "used": 0,
+      "max": 2
+    },
+    "repairTotal": {
+      "used": 0,
+      "max": 8
+    }
+  },
+  "repairCount": 0,
+  "lastApprovedPlan": "sha256:43d9aaa609a8e6b09559019691ec301953ef55534789ee68eb254a6d954a8468",
+  "pins": {
+    "requirements": "sha256:3da180c2f694699b04cfdeaf06dfe44fcc12647bf194333128ca78b0a4bc9cfa",
+    "docs": {
+      "context/product/nfr.md": "sha256:815078d64f9dfef5ea07954f95a5d98be736136c859fbbf0b0627316422cba95",
+      "context/product/prd.md": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c"
+    },
+    "plan": "sha256:43d9aaa609a8e6b09559019691ec301953ef55534789ee68eb254a6d954a8468",
+    "planReview": "sha256:ff6b0678551f7617326cc120077a1ed98fe9a923339bc1789e1da43b959a38d0"
+  },
+  "worktree": {
+    "path": "/Users/polszacki/Developer/CodingPole/RunReady-cp-worktrees/run-21-add-cheerful-animations-to-the-iphone-app",
+    "branch": "cp/run-21-add-cheerful-animations-to-the-iphone-app",
+    "lastCheckpoint": null,
+    "verifiedSha": null,
+    "verifiedTree": null
+  },
+  "pr": {
+    "number": null,
+    "headSha": null,
+    "url": null,
+    "finalSha": null
+  },
+  "repair": null,
+  "handoffRevision": 1,
+  "blocker": null,
+  "runner": {
+    "version": "0.6.0",
+    "hash": "sha256:dd4f60f70a50c0f35d4a50e154d546ee6172ba43fc3d53ae0c0c38766646ddf5"
+  },
+  "skillHashes": {
+    "cp-groom": "sha256:16de34457eeb6bc380b17f642135fcd51230e8b6156c2da585a12a2fcdf1502f",
+    "cp-plan": "sha256:8b1f0a395c73a8412b99080efd2b9e8887248b8eda7df9f3680fdb92c2069f6b",
+    "cp-plan-review": "sha256:bfe73439a6830b66cd074fe04ee68e35ab9d2e0e6e112d6e18f976de879f5334",
+    "cp-implement": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94"
+  },
+  "createdAt": "2026-12-17T12:01:38.777Z",
+  "updatedAt": "2026-12-17T12:20:26.970Z"
+}

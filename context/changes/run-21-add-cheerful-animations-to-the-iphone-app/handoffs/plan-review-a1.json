@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "step": "plan-review",
+  "attempt": 1,
+  "skill": "cp-plan-review",
+  "skillHash": "sha256:bfe73439a6830b66cd074fe04ee68e35ab9d2e0e6e112d6e18f976de879f5334",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:c879d83a92c51bdc3add5e40f40373dad03fd6096762b39790d1fcc7009a4a07"
+    },
+    {
+      "path": "plan-brief.md",
+      "sha256": "sha256:c13b20b307f892272545e069cef726edc8aa0809bd5d1098c9c9e27dc81ffd71"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:3da180c2f694699b04cfdeaf06dfe44fcc12647bf194333128ca78b0a4bc9cfa"
+    },
+    {
+      "path": "handoff/docs/product/nfr.md",
+      "sha256": "sha256:815078d64f9dfef5ea07954f95a5d98be736136c859fbbf0b0627316422cba95"
+    },
+    {
+      "path": "handoff/docs/product/prd.md",
+      "sha256": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:15a19f2738d4f5d8728a5c65726680ea2a58afc736271dac3c4b0817aff775b4"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f1faccd11e03ea2b327c66f12c395f1ac23dbcda61b8c1b0d4459726a46e6fb0"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reviews/plan-review-r1.md",
+      "sha256": "sha256:fb7dbee96cc630c64f94eb2fadfa1faedbc127ef884617b824af4f8e9f53895d"
+    }
+  ],
+  "status": "completed",
+  "summary": "Verdict REVISE: 1 critical, 2 warnings, 1 observation; blocking F1, F2, F3. Riskiest claim verified: the timing guard grep passes at base. It does not, because Task.sleep exists in EditWeekPreviewSupport.swift:47 and OnboardingPreviewSupport.swift:44,48 (F1). F2: entranceID is nil during reload so the entrance replays. F3: AC-5 evidence tests constants only. Grounding 24/24 paths, 10/10 symbols, brief and plan agree. First round.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

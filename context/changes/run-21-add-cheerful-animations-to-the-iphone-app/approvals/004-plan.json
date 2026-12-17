@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "seq": 4,
+  "subject": "plan",
+  "decision": "approved",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:43d9aaa609a8e6b09559019691ec301953ef55534789ee68eb254a6d954a8468"
+    },
+    {
+      "path": "reviews/plan-review-r4.md",
+      "sha256": "sha256:ff6b0678551f7617326cc120077a1ed98fe9a923339bc1789e1da43b959a38d0"
+    }
+  ],
+  "note": "Approved by the orchestrating agent under the user's delegation. F10: if Maestro cannot see the menu item by identifier, tap its text 'Finish a run' as the existing flows do; the rating row in the P3 flow is tapped by its today.rating.<score> identifier.",
+  "at": "2026-12-17T12:17:34.477Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "0986bd320a9bbb33",
+    "kind": "plan"
+  }
+}

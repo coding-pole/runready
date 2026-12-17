@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "revision": 1,
+  "dir": "handoff",
+  "requirements": {
+    "path": "handoff/requirements.md",
+    "sha256": "sha256:3da180c2f694699b04cfdeaf06dfe44fcc12647bf194333128ca78b0a4bc9cfa"
+  },
+  "ticket": "linear:RUN-21",
+  "contentHash": "sha256:3da180c2f694699b04cfdeaf06dfe44fcc12647bf194333128ca78b0a4bc9cfa",
+  "readinessRecord": {
+    "path": "context/readiness/RUN-21.json",
+    "sha256": "sha256:c59582732c164c0c9c16656171c8a10bee3a34648aca47a04657faf06e63c0ac"
+  },
+  "docs": {
+    "context/product/nfr.md": "sha256:815078d64f9dfef5ea07954f95a5d98be736136c859fbbf0b0627316422cba95",
+    "context/product/prd.md": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c"
+  },
+  "approval": null,
+  "dependencies": [],
+  "adrs": [],
+  "frozenAt": "2026-12-17T12:02:22.850Z"
+}

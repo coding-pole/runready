@@ -4,6 +4,9 @@ import SwiftUI
 enum DesignType {
     case display, title, heading, cheer, button, item, body, label
 
+    /// The size at the Large text size, before Dynamic Type scales it.
+    var baseSize: CGFloat { size }
+
     fileprivate var size: CGFloat {
         switch self {
         case .display: 112

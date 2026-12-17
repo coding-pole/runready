@@ -1,0 +1,19 @@
+appId: dev.runready.app
+---
+# AC-5 (RUN-21): Today's buttons take taps while the Go run entrance is still playing. Both taps go out at once,
+# with no wait for the screen to settle. Synthetic Demo data only.
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: keep
+- tapOn:
+    id: "today.demoBadge"
+    waitToSettleTimeoutMs: 0
+- tapOn:
+    id: "today.demoFinishRun"
+    waitToSettleTimeoutMs: 0
+- extendedWaitUntil:
+    visible:
+      id: "today.completed"
+    timeout: 10000

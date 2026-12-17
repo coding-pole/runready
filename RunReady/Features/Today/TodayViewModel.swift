@@ -24,6 +24,13 @@ final class TodayViewModel {
     private(set) var state: State = .loading
     /// The rating prompt for the newest pending run, set with every state except `.loading`.
     private(set) var rating: RatingCardViewModel?
+    /// What the screen draws: the state of the last finished load. A reload keeps the previous content on screen
+    /// until it finishes, so only the first load shows the loading ring. Everything the screen draws follows it.
+    private(set) var displayState: State = .loading
+    /// The rating card the screen draws, replaced together with `displayState` when a load finishes.
+    private(set) var displayedRating: RatingCardViewModel?
+    /// The decision on screen, `nil` when none is. It keeps its identity through a reload of the same decision.
+    private(set) var entranceID: TodayEntranceID?
     let isDemo: Bool
     /// "Finish a run" and "Next day". `nil` in live mode.
     let demoActions: DemoActions?
@@ -59,21 +66,22 @@ final class TodayViewModel {
         self.onPlanChanged = onPlanChanged
     }
 
-    /// The "Edit week" link: a saved plan week exists and Today is not loading.
+    /// The "Edit week" link: a saved plan week exists and Today is not loading. It follows the displayed content,
+    /// so a reload does not hide it.
     var showsEditWeek: Bool {
-        if case .loading = state { return false }
+        if case .loading = displayState { return false }
         return weekPlan != nil
     }
 
     /// The new week's check-in has not been answered or skipped. It opens again on every load until it is.
     var checkInDue: Bool {
-        guard showsEditWeek else { return false }
+        if case .loading = state { return false }
         return weekPlan?.checkIn == .pending && weekIsSaved
     }
 
     /// The unscheduled, no-plan, failed and Health guidance states use the quiet layout; recommendations keep theirs.
     var usesQuietStyle: Bool {
-        switch state {
+        switch displayState {
         case .unscheduled, .noTrainingPlan, .failed, .healthAccessGuidance: true
         case .loading, .incompleteData, .ready, .completed: false
         }
@@ -110,7 +118,13 @@ final class TodayViewModel {
     func load() async {
         loadGeneration += 1
         let generation = loadGeneration
+        let day = currentDay
         state = .loading
+        // A retry shows the loading ring at once. Only a known decision stays on screen while a reload runs.
+        switch displayState {
+        case .failed, .healthAccessGuidance: displayState = .loading
+        default: break
+        }
         rating = nil
         loadedDay = currentDay
         wasInBackground = false
@@ -147,6 +161,9 @@ final class TodayViewModel {
         weekIsSaved = week?.isSaved ?? false
         state = newState
         rating = card
+        displayState = newState
+        displayedRating = card
+        entranceID = Self.entranceID(for: newState, on: day)
     }
 
     /// Reloads when the app returns to the foreground, so new Health data is picked up. The activation at launch

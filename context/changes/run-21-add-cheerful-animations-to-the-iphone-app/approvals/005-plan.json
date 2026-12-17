@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "seq": 5,
+  "subject": "plan",
+  "decision": "rejected",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:d27372fab3eeaec79918d242228ad80c5eabe4fd9c75f0bc9c847ae43fd6d9c9"
+    },
+    {
+      "path": "reviews/plan-review-r5.md",
+      "sha256": "sha256:31c9b5421d0279c7fe26010b2584c643757a186e69cd9b008345f8850b9cee41"
+    }
+  ],
+  "note": "Rejected by the orchestrating agent under the user's delegation. F11: use '; ' instead of '&& ' after mkdir so only simctl runs in the background; tested in the exact shape. F12: say in the plan that P1 to P4 carry their checkpoints and work continues at P5.",
+  "at": "2026-12-17T15:54:07.793Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "a7116deda5bb0397",
+    "kind": "plan"
+  }
+}

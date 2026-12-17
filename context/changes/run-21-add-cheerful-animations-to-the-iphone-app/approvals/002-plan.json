@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "seq": 2,
+  "subject": "plan",
+  "decision": "rejected",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:f88cab0bb4ba4dce393041c3440e54d5f1b0991d4f14b3e995e0b463dbbfefd7"
+    },
+    {
+      "path": "reviews/plan-review-r2.md",
+      "sha256": "sha256:7306ac9eabb1001b2da98e82e7bd455e992790bcfbbecdd4bd780fd3b6c09ec9"
+    }
+  ],
+  "note": "Rejected by the orchestrating agent under the user's delegation. Required changes:\nF5: everything the screen draws comes from one displayed snapshot. theme, backdrop, rating, showsEditWeek and usesQuietStyle all follow displayState while a reload runs; the rating is replaced only when the reload finishes. Extend the unit test to cover them across a reload. Existing tests stay unchanged.\nF6: the capture flow also covers Welcome, every setup step and the plan reveal, ending on Today.\nF7: correct the Intent to say P1.\nF8: the AC-5 flow names the Today control it taps by its A11yID, and the input-blocking guard compares ignoring whitespace (git diff -w) and allows the existing disabled line in RatingCardView.\nChange nothing else.",
+  "at": "2026-12-17T12:12:10.817Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "d4613301e8849713",
+    "kind": "plan"
+  }
+}

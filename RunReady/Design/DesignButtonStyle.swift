@@ -12,6 +12,7 @@ struct DesignButtonStyle: ButtonStyle {
     let role: Role
     @Environment(\.designTheme) private var theme
     @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.designMotionReduced) private var reduceMotion
     @ScaledMetric(relativeTo: .title3) private var height = DesignSize.button
 
     func makeBody(configuration: Configuration) -> some View {
@@ -19,6 +20,8 @@ struct DesignButtonStyle: ButtonStyle {
         let shape = RoundedRectangle(cornerRadius: DesignRadius.control, style: .continuous)
         let depth = isEnabled ? DesignSize.buttonDepth : 0
         let pressed = configuration.isPressed && isEnabled
+        // Reduce Motion: the face stays put and only dims.
+        let travel = reduceMotion ? 0 : depth
         configuration.label
             .designFont(.button)
             .multilineTextAlignment(.center)
@@ -26,10 +29,13 @@ struct DesignButtonStyle: ButtonStyle {
             .padding(.horizontal, DesignSpace.l)
             .frame(maxWidth: .infinity, minHeight: height)
             .background { shape.fill(fill(colors)) }
-            .background { shape.fill(edge(colors)).offset(y: pressed ? 0 : depth) }
-            .offset(y: pressed ? depth : 0)
+            .background { shape.fill(edge(colors)).offset(y: pressed && !reduceMotion ? 0 : depth) }
+            .offset(y: pressed ? travel : 0)
+            .opacity(reduceMotion && pressed ? 0.85 : 1)
+            .animation(pressed ? DesignMotion.Press.down.animation : DesignMotion.Press.back.animation, value: pressed)
             .padding(.bottom, depth)
             .contentShape(shape)
+            .designMainFeedback(pressed: pressed)
     }
 
     private func fill(_ colors: ThemeColors) -> Color {

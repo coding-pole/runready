@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "step": "P4",
+  "attempt": 1,
+  "mode": "initial",
+  "parentSha": "b61744a6c7a70972c4ef3e95bd10ba4be1e4aa6a",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-17T14:24:42.512Z",
+      "worktreeTree": "82d89da61685bb4bc61e9b816eb209428b4fb3fb",
+      "log": "evidence/targeted/P4-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "4.1",
+          "command": "xcodegen generate",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 80,
+          "result": "passed"
+        },
+        {
+          "row": "4.2",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/OnboardingMotionTests -only-testing:RunReadyTests/OnboardingViewModelTests -only-testing:RunReadyTests/WelcomeFlowTests -only-testing:RunReadyTests/WelcomeViewModelTests test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 16052,
+          "result": "passed"
+        },
+        {
+          "row": "4.3",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 6853,
+          "result": "passed"
+        },
+        {
+          "row": "4.4",
+          "command": "sh -c '! { git diff --unified=0 57c23d1c73a95923fe05f8de1b788ce159b360ef -- RunReady \":(exclude)RunReady/Design/DesignMotion.swift\" \":(exclude)*PreviewSupport.swift\" \":(exclude)*PreviewScenario.swift\"; git ls-files -o --exclude-standard RunReady | grep -vE \"DesignMotion.swift|PreviewSupport.swift|PreviewScenario.swift\" | xargs -I{} sed \"s/^/+/\" {}; } | grep -E \"^\\+[^+].*(\\.spring\\(|\\.easeIn|\\.easeOut|\\.linear\\(|\\.interpolatingSpring|Task\\.sleep|DispatchQueue|Timer\\.scheduledTimer|\\.bouncy|\\.snappy|\\.smooth)\"'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 119,
+          "result": "passed"
+        },
+        {
+          "row": "4.5",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 883,
+          "result": "passed"
+        },
+        {
+          "row": "4.6",
+          "command": "maestro test .maestro/flows",
+          "source": "agent",
+          "exitCode": 1,
+          "timedOut": false,
+          "durationMs": 311980,
+          "result": "failed"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "at": "2026-12-17T14:36:42.025Z",
+      "worktreeTree": "2b13787db43c03e205a20bcfd5f1da240711dfaa",
+      "log": "evidence/targeted/P4-a1-r2.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "4.1",
+          "command": "xcodegen generate",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 249,
+          "result": "passed"
+        },
+        {
+          "row": "4.2",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/OnboardingMotionTests -only-testing:RunReadyTests/OnboardingViewModelTests -only-testing:RunReadyTests/WelcomeFlowTests -only-testing:RunReadyTests/WelcomeViewModelTests test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 12100,
+          "result": "passed"
+        },
+        {
+          "row": "4.3",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 6625,
+          "result": "passed"
+        },
+        {
+          "row": "4.4",
+          "command": "sh -c '! { git diff --unified=0 57c23d1c73a95923fe05f8de1b788ce159b360ef -- RunReady \":(exclude)RunReady/Design/DesignMotion.swift\" \":(exclude)*PreviewSupport.swift\" \":(exclude)*PreviewScenario.swift\"; git ls-files -o --exclude-standard RunReady | grep -vE \"DesignMotion.swift|PreviewSupport.swift|PreviewScenario.swift\" | xargs -I{} sed \"s/^/+/\" {}; } | grep -E \"^\\+[^+].*(\\.spring\\(|\\.easeIn|\\.easeOut|\\.linear\\(|\\.interpolatingSpring|Task\\.sleep|DispatchQueue|Timer\\.scheduledTimer|\\.bouncy|\\.snappy|\\.smooth)\"'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 108,
+          "result": "passed"
+        },
+        {
+          "row": "4.5",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 885,
+          "result": "passed"
+        },
+        {
+          "row": "4.6",
+          "command": "maestro test .maestro/flows",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 288494,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": []
+}

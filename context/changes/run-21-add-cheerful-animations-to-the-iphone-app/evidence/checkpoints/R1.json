@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "step": "R1",
+  "commitSha": "f40469ec6bf21002db3ad7d55242fb0581634179",
+  "parentSha": "a8ad03588f5eee8d9fa1fb87ca31f87ae204ab0a",
+  "planHash": "sha256:80f23bbb8c91109068c01c83ea440236335fcebb3e2bbaad3f0fd95cfc971c5a",
+  "requirementsHash": "sha256:3da180c2f694699b04cfdeaf06dfe44fcc12647bf194333128ca78b0a4bc9cfa",
+  "codeTreeHash": "sha256:6e7968f98a9681cad049de7d1be72de1b4182b5a006ebf13e5ce3760dd50bfad",
+  "changedFiles": [
+    "RunReady/Design/DesignFeedback.swift",
+    "RunReady/Design/DesignSlide.swift",
+    "RunReady/Features/HealthAccess/HealthAccessView.swift",
+    "RunReady/Features/Today/RatingCardView.swift",
+    "RunReady/Features/Today/TodayView.swift",
+    "RunReady/Features/Today/TodayViewModel.swift",
+    "RunReady/Features/Week/EditWeekView.swift",
+    "RunReady/Features/Week/WeekView.swift",
+    "RunReadyTests/TodayViewModelLoadTests.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": "RunReady/Design/DesignFeedback.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Design/DesignSlide.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/HealthAccess/HealthAccessView.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/RatingCardView.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/TodayView.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/TodayViewModel.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Week/EditWeekView.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Week/WeekView.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/TodayViewModelLoadTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/R1-a1.json",
+    "sha256": "sha256:e72f244ea525d298a11ba4571e066fdcec6bd41acf45b93695054609c74d9ab8"
+  },
+  "adopted": false,
+  "at": "2026-12-17T16:18:53.527Z"
+}

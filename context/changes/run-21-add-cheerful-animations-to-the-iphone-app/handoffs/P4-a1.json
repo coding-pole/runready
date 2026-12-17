@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "step": "P4",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:43d9aaa609a8e6b09559019691ec301953ef55534789ee68eb254a6d954a8468"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:3da180c2f694699b04cfdeaf06dfe44fcc12647bf194333128ca78b0a4bc9cfa"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f1faccd11e03ea2b327c66f12c395f1ac23dbcda61b8c1b0d4459726a46e6fb0"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:43d9aaa609a8e6b09559019691ec301953ef55534789ee68eb254a6d954a8468"
+    },
+    {
+      "path": "evidence/targeted/P4-a1.json",
+      "sha256": "sha256:0cfbdd8bff603a7d7ee000946ff3f81963befbe5ee9794b7acb967244ead8694"
+    }
+  ],
+  "status": "completed",
+  "summary": "P4 done: Welcome entrance (words 50 ms apart, cheer line and buttons rise 13 pt), overlapping phase transitions with go backdrop, one onboarding container (persistent progress bar with spring fill, 40 pt slide with direction from OnboardingViewModel.travel, one main button changing label, pop on choices, calm notices, staggered plan reveal at 40 ms), Health access calm fades. Rows 4.1-4.6 passed. Also fixed the P3 leftover (files in scope): Run and done. now travel from the one-line title to the two-line headline via DesignHeadlineFlow, started in lift() together with the row flight; rated and pending layouts pixel-identical at Large and AX. Follow-ups (minor, not fixed): setup shots at Large differ from base by ~450 px in the day row (pop settling at capture); AX preview not compared; Reduce Motion not exercised on device; progress bar moves down smoothly when Back appears; leaving content is a ghost at old y for ~0.2 s on goal to week; Today loading text faintly visible under the fading onboarding; gate to Welcome shows a short fade; setup.mp4 predates the final hit-testing fix; main button rises when Change answers appears.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "RunReady/Design/DesignChoiceStyle.swift",
+    "RunReady/Design/DesignHeadlineFlow.swift",
+    "RunReady/Design/DesignMotion.swift",
+    "RunReady/Design/DesignSlide.swift",
+    "RunReady/Design/ProgressSegments.swift",
+    "RunReady/Features/HealthAccess/HealthAccessView.swift",
+    "RunReady/Features/Onboarding/OnboardingView.swift",
+    "RunReady/Features/Onboarding/OnboardingViewModel.swift",
+    "RunReady/Features/Onboarding/PlanPreviewView.swift",
+    "RunReady/Features/Today/CompletedTodayContent.swift",
+    "RunReady/Features/Today/RecommendationTodayContent.swift",
+    "RunReady/Features/Welcome/WelcomeView.swift",
+    "RunReady/RunReadyApp.swift",
+    "RunReadyTests/OnboardingMotionTests.swift"
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "4.1",
+      "target": "xcodegen generate",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P4-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "4.2",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/OnboardingMotionTests -only-testing:RunReadyTests/OnboardingViewModelTests -only-testing:RunReadyTests/WelcomeFlowTests -only-testing:RunReadyTests/WelcomeViewModelTests test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P4-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "4.3",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P4-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "4.4",
+      "target": "sh -c '! { git diff --unified=0 57c23d1c73a95923fe05f8de1b788ce159b360ef -- RunReady \":(exclude)RunReady/Design/DesignMotion.swift\" \":(exclude)*PreviewSupport.swift\" \":(exclude)*PreviewScenario.swift\"; git ls-files -o --exclude-standard RunReady | grep -vE \"DesignMotion.swift|PreviewSupport.swift|PreviewScenario.swift\" | xargs -I{} sed \"s/^/+/\" {}; } | grep -E \"^\\+[^+].*(\\.spring\\(|\\.easeIn|\\.easeOut|\\.linear\\(|\\.interpolatingSpring|Task\\.sleep|DispatchQueue|Timer\\.scheduledTimer|\\.bouncy|\\.snappy|\\.smooth)\"'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P4-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "4.5",
+      "target": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P4-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "4.6",
+      "target": "maestro test .maestro/flows",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P4-a1-r2.log"
+    }
+  ]
+}

@@ -10,6 +10,8 @@ struct WeekView: View {
     let onCheckInDue: () -> Void
     @Environment(\.designTheme) private var theme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.designMotionReduced) private var reduceMotion
+    @Namespace private var runs
 
     init(
         viewModel: WeekViewModel, planRevision: Int = 0, onEditWeek: @escaping () -> Void = {},
@@ -38,6 +40,10 @@ struct WeekView: View {
             if !dynamicTypeSize.isAccessibilitySize { actions.padding(.bottom, DesignSpace.s) }
         }
         .themedScreen(.neutral)
+        .animation(
+            reduceMotion ? nil : DesignMotion.Week.move.animation,
+            value: viewModel.state
+        )
         .task { await viewModel.load() }
         .onChange(of: planRevision) { Task { await viewModel.load() } }
         .onChange(of: viewModel.isCheckInDue) { _, due in if due { onCheckInDue() } }
@@ -101,6 +107,7 @@ struct WeekView: View {
                 .tint(theme.colors.text)
                 .frame(maxWidth: .infinity)
                 .padding(.top, DesignSpace.section)
+                .transition(reduceMotion ? .opacity.animation(DesignMotion.Reduced.fade.animation) : .opacity)
                 .accessibilityIdentifier(A11yID.Week.loading)
         case .empty:
             message(title: viewModel.emptyTitle, body: viewModel.emptyMessage, identifier: A11yID.Week.empty)
@@ -118,10 +125,13 @@ struct WeekView: View {
                         .padding(.bottom, DesignSpace.s)
                         .accessibilityIdentifier(A11yID.Week.shortfall)
                 }
-                ForEach(display.rows) { row in
-                    WeekDayRow(row: row, todayLabel: viewModel.todayLabel)
+                ForEach(Array(display.rows.enumerated()), id: \.element.id) { position, row in
+                    WeekDayRow(
+                        row: row, todayLabel: viewModel.todayLabel, position: position, runs: runs,
+                        justCompleted: viewModel.newlyCompleted.contains(row.id))
                 }
             }
+            .transition(reduceMotion ? .opacity.animation(DesignMotion.Reduced.fade.animation) : .opacity)
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier(A11yID.Week.list)
         }
@@ -142,8 +152,13 @@ struct WeekView: View {
 private struct WeekDayRow: View {
     let row: WeekViewModel.DayRow
     let todayLabel: String
+    let position: Int
+    let runs: Namespace.ID
+    /// The run on this day was done only now: its check mark pops in once.
+    let justCompleted: Bool
     @Environment(\.designTheme) private var theme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.designMotionReduced) private var reduceMotion
 
     /// A session card needs the full width at accessibility sizes, so its day label goes above it.
     private var layout: AnyLayout {
@@ -173,6 +188,7 @@ private struct WeekDayRow: View {
                         Image(systemName: "checkmark.circle.fill")
                             .designFont(.heading)
                             .foregroundStyle(theme.colors.text)
+                            .designEntrance(checkEntrance)
                             .accessibilityHidden(true)
                     }
                 }
@@ -195,6 +211,7 @@ private struct WeekDayRow: View {
                         + (row.isToday ? ", today" : "") + (session.isMissed ? ", missed" : "")
                 )
                 .accessibilityIdentifier(A11yID.Week.session(session.index))
+                .designMovesWithRun(id: session.index, in: runs, isEnabled: !reduceMotion)
             } else {
                 Rectangle()
                     .fill(theme.colors.shape)
@@ -204,6 +221,33 @@ private struct WeekDayRow: View {
             }
         }
         .frame(minHeight: 38)
+        .designEntrance(rowEntrance)
+    }
+
+    /// The rows arrive top to bottom the first time the week shows.
+    private var rowEntrance: DesignEntranceStep {
+        DesignEntranceStep(
+            movement: DesignMotion.Movement(
+                offset: CGSize(width: 0, height: DesignMotion.Setup.rowFrom),
+                opacity: DesignMotion.Reduced.fromOpacity, spring: DesignMotion.Setup.row),
+            delay: Double(position) * DesignMotion.Stagger.row)
+    }
+
+    private var checkEntrance: DesignEntranceStep? {
+        guard justCompleted else { return nil }
+        return DesignEntranceStep(
+            movement: DesignMotion.Movement(
+                scale: DesignMotion.Week.checkFrom, opacity: 0, spring: DesignMotion.Week.check),
+            delay: DesignMotion.Week.checkDelay)
+    }
+}
+
+extension View {
+    /// A run keeps its look while it moves from one day to another: the card travels, it does not fade and return.
+    @ViewBuilder fileprivate func designMovesWithRun(id: Int, in namespace: Namespace.ID, isEnabled: Bool)
+        -> some View
+    {
+        if isEnabled { matchedGeometryEffect(id: id, in: namespace) } else { self }
     }
 }
 

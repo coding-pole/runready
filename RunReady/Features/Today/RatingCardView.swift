@@ -3,21 +3,41 @@ import SwiftUI
 /// The post-run rating prompt (S-16, S-36, S-38). The full variant lists the five choices under the question and the
 /// planned run; the compact one sits under a decision with a Later link and the choices in two rows. A failed save
 /// shows the notice above the card, and the run stays pending.
+///
+/// A tapped row shows itself chosen at once; a failed save returns it calmly while the notice makes room.
 struct RatingCardView: View {
     let viewModel: RatingCardViewModel
     /// The planned run under the question in the full variant ("Easy run, 30 min").
     var subtitle: String?
+    /// The full card's part in the travel to the rated card, `nil` when the rows stay put.
+    var travel: RatingRowTravel?
     @Environment(\.designTheme) private var theme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.designMotionReduced) private var reduceMotion
 
     var body: some View {
         VStack(alignment: .leading, spacing: DesignSpace.m) {
             if let message = viewModel.errorMessage {
                 DesignNotice(message: message)
                     .accessibilityIdentifier(A11yID.Today.ratingError)
+                    .transition(.opacity.animation(calm.animation))
             }
             if viewModel.isCompact { compact } else { full }
         }
+        // Under Reduce Motion nothing slides: the notice only fades in.
+        .animation(reduceMotion ? nil : DesignMotion.Hop.settle.animation, value: viewModel.errorMessage)
+        .animation(
+            reduceMotion ? nil : viewModel.chosenScore == nil ? calm.animation : DesignMotion.Hop.choose.animation,
+            value: viewModel.chosenScore
+        )
+        .designSuccessFeedback(trigger: successScore)
+    }
+
+    private var calm: DesignMotion.Spring { reduceMotion ? DesignMotion.Reduced.fade : DesignMotion.Hop.settle }
+
+    /// Changes only for a saved Flying or Good, so the success haptic plays once for those and never otherwise.
+    private var successScore: Int? {
+        viewModel.savedScore.flatMap { RatingFeedback.kind(for: $0) == .success ? $0 : nil }
     }
 
     private var full: some View {
@@ -31,6 +51,12 @@ struct RatingCardView: View {
             VStack(spacing: DesignSpace.s) {
                 ForEach(viewModel.choices) { choice in
                     choiceButton(choice, isCompact: false, height: DesignSize.choice)
+                        .opacity(travel?.opacity(of: choice.score, chosen: viewModel.chosenScore) ?? 1)
+                        .onGeometryChange(for: CGRect.self) { proxy in
+                            proxy.frame(in: .named(travel?.space ?? RatingRowTravel.unused))
+                        } action: { frame in
+                            travel?.onFrame(choice.score, frame)
+                        }
                 }
             }
         }
@@ -104,9 +130,31 @@ struct RatingCardView: View {
             Text(choice.title)
                 .fixedSize(horizontal: fitsLine, vertical: true)
         }
-        .buttonStyle(DesignChoiceStyle(isSelected: false, isCompact: isCompact, minHeight: height))
+        .buttonStyle(
+            DesignChoiceStyle(
+                isSelected: viewModel.chosenScore == choice.score, isCompact: isCompact, minHeight: height,
+                reservesDepth: false)
+        )
         .disabled(viewModel.isSaving)
         .accessibilityLabel(choice.accessibilityLabel)
         .accessibilityIdentifier(A11yID.Today.rating(choice.score))
+    }
+}
+
+/// How the rows of the full card take part when the chosen one travels into the rated card's chip.
+struct RatingRowTravel {
+    static let unused = "rating.travel.unused"
+
+    /// The coordinate space the row frames are measured in.
+    let space: String
+    let onFrame: (Int, CGRect) -> Void
+    /// The other rows have faded out.
+    var othersHidden = false
+    /// The travelling element has taken the chosen row's place.
+    var chosenHidden = false
+
+    func opacity(of score: Int, chosen: Int?) -> Double {
+        guard let chosen else { return 1 }
+        return (score == chosen ? chosenHidden : othersHidden) ? 0 : 1
     }
 }

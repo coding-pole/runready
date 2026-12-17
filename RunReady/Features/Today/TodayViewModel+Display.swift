@@ -25,6 +25,8 @@ extension TodayViewModel {
         let factors: [FactorRow]
         /// Follows the suggestion, never the readiness category.
         let theme: DesignTheme
+        /// The suggestion itself, for the entrance identity.
+        let decision: Suggestion
         let headline: String
         let cheer: String
 
@@ -53,17 +55,54 @@ extension TodayViewModel {
     var loadingHeadline: String { "One sec." }
     var loadingMessage: String { "Checking your recovery data." }
 
-    /// The theme of the screen: the suggestion's when ready, neutral for every other state.
+    /// The theme of the screen: the suggestion's when ready, neutral for every other state. It follows the
+    /// displayed content.
     var theme: DesignTheme {
-        if case let .ready(display) = state { return display.theme }
+        if case let .ready(display) = displayState { return display.theme }
         // Confirmed against S-16 in P4.
-        if case .completed = state { return .go }
+        if case .completed = displayState { return .go }
         return .neutral
     }
 
-    /// The background shape of the recommendation layout. The quiet layout has none.
+    /// The entrance of the decision on screen, `nil` when no decision is shown.
+    var entrance: TodayEntrance? {
+        guard case let .ready(display) = displayState else { return nil }
+        return TodayEntrance(theme: display.theme)
+    }
+
+    /// Which content the screen shows. When it changes, the old content fades out over the new one; a new decision
+    /// plays its entrance. A reload of the same content keeps the key, so nothing replays.
+    var sceneKey: SceneKey {
+        switch displayState {
+        case .loading: .loading
+        case .incompleteData: .incompleteData
+        case .ready: .decision(entranceID)
+        case .completed: .completed
+        case .failed: .failed
+        case .healthAccessGuidance: .healthAccessGuidance
+        case .noTrainingPlan: .noTrainingPlan
+        case .unscheduled: .unscheduled
+        }
+    }
+
+    enum SceneKey: Hashable {
+        case loading, incompleteData, completed, failed, healthAccessGuidance, noTrainingPlan, unscheduled
+        case decision(TodayEntranceID?)
+
+        var isDecision: Bool {
+            if case .decision = self { return true }
+            return false
+        }
+    }
+
+    static func entranceID(for state: State, on day: LocalDay) -> TodayEntranceID? {
+        guard case let .ready(display) = state else { return nil }
+        return TodayEntranceID(day: day, suggestion: display.decision)
+    }
+
+    /// The background shape of the recommendation layout. The quiet layout has none. It follows the displayed content.
     var backdrop: DesignShape.Kind? {
-        switch state {
+        switch displayState {
         case let .ready(display):
             switch display.theme {
             case .go: .arrow
@@ -74,6 +113,12 @@ extension TodayViewModel {
         case .loading, .incompleteData: .dottedRing
         case .failed, .healthAccessGuidance, .noTrainingPlan, .unscheduled, .completed: nil
         }
+    }
+
+    /// The dotted ring turns only while the first load runs. On missing data it is still.
+    var backdropTurns: Bool {
+        if case .loading = displayState { return true }
+        return false
     }
 
     static func state(for error: DomainError) -> State {
@@ -125,6 +170,7 @@ extension TodayViewModel {
                     rationale: recommendation.rationale.text,
                     factors: recommendation.factors.map { factorRow($0, today: day) },
                     theme: DesignTheme(suggestion: recommendation.suggestion),
+                    decision: recommendation.suggestion,
                     headline: copy.headline,
                     cheer: copy.cheer))
         }

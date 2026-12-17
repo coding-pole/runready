@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "step": "R2",
+  "commitSha": "da4745bf1ca5ab5def32eb5398486aefd643cc71",
+  "parentSha": "12127a979f7f7e4ef05e4b62d937c6102bb28c89",
+  "planHash": "sha256:80f23bbb8c91109068c01c83ea440236335fcebb3e2bbaad3f0fd95cfc971c5a",
+  "requirementsHash": "sha256:3da180c2f694699b04cfdeaf06dfe44fcc12647bf194333128ca78b0a4bc9cfa",
+  "codeTreeHash": "sha256:9c6521229a772a6c090af3c20f9348255baf00b86d79662e75dc45e9936eaf5b",
+  "changedFiles": [
+    "RunReady/Design/DesignLetterHop.swift",
+    "RunReady/Features/Onboarding/OnboardingView.swift",
+    "RunReadyTests/RatingMotionTests.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": "RunReady/Design/DesignLetterHop.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Onboarding/OnboardingView.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/RatingMotionTests.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/R2-a1.json",
+    "sha256": "sha256:655e3c976e63d5606b48fd9b67e694fd70008aa08ed3988ca880c487e98ef1bf"
+  },
+  "adopted": false,
+  "at": "2026-12-17T17:10:09.349Z"
+}

@@ -47,6 +47,8 @@ final class WeekViewModel {
     }
 
     private(set) var state: State = .loading
+    /// Days whose run turned done between the last two loads, so a check mark is drawn once. Empty on a first load.
+    private(set) var newlyCompleted: Set<LocalDay> = []
     /// Set when Pause week could not be saved; the week stays as it was.
     private(set) var actionError: String?
     let isDemo: Bool
@@ -94,6 +96,13 @@ final class WeekViewModel {
         }
         // A load that was overtaken drops its state.
         guard generation == loadGeneration else { return }
+        if case let .ready(current) = newState {
+            var previous: WeekDisplay?
+            if case let .ready(shown) = state { previous = shown }
+            newlyCompleted = Self.newlyCompletedDays(from: previous, to: current)
+        } else {
+            newlyCompleted = []
+        }
         state = newState
         if wroteRollover { onPlanChanged() }
     }

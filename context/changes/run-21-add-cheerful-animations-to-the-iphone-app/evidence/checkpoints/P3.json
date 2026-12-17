@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "step": "P3",
+  "commitSha": "b61744a6c7a70972c4ef3e95bd10ba4be1e4aa6a",
+  "parentSha": "90536d80f5b050e9c294d7f6cf2af8235d71d33e",
+  "planHash": "sha256:43d9aaa609a8e6b09559019691ec301953ef55534789ee68eb254a6d954a8468",
+  "requirementsHash": "sha256:3da180c2f694699b04cfdeaf06dfe44fcc12647bf194333128ca78b0a4bc9cfa",
+  "phaseHash": "sha256:af3d3115d401247ce8ba76e36b0f3e1eca02c7210dbfaa93decc596cd37217c3",
+  "codeTreeHash": "sha256:49e38fd226d539c1fc98703a791d002cbf1db9b105ed231e102dfb70f23a7fdb",
+  "changedFiles": [
+    ".maestro/flows/rating-tap-during-hop.yaml",
+    "RunReady/Design/DesignChoiceStyle.swift",
+    "RunReady/Design/DesignLetterHop.swift",
+    "RunReady/Design/DesignMotion.swift",
+    "RunReady/Design/DesignShape.swift",
+    "RunReady/Design/DesignTokens.swift",
+    "RunReady/Design/DesignType.swift",
+    "RunReady/Features/Today/CompletedTodayContent.swift",
+    "RunReady/Features/Today/RatingCardView.swift",
+    "RunReady/Features/Today/RatingCardViewModel.swift",
+    "RunReady/Features/Today/RecommendationTodayContent.swift",
+    "RunReady/Features/Today/TodayView.swift",
+    "RunReady/Features/Today/TodayViewModel+Display.swift",
+    "RunReadyTests/RatingMotionTests.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": ".maestro/flows/rating-tap-during-hop.yaml",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Design/DesignChoiceStyle.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Design/DesignLetterHop.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Design/DesignMotion.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Design/DesignShape.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Design/DesignTokens.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Design/DesignType.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/CompletedTodayContent.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/RatingCardView.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/RatingCardViewModel.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/RecommendationTodayContent.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/TodayView.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/TodayViewModel+Display.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/RatingMotionTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/P3-a1.json",
+    "sha256": "sha256:582131c63f5de4737a64702a04e03f801b6a3d8d25da0e37723fe992ce5a9c62"
+  },
+  "adopted": false,
+  "at": "2026-12-17T13:37:26.930Z",
+  "carried": [
+    {
+      "planHash": "sha256:80f23bbb8c91109068c01c83ea440236335fcebb3e2bbaad3f0fd95cfc971c5a",
+      "approval": "approvals/006-plan.json",
+      "requirementsHash": "sha256:3da180c2f694699b04cfdeaf06dfe44fcc12647bf194333128ca78b0a4bc9cfa"
+    }
+  ]
+}

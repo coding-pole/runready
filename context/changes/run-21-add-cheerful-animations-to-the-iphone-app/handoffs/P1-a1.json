@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "step": "P1",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:43d9aaa609a8e6b09559019691ec301953ef55534789ee68eb254a6d954a8468"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:3da180c2f694699b04cfdeaf06dfe44fcc12647bf194333128ca78b0a4bc9cfa"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f1faccd11e03ea2b327c66f12c395f1ac23dbcda61b8c1b0d4459726a46e6fb0"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:43d9aaa609a8e6b09559019691ec301953ef55534789ee68eb254a6d954a8468"
+    },
+    {
+      "path": "evidence/targeted/P1-a1.json",
+      "sha256": "sha256:c0738cc4d8870f289c95e8a2102ae5b084dfd169aec35d1696b82fb380afa08c"
+    }
+  ],
+  "status": "completed",
+  "summary": "P1 done: DesignMotion, DesignFeedback, press in both button styles, DesignMotionTests, prototype copy and motion README. Rows 1.1-1.7 passed (AC-5 constants, AC-4 resolver). Values checked against the prototype MOTION constant: the plan's numbers match, none corrected; added hopAt 250 ms, fade 200 ms, out 120 ms and Reduce Motion 200 ms/0.6 from MOTION. Press down is .spring(0.08, 0) rather than a timed ease, so a quick tap that lets go early reverses with velocity; the spring back is (0.3, 0.45). Reduce Motion press is a 0.85 opacity dim, no offset. Manual rows: none in P1.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    "RunReady/Design/DesignButtonStyle.swift",
+    "RunReady/Design/DesignChoiceStyle.swift",
+    "RunReady/Design/DesignFeedback.swift",
+    "RunReady/Design/DesignMotion.swift",
+    "RunReadyTests/DesignMotionTests.swift",
+    "context/design/motion/README.md",
+    "context/design/motion/motion-batch-1.html"
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "1.1",
+      "target": "xcodegen generate",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P1-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "1.2",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/DesignMotionTests test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P1-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "1.3",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P1-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "1.4",
+      "target": "sh -c '! { git diff --unified=0 57c23d1c73a95923fe05f8de1b788ce159b360ef -- RunReady \":(exclude)RunReady/Design/DesignMotion.swift\" \":(exclude)*PreviewSupport.swift\" \":(exclude)*PreviewScenario.swift\"; git ls-files -o --exclude-standard RunReady | grep -vE \"DesignMotion.swift|PreviewSupport.swift|PreviewScenario.swift\" | xargs -I{} sed \"s/^/+/\" {}; } | grep -E \"^\\+[^+].*(\\.spring\\(|\\.easeIn|\\.easeOut|\\.linear\\(|\\.interpolatingSpring|Task\\.sleep|DispatchQueue|Timer\\.scheduledTimer|\\.bouncy|\\.snappy|\\.smooth)\"'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P1-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "1.5",
+      "target": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P1-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "1.6",
+      "target": "sh -c 'echo \"+    .spring(duration: 1)\" | grep -qE \"^\\+[^+].*(\\.spring\\(|\\.easeIn|\\.easeOut|\\.linear\\(|\\.interpolatingSpring|Task\\.sleep|DispatchQueue|Timer\\.scheduledTimer|\\.bouncy|\\.snappy|\\.smooth)\"'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P1-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "1.7",
+      "target": "sh -c 'test -s context/design/motion/motion-batch-1.html && test -s context/design/motion/README.md'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P1-a1-r2.log"
+    }
+  ]
+}

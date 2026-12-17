@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "revision": 1,
+  "initiatedBy": "agent",
+  "source": "code-review",
+  "reason": "Bug review of PR 11: retry feedback, Reduce Motion, haptic, leaving content",
+  "items": [
+    {
+      "id": "FB1.1",
+      "title": "Try again gives no visible response",
+      "detail": "load() keeps displayState at failed or healthAccessGuidance until the load ends, so a tap on Try again changes nothing and repeated taps start repeated loads. Before this change the loading ring showed. A retry must show loading at once; holding the old content stays for foreground and tab reloads of a known decision only. Add a unit test that covers it.",
+      "location": "RunReady/Features/Today/TodayViewModel.swift:156",
+      "status": "verified",
+      "step": "R1",
+      "commit": "f40469ec6bf21002db3ad7d55242fb0581634179",
+      "outcomeDetail": "TodayViewModel.swift load() shows loading at once on retry from failed/guidance; unit test added",
+      "verifiedTree": "sha256:6e7968f98a9681cad049de7d1be72de1b4182b5a006ebf13e5ce3760dd50bfad",
+      "report": "reviews/impl-review-12127a9.md"
+    },
+    {
+      "id": "FB1.2",
+      "title": "Reduce Motion still moves layout on some screens",
+      "detail": "WeekView, EditWeekView and HealthAccessView apply a screen-level animation under Reduce Motion, so rows slide when a notice makes room, and RatingCardView animates the chosen row's edge. Under Reduce Motion use no layout animation, only opacity (AC-4).",
+      "location": "RunReady/Features/Week/WeekView.swift:43",
+      "status": "verified",
+      "step": "R1",
+      "commit": "f40469ec6bf21002db3ad7d55242fb0581634179",
+      "outcomeDetail": "Week, EditWeek, HealthAccess, RatingCard drop layout animation under Reduce Motion, opacity only",
+      "verifiedTree": "sha256:6e7968f98a9681cad049de7d1be72de1b4182b5a006ebf13e5ce3760dd50bfad",
+      "report": "reviews/impl-review-12127a9.md"
+    },
+    {
+      "id": "FB1.3",
+      "title": "Success haptic can fire twice",
+      "detail": "The success trigger also fires when the score goes from a value back to nil. Fire only when the new value is not nil.",
+      "location": "RunReady/Features/Today/RatingCardView.swift:34",
+      "status": "verified",
+      "step": "R1",
+      "commit": "f40469ec6bf21002db3ad7d55242fb0581634179",
+      "outcomeDetail": "DesignFeedback.swift success haptic only for non-nil",
+      "verifiedTree": "sha256:6e7968f98a9681cad049de7d1be72de1b4182b5a006ebf13e5ce3760dd50bfad",
+      "report": "reviews/impl-review-12127a9.md"
+    },
+    {
+      "id": "FB1.4",
+      "title": "Leaving Today content can still be tapped",
+      "detail": "The removal transition is a plain opacity. Use the existing DesignFadeOut removal, which turns hit testing off, as the setup screens do.",
+      "location": "RunReady/Features/Today/TodayView.swift:73",
+      "status": "verified",
+      "step": "R1",
+      "commit": "f40469ec6bf21002db3ad7d55242fb0581634179",
+      "outcomeDetail": "TodayView.swift removal uses DesignFadeOut",
+      "verifiedTree": "sha256:6e7968f98a9681cad049de7d1be72de1b4182b5a006ebf13e5ce3760dd50bfad",
+      "report": "reviews/impl-review-12127a9.md"
+    },
+    {
+      "id": "FB1.5",
+      "title": "Leaving content stays visible to VoiceOver",
+      "detail": "During a cross-fade two copies carry the same identifiers. Hide the leaving copy from accessibility in the removal modifier.",
+      "location": "RunReady/Features/Today/CompletedTodayContent.swift:56",
+      "status": "verified",
+      "step": "R1",
+      "commit": "f40469ec6bf21002db3ad7d55242fb0581634179",
+      "outcomeDetail": "DesignSlide.swift DesignFadeOut accessibilityHidden",
+      "verifiedTree": "sha256:6e7968f98a9681cad049de7d1be72de1b4182b5a006ebf13e5ce3760dd50bfad",
+      "report": "reviews/impl-review-12127a9.md"
+    }
+  ],
+  "prNumber": 11,
+  "prHead": "a8ad03588f5eee8d9fa1fb87ca31f87ae204ab0a",
+  "codeTree": "sha256:7d6c45fbc7b7e2fd06a4b3cc13b9d6262df81909d14c0b7efcc24afd1686f1fd",
+  "planHash": "sha256:80f23bbb8c91109068c01c83ea440236335fcebb3e2bbaad3f0fd95cfc971c5a",
+  "withdrewReadiness": false,
+  "at": "2026-12-17T16:10:07.222Z",
+  "repairStep": "R1"
+}

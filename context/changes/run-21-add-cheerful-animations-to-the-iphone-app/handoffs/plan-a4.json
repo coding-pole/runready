@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "step": "plan",
+  "attempt": 4,
+  "skill": "cp-plan",
+  "skillHash": "sha256:8b1f0a395c73a8412b99080efd2b9e8887248b8eda7df9f3680fdb92c2069f6b",
+  "inputs": [
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:3da180c2f694699b04cfdeaf06dfe44fcc12647bf194333128ca78b0a4bc9cfa"
+    },
+    {
+      "path": "handoff/docs/product/nfr.md",
+      "sha256": "sha256:815078d64f9dfef5ea07954f95a5d98be736136c859fbbf0b0627316422cba95"
+    },
+    {
+      "path": "handoff/docs/product/prd.md",
+      "sha256": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c"
+    },
+    {
+      "path": "handoff/handoff.json",
+      "sha256": "sha256:15a19f2738d4f5d8728a5c65726680ea2a58afc736271dac3c4b0817aff775b4"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f1faccd11e03ea2b327c66f12c395f1ac23dbcda61b8c1b0d4459726a46e6fb0"
+    },
+    {
+      "path": "reviews/plan-review-r3.md",
+      "sha256": "sha256:2edaccd55a1f3151c56c8782c103f29a9e41cbcaa07e09edb91d0d664ec1df11"
+    },
+    {
+      "path": "plan-history/plan-r1.md",
+      "sha256": "sha256:c879d83a92c51bdc3add5e40f40373dad03fd6096762b39790d1fcc7009a4a07"
+    },
+    {
+      "path": "plan-history/plan-r2.md",
+      "sha256": "sha256:f88cab0bb4ba4dce393041c3440e54d5f1b0991d4f14b3e995e0b463dbbfefd7"
+    },
+    {
+      "path": "plan-history/plan-r3.md",
+      "sha256": "sha256:788f79f35215ab7d2ba0df135769faaa72eacd14de10bd0b7624e485a4ca3b9e"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:43d9aaa609a8e6b09559019691ec301953ef55534789ee68eb254a6d954a8468"
+    },
+    {
+      "path": "plan-brief.md",
+      "sha256": "sha256:e6d9b6ff83367916d3b9badf64d2a5292abef9f4c37b60ccc887c23f528bc8e3"
+    },
+    {
+      "path": "plan-history/plan-r1.md",
+      "sha256": "sha256:c879d83a92c51bdc3add5e40f40373dad03fd6096762b39790d1fcc7009a4a07"
+    },
+    {
+      "path": "plan-history/plan-r2.md",
+      "sha256": "sha256:f88cab0bb4ba4dce393041c3440e54d5f1b0991d4f14b3e995e0b463dbbfefd7"
+    },
+    {
+      "path": "plan-history/plan-r3.md",
+      "sha256": "sha256:788f79f35215ab7d2ba0df135769faaa72eacd14de10bd0b7624e485a4ca3b9e"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f1faccd11e03ea2b327c66f12c395f1ac23dbcda61b8c1b0d4459726a46e6fb0"
+    }
+  ],
+  "status": "completed",
+  "summary": "Revision 4 after rejection 003: F9 fixed everywhere the AC-5 taps are described. The entrance flow (P2) and the hop flow (P3) now open the Demo menu first with today.demoBadge, then tap today.demoFinishRun by its text as pilot-journey.yaml does; both taps use waitToSettleTimeoutMs 0 with no wait before them. plan-brief.md AC-5 row updated to match. Nothing else changed; step IDs, Progress rows and assertions stay as they were. Five implement steps, no ledger questions. Assumption for cp-plan-review: the menu item text Finish a run is the label the existing flows use. [AC mapping counted from plan.md: 9/9 mapped; automated 2, ui-qa 0, manual 7]",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": []
+}

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "step": "P5",
+  "attempt": 2,
+  "skill": "cp-implement",
+  "skillHash": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+  "mode": "resume",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:43d9aaa609a8e6b09559019691ec301953ef55534789ee68eb254a6d954a8468"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:3da180c2f694699b04cfdeaf06dfe44fcc12647bf194333128ca78b0a4bc9cfa"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f1faccd11e03ea2b327c66f12c395f1ac23dbcda61b8c1b0d4459726a46e6fb0"
+    }
+  ],
+  "outputs": [],
+  "status": "blocked",
+  "summary": "P5 code complete; check 5.8 needs a corrected command in the plan.",
+  "blockers": [
+    {
+      "code": "needs-replan",
+      "detail": "The plan's recording command for check 5.8 never ends: without job control sh starts the recorder with SIGINT ignored. Only that command must change, to start with 'set -m;' (tested: the recorder stops and writes the file). The P5 code is done and checks 5.1 to 5.7 pass."
+    }
+  ],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    ".maestro/capture/motion-states.yaml",
+    "RunReady/Design/DesignMotion.swift",
+    "RunReady/Features/Week/EditWeekView.swift",
+    "RunReady/Features/Week/WeekView.swift",
+    "RunReady/Features/Week/WeekViewModel+Display.swift",
+    "RunReady/Features/Week/WeekViewModel.swift",
+    "RunReadyTests/WeekMotionTests.swift",
+    "context/design/README.md",
+    "context/design/motion/README.md"
+  ],
+  "targetedChecksReportedByAgent": []
+}

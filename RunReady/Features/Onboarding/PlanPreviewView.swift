@@ -2,55 +2,35 @@ import DemoData
 import Domain
 import SwiftUI
 
-/// Step three: the sketched week, the saving state and the failed-save state (S-06, S-29, S-30).
+/// Step three: the sketched week, the saving state and the failed-save state (S-06, S-29, S-30). The container
+/// (`OnboardingView`) owns the progress bar and the buttons; this is the content between them.
+///
+/// The day rows arrive top to bottom, `DesignMotion.Stagger.row` apart, each with a small bounce.
 struct PlanPreviewView: View {
     let viewModel: PlanPreviewViewModel
-    let onSave: () -> Void
-    let onChangeAnswers: () -> Void
     @Environment(\.designTheme) private var theme
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: DesignSpace.l) {
-                header
-                Text(viewModel.title)
-                    .designFont(.title)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityAddTraits(.isHeader)
-                    .accessibilityIdentifier(A11yID.Onboarding.title)
-                if viewModel.mode == .saveFailed {
-                    failure
-                } else {
-                    week
-                }
-                // At accessibility sizes a pinned action bar would cover most of the screen, so it scrolls instead.
-                if dynamicTypeSize.isAccessibilitySize {
-                    actionButtons.padding(.bottom, DesignSpace.s)
-                }
-            }
-            .padding(.horizontal, DesignSpace.xxl)
-            .padding(.top, DesignSpace.s)
-        }
-        .safeAreaInset(edge: .bottom) {
-            if !dynamicTypeSize.isAccessibilitySize {
-                actionButtons
-                    .padding(.horizontal, DesignSpace.xxl)
-                    .padding(.bottom, DesignSpace.s)
-                    .background(theme.colors.bg)
+        VStack(alignment: .leading, spacing: DesignSpace.l) {
+            Text(viewModel.title)
+                .designFont(.title)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+                .designEntrance(titleArrival)
+                .accessibilityIdentifier(A11yID.Onboarding.title)
+            if viewModel.mode == .saveFailed {
+                failure
+                    .transition(calmFade)
+            } else {
+                week
+                    .transition(calmFade)
             }
         }
+        // A failed save and the retry swap with a calm fade; nothing bounces.
+        .animation(DesignMotion.Reduced.fade.animation, value: viewModel.mode)
     }
 
-    private var header: some View {
-        HStack(spacing: DesignSpace.l) {
-            ProgressSegments(total: 3, reached: viewModel.progressStep)
-            if viewModel.isDemo {
-                DemoBadge(label: viewModel.demoLabel)
-                    .accessibilityIdentifier(A11yID.Onboarding.demoBadge)
-            }
-        }
-    }
+    private var calmFade: AnyTransition { .opacity.animation(DesignMotion.Reduced.fade.animation) }
 
     private var week: some View {
         VStack(alignment: .leading, spacing: DesignSpace.l) {
@@ -59,13 +39,32 @@ struct PlanPreviewView: View {
                     .accessibilityIdentifier(A11yID.Onboarding.error)
             }
             VStack(alignment: .leading, spacing: DesignSpace.m) {
-                ForEach(viewModel.rows) { row in
+                ForEach(Array(viewModel.rows.enumerated()), id: \.element.id) { index, row in
                     DayRow(row: row)
+                        .designEntrance(reveal(index))
                 }
             }
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier(A11yID.Onboarding.preview)
         }
+    }
+
+    /// The title comes in from the side like the other questions, then the rows follow.
+    private var titleArrival: DesignEntranceStep {
+        DesignEntranceStep(
+            movement: DesignMotion.Movement(
+                offset: CGSize(width: DesignMotion.Setup.slideDistance, height: 0), opacity: 0,
+                spring: DesignMotion.Setup.slide),
+            delay: 0)
+    }
+
+    /// Row `index` of the reveal: it rises a little with a small bounce, `Stagger.row` after the one above.
+    private func reveal(_ index: Int) -> DesignEntranceStep {
+        DesignEntranceStep(
+            movement: DesignMotion.Movement(
+                offset: CGSize(width: 0, height: DesignMotion.Setup.rowFrom), opacity: 0,
+                spring: DesignMotion.Setup.row),
+            delay: Double(index) * DesignMotion.Stagger.row)
     }
 
     private var failure: some View {
@@ -87,25 +86,6 @@ struct PlanPreviewView: View {
             )
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier(A11yID.Onboarding.saveError)
-        }
-    }
-
-    private var actionButtons: some View {
-        VStack(spacing: DesignSpace.m) {
-            Button(action: onSave) {
-                if viewModel.mode == .saving {
-                    ProgressView().tint(theme.colors.onButton)
-                } else {
-                    Text(viewModel.primaryLabel)
-                }
-            }
-            .buttonStyle(.designPrimary)
-            .disabled(viewModel.mode == .saving)
-            .accessibilityIdentifier(viewModel.mode == .saveFailed ? A11yID.Onboarding.retry : A11yID.Onboarding.save)
-            Button(viewModel.changeAnswersLabel, action: onChangeAnswers)
-                .buttonStyle(.designSecondary)
-                .disabled(viewModel.mode == .saving)
-                .accessibilityIdentifier(A11yID.Onboarding.back)
         }
     }
 }

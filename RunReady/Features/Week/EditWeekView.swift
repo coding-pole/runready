@@ -7,6 +7,7 @@ struct EditWeekView: View {
     private let onLoaded: () async -> Void
     @Environment(\.designTheme) private var theme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.designMotionReduced) private var reduceMotion
 
     init(viewModel: EditWeekViewModel, onLoaded: @escaping () async -> Void = {}) {
         _viewModel = State(initialValue: viewModel)
@@ -40,6 +41,10 @@ struct EditWeekView: View {
             }
         }
         .themedScreen(.neutral)
+        .animation(
+            reduceMotion ? nil : DesignMotion.Hop.settle.animation,
+            value: viewModel.state
+        )
         .task {
             await viewModel.load()
             await onLoaded()
@@ -53,6 +58,7 @@ struct EditWeekView: View {
                 .tint(theme.colors.text)
                 .frame(maxWidth: .infinity)
                 .padding(.top, DesignSpace.section)
+                .transition(reduceMotion ? .opacity.animation(DesignMotion.Reduced.fade.animation) : .opacity)
                 .accessibilityIdentifier(A11yID.EditWeek.loading)
         case let .failed(message):
             VStack(alignment: .leading, spacing: DesignSpace.m) {
@@ -84,7 +90,7 @@ struct EditWeekView: View {
                 ForEach(viewModel.runCounts, id: \.self) { count in
                     let isSelected = viewModel.workoutsPerWeek == count
                     Button("\(count)") { viewModel.setWorkoutsPerWeek(count) }
-                        .buttonStyle(DesignChoiceStyle(isSelected: isSelected, isCompact: true))
+                        .buttonStyle(DesignChoiceStyle(isSelected: isSelected, isCompact: true, pops: true))
                         .accessibilityLabel("\(count) \(count == 1 ? "run" : "runs")")
                         .accessibilityAddTraits(isSelected ? .isSelected : [])
                         .accessibilityIdentifier(A11yID.EditWeek.runs(count))
@@ -96,7 +102,7 @@ struct EditWeekView: View {
             ChoiceRow {
                 ForEach(viewModel.weekdayOptions) { option in
                     Button(option.initial) { viewModel.toggleWeekday(option.weekday) }
-                        .buttonStyle(DesignChoiceStyle(isSelected: option.isSelected, isCompact: true))
+                        .buttonStyle(DesignChoiceStyle(isSelected: option.isSelected, isCompact: true, pops: true))
                         .accessibilityLabel(option.title)
                         .accessibilityAddTraits(option.isSelected ? .isSelected : [])
                         .accessibilityIdentifier(A11yID.EditWeek.weekday(option.number))
@@ -104,10 +110,12 @@ struct EditWeekView: View {
             }
             if case let .editing(correction: .some(message)) = viewModel.state {
                 DesignNotice(message: message)
+                    .transition(reduceMotion ? .opacity.animation(DesignMotion.Reduced.fade.animation) : .opacity)
                     .accessibilityIdentifier(A11yID.EditWeek.correction)
             }
             if case let .saveFailed(message) = viewModel.state {
                 DesignNotice(message: message)
+                    .transition(reduceMotion ? .opacity.animation(DesignMotion.Reduced.fade.animation) : .opacity)
                     .accessibilityIdentifier(A11yID.EditWeek.saveError)
             }
         }

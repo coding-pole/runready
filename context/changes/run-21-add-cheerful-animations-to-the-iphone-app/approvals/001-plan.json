@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "seq": 1,
+  "subject": "plan",
+  "decision": "rejected",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:c879d83a92c51bdc3add5e40f40373dad03fd6096762b39790d1fcc7009a4a07"
+    },
+    {
+      "path": "reviews/plan-review-r1.md",
+      "sha256": "sha256:fb7dbee96cc630c64f94eb2fadfa1faedbc127ef884617b824af4f8e9f53895d"
+    }
+  ],
+  "note": "Rejected by the orchestrating agent under the user's delegation. Required changes:\nF1: the timing guard checks only lines this change adds to production files (git diff against the base, excluding *PreviewSupport.swift and *PreviewScenario.swift), and P1 shows it can fail.\nF2: entranceID keeps the last decision's identity through a reload, so X, loading, X gives one identity and no replay. While a reload runs and a decision is already known, the ViewModel exposes that previous content as the displayed state, so the screen stays still and the ring shows only on the first load. The raw state and existing tests stay unchanged. Unit test: ready, reload, same decision keeps the identity and the displayed content throughout; a different decision changes the identity once.\nF3: AC-5 also gets behavioural evidence: a Maestro flow in Demo Mode that taps during the entrance (a Today control or the Week tab, and a rating row during the arrival hop) with waitToSettleTimeoutMs 0 and no wait before it, plus a check that no entrance code uses allowsHitTesting(false) or disabled on content. Keep the constant tests.\nF4: copy the approved prototype into context/design/motion/ in P1, before its values are used. The AC-1 evidence cites the owner's message of 2026-12-17 'Go with A - cheerful and energetic are good directions' as recorded in the ticket.",
+  "at": "2026-12-17T12:08:15.550Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "d421555f3d0eb6bc",
+    "kind": "plan"
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "step": "P3",
+  "attempt": 1,
+  "mode": "initial",
+  "parentSha": "90536d80f5b050e9c294d7f6cf2af8235d71d33e",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-17T13:31:11.773Z",
+      "worktreeTree": "76d374646075729ac914fad36a5284d618e72638",
+      "log": "evidence/targeted/P3-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "3.1",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/RatingMotionTests -only-testing:RunReadyTests/TodayRatingTests -only-testing:RunReadyTests/DesignMotionTests test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 13518,
+          "result": "passed"
+        },
+        {
+          "row": "3.2",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 6575,
+          "result": "passed"
+        },
+        {
+          "row": "3.3",
+          "command": "sh -c '! { git diff --unified=0 57c23d1c73a95923fe05f8de1b788ce159b360ef -- RunReady \":(exclude)RunReady/Design/DesignMotion.swift\" \":(exclude)*PreviewSupport.swift\" \":(exclude)*PreviewScenario.swift\"; git ls-files -o --exclude-standard RunReady | grep -vE \"DesignMotion.swift|PreviewSupport.swift|PreviewScenario.swift\" | xargs -I{} sed \"s/^/+/\" {}; } | grep -E \"^\\+[^+].*(\\.spring\\(|\\.easeIn|\\.easeOut|\\.linear\\(|\\.interpolatingSpring|Task\\.sleep|DispatchQueue|Timer\\.scheduledTimer|\\.bouncy|\\.snappy|\\.smooth)\"'",
+          "source": "agent",
+          "exitCode": 1,
+          "timedOut": false,
+          "durationMs": 110,
+          "result": "failed"
+        },
+        {
+          "row": "3.4",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 849,
+          "result": "passed"
+        },
+        {
+          "row": "3.5",
+          "command": "maestro test .maestro/flows",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 284123,
+          "result": "passed"
+        },
+        {
+          "row": "3.6",
+          "command": "sh -c '! { git diff -w --unified=0 57c23d1c73a95923fe05f8de1b788ce159b360ef -- RunReady \":(exclude)RunReady/Design/DesignMotion.swift\" \":(exclude)*PreviewSupport.swift\" \":(exclude)*PreviewScenario.swift\" \":(exclude)RunReady/Design/DesignShape.swift\"; git ls-files -o --exclude-standard RunReady | grep -vE \"DesignMotion.swift|PreviewSupport.swift|PreviewScenario.swift|DesignShape.swift\" | xargs -I{} sed \"s/^/+/\" {}; } | grep -vF \".disabled(viewModel.isSaving)\" | grep -E \"^\\+[^+].*(allowsHitTesting\\(false\\)|\\.disabled\\()\"'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 119,
+          "result": "passed"
+        },
+        {
+          "row": "3.7",
+          "command": "maestro test .maestro/flows/rating-tap-during-hop.yaml",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 26509,
+          "result": "passed"
+        },
+        {
+          "row": "3.8",
+          "command": "sh -c '! { echo \"+        .disabled(viewModel.isSaving)\"; } | grep -vF \".disabled(viewModel.isSaving)\" | grep -qE \"^\\+[^+].*(allowsHitTesting\\(false\\)|\\.disabled\\()\"'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 50,
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "at": "2026-12-17T13:37:07.496Z",
+      "worktreeTree": "849024d3d214e043633e75bd1d83e2fdd9cc436d",
+      "log": "evidence/targeted/P3-a1-r2.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "3.1",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/RatingMotionTests -only-testing:RunReadyTests/TodayRatingTests -only-testing:RunReadyTests/DesignMotionTests test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 8022,
+          "result": "passed"
+        },
+        {
+          "row": "3.2",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 6502,
+          "result": "passed"
+        },
+        {
+          "row": "3.3",
+          "command": "sh -c '! { git diff --unified=0 57c23d1c73a95923fe05f8de1b788ce159b360ef -- RunReady \":(exclude)RunReady/Design/DesignMotion.swift\" \":(exclude)*PreviewSupport.swift\" \":(exclude)*PreviewScenario.swift\"; git ls-files -o --exclude-standard RunReady | grep -vE \"DesignMotion.swift|PreviewSupport.swift|PreviewScenario.swift\" | xargs -I{} sed \"s/^/+/\" {}; } | grep -E \"^\\+[^+].*(\\.spring\\(|\\.easeIn|\\.easeOut|\\.linear\\(|\\.interpolatingSpring|Task\\.sleep|DispatchQueue|Timer\\.scheduledTimer|\\.bouncy|\\.snappy|\\.smooth)\"'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 115,
+          "result": "passed"
+        },
+        {
+          "row": "3.4",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 850,
+          "result": "passed"
+        },
+        {
+          "row": "3.5",
+          "command": "maestro test .maestro/flows",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 283040,
+          "result": "passed"
+        },
+        {
+          "row": "3.6",
+          "command": "sh -c '! { git diff -w --unified=0 57c23d1c73a95923fe05f8de1b788ce159b360ef -- RunReady \":(exclude)RunReady/Design/DesignMotion.swift\" \":(exclude)*PreviewSupport.swift\" \":(exclude)*PreviewScenario.swift\" \":(exclude)RunReady/Design/DesignShape.swift\"; git ls-files -o --exclude-standard RunReady | grep -vE \"DesignMotion.swift|PreviewSupport.swift|PreviewScenario.swift|DesignShape.swift\" | xargs -I{} sed \"s/^/+/\" {}; } | grep -vF \".disabled(viewModel.isSaving)\" | grep -E \"^\\+[^+].*(allowsHitTesting\\(false\\)|\\.disabled\\()\"'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 118,
+          "result": "passed"
+        },
+        {
+          "row": "3.7",
+          "command": "maestro test .maestro/flows/rating-tap-during-hop.yaml",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 27666,
+          "result": "passed"
+        },
+        {
+          "row": "3.8",
+          "command": "sh -c '! { echo \"+        .disabled(viewModel.isSaving)\"; } | grep -vF \".disabled(viewModel.isSaving)\" | grep -qE \"^\\+[^+].*(allowsHitTesting\\(false\\)|\\.disabled\\()\"'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 58,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": []
+}

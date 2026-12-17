@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "revision": 2,
+  "initiatedBy": "agent",
+  "source": "code-review",
+  "reason": "Manual check of the final recordings: a frozen overlap when a run is finished, and a sliding button under Reduce Motion",
+  "items": [
+    {
+      "id": "FB2.1",
+      "title": "Decision to Run done freezes with both screens overlapping",
+      "detail": "In the final recording (Finish a run from the Demo menu) the old Go run content and the new rating card are both about half visible and do not move for about 400 ms. Find the cause of the stall and remove it, and make sure the two texts never stay on top of each other: the outgoing text is gone within about 80 ms. Breaks AC-9.",
+      "location": "RunReady/Features/Today/TodayView.swift",
+      "status": "fixed",
+      "step": "R2",
+      "commit": "da4745bf1ca5ab5def32eb5398486aefd643cc71",
+      "outcomeDetail": "RunReady/Design/DesignLetterHop.swift: the arrival hop's first glyph drawing (cause of the stall: RenderBox Metal shader compile on first use with an empty cache) now waits until the outgoing content has faded, so old and new text never freeze on top of each other; outgoing content gone within ~50-75 ms"
+    },
+    {
+      "id": "FB2.2",
+      "title": "Main button slides under Reduce Motion in setup",
+      "detail": "With Reduce Motion on, going to the plan preview moves the main button up by about 17 pt when Change answers appears. Under Reduce Motion it must not slide: cross-fade it at its final place. Breaks AC-4.",
+      "location": "RunReady/Features/Onboarding/OnboardingView.swift",
+      "status": "fixed",
+      "step": "R2",
+      "commit": "da4745bf1ca5ab5def32eb5398486aefd643cc71",
+      "outcomeDetail": "RunReady/Features/Onboarding/OnboardingView.swift: under Reduce Motion the main button no longer slides when Change answers appears; it cross-fades at its final place"
+    }
+  ],
+  "prNumber": 11,
+  "prHead": "12127a979f7f7e4ef05e4b62d937c6102bb28c89",
+  "codeTree": "sha256:6e7968f98a9681cad049de7d1be72de1b4182b5a006ebf13e5ce3760dd50bfad",
+  "planHash": "sha256:80f23bbb8c91109068c01c83ea440236335fcebb3e2bbaad3f0fd95cfc971c5a",
+  "withdrewReadiness": false,
+  "at": "2026-12-17T16:31:44.795Z",
+  "repairStep": "R2"
+}

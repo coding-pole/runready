@@ -14,6 +14,7 @@ The visual design for the iPhone app. Read this before you build or change any U
 | How a component looks and behaves | `design-system/components.css`, or `design-system/index.html` in a browser |
 | Style rules | `design-system/README.md` |
 | Contrast ratios | `design-system/contrast.md` |
+| How the screens move | `motion/README.md`, with the approved prototype `motion/motion-batch-1.html` |
 
 ## Build a screen
 

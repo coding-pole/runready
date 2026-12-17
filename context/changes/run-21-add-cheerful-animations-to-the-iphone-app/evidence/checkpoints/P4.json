@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "step": "P4",
+  "commitSha": "fd8b39042c43cad3256973ae55578d863f1645cc",
+  "parentSha": "b61744a6c7a70972c4ef3e95bd10ba4be1e4aa6a",
+  "planHash": "sha256:43d9aaa609a8e6b09559019691ec301953ef55534789ee68eb254a6d954a8468",
+  "requirementsHash": "sha256:3da180c2f694699b04cfdeaf06dfe44fcc12647bf194333128ca78b0a4bc9cfa",
+  "phaseHash": "sha256:80ba722e4d4beecb7503a7e552cf06759d36b865128396a7dc7c9c301f707da2",
+  "codeTreeHash": "sha256:8343115aaad8fe1126f9823d9d8ea102c3df2fe956197da371495e10b61d0469",
+  "changedFiles": [
+    "RunReady/Design/DesignChoiceStyle.swift",
+    "RunReady/Design/DesignHeadlineFlow.swift",
+    "RunReady/Design/DesignMotion.swift",
+    "RunReady/Design/DesignSlide.swift",
+    "RunReady/Design/ProgressSegments.swift",
+    "RunReady/Features/HealthAccess/HealthAccessView.swift",
+    "RunReady/Features/Onboarding/OnboardingView.swift",
+    "RunReady/Features/Onboarding/OnboardingViewModel.swift",
+    "RunReady/Features/Onboarding/PlanPreviewView.swift",
+    "RunReady/Features/Today/CompletedTodayContent.swift",
+    "RunReady/Features/Today/RecommendationTodayContent.swift",
+    "RunReady/Features/Welcome/WelcomeView.swift",
+    "RunReady/RunReadyApp.swift",
+    "RunReadyTests/OnboardingMotionTests.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": "RunReady/Design/DesignChoiceStyle.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Design/DesignHeadlineFlow.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Design/DesignMotion.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Design/DesignSlide.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Design/ProgressSegments.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/HealthAccess/HealthAccessView.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Onboarding/OnboardingView.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Onboarding/OnboardingViewModel.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Onboarding/PlanPreviewView.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/CompletedTodayContent.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/RecommendationTodayContent.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Welcome/WelcomeView.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/RunReadyApp.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/OnboardingMotionTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/P4-a1.json",
+    "sha256": "sha256:3c15f61a8f04f28ad717b60be26ef38fd47b04616f2ff2012e873faccc6d5f24"
+  },
+  "adopted": false,
+  "at": "2026-12-17T14:37:05.689Z",
+  "carried": [
+    {
+      "planHash": "sha256:80f23bbb8c91109068c01c83ea440236335fcebb3e2bbaad3f0fd95cfc971c5a",
+      "approval": "approvals/006-plan.json",
+      "requirementsHash": "sha256:3da180c2f694699b04cfdeaf06dfe44fcc12647bf194333128ca78b0a4bc9cfa"
+    }
+  ]
+}

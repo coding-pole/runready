@@ -32,55 +32,83 @@ struct RunReadyApp: App {
 
     var body: some Scene {
         WindowGroup {
-            switch router.phase {
-            case .launchGate:
-                // Live launch reads the saved plan once. Demo launches never come through here (FR-014).
-                LaunchGateView(
-                    viewModel: LaunchGateViewModel(),
-                    onReturningRunner: { router.enterLive() }, onNewRunner: { router.enterWelcome() })
-            case .welcome:
-                WelcomeView(
-                    onTryDemo: { router.beginDemoOnboarding() }, onUseHealth: { router.enterHealthAccess() })
-            case .healthAccess:
-                HealthAccessView(
-                    viewModel: healthAccessOutcome.map { DemoDependencies.healthAccessViewModel(outcome: $0) }
-                        ?? HealthAccessViewModel(),
-                    onContinue: {
-                        // Health access was just granted: background delivery needs it, so ask again (idempotent).
-                        Task { await LiveDependencies.monitorCompletedRuns()() }
-                        router.beginLiveOnboarding()
-                    })
-            case let .onboarding(mode):
-                onboarding(mode)
-            case .live:
-                // Live Today resolves the live dependency values: Apple Health reads, the on-device decider.
-                mainTabs(
-                    today: TodayView(
-                        viewModel: LiveDependencies.todayViewModel(onPlanChanged: planChanged),
-                        onShowWeek: showWeek, planRevision: planRevision,
-                        onEditWeek: { router.present(.editWeek) }, onCheckInDue: requestCheckIn),
-                    week: WeekView(
-                        viewModel: LiveDependencies.weekViewModel(onPlanChanged: planChanged),
-                        planRevision: planRevision, onEditWeek: { router.present(.editWeek) },
-                        onCheckInDue: requestCheckIn))
-            case let .demo(fixture):
-                // Demo Mode is a dependency override at the app root (FR-014).
-                let session = demoRoot.session(for: fixture)
-                let repository = demoRoot.repository(for: fixture)
-                mainTabs(
-                    today: TodayView(
-                        viewModel: DemoDependencies.todayViewModel(
-                            fixture: fixture, repository: repository, session: session, onPlanChanged: planChanged),
-                        onShowWeek: showWeek, planRevision: planRevision,
-                        onEditWeek: { router.present(.editWeek) }, onCheckInDue: requestCheckIn),
-                    week: WeekView(
-                        viewModel: DemoDependencies.weekViewModel(
-                            repository: repository, session: session, onPlanChanged: planChanged),
-                        planRevision: planRevision, onEditWeek: { router.present(.editWeek) },
-                        onCheckInDue: requestCheckIn)
-                )
-                .id(fixture)
-            }
+            // Welcome, Health access and setup overlap, so no blank frame and no other background shows between them.
+            ZStack { phaseContent }
+                .background { if isSetupPhase { DesignTheme.go.colors.bg.ignoresSafeArea() } }
+                .modifier(DesignPhaseAnimation(phase: router.phase))
+        }
+    }
+
+    /// Welcome, Health access and the questions share the `go` background.
+    private var isSetupPhase: Bool {
+        switch router.phase {
+        case .welcome, .healthAccess, .onboarding: true
+        case .launchGate, .demo, .live: false
+        }
+    }
+
+    @ViewBuilder private var phaseContent: some View {
+        switch router.phase {
+        case .launchGate:
+            // Live launch reads the saved plan once. Demo launches never come through here (FR-014).
+            LaunchGateView(
+                viewModel: LaunchGateViewModel(),
+                onReturningRunner: { router.enterLive() }, onNewRunner: { router.enterWelcome() }
+            )
+            .transition(.asymmetric(insertion: .identity, removal: .fadeOut))
+            .zIndex(1)
+        case .welcome:
+            WelcomeView(
+                onTryDemo: { router.beginDemoOnboarding() }, onUseHealth: { router.enterHealthAccess() }
+            )
+            .transition(.asymmetric(insertion: .identity, removal: .setupLeave))
+        case .healthAccess:
+            HealthAccessView(
+                viewModel: healthAccessOutcome.map { DemoDependencies.healthAccessViewModel(outcome: $0) }
+                    ?? HealthAccessViewModel(),
+                onContinue: {
+                    // Health access was just granted: background delivery needs it, so ask again (idempotent).
+                    Task { await LiveDependencies.monitorCompletedRuns()() }
+                    router.beginLiveOnboarding()
+                }
+            )
+            .transition(.setupForward)
+        case let .onboarding(mode):
+            // It arrives from the side and, once the plan is saved, fades over Today, which is already under it.
+            onboarding(mode)
+                .transition(.setupArrival)
+                .zIndex(1)
+        case .live:
+            // Live Today resolves the live dependency values: Apple Health reads, the on-device decider.
+            mainTabs(
+                today: TodayView(
+                    viewModel: LiveDependencies.todayViewModel(onPlanChanged: planChanged),
+                    onShowWeek: showWeek, planRevision: planRevision,
+                    onEditWeek: { router.present(.editWeek) }, onCheckInDue: requestCheckIn),
+                week: WeekView(
+                    viewModel: LiveDependencies.weekViewModel(onPlanChanged: planChanged),
+                    planRevision: planRevision, onEditWeek: { router.present(.editWeek) },
+                    onCheckInDue: requestCheckIn)
+            )
+            .transition(.identity)
+        case let .demo(fixture):
+            // Demo Mode is a dependency override at the app root (FR-014).
+            let session = demoRoot.session(for: fixture)
+            let repository = demoRoot.repository(for: fixture)
+            mainTabs(
+                today: TodayView(
+                    viewModel: DemoDependencies.todayViewModel(
+                        fixture: fixture, repository: repository, session: session, onPlanChanged: planChanged),
+                    onShowWeek: showWeek, planRevision: planRevision,
+                    onEditWeek: { router.present(.editWeek) }, onCheckInDue: requestCheckIn),
+                week: WeekView(
+                    viewModel: DemoDependencies.weekViewModel(
+                        repository: repository, session: session, onPlanChanged: planChanged),
+                    planRevision: planRevision, onEditWeek: { router.present(.editWeek) },
+                    onCheckInDue: requestCheckIn)
+            )
+            .id(fixture)
+            .transition(.identity)
         }
     }
 

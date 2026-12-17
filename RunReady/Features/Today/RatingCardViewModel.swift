@@ -37,8 +37,12 @@ final class RatingCardViewModel {
     private(set) var isDismissed = false
     private(set) var errorMessage: String?
     private(set) var isSaving = false
+    /// The choice being saved or saved: the row shows it chosen from the tap. A failed save clears it.
+    private(set) var chosenScore: Int?
+    /// The score of the save that succeeded, so the row can travel into the rated card and the right haptic plays.
+    private(set) var savedScore: Int?
     /// Set once a save succeeded, so a second tap before the reload cannot save again.
-    private(set) var isSaved = false
+    var isSaved: Bool { savedScore != nil }
     private let onSaved: @MainActor () async -> Void
 
     @ObservationIgnored @Dependency(\.workoutLedgerRepository) private var ledger
@@ -53,20 +57,24 @@ final class RatingCardViewModel {
         question = isToday ? "How did it feel?" : "How was yesterday\u{2019}s run?"
     }
 
-    /// Saves `score` for the workout. A failure keeps the run pending with the error showing, so another choice can
-    /// save; a save in flight or already done ignores further taps.
+    /// Saves `score` for the workout. A failure keeps the run pending with the error showing and no choice chosen, so
+    /// another choice can save; a save in flight or already done ignores further taps.
     func rate(_ score: Int) async {
         guard !isSaving, !isSaved else { return }
         isSaving = true
-        defer { isSaving = false }
+        chosenScore = score
         do {
             try await RecordWellbeingRating(ledger: ledger)(workout: workout, score: score)
         } catch {
+            isSaving = false
             errorMessage = errorText
+            chosenScore = nil
             return
         }
+        // The rows take taps again (and stop looking disabled) while Today reloads; `isSaved` ignores them.
+        isSaving = false
         errorMessage = nil
-        isSaved = true
+        savedScore = score
         await onSaved()
     }
 

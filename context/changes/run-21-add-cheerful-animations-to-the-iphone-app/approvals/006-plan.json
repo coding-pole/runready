@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "seq": 6,
+  "subject": "plan",
+  "decision": "approved",
+  "refs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:80f23bbb8c91109068c01c83ea440236335fcebb3e2bbaad3f0fd95cfc971c5a"
+    },
+    {
+      "path": "reviews/plan-review-r6.md",
+      "sha256": "sha256:038e9b457016cabeff555344adcdae776166dcfb551d192ccd51e79d5063c8a9"
+    }
+  ],
+  "note": "Approved by the orchestrating agent under the user's delegation.",
+  "at": "2026-12-17T15:55:41.461Z",
+  "source": "cp decide",
+  "stage": "plan-approval",
+  "relay": {
+    "via": "agent",
+    "key": "3a1cc5241ab9ef10",
+    "kind": "plan"
+  }
+}

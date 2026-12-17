@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "step": "P5",
+  "attempt": 3,
+  "skill": "cp-implement",
+  "skillHash": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+  "mode": "resume",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:80f23bbb8c91109068c01c83ea440236335fcebb3e2bbaad3f0fd95cfc971c5a"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:3da180c2f694699b04cfdeaf06dfe44fcc12647bf194333128ca78b0a4bc9cfa"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f1faccd11e03ea2b327c66f12c395f1ac23dbcda61b8c1b0d4459726a46e6fb0"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:80f23bbb8c91109068c01c83ea440236335fcebb3e2bbaad3f0fd95cfc971c5a"
+    },
+    {
+      "path": "evidence/targeted/P5-a3.json",
+      "sha256": "sha256:b7cb0ec878f48e18ad6c60c7a404411761cad500497bda97b198be7d2d5f4f80"
+    }
+  ],
+  "status": "completed",
+  "summary": "P5 done. All Automated rows 5.1 to 5.8 passed in round r3 of attempt a3 on the current code: xcodegen generate; Week motion and Week tests; whole app test target; Swift package tests; no literal timing outside DesignMotion (diff check empty); lint and swift-format; Maestro 11/11 flows passed (after installing the app built in r1, and the flows diff has no removed lines); synthetic Demo Mode recording with motion-states.yaml exited 0 and wrote .build/qa/run-21/motion-demo.mp4 (no recordVideo process was running before 5.8). Round r1 and r2 ran rows 5.1 to 5.6 only so the app could be installed before Maestro; r1 failed 5.5 only because the harness extracted the wrong span, and r2 passed after the fix (no code change). Manual rows 5.9 to 5.15 are left for humans (AC-1, AC-2, AC-3, AC-4, AC-6, AC-7, AC-9). Follow-ups: (1) setup's plan screen moves the main button about 17 pt when the second button appears; (2) the Week run move is partly hidden by the sheet closing; (3) no unit test for Reduce Motion resolution in views; (4) about one frame of weak contrast when loading changes to a decision.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    ".maestro/capture/motion-states.yaml",
+    "RunReady/Design/DesignMotion.swift",
+    "RunReady/Features/Week/EditWeekView.swift",
+    "RunReady/Features/Week/WeekView.swift",
+    "RunReady/Features/Week/WeekViewModel+Display.swift",
+    "RunReady/Features/Week/WeekViewModel.swift",
+    "RunReadyTests/WeekMotionTests.swift",
+    "context/design/README.md",
+    "context/design/motion/README.md"
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "5.1",
+      "target": "xcodegen generate",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 3,
+      "log": "evidence/targeted/P5-a3-r3.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "5.2",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/WeekMotionTests -only-testing:RunReadyTests/WeekViewModelTests -only-testing:RunReadyTests/EditWeekViewModelTests -only-testing:RunReadyTests/WeekCompletionTests test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 3,
+      "log": "evidence/targeted/P5-a3-r3.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "5.3",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 3,
+      "log": "evidence/targeted/P5-a3-r3.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "5.4",
+      "target": "xcrun swift test --package-path Packages/RunReadyKit",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 3,
+      "log": "evidence/targeted/P5-a3-r3.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "5.5",
+      "target": "sh -c '! { git diff --unified=0 57c23d1c73a95923fe05f8de1b788ce159b360ef -- RunReady \":(exclude)RunReady/Design/DesignMotion.swift\" \":(exclude)*PreviewSupport.swift\" \":(exclude)*PreviewScenario.swift\"; git ls-files -o --exclude-standard RunReady | grep -vE \"DesignMotion.swift|PreviewSupport.swift|PreviewScenario.swift\" | xargs -I{} sed \"s/^/+/\" {}; } | grep -E \"^\\+[^+].*(\\.spring\\(|\\.easeIn|\\.easeOut|\\.linear\\(|\\.interpolatingSpring|Task\\.sleep|DispatchQueue|Timer\\.scheduledTimer|\\.bouncy|\\.snappy|\\.smooth)\"'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 3,
+      "log": "evidence/targeted/P5-a3-r3.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "5.6",
+      "target": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 3,
+      "log": "evidence/targeted/P5-a3-r3.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "5.7",
+      "target": "maestro test .maestro/flows",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 3,
+      "log": "evidence/targeted/P5-a3-r3.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "5.8",
+      "target": "sh -c 'set -m; mkdir -p .build/qa/run-21; xcrun simctl io booted recordVideo --force .build/qa/run-21/motion-demo.mp4 & pid=$!; sleep 2; maestro test .maestro/capture/motion-states.yaml; status=$?; kill -INT $pid; wait $pid; test $status -eq 0 && test -s .build/qa/run-21/motion-demo.mp4'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 3,
+      "log": "evidence/targeted/P5-a3-r3.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": null,
+      "target": "sh -c '! git diff --unified=0 57c23d1c73a95923fe05f8de1b788ce159b360ef -- .maestro/flows | grep -E \"^-[^-]\"'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 3,
+      "log": "evidence/targeted/P5-a3-r3.log"
+    }
+  ]
+}

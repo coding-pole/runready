@@ -1,0 +1,132 @@
+appId: dev.runready.app
+---
+# The motion recording: Welcome to Today through setup, then each decision, a finished run rated Good, Week and
+# Edit week. Synthetic Demo Mode data only. waitForAnimationToEnd only where the state is still.
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "welcome.tryDemo"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn:
+    id: "welcome.tryDemo"
+- tapOn:
+    id: "onboarding.goal.generalFitness"
+- tapOn:
+    id: "onboarding.next"
+- tapOn:
+    id: "onboarding.runs.3"
+- tapOn:
+    id: "onboarding.weekday.4"
+- tapOn:
+    id: "onboarding.weekday.5"
+- tapOn:
+    id: "onboarding.weekday.6"
+- tapOn:
+    id: "onboarding.continue"
+- extendedWaitUntil:
+    visible:
+      id: "onboarding.session.2"
+    timeout: 10000
+- tapOn:
+    id: "onboarding.save"
+- extendedWaitUntil:
+    visible: "Week"
+    timeout: 10000
+- waitForAnimationToEnd
+# Go run, Go easy, Rest up.
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: keep
+- extendedWaitUntil:
+    visible:
+      id: "today.headline"
+    timeout: 10000
+- waitForAnimationToEnd
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: reduce
+- extendedWaitUntil:
+    visible:
+      id: "today.headline"
+    timeout: 10000
+- waitForAnimationToEnd
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: rest
+- extendedWaitUntil:
+    visible:
+      id: "today.headline"
+    timeout: 10000
+- waitForAnimationToEnd
+# A finished run, rated Good.
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: keep
+- extendedWaitUntil:
+    visible:
+      id: "today.headline"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn:
+    id: "today.demoBadge"
+- tapOn:
+    id: "today.demoFinishRun"
+- extendedWaitUntil:
+    visible:
+      id: "today.ratingCard"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn:
+    id: "today.rating.4"
+    waitToSettleTimeoutMs: 0
+- extendedWaitUntil:
+    visible:
+      id: "today.completedRating"
+    timeout: 10000
+- waitForAnimationToEnd
+# Week and Edit week: a week in progress, a day moved so its run moves with it.
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: weekInProgress
+- extendedWaitUntil:
+    visible:
+      id: "today.editWeek"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn:
+    point: "60%,94%"
+- extendedWaitUntil:
+    visible:
+      id: "week.list"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn:
+    id: "week.editWeek"
+- extendedWaitUntil:
+    visible:
+      id: "editWeek.title"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn:
+    id: "editWeek.weekday.3"
+- tapOn:
+    id: "editWeek.weekday.4"
+- tapOn:
+    id: "editWeek.save"
+- extendedWaitUntil:
+    visible:
+      id: "week.list"
+    timeout: 10000
+- waitForAnimationToEnd

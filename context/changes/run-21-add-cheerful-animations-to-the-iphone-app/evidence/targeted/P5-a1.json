@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "step": "P5",
+  "attempt": 1,
+  "mode": "initial",
+  "parentSha": "fd8b39042c43cad3256973ae55578d863f1645cc",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-17T15:12:29.737Z",
+      "worktreeTree": "15958035ac28ee67600052072345b96d61811883",
+      "log": "evidence/targeted/P5-a1-r1.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "5.1",
+          "command": "xcodegen generate",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 82,
+          "result": "passed"
+        },
+        {
+          "row": "5.2",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/WeekMotionTests -only-testing:RunReadyTests/WeekViewModelTests -only-testing:RunReadyTests/EditWeekViewModelTests -only-testing:RunReadyTests/WeekCompletionTests test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 12217,
+          "result": "passed"
+        },
+        {
+          "row": "5.3",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 6573,
+          "result": "passed"
+        },
+        {
+          "row": "5.4",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 28869,
+          "result": "passed"
+        },
+        {
+          "row": "5.5",
+          "command": "sh -c '! { git diff --unified=0 57c23d1c73a95923fe05f8de1b788ce159b360ef -- RunReady \":(exclude)RunReady/Design/DesignMotion.swift\" \":(exclude)*PreviewSupport.swift\" \":(exclude)*PreviewScenario.swift\"; git ls-files -o --exclude-standard RunReady | grep -vE \"DesignMotion.swift|PreviewSupport.swift|PreviewScenario.swift\" | xargs -I{} sed \"s/^/+/\" {}; } | grep -E \"^\\+[^+].*(\\.spring\\(|\\.easeIn|\\.easeOut|\\.linear\\(|\\.interpolatingSpring|Task\\.sleep|DispatchQueue|Timer\\.scheduledTimer|\\.bouncy|\\.snappy|\\.smooth)\"'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 110,
+          "result": "passed"
+        },
+        {
+          "row": "5.6",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 862,
+          "result": "passed"
+        },
+        {
+          "row": "5.7",
+          "command": "maestro test .maestro/flows",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 296940,
+          "result": "passed"
+        },
+        {
+          "row": "5.8",
+          "command": "sh -c 'mkdir -p .build/qa/run-21 && xcrun simctl io booted recordVideo --force .build/qa/run-21/motion-demo.mp4 & pid=$!; sleep 2; maestro test .maestro/capture/motion-states.yaml; status=$?; kill -INT $pid; wait $pid; test $status -eq 0 && test -s .build/qa/run-21/motion-demo.mp4'",
+          "source": "agent",
+          "exitCode": null,
+          "timedOut": true,
+          "durationMs": 900008,
+          "result": "failed"
+        },
+        {
+          "row": null,
+          "command": "sh -c '! git diff --unified=0 57c23d1c73a95923fe05f8de1b788ce159b360ef -- .maestro/flows | grep -E \"^-[^-]\"'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 121,
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "at": "2026-12-17T15:21:54.083Z",
+      "worktreeTree": "f1f88b9234cf3dfbe75ecf31139e2ada7a0b1563",
+      "log": "evidence/targeted/P5-a1-r2.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "5.1",
+          "command": "xcodegen generate",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 88,
+          "result": "passed"
+        },
+        {
+          "row": "5.2",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/WeekMotionTests -only-testing:RunReadyTests/WeekViewModelTests -only-testing:RunReadyTests/EditWeekViewModelTests -only-testing:RunReadyTests/WeekCompletionTests test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 6723,
+          "result": "passed"
+        },
+        {
+          "row": "5.3",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 6380,
+          "result": "passed"
+        },
+        {
+          "row": "5.4",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 4874,
+          "result": "passed"
+        },
+        {
+          "row": "5.5",
+          "command": "sh -c '! { git diff --unified=0 57c23d1c73a95923fe05f8de1b788ce159b360ef -- RunReady \":(exclude)RunReady/Design/DesignMotion.swift\" \":(exclude)*PreviewSupport.swift\" \":(exclude)*PreviewScenario.swift\"; git ls-files -o --exclude-standard RunReady | grep -vE \"DesignMotion.swift|PreviewSupport.swift|PreviewScenario.swift\" | xargs -I{} sed \"s/^/+/\" {}; } | grep -E \"^\\+[^+].*(\\.spring\\(|\\.easeIn|\\.easeOut|\\.linear\\(|\\.interpolatingSpring|Task\\.sleep|DispatchQueue|Timer\\.scheduledTimer|\\.bouncy|\\.snappy|\\.smooth)\"'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 108,
+          "result": "passed"
+        },
+        {
+          "row": "5.6",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 858,
+          "result": "passed"
+        },
+        {
+          "row": "5.7",
+          "command": "maestro test .maestro/flows",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 292030,
+          "result": "passed"
+        },
+        {
+          "row": "5.8",
+          "command": "sh -c 'mkdir -p .build/qa/run-21 && xcrun simctl io booted recordVideo --force .build/qa/run-21/motion-demo.mp4 & pid=$!; sleep 2; maestro test .maestro/capture/motion-states.yaml; status=$?; kill -INT $pid; wait $pid; test $status -eq 0 && test -s .build/qa/run-21/motion-demo.mp4'",
+          "source": "agent",
+          "exitCode": 1,
+          "timedOut": false,
+          "durationMs": 92084,
+          "result": "failed"
+        },
+        {
+          "row": null,
+          "command": "sh -c '! git diff --unified=0 57c23d1c73a95923fe05f8de1b788ce159b360ef -- .maestro/flows | grep -E \"^-[^-]\"'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 66,
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "at": "2026-12-17T15:42:10.196Z",
+      "worktreeTree": "f1f88b9234cf3dfbe75ecf31139e2ada7a0b1563",
+      "log": "evidence/targeted/P5-a1-r3.log",
+      "createdByChecks": [],
+      "results": [
+        {
+          "row": "5.1",
+          "command": "xcodegen generate",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 77,
+          "result": "passed"
+        },
+        {
+          "row": "5.2",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/WeekMotionTests -only-testing:RunReadyTests/WeekViewModelTests -only-testing:RunReadyTests/EditWeekViewModelTests -only-testing:RunReadyTests/WeekCompletionTests test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 7942,
+          "result": "passed"
+        },
+        {
+          "row": "5.3",
+          "command": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 6016,
+          "result": "passed"
+        },
+        {
+          "row": "5.4",
+          "command": "xcrun swift test --package-path Packages/RunReadyKit",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 4091,
+          "result": "passed"
+        },
+        {
+          "row": "5.5",
+          "command": "sh -c '! { git diff --unified=0 57c23d1c73a95923fe05f8de1b788ce159b360ef -- RunReady \":(exclude)RunReady/Design/DesignMotion.swift\" \":(exclude)*PreviewSupport.swift\" \":(exclude)*PreviewScenario.swift\"; git ls-files -o --exclude-standard RunReady | grep -vE \"DesignMotion.swift|PreviewSupport.swift|PreviewScenario.swift\" | xargs -I{} sed \"s/^/+/\" {}; } | grep -E \"^\\+[^+].*(\\.spring\\(|\\.easeIn|\\.easeOut|\\.linear\\(|\\.interpolatingSpring|Task\\.sleep|DispatchQueue|Timer\\.scheduledTimer|\\.bouncy|\\.snappy|\\.smooth)\"'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 109,
+          "result": "passed"
+        },
+        {
+          "row": "5.6",
+          "command": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 816,
+          "result": "passed"
+        },
+        {
+          "row": "5.7",
+          "command": "maestro test .maestro/flows",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 287148,
+          "result": "passed"
+        },
+        {
+          "row": "5.8",
+          "command": "sh -c 'mkdir -p .build/qa/run-21 && xcrun simctl io booted recordVideo --force .build/qa/run-21/motion-demo.mp4 & pid=$!; sleep 2; maestro test .maestro/capture/motion-states.yaml; status=$?; kill -INT $pid; wait $pid; test $status -eq 0 && test -s .build/qa/run-21/motion-demo.mp4'",
+          "source": "agent",
+          "exitCode": null,
+          "timedOut": true,
+          "durationMs": 900008,
+          "result": "failed"
+        },
+        {
+          "row": null,
+          "command": "sh -c '! git diff --unified=0 57c23d1c73a95923fe05f8de1b788ce159b360ef -- .maestro/flows | grep -E \"^-[^-]\"'",
+          "source": "agent",
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 73,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "breakChecks": []
+}

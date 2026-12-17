@@ -69,5 +69,12 @@
     "sha256": "sha256:b8209a42cda8718e2d053cd14ca8815819da2e5889bace060cf4eff7826170f1"
   },
   "adopted": false,
-  "at": "2026-12-17T12:20:27.190Z"
+  "at": "2026-12-17T12:20:27.190Z",
+  "carried": [
+    {
+      "planHash": "sha256:80f23bbb8c91109068c01c83ea440236335fcebb3e2bbaad3f0fd95cfc971c5a",
+      "approval": "approvals/006-plan.json",
+      "requirementsHash": "sha256:3da180c2f694699b04cfdeaf06dfe44fcc12647bf194333128ca78b0a4bc9cfa"
+    }
+  ]
 }

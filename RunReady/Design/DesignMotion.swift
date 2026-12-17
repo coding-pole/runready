@@ -194,6 +194,18 @@ enum DesignMotion {
         }
     }
 
+    // MARK: Week
+
+    enum Week {
+        /// A run moves to its new day, and the rows beside it make room.
+        static let move = Spring(0.5, 0.3)
+        /// A check mark that has just appeared pops in from this scale.
+        static let check = Spring(0.45, 0.5)
+        static let checkFrom: CGFloat = 0.3
+        /// The check mark starts after the row has settled a little.
+        static let checkDelay = 0.15
+    }
+
     // MARK: Reduce Motion
 
     enum Reduced {

@@ -2,6 +2,14 @@ import Domain
 import Foundation
 
 extension WeekViewModel {
+    /// The days that are done in `current` and were not done in `previous`. None without a previous week.
+    static func newlyCompletedDays(from previous: WeekDisplay?, to current: WeekDisplay) -> Set<LocalDay> {
+        guard let previous else { return [] }
+        let wasDone = Set(previous.rows.filter { $0.session?.isDone == true }.map(\.id))
+        let isDone = Set(current.rows.filter { $0.session?.isDone == true }.map(\.id))
+        return isDone.subtracting(wasDone)
+    }
+
     /// The week's rows, progress and states. A ledger read failure shows no done marks, never an error.
     func display(for week: CurrentWeek) async -> WeekDisplay {
         let saved = week.plan

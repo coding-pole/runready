@@ -4,7 +4,7 @@ base_sha: "57c23d1c73a95923fe05f8de1b788ce159b360ef"
 research_sha256: null
 ticket: "linear:RUN-21"
 docs: {"context/product/nfr.md": "sha256:815078d64f9dfef5ea07954f95a5d98be736136c859fbbf0b0627316422cba95", "context/product/prd.md": "sha256:84587991284c4d7989a1a04dc8b609085a354b3efa6959aa198b1ed7b35af97c"}
-plan_revision: 4
+plan_revision: 6
 ---
 
 # Plan for adding cheerful animations to the iPhone app
@@ -12,6 +12,8 @@ plan_revision: 4
 ## Overview
 
 The app has no animation code today. This change adds one motion style, the owner-approved A variants of the working prototype (Launch for Go run, Roll in for Go easy, Settle for Rest up, Hop into place for a rated run), to Today, the rating flow, Welcome and setup, Week and Edit week, with a calm Reduce Motion version. The design constraint is continuity: one state flows into the next, shared elements travel, and an interrupted animation continues from where it is.
+
+Revision 6 changes only the recording command of check 5.8, so the Progress rows are pending again. P1 to P4 are unchanged and carry their checkpoints (bb82eff, 90536d8, b61744a, fd8b390); work continues at P5.
 
 Delivery in five phases, each leaving the app working:
 
@@ -308,7 +310,7 @@ Week and Edit week keep stable rows and move them when the plan changes. The mot
 - No line this change adds to a production file holds a spring, ease, sleep or timer outside `DesignMotion.swift` with `sh -c '! { git diff --unified=0 57c23d1c73a95923fe05f8de1b788ce159b360ef -- RunReady ":(exclude)RunReady/Design/DesignMotion.swift" ":(exclude)*PreviewSupport.swift" ":(exclude)*PreviewScenario.swift"; git ls-files -o --exclude-standard RunReady | grep -vE "DesignMotion.swift|PreviewSupport.swift|PreviewScenario.swift" | xargs -I{} sed "s/^/+/" {}; } | grep -E "^\+[^+].*(\.spring\(|\.easeIn|\.easeOut|\.linear\(|\.interpolatingSpring|Task\.sleep|DispatchQueue|Timer\.scheduledTimer|\.bouncy|\.snappy|\.smooth)"'`.
 - Lint and format pass with `swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests`.
 - The Maestro regression flows pass with `maestro test .maestro/flows`, after the app is built by the full app test command and installed with `xcrun simctl install booted .build/DerivedData/Build/Products/Debug-iphonesimulator/RunReady.app`. No flow lost a check and none got a longer timeout: `sh -c '! git diff --unified=0 57c23d1c73a95923fe05f8de1b788ce159b360ef -- .maestro/flows | grep -E "^-[^-]"'`.
-- The recording is made with `sh -c 'mkdir -p .build/qa/run-21 && xcrun simctl io booted recordVideo --force .build/qa/run-21/motion-demo.mp4 & pid=$!; sleep 2; maestro test .maestro/capture/motion-states.yaml; status=$?; kill -INT $pid; wait $pid; test $status -eq 0 && test -s .build/qa/run-21/motion-demo.mp4'`.
+- The recording is made with `sh -c 'set -m; mkdir -p .build/qa/run-21; xcrun simctl io booted recordVideo --force .build/qa/run-21/motion-demo.mp4 & pid=$!; sleep 2; maestro test .maestro/capture/motion-states.yaml; status=$?; kill -INT $pid; wait $pid; test $status -eq 0 && test -s .build/qa/run-21/motion-demo.mp4'`.
 
 #### Manual Verification
 
@@ -339,65 +341,65 @@ Pure motion rules (Reduce Motion resolution, rating energy, first-frame limits, 
 
 #### Automated
 
-- [x] 1.1 Add the new files to the Xcode project — bb82eff
-- [x] 1.2 Pass the motion tests — bb82eff
-- [x] 1.3 Pass the whole app test target — bb82eff
-- [x] 1.4 Find no literal timing outside DesignMotion — bb82eff
-- [x] 1.5 Pass lint and format — bb82eff
-- [x] 1.6 Show the timing guard can fail — bb82eff
-- [x] 1.7 Keep the approved prototype in the repository — bb82eff
+- [ ] 1.1 Add the new files to the Xcode project
+- [ ] 1.2 Pass the motion tests
+- [ ] 1.3 Pass the whole app test target
+- [ ] 1.4 Find no literal timing outside DesignMotion
+- [ ] 1.5 Pass lint and format
+- [ ] 1.6 Show the timing guard can fail
+- [ ] 1.7 Keep the approved prototype in the repository
 
 ### Phase 2: Today entrances, loading and continuity
 
 #### Automated
 
-- [x] 2.1 Add the new files to the Xcode project — 90536d8
-- [x] 2.2 Pass the Today entrance and motion tests — 90536d8
-- [x] 2.3 Pass the Today view model tests — 90536d8
-- [x] 2.4 Pass the whole app test target — 90536d8
-- [x] 2.5 Find no literal timing in views — 90536d8
-- [x] 2.6 Pass lint and format — 90536d8
-- [x] 2.7 Pass the Maestro regression flows — 90536d8
-- [x] 2.8 Find no entrance code that blocks input — 90536d8
-- [x] 2.9 Pass the tap-during-entrance flow — 90536d8
-- [x] 2.10 Show the input-blocking guard can fail — 90536d8
+- [ ] 2.1 Add the new files to the Xcode project
+- [ ] 2.2 Pass the Today entrance and motion tests
+- [ ] 2.3 Pass the Today view model tests
+- [ ] 2.4 Pass the whole app test target
+- [ ] 2.5 Find no literal timing in views
+- [ ] 2.6 Pass lint and format
+- [ ] 2.7 Pass the Maestro regression flows
+- [ ] 2.8 Find no entrance code that blocks input
+- [ ] 2.9 Pass the tap-during-entrance flow
+- [ ] 2.10 Show the input-blocking guard can fail
 
 ### Phase 3: Finished run and rating
 
 #### Automated
 
-- [x] 3.1 Pass the rating motion and rating tests — b61744a
-- [x] 3.2 Pass the whole app test target — b61744a
-- [x] 3.3 Find no literal timing in views — b61744a
-- [x] 3.4 Pass lint and format — b61744a
-- [x] 3.5 Pass the Maestro regression flows — b61744a
-- [x] 3.6 Find no entrance code that blocks input — b61744a
-- [x] 3.7 Pass the tap-during-hop flow — b61744a
-- [x] 3.8 Show the input-blocking guard ignores re-indented and existing lines — b61744a
+- [ ] 3.1 Pass the rating motion and rating tests
+- [ ] 3.2 Pass the whole app test target
+- [ ] 3.3 Find no literal timing in views
+- [ ] 3.4 Pass lint and format
+- [ ] 3.5 Pass the Maestro regression flows
+- [ ] 3.6 Find no entrance code that blocks input
+- [ ] 3.7 Pass the tap-during-hop flow
+- [ ] 3.8 Show the input-blocking guard ignores re-indented and existing lines
 
 ### Phase 4: Welcome and setup
 
 #### Automated
 
-- [x] 4.1 Add the new files to the Xcode project
-- [x] 4.2 Pass the onboarding motion and onboarding tests
-- [x] 4.3 Pass the whole app test target
-- [x] 4.4 Find no literal timing in views
-- [x] 4.5 Pass lint and format
-- [x] 4.6 Pass the Maestro regression flows
+- [ ] 4.1 Add the new files to the Xcode project
+- [ ] 4.2 Pass the onboarding motion and onboarding tests
+- [ ] 4.3 Pass the whole app test target
+- [ ] 4.4 Find no literal timing in views
+- [ ] 4.5 Pass lint and format
+- [ ] 4.6 Pass the Maestro regression flows
 
 ### Phase 5: Week, Edit week, motion documentation and evidence
 
 #### Automated
 
-- [ ] 5.1 Add the new files to the Xcode project
-- [ ] 5.2 Pass the Week motion and Week tests
-- [ ] 5.3 Pass the whole app test target
-- [ ] 5.4 Pass the Swift package tests
-- [ ] 5.5 Find no literal timing outside DesignMotion
-- [ ] 5.6 Pass lint and format
-- [ ] 5.7 Pass the Maestro regression flows
-- [ ] 5.8 Record the synthetic Demo Mode run
+- [x] 5.1 Add the new files to the Xcode project
+- [x] 5.2 Pass the Week motion and Week tests
+- [x] 5.3 Pass the whole app test target
+- [x] 5.4 Pass the Swift package tests
+- [x] 5.5 Find no literal timing outside DesignMotion
+- [x] 5.6 Pass lint and format
+- [x] 5.7 Pass the Maestro regression flows
+- [x] 5.8 Record the synthetic Demo Mode run
 
 #### Manual
 

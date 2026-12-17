@@ -351,29 +351,29 @@ Pure motion rules (Reduce Motion resolution, rating energy, first-frame limits, 
 
 #### Automated
 
-- [x] 2.1 Add the new files to the Xcode project
-- [x] 2.2 Pass the Today entrance and motion tests
-- [x] 2.3 Pass the Today view model tests
-- [x] 2.4 Pass the whole app test target
-- [x] 2.5 Find no literal timing in views
-- [x] 2.6 Pass lint and format
-- [x] 2.7 Pass the Maestro regression flows
-- [x] 2.8 Find no entrance code that blocks input
-- [x] 2.9 Pass the tap-during-entrance flow
-- [x] 2.10 Show the input-blocking guard can fail
+- [x] 2.1 Add the new files to the Xcode project — 90536d8
+- [x] 2.2 Pass the Today entrance and motion tests — 90536d8
+- [x] 2.3 Pass the Today view model tests — 90536d8
+- [x] 2.4 Pass the whole app test target — 90536d8
+- [x] 2.5 Find no literal timing in views — 90536d8
+- [x] 2.6 Pass lint and format — 90536d8
+- [x] 2.7 Pass the Maestro regression flows — 90536d8
+- [x] 2.8 Find no entrance code that blocks input — 90536d8
+- [x] 2.9 Pass the tap-during-entrance flow — 90536d8
+- [x] 2.10 Show the input-blocking guard can fail — 90536d8
 
 ### Phase 3: Finished run and rating
 
 #### Automated
 
-- [ ] 3.1 Pass the rating motion and rating tests
-- [ ] 3.2 Pass the whole app test target
-- [ ] 3.3 Find no literal timing in views
-- [ ] 3.4 Pass lint and format
-- [ ] 3.5 Pass the Maestro regression flows
-- [ ] 3.6 Find no entrance code that blocks input
-- [ ] 3.7 Pass the tap-during-hop flow
-- [ ] 3.8 Show the input-blocking guard ignores re-indented and existing lines
+- [x] 3.1 Pass the rating motion and rating tests
+- [x] 3.2 Pass the whole app test target
+- [x] 3.3 Find no literal timing in views
+- [x] 3.4 Pass lint and format
+- [x] 3.5 Pass the Maestro regression flows
+- [x] 3.6 Find no entrance code that blocks input
+- [x] 3.7 Pass the tap-during-hop flow
+- [x] 3.8 Show the input-blocking guard ignores re-indented and existing lines
 
 ### Phase 4: Welcome and setup
 

@@ -115,6 +115,12 @@ extension TodayViewModel {
         }
     }
 
+    /// The dotted ring turns only while the first load runs. On missing data it is still.
+    var backdropTurns: Bool {
+        if case .loading = displayState { return true }
+        return false
+    }
+
     static func state(for error: DomainError) -> State {
         switch error {
         case .healthUnavailable:

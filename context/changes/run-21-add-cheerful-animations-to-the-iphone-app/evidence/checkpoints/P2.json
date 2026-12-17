@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "step": "P2",
+  "commitSha": "90536d80f5b050e9c294d7f6cf2af8235d71d33e",
+  "parentSha": "bb82effaafd7256928bf72abed1cba1a46b18492",
+  "planHash": "sha256:43d9aaa609a8e6b09559019691ec301953ef55534789ee68eb254a6d954a8468",
+  "requirementsHash": "sha256:3da180c2f694699b04cfdeaf06dfe44fcc12647bf194333128ca78b0a4bc9cfa",
+  "phaseHash": "sha256:5e57548745980dd768fd6d71ff7686fa44461bdad0a2d7e518c1eaecf6906d8b",
+  "codeTreeHash": "sha256:a8f2a15ab9902b922397b92e3c9bcfb36d99060378e596c8be509d3521574d90",
+  "changedFiles": [
+    ".maestro/flows/today-tap-during-entrance.yaml",
+    "RunReady/Design/DesignButtonStyle.swift",
+    "RunReady/Design/DesignEntrance.swift",
+    "RunReady/Design/DesignMotion.swift",
+    "RunReady/Design/DesignShape.swift",
+    "RunReady/Features/Today/CompletedTodayContent.swift",
+    "RunReady/Features/Today/QuietTodayContent.swift",
+    "RunReady/Features/Today/RecommendationTodayContent.swift",
+    "RunReady/Features/Today/TodayEntrance.swift",
+    "RunReady/Features/Today/TodayEntranceID.swift",
+    "RunReady/Features/Today/TodayView.swift",
+    "RunReady/Features/Today/TodayViewModel+Display.swift",
+    "RunReady/Features/Today/TodayViewModel.swift",
+    "RunReadyTests/TodayEntranceTests.swift"
+  ],
+  "scope": {
+    "result": "pass",
+    "classified": [
+      {
+        "path": ".maestro/flows/today-tap-during-entrance.yaml",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Design/DesignButtonStyle.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Design/DesignEntrance.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Design/DesignMotion.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Design/DesignShape.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/CompletedTodayContent.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/QuietTodayContent.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/RecommendationTodayContent.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/TodayEntrance.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/TodayEntranceID.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/TodayView.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/TodayViewModel+Display.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReady/Features/Today/TodayViewModel.swift",
+        "status": "M",
+        "cls": "allowed",
+        "why": "plan scope"
+      },
+      {
+        "path": "RunReadyTests/TodayEntranceTests.swift",
+        "status": "A",
+        "cls": "allowed",
+        "why": "plan scope"
+      }
+    ]
+  },
+  "handoff": {
+    "path": "handoffs/P2-a1.json",
+    "sha256": "sha256:e83f8a6e9268883ccaf5ee13c5c044617dacdbe99a09cefbcb4db8407100c0a2"
+  },
+  "adopted": false,
+  "at": "2026-12-17T12:51:14.618Z"
+}

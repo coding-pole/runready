@@ -80,6 +80,59 @@ enum DesignMotion {
         static let hopAt = 0.250
         static let fade = Spring(0.2, 0)
         static let out = Spring(0.12, 0)
+        /// Each letter rises over `ramp` seconds (ease-out), then falls back on `spring`.
+        nonisolated static let ramp = 0.100
+        /// "Run done." hops this long after a finished run arrives on Today (the prototype's `replay()`).
+        static let arrivalAt = 0.120
+        /// Inside the travelling row, its label gives way to the chip's label `labelAt` after the flight starts.
+        static let labelAt = 0.060
+        static let labelSwap = Spring(0.12, 0)
+        /// A tapped row turns chosen as fast as the other rows fade, so it has its chosen look before it lifts off.
+        static let choose = othersFade
+        /// Calm, no bounce: a failed save returning the row, and the notice that makes room.
+        static let settle = Spring(0.35, 0)
+
+        /// How far a hopping letter sits above its place `time` seconds after its own hop starts, as a negative y
+        /// offset: up to `lift` in `ramp` with an ease-out, then back down on the spring (the same maths as
+        /// `.spring(duration:bounce:)`, starting at rest). Zero before the hop and once it has settled.
+        nonisolated static func letterOffset(at time: Double, lift: Double, duration: Double, bounce: Double)
+            -> Double
+        {
+            guard time > 0, lift > 0 else { return 0 }
+            if time < ramp {
+                let progress = time / ramp
+                return -lift * (1 - (1 - progress) * (1 - progress))
+            }
+            let fall = time - ramp
+            let omega = 2 * Double.pi / duration
+            let damping = 1 - bounce
+            let remaining: Double
+            if damping < 1 {
+                let damped = omega * (1 - damping * damping).squareRoot()
+                remaining =
+                    exp(-damping * omega * fall)
+                    * (cos(damped * fall) + damping * omega / damped * sin(damped * fall))
+            } else {
+                remaining = exp(-omega * fall) * (1 + omega * fall)
+            }
+            return -lift * remaining
+        }
+
+        /// The flight, the title's growth and the letters' fall, each with the rating's energy.
+        static func fly(score: Int) -> Spring { RatingEnergy.spring(fly, score: score) }
+        static func title(score: Int) -> Spring { RatingEnergy.spring(title, score: score) }
+        static func letters(score: Int) -> Spring { RatingEnergy.spring(spring, score: score) }
+
+        /// How long the letters of a word take, from the start of the first one until the last has settled.
+        static func lettersDuration(letters: Int, spring: Spring) -> Double {
+            Double(max(letters - 1, 0)) * gap + ramp + spring.duration * 3
+        }
+
+        /// The clock that drives the letters: seconds since the hop was triggered, from 0 to `end`. Each letter
+        /// reads its own offset from it, so one clock plays the whole staggered hop.
+        static func clock(until end: Double) -> some Keyframes<Double> {
+            KeyframeTrack { LinearKeyframe(end, duration: end) }
+        }
     }
 
     // MARK: Press
@@ -110,12 +163,41 @@ enum DesignMotion {
     /// The one non-spring exception: the loading ring's endless slow turn, in seconds per revolution.
     static let loadingRingTurn = 12.0
 
-    /// The loading ring's endless turn. Under Reduce Motion the ring is still and this is not used.
-    static var loadingRing: Animation { .linear(duration: loadingRingTurn).repeatForever(autoreverses: false) }
+    /// The loading ring's turn. It turns only while loading and stops where it is, so it never jumps; under
+    /// Reduce Motion it is still.
+    struct RingTurn: Equatable {
+        /// Where the ring rests when it is not turning, in degrees.
+        private(set) var restAngle: Double = 0
+        private(set) var startedAt: Date?
+
+        var isTurning: Bool { startedAt != nil }
+
+        func angle(at date: Date) -> Double {
+            guard let startedAt else { return restAngle }
+            return restAngle + date.timeIntervalSince(startedAt) * 360 / DesignMotion.loadingRingTurn
+        }
+
+        mutating func start(at date: Date) {
+            guard startedAt == nil else { return }
+            startedAt = date
+        }
+
+        /// Stops at the angle the ring has reached, so it neither jumps back nor snaps on.
+        mutating func stop(at date: Date) {
+            restAngle = angle(at: date).truncatingRemainder(dividingBy: 360)
+            startedAt = nil
+        }
+    }
 
     // MARK: Today scene (one state flows into the next)
 
     enum Scene {
+        /// The background colour changes quickly and without bounce, so the new decision's colours are in place
+        /// almost at once. The content's colours follow it, never ahead of it.
+        static let background = Spring(0.12, 0)
+        /// The content's colours start this long after the background, so new text is never ahead of the colour
+        /// under it.
+        static let contentLag = 0.030
         /// A background shape that leaves, and the ring before the first decision: it fades while the next one enters.
         static let shapeFade = Spring(0.35, 0)
         /// Content of the state that leaves fades out under the incoming one, as fast as a press goes down, so two
@@ -136,12 +218,11 @@ enum DesignMotion {
         }
     }
 
-    /// The theme colours change together with the incoming shape: the same duration, with no bounce so a colour
-    /// never overshoots. Under Reduce Motion it is the short fade.
+    /// The theme colours change quickly, whatever the incoming shape, with no bounce so a colour never overshoots.
+    /// The shape keeps its own entrance spring over the new colour. Under Reduce Motion it is the short fade.
     static func sceneChange(to kind: DesignShape.Kind?, reduceMotion: Bool) -> Spring {
         guard !reduceMotion else { return Reduced.fade }
-        let duration = kind.flatMap(shapeEntrance)?.duration ?? Scene.shapeFade.duration
-        return Spring(duration, 0)
+        return Scene.background
     }
 
     // MARK: First-frame rules (AC-5)

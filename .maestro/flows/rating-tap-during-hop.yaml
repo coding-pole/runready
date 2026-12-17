@@ -1,0 +1,24 @@
+appId: dev.runready.app
+---
+# AC-5 (RUN-21): the rating rows take taps while "Run done." is still hopping in. The Demo menu taps and the rating
+# tap go out at once, with no wait for the screen to settle. Synthetic Demo data only.
+- launchApp:
+    clearState: true
+    arguments:
+      -demoMode: true
+      -fixture: keep
+- tapOn:
+    id: "today.demoBadge"
+    waitToSettleTimeoutMs: 0
+- tapOn:
+    id: "today.demoFinishRun"
+    waitToSettleTimeoutMs: 0
+- tapOn:
+    id: "today.rating.4"
+    waitToSettleTimeoutMs: 0
+- extendedWaitUntil:
+    visible:
+      id: "today.completedRating"
+    timeout: 10000
+- assertVisible:
+    text: "Felt good"

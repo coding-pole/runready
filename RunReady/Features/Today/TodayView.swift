@@ -10,12 +10,16 @@ struct TodayView: View {
     let onCheckInDue: () -> Void
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.designMotionReduced) private var reduceMotion
+    /// The theme of the content's colours. It follows the screen's theme one step behind the background, so new text
+    /// never shows in its new colour on the old background.
+    @State private var contentTheme: DesignTheme
 
     init(
         viewModel: TodayViewModel, onShowWeek: @escaping () -> Void, planRevision: Int = 0,
         onEditWeek: @escaping () -> Void = {}, onCheckInDue: @escaping () -> Void = {}
     ) {
         _viewModel = State(initialValue: viewModel)
+        _contentTheme = State(initialValue: viewModel.theme)
         self.onShowWeek = onShowWeek
         self.planRevision = planRevision
         self.onEditWeek = onEditWeek
@@ -23,20 +27,23 @@ struct TodayView: View {
     }
 
     /// One scene: the background colour and shape live here, above the state switch, so a state change never tears
-    /// them down. The content of the old state fades out over the new one, which arrives in place.
+    /// them down. The content of the old state fades out over the new one, which arrives in place. The background
+    /// and its shape take the new colour at once, on a quick spring; the content's colours follow on the same spring.
     var body: some View {
+        let change = DesignMotion.sceneChange(to: viewModel.backdrop, reduceMotion: reduceMotion)
         ZStack {
-            DesignShapeHost(kind: viewModel.backdrop)
+            DesignShapeHost(kind: viewModel.backdrop, isTurning: viewModel.backdropTurns)
+                .environment(\.designTheme, viewModel.theme)
             content
                 .id(viewModel.sceneKey)
                 .transition(.todayContent(isDecision: viewModel.sceneKey.isDecision, reduceMotion: reduceMotion))
                 .zIndex(1)
         }
-        .themedScreen(viewModel.theme)
-        .animation(
-            DesignMotion.sceneChange(to: viewModel.backdrop, reduceMotion: reduceMotion).animation,
-            value: viewModel.sceneKey
-        )
+        .themedScreen(contentTheme, background: viewModel.theme)
+        .animation(change.animation, value: viewModel.sceneKey)
+        .onChange(of: viewModel.theme) { _, theme in
+            withAnimation(change.delayed(reduceMotion ? 0 : DesignMotion.Scene.contentLag)) { contentTheme = theme }
+        }
         .task { await viewModel.load() }
         .onChange(of: planRevision) { Task { await viewModel.load() } }
         .onChange(of: viewModel.checkInDue) { _, due in if due { onCheckInDue() } }

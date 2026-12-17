@@ -5,13 +5,19 @@ struct DesignChoiceStyle: ButtonStyle {
     let isSelected: Bool
     /// List choices align their label to the leading edge and use roomy padding; number and letter choices are compact.
     var isCompact = false
+    /// A selected choice sits on a raised edge. `false` draws the edge without making room for it, for a choice
+    /// that turns selected in place (the rating rows), so the rows around it never move.
+    var reservesDepth = true
     @Environment(\.designTheme) private var theme
     @Environment(\.designMotionReduced) private var reduceMotion
     @ScaledMetric private var minHeight: CGFloat
 
-    init(isSelected: Bool, isCompact: Bool = false, minHeight: CGFloat = DesignSize.target) {
+    init(
+        isSelected: Bool, isCompact: Bool = false, minHeight: CGFloat = DesignSize.target, reservesDepth: Bool = true
+    ) {
         self.isSelected = isSelected
         self.isCompact = isCompact
+        self.reservesDepth = reservesDepth
         _minHeight = ScaledMetric(wrappedValue: minHeight, relativeTo: .headline)
     }
 
@@ -35,7 +41,7 @@ struct DesignChoiceStyle: ButtonStyle {
             .offset(y: pressed && !reduceMotion ? DesignMotion.Press.rowDistance : 0)
             .opacity(reduceMotion && pressed ? 0.85 : 1)
             .animation(pressed ? DesignMotion.Press.down.animation : DesignMotion.Press.back.animation, value: pressed)
-            .padding(.bottom, depth)
+            .padding(.bottom, reservesDepth ? depth : 0)
             .contentShape(shape)
             .designSelectionFeedback(pressed: pressed)
     }

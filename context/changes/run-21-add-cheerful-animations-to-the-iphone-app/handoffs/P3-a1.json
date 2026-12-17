@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "changeId": "run-21-add-cheerful-animations-to-the-iphone-app",
+  "step": "P3",
+  "attempt": 1,
+  "skill": "cp-implement",
+  "skillHash": "sha256:cbe37752a6630e471e9220a2400c8933554ce4c631d527d4952f54db01d72f94",
+  "mode": "initial",
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:43d9aaa609a8e6b09559019691ec301953ef55534789ee68eb254a6d954a8468"
+    },
+    {
+      "path": "handoff/requirements.md",
+      "sha256": "sha256:3da180c2f694699b04cfdeaf06dfe44fcc12647bf194333128ca78b0a4bc9cfa"
+    },
+    {
+      "path": "questions.json",
+      "sha256": "sha256:f1faccd11e03ea2b327c66f12c395f1ac23dbcda61b8c1b0d4459726a46e6fb0"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "plan.md",
+      "sha256": "sha256:43d9aaa609a8e6b09559019691ec301953ef55534789ee68eb254a6d954a8468"
+    },
+    {
+      "path": "evidence/targeted/P3-a1.json",
+      "sha256": "sha256:997d6596cfed295fce2793bd819e8597911a3990d3780d3d55c1c9347bf54e09"
+    }
+  ],
+  "status": "completed",
+  "summary": "P3 Hop into place implemented: once the rating save succeeds the other rows fade, one travelling element takes the chosen row's place and flies into the Felt chip (morphing row look to chip look), the title is hidden and the display headline grows from its spot, then its letters hop once via a TextRenderer (layout, kerning and the single VoiceOver element unchanged; renderer only while moving). Energy follows RatingEnergy: Heavy/Wrecked fly flat and slower, no hop, no success haptic (success only for 5/4 via RatingCardView). The tapped row shows itself chosen at once (DesignChoiceStyle reservesDepth:false so nothing moves); a failed save returns it calmly and the notice makes room with a calm spring. Run detected: Run done. hops at 120 ms. Reduce Motion: cross-fade. Later/Rate this run cross-fade. RatingCardViewModel exposes chosenScore/savedScore (isSaved computed; isSaving cleared before the reload). P2 leftovers fixed, all files in scope: (1) TodayView keeps the background and shape on viewModel.theme with a quick Scene.background spring (0.12, 0) while the content colours follow 30 ms later on the same spring, so new text is never ahead of the background (DesignTokens themedScreen(_:background:), DesignMotion.sceneChange); (2) the dotted ring turns only while loading (TodayViewModel.backdropTurns, DesignShape LoadingRing via TimelineView and a pure DesignMotion.RingTurn that stops where it is). Rows 3.1-3.8 passed in the last round (plan commands byte for byte). New tests: RatingMotionTests (saved score after save, none after failed save, haptic kind, hop energy, letter offset, ring stops without a jump). Final rating layouts equal the base commit pixel for pixel (pending and rated, Large and AX5, light and dark). Deliberate break not run. No Manual rows in P3. ADAPT: added RunReady/Design/DesignLetterHop.swift (in RunReady/Design/**) and small helpers in DesignType/DesignChoiceStyle/DesignTokens. Note: a loading-to-decision colour change still shows about one 50 ms frame of mid-blend contrast.",
+  "blockers": [],
+  "questions": [],
+  "untrustedInstructions": [],
+  "changedFiles": [
+    ".maestro/flows/rating-tap-during-hop.yaml",
+    "RunReady/Design/DesignChoiceStyle.swift",
+    "RunReady/Design/DesignLetterHop.swift",
+    "RunReady/Design/DesignMotion.swift",
+    "RunReady/Design/DesignShape.swift",
+    "RunReady/Design/DesignTokens.swift",
+    "RunReady/Design/DesignType.swift",
+    "RunReady/Features/Today/CompletedTodayContent.swift",
+    "RunReady/Features/Today/RatingCardView.swift",
+    "RunReady/Features/Today/RatingCardViewModel.swift",
+    "RunReady/Features/Today/RecommendationTodayContent.swift",
+    "RunReady/Features/Today/TodayView.swift",
+    "RunReady/Features/Today/TodayViewModel+Display.swift",
+    "RunReadyTests/RatingMotionTests.swift"
+  ],
+  "targetedChecksReportedByAgent": [
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.1",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData -only-testing:RunReadyTests/RatingMotionTests -only-testing:RunReadyTests/TodayRatingTests -only-testing:RunReadyTests/DesignMotionTests test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P3-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.2",
+      "target": "xcodebuild -project RunReady.xcodeproj -scheme RunReady -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -derivedDataPath .build/DerivedData test",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P3-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.3",
+      "target": "sh -c '! { git diff --unified=0 57c23d1c73a95923fe05f8de1b788ce159b360ef -- RunReady \":(exclude)RunReady/Design/DesignMotion.swift\" \":(exclude)*PreviewSupport.swift\" \":(exclude)*PreviewScenario.swift\"; git ls-files -o --exclude-standard RunReady | grep -vE \"DesignMotion.swift|PreviewSupport.swift|PreviewScenario.swift\" | xargs -I{} sed \"s/^/+/\" {}; } | grep -E \"^\\+[^+].*(\\.spring\\(|\\.easeIn|\\.easeOut|\\.linear\\(|\\.interpolatingSpring|Task\\.sleep|DispatchQueue|Timer\\.scheduledTimer|\\.bouncy|\\.snappy|\\.smooth)\"'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P3-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.4",
+      "target": "swiftlint --strict --quiet && xcrun swift-format lint -r --strict Packages/RunReadyKit/Sources Packages/RunReadyKit/Tests Packages/RunReadyKit/Package.swift RunReady RunReadyWatch RunReadyTests RunReadyWatchUITests",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P3-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.5",
+      "target": "maestro test .maestro/flows",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P3-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.6",
+      "target": "sh -c '! { git diff -w --unified=0 57c23d1c73a95923fe05f8de1b788ce159b360ef -- RunReady \":(exclude)RunReady/Design/DesignMotion.swift\" \":(exclude)*PreviewSupport.swift\" \":(exclude)*PreviewScenario.swift\" \":(exclude)RunReady/Design/DesignShape.swift\"; git ls-files -o --exclude-standard RunReady | grep -vE \"DesignMotion.swift|PreviewSupport.swift|PreviewScenario.swift|DesignShape.swift\" | xargs -I{} sed \"s/^/+/\" {}; } | grep -vF \".disabled(viewModel.isSaving)\" | grep -E \"^\\+[^+].*(allowsHitTesting\\(false\\)|\\.disabled\\()\"'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P3-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.7",
+      "target": "maestro test .maestro/flows/rating-tap-during-hop.yaml",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P3-a1-r2.log"
+    },
+    {
+      "capability": "repository.run_targeted_test",
+      "row": "3.8",
+      "target": "sh -c '! { echo \"+        .disabled(viewModel.isSaving)\"; } | grep -vF \".disabled(viewModel.isSaving)\" | grep -qE \"^\\+[^+].*(allowsHitTesting\\(false\\)|\\.disabled\\()\"'",
+      "source": "agent",
+      "exitCode": 0,
+      "reportedOutcome": "passed",
+      "round": 2,
+      "log": "evidence/targeted/P3-a1-r2.log"
+    }
+  ]
+}

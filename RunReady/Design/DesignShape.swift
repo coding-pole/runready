@@ -12,6 +12,8 @@ struct DesignShape: View {
 
     let kind: Kind
     var entrance: DesignMotion.Spring?
+    /// The dotted ring turns only while this is true (loading). It is still on missing data.
+    var isTurning = false
     @Environment(\.designTheme) private var theme
     @State private var hasArrived = false
 
@@ -60,7 +62,7 @@ struct DesignShape: View {
             .fill(color)
             .offset(y: rest * DesignMotion.Settle.circleFrom * scale)
         case .dottedRing:
-            LoadingRing(scale: scale, color: color)
+            LoadingRing(scale: scale, color: color, isTurning: isTurning)
         }
     }
 
@@ -122,22 +124,29 @@ nonisolated private struct WaveShape: Shape {
     }
 }
 
-/// The dotted ring of loading and missing data. It turns slowly, and is still under Reduce Motion.
+/// The dotted ring of loading and missing data. It turns slowly while loading and stops where it is when the data
+/// turns out to be missing, so it never jumps. It is still under Reduce Motion.
 private struct LoadingRing: View {
     let scale: CGFloat
     let color: Color
+    let isTurning: Bool
     @Environment(\.designMotionReduced) private var reduceMotion
-    @State private var isTurning = false
+    @State private var turn = DesignMotion.RingTurn()
+
+    private var turns: Bool { isTurning && !reduceMotion }
 
     var body: some View {
-        Circle()
-            .stroke(color, style: StrokeStyle(lineWidth: 46 * scale, lineCap: .round, dash: [0, 74.6 * scale]))
-            .frame(width: 380 * scale, height: 380 * scale)
-            .animation(reduceMotion ? nil : DesignMotion.loadingRing) {
-                $0.rotationEffect(.degrees(isTurning && !reduceMotion ? 360 : 0))
-            }
-            .position(x: 268 * scale, y: 452 * scale)
-            .onAppear { isTurning = true }
+        TimelineView(.animation(paused: !turns)) { context in
+            Circle()
+                .stroke(color, style: StrokeStyle(lineWidth: 46 * scale, lineCap: .round, dash: [0, 74.6 * scale]))
+                .frame(width: 380 * scale, height: 380 * scale)
+                .rotationEffect(.degrees(turn.angle(at: context.date)))
+        }
+        .position(x: 268 * scale, y: 452 * scale)
+        .onAppear { if turns { turn.start(at: .now) } }
+        .onChange(of: turns) { _, turning in
+            if turning { turn.start(at: .now) } else { turn.stop(at: .now) }
+        }
     }
 }
 
@@ -146,14 +155,18 @@ private struct LoadingRing: View {
 /// both and never an empty frame. An entrance that is interrupted continues from where the shape is.
 struct DesignShapeHost: View {
     let kind: DesignShape.Kind?
+    /// Whether the dotted ring turns: only while loading.
+    var isTurning = false
     @Environment(\.designMotionReduced) private var reduceMotion
 
     var body: some View {
         ZStack {
             if let kind {
-                DesignShape(kind: kind, entrance: reduceMotion ? nil : DesignMotion.shapeEntrance(kind))
-                    .id(kind)
-                    .transition(transition(for: kind))
+                DesignShape(
+                    kind: kind, entrance: reduceMotion ? nil : DesignMotion.shapeEntrance(kind), isTurning: isTurning
+                )
+                .id(kind)
+                .transition(transition(for: kind))
             }
         }
         .ignoresSafeArea()

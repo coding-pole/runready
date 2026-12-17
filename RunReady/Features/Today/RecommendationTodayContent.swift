@@ -99,9 +99,11 @@ struct Headline: View {
     let identifier: String?
     /// A decision's entrance moves each word on its own; the words keep their layout, wrapping and scaling.
     var entrance: TodayEntrance?
+    /// The letters hop once, as one line across the words ("Run done." after a rating).
+    var hop: DesignLetterHop?
 
     var body: some View {
-        HeadlineLines(words: text.split(separator: " ").map(String.init), entrance: entrance)
+        HeadlineLines(words: text.split(separator: " ").map(String.init), entrance: entrance, hop: hop)
             .dynamicTypeSize(...DynamicTypeSize.large)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(text)
@@ -115,6 +117,7 @@ struct Headline: View {
 private struct HeadlineLines: View {
     let words: [String]
     let entrance: TodayEntrance?
+    let hop: DesignLetterHop?
     /// Pulls the lines together, as the frame's 0.86 line height does (-52 pt at the Large size).
     @ScaledMetric(relativeTo: .largeTitle) private var lineGap: CGFloat = -52
 
@@ -125,6 +128,7 @@ private struct HeadlineLines: View {
                     .designFont(.display)
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
+                    .designLetterHop(hop, firstLetter: words[..<index].reduce(0) { $0 + $1.count }, letters: word.count)
                     .designEntrance(entrance?.word(index))
             }
         }

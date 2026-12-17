@@ -147,5 +147,13 @@ extension View {
             .background(theme.colors.bg.ignoresSafeArea())
             .foregroundStyle(theme.colors.text)
     }
+
+    /// The same, with the background colour from its own theme: a screen whose background changes first and whose
+    /// content colours follow, so new text is never lighter or darker than the background under it.
+    func themedScreen(_ theme: DesignTheme, background: DesignTheme) -> some View {
+        environment(\.designTheme, theme)
+            .background(background.colors.bg.ignoresSafeArea())
+            .foregroundStyle(theme.colors.text)
+    }
 }
 // swiftlint:enable identifier_name
